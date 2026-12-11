@@ -37,7 +37,7 @@ The reference architecture enforces **Privacy by Design and by Default (GDPR Art
   - Continuous CI testing for privacy assertions (`tests/security/privacy-audit.test.ts`).
 
 ### Article 35 — Data Protection Impact Assessment (DPIA)
-- **Screening Outcome:** The system does not conduct large-scale profiling, track biometric identifiers, or make automated decisions producing legal effects (GDPR Art. 22). Therefore, residual privacy risk remains low, provided that human sign-off gates are strictly maintained.
+- **Preliminary Architectural Screening vs. Full DPIA:** Preliminary screening indicates low privacy risk in the **synthetic reference prototype** (no real personal data, biometrics, profiling, or autonomous decisions producing legal effects under GDPR Art. 22). However, **preliminary screening is not a substitute for a formal GDPR Article 35 DPIA**. Prior to any production deployment involving operational staff logs or guest transaction records, the data controller must conduct and sign off on a formal Article 35 DPIA (consulting supervisory authority blacklists/whitelists where applicable).
 
 ---
 

@@ -83,15 +83,15 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 25',
     title: 'Data Protection by Design and by Default',
     requirement: 'Implement appropriate technical and organizational measures to implement data-protection principles effectively.',
-    architecturalResponse: 'Zero-trust integration boundaries, strict RBAC role segregation, automated pseudonymization, and tamper-evident audit trails.',
+    architecturalResponse: 'Zero-trust integration boundaries, strict RBAC role segregation, automated pseudonymization, and cryptographic hash-chained audit trails (simulated in-memory in prototype; WORM storage required in production).',
     status: 'Design Aligned',
   },
   {
     article: 'Article 28',
     title: 'Processor Obligations & Data Processing Agreements',
     requirement: 'Processing governed by binding contracts setting out subject matter, duration, purpose, and security.',
-    architecturalResponse: 'All third-party cloud components (e.g. Cloud Run, Firestore) must be bound by standard GDPR Data Processing Addenda (DPAs) within EU sovereign regions.',
-    status: 'Design Aligned',
+    architecturalResponse: 'All third-party cloud components (e.g. Cloud Run, Firestore) must be bound by standard GDPR Data Processing Addenda (DPAs) within EU sovereign regions prior to production.',
+    status: 'Requires Production Validation',
   },
   {
     article: 'Article 32',
@@ -104,8 +104,8 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 35',
     title: 'Data Protection Impact Assessment (DPIA)',
     requirement: 'Assess high risk to rights and freedoms of natural persons prior to systematic processing.',
-    architecturalResponse: 'DPIA screening confirms low privacy risk due to absence of biometrics, profiling, or autonomous automated decision-making.',
-    status: 'Design Aligned',
+    architecturalResponse: 'Preliminary architectural DPIA screening indicates low residual risk in the synthetic prototype (no biometrics, profiling, or autonomous Art. 22 decisions). A formal controller-executed GDPR Art. 35 DPIA is still required prior to any production deployment.',
+    status: 'Requires Production Validation',
   },
 ];
 

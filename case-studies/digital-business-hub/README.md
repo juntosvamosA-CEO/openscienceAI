@@ -10,10 +10,10 @@
 ## 1. Business Problem & Current Workflow Limitations
 A European commercial business experienced severe information fragmentation across departmental silos. Over several years of growth, operational units had independently adopted disconnected spreadsheets, third-party marketing tools, and ad-hoc email communications.
 
-Key operational bottlenecks identified during technical discovery:
-1. **Decentralized Spreadsheet Silos:** Over 12 active Google Sheets existed across sales, marketing, and inventory, frequently containing conflicting product codes and contradictory customer statuses.
-2. **Manual Weekly Reporting Overhead:** Administrative coordinators spent 6 to 8 hours each week extracting, cleaning, and copy-pasting numbers from marketing channels and sales logs to prepare an executive summary.
-3. **Delayed Inbound Lead Routing:** Web inquiry forms routed entries to an unmonitored spreadsheet, introducing a 24- to 48-hour delay before sales representatives contacted prospective clients.
+Key operational bottlenecks identified during technical discovery *(qualitative and consulting-estimate figures below are marked `Pending` formal client artifact verification)*:
+1. **Decentralized Spreadsheet Silos:** Multiple disconnected Google Sheets (estimated at 12+ during discovery; formal inventory `Pending` owner confirmation) existed across sales, marketing, and inventory, containing conflicting product codes and contradictory customer statuses.
+2. **Manual Weekly Reporting Overhead:** Administrative coordinators reported spending an estimated 6 to 8 hours each week extracting, cleaning, and copy-pasting numbers from marketing channels and sales logs to prepare an executive summary *(self-reported estimate; formal time-motion log `Pending`)*.
+3. **Delayed Inbound Lead Routing:** Web inquiry forms routed entries to an unmonitored spreadsheet, introducing multi-day delays (estimated at 24–48 hours during discovery; timestamp audit sample `Pending` owner confirmation) before sales representatives contacted prospective clients.
 4. **Lack of Access Control & Version Governance:** Sensitive pricing spreadsheets were shared via open links, risking accidental deletion and unauthorized overwrites.
 
 ---
@@ -38,21 +38,21 @@ Rather than proposing an unnecessarily complex and expensive enterprise data war
 
 ---
 
-## 3. Automation Candidates & Governance Model
-1. **Event-Driven Lead Dispatch:** Apps Script trigger (`onFormSubmit`) normalizes inbound leads, validates email formatting, and immediately routes an alert to the on-duty sales coordinator within 2 minutes.
+## 3. Automation Candidates & Governance Model (Proposed Design)
+1. **Event-Driven Lead Dispatch:** Apps Script trigger (`onFormSubmit`) normalizes inbound leads, validates email formatting, and targets near-real-time alert routing (< 2 minutes design target) to the on-duty sales coordinator.
 2. **Automated Weekly Management Snapshot:** Time-driven cron trigger aggregates weekly transaction metrics into a locked `Management_Summary` sheet every Sunday night at 23:59.
 3. **Role-Based Row Security via AppSheet:** Field technicians and sales reps access operational data through AppSheet, ensuring they can only edit assigned records without direct access to sensitive financial master sheets.
 
 ---
 
-## 4. Expected Benefits & Technical Limitations
+## 4. Target Expectations & Technical Limitations
 
-| Metric / Dimension | Baseline Current State | Proposed Target Architecture |
+| Metric / Dimension | Discovery Baseline (Self-Reported / Estimate) | Proposed Target Architecture (Unverified Target) |
 | :--- | :--- | :--- |
-| Weekly Report Assembly | 6–8 hours/week manual compilation | Automated in Looker Studio (< 15 mins review) |
-| Inbound Lead Handoff | 24–48 hours latency | < 2 minutes automated trigger |
+| Weekly Report Assembly | ~6–8 hours/week manual compilation (`Pending` log) | Automated in Looker Studio (< 15 mins review target) |
+| Inbound Lead Handoff | ~24–48 hours latency (`Pending` sample) | < 2 minutes automated trigger target |
 | System Maintenance Cost | Fragmented SaaS subscriptions | Included in existing Google Workspace licensing |
-| Infrastructure Complexity | Zero central governance | Centralized Workspace admin with 2SV & audit logs |
+| Infrastructure Complexity | Decentralized permissions | Centralized Workspace admin with 2SV & audit logs |
 
 **Technical Dependencies & Quotas:**
 - Google Apps Script daily execution quota: 90 min/day runtime limit and 6 min/execution timeout.

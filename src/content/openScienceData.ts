@@ -58,9 +58,9 @@ export const ADR_RECORDS: ADRRecord[] = [
       'Store and manipulate all currency amounts strictly as integer cents (e.g., €150.00 = 15000 cents). Conversion to decimal representation occurs exclusively at the final rendering layer.',
     consequences: {
       positive: [
-        '100% deterministic arithmetic without floating-point drift.',
-        'Guarantees exact matching down to the single cent between PMS and POS journals.',
-        'Simplifies database storage and hashing for immutable audit trails.',
+        'Deterministic addition and subtraction without IEEE-754 binary floating-point drift.',
+        'Enables exact cent-level comparison between PMS and POS journals within safe integer bounds.',
+        'Simplifies canonical serialization and hashing for audit log chaining.',
       ],
       negative: [
         'Requires developers to consistently use conversion helpers (toCents/fromCents).',
@@ -103,7 +103,7 @@ export const ADR_RECORDS: ADRRecord[] = [
       'Enforce an architectural boundary separating intelligence assistance from execution. The AI layer may generate summaries, explain discrepancies, and propose actions, but CANNOT execute modifications. Execution requires explicit human duty manager sign-off.',
     consequences: {
       positive: [
-        'Eliminates the risk of catastrophic autonomous financial mistakes.',
+        'Mitigates the risk of autonomous financial execution by enforcing a human sign-off gate.',
         'Provides an auditable human-attributed event in the non-repudiation log.',
         'Complies with EU AI Act High-Risk Human Oversight provisions.',
       ],

@@ -28,7 +28,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         id: 'EVID-HOSP-002',
-        claim: 'Integer cent arithmetic completely eliminates IEEE-754 floating-point inaccuracies in currency reconciliation.',
+        claim: 'Integer-cent arithmetic eliminates IEEE-754 binary floating-point rounding drift in addition and subtraction within safe integer bounds.',
         category: 'Tested',
         context: 'Unit test suite in tests/hospitality/reconciliation.test.ts comparing direct floating point vs integer cents.',
         verificationMethod: 'Automated Vitest assertion in CI/local runner.',
@@ -37,8 +37,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         id: 'EVID-HOSP-003',
-        claim: 'Deterministic breakfast rules accurately exclude cancelled reservations and apply departure date boundaries.',
-        category: 'Implemented in Prototype',
+        claim: 'Deterministic breakfast rules exclude cancelled reservations and apply departure date boundaries on synthetic fixtures.',
+        category: 'Tested',
         context: 'Tested in breakfastEngine.ts against synthetic dataset fixtures.',
         verificationMethod: 'Vitest unit tests validating multi-occupancy counts and cancellation exclusions.',
         artifactRef: 'tests/hospitality/breakfast.test.ts',
@@ -72,7 +72,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         id: 'EVID-HOSP-007',
-        claim: 'Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with immutable audit trail.',
+        claim: 'Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with simulated SHA-256 hash-chained audit entries.',
         category: 'Tested',
         context: 'workflow.test.ts verifies state transitions, halt on discrepancy, and simulated human approval side-effects.',
         verificationMethod: 'Vitest assertions on WorkflowState shape, status codes, and audit log entries.',
@@ -109,9 +109,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         layer: 'Layer D — Workflow Automation',
         title: 'Deterministic Business Logic Engine',
-        description: 'Executes nightly financial closing reconciliation, automated kitchen breakfast forecast computation, and late-arrival triage. Uses deterministic software logic rather than LLMs to ensure 100% mathematical accuracy.',
-        technologies: ['Deterministic State Machine', 'Integer-Cent Arithmetic Engine', 'Audit Hash Chains'],
-        securityControls: ['Non-repudiation logging', 'Deterministic replayability', 'Tamper-evident logs'],
+        description: 'Executes nightly financial closing reconciliation, automated kitchen breakfast forecast computation, and late-arrival triage. Uses deterministic software logic rather than LLMs to ensure reproducible arithmetic.',
+        technologies: ['Deterministic State Machine', 'Integer-Cent Arithmetic Engine', 'Simulated SHA-256 Hash Chains'],
+        securityControls: ['Simulated client-side audit hash chaining', 'Deterministic replayability', 'Append-only WORM storage target for production'],
         deterministic: true,
       },
       {
@@ -154,7 +154,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         source: 'Client Stakeholder Interviews',
         unit: 'hours/week',
         description: 'Baseline labor overhead expended by administrative coordinators prior to centralized automation.',
-        limitations: 'Self-reported by staff during current-state process discovery.',
+        limitations: 'Self-reported qualitative estimate during discovery; formal time-motion measurement pending owner verification.',
       },
       {
         name: 'Lead Processing Handoff Delay',
@@ -163,24 +163,24 @@ export const CASE_STUDIES: CaseStudy[] = [
         source: 'Form Timestamp vs CRM Assignment Record',
         unit: 'hours',
         description: 'Measures latency introduced by manual spreadsheet monitoring versus event-triggered webhooks.',
-        limitations: 'Sampled over a 30-day baseline audit period.',
+        limitations: 'Estimated baseline delay from consulting discovery; timestamp audit sample pending owner verification.',
       },
     ],
     evidenceRegister: [
       {
         id: 'EVID-HUB-001',
-        claim: 'Business information was fragmented across 12+ disconnected Google Sheets with conflicting schema versions.',
+        claim: 'Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (consulting discovery estimate: 12+ sheets; pending owner artifact confirmation).',
         category: 'Directly Observed',
-        context: 'Initial technical audit of client shared Google Drive folders.',
-        verificationMethod: 'File inventory and schema comparison report.',
+        context: 'Initial technical discovery of client shared Google Drive folders.',
+        verificationMethod: 'Consulting discovery observation; formal file inventory artifact pending.',
         testedInCi: false,
       },
       {
         id: 'EVID-HUB-002',
-        claim: 'Event-driven Google Apps Script webhooks reduce lead routing latency from >24 hours to <2 minutes.',
+        claim: 'Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (<2 minutes target).',
         category: 'Proposed',
         context: 'Proposed solution architecture design document submitted to client leadership.',
-        verificationMethod: 'Simulated Apps Script trigger execution in benchmark sandbox.',
+        verificationMethod: 'Architectural design target; benchmark sandbox/pilot measurement pending.',
         testedInCi: false,
       },
       {
