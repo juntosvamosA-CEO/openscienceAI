@@ -1,0 +1,95 @@
+name: 💡 Feature Request
+description: Propose an enhancement to the reference prototype, documentation, or portfolio structure.
+title: "[FEAT] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing an enhancement. Please read [CONTRIBUTING.md](../CONTRIBUTING.md) before submitting.
+
+        All contributions must align with the portfolio scope and the GOV-001 to GOV-011 governance framework.
+
+        **Important:** Do not propose content from or integrations with unrelated external or proprietary projects. See `AGENTS.md §2.2`.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Being Addressed (GOV-002)
+      description: What problem or gap does this feature address? Be specific.
+      placeholder: "The current breakfast engine does not account for X because Y..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why Is This Necessary?
+      description: Why does this matter for the portfolio's objectives?
+      placeholder: "This would improve the accuracy of the breakfast forecasting demonstrator by..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution (GOV-003)
+      description: Describe the proposed change or enhancement.
+      placeholder: "Add a cancellation window filter to the breakfast engine that excludes reservations cancelled within N hours of service time..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: methodology
+    attributes:
+      label: Methodology (GOV-004)
+      description: Which approach would be used to implement this?
+      options:
+        - Business Logic / Deterministic Rule
+        - Architecture Decision Record (ADR)
+        - Documentation / Case Study Enhancement
+        - Test Coverage Improvement
+        - Governance / Compliance Update
+        - UI/UX Enhancement
+        - CI/CD Pipeline Improvement
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence Supporting This Request (GOV-005)
+      description: What evidence supports the need for this feature?
+      placeholder: "Direct observation of cancellations affecting breakfast counts; test case showing current engine miscounts in this scenario..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected Impact
+      description: What will this change achieve if implemented?
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and Limitations
+      description: What risks does this change introduce? What won't it solve?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope_check
+    attributes:
+      label: Scope Compliance
+      options:
+        - label: This request is within the OpenscienceAI portfolio scope (not an unrelated external project).
+          required: true
+        - label: This request does not introduce real client data, credentials, or confidential information.
+          required: true
+        - label: I have read CONTRIBUTING.md.
+          required: true
+

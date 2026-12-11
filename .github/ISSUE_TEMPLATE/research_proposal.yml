@@ -1,0 +1,100 @@
+name: 🔬 Research Proposal
+description: Propose a new case study or research investigation for the portfolio.
+title: "[RESEARCH] "
+labels: ["research-proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a research investigation. All case studies must follow the open-science research lifecycle documented in [`docs/methodology/operational-discovery.md`](../../docs/methodology/operational-discovery.md).
+
+        **Prerequisites:**
+        - The portfolio owner must authorize new case studies explicitly.
+        - All content must be anonymizable.
+        - The proposal must demonstrate real operational context — not a fictional or theoretical scenario.
+        - The proposal must not reference or integrate content from unrelated external or proprietary projects.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Operational Context (GOV-011)
+      description: |
+        Describe the real operational environment this investigation originates from.
+        - What is the sector / industry?
+        - What is your direct relationship to this environment (employee, consultant, researcher)?
+        - When and where did the direct involvement occur?
+      placeholder: "I was employed as X at a Y organization during Z period and observed..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement (GOV-002 / GOV-003)
+      description: What operational problem was identified through direct observation?
+      placeholder: "The organisation faced X because Y, which caused Z operational impact..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: research_question
+    attributes:
+      label: Research Question
+      description: What specific question does this investigation aim to answer?
+      placeholder: "Can deterministic rule-based automation reduce manual reconciliation errors in X context?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence_available
+    attributes:
+      label: Available Evidence (GOV-005 / GOV-006)
+      description: |
+        What evidence is available to support this research?
+        For each evidence item, indicate its classification:
+        - `Directly Observed` — personally witnessed
+        - `Documented` — written records, reports, or artefacts
+        - `Proposed` — theoretical or inferred
+      placeholder: |
+        - [Directly Observed] Manual reconciliation process taking X minutes per shift observed during Y period.
+        - [Proposed] Automation could reduce this to Z minutes based on benchmark X.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: maturity
+    attributes:
+      label: Intended Prototype Maturity
+      options:
+        - Conceptual / Architectural Specification only
+        - Reference Prototype on Synthetic Data
+        - Reference Prototype with Validated Tests
+      description: What level of implementation are you proposing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: anonymization_plan
+    attributes:
+      label: Anonymization Plan (GOV-009)
+      description: How will client and organizational information be anonymized?
+      placeholder: "All hotel names will be replaced with generic identifiers. No employee names, addresses, or endpoints will appear. Synthetic data generated with PRNG Seed 42..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Compliance Confirmation
+      options:
+        - label: This proposal is based on direct operational involvement, not a fictional scenario.
+          required: true
+        - label: All content can be fully anonymized without loss of technical substance.
+          required: true
+        - label: This proposal does not mix content from unrelated external or proprietary projects.
+          required: true
+        - label: I understand that the portfolio owner must explicitly authorize new case studies.
+          required: true
+        - label: I have read the operational discovery methodology (docs/methodology/operational-discovery.md).
+          required: true
+

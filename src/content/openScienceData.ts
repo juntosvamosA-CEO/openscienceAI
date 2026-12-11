@@ -1,0 +1,155 @@
+import type { ADRRecord } from '../types/evidence';
+
+export interface OpenSciencePrinciple {
+  title: string;
+  badge: string;
+  description: string;
+  implementationInPortfolio: string;
+  nasaRef: string;
+}
+
+export const OPEN_SCIENCE_PRINCIPLES: OpenSciencePrinciple[] = [
+  {
+    title: 'Transparency',
+    badge: 'Core Ethos',
+    description: 'Documenting research methodologies, explicit assumptions, engineering trade-offs, and operational limitations openly.',
+    implementationInPortfolio: 'Every case study includes a detailed limitations section, evidence register, and architectural trade-off analysis.',
+    nasaRef: 'NASA Open Science 101 — Module 1 (Ethos of Open Science)',
+  },
+  {
+    title: 'Reproducibility',
+    badge: 'Technical Rigor',
+    description: 'Enabling independent researchers or reviewers to re-run simulations and obtain identical results.',
+    implementationInPortfolio: 'Demonstration operates with Mulberry32 PRNG with fixed deterministic seed (42) and automated CI test assertions.',
+    nasaRef: 'NASA Open Science 101 — Module 4 (Open Results & Analysis)',
+  },
+  {
+    title: 'FAIR Data Principles',
+    badge: 'Findable, Accessible, Interoperable, Reusable',
+    description: 'Structuring data schemas and metadata for machine readability, discoverability, and portable reuse.',
+    implementationInPortfolio: 'All synthetic datasets conform to documented TypeScript schemas, exportable JSON formats, and open data dictionaries.',
+    nasaRef: 'NASA Open Science 101 — Module 2 (Open Tools & Data)',
+  },
+  {
+    title: 'Ethical Sharing & Privacy by Design',
+    badge: 'Security & Ethics',
+    description: 'Protecting human privacy, proprietary commercial secrets, and individual rights while sharing architectural knowledge.',
+    implementationInPortfolio: 'Strict anonymization, synthetic pseudonyms only, zero live PII, and GDPR Article 25 compliance.',
+    nasaRef: 'NASA Open Science 101 — Module 1 & 5 (Ethical Open Science & Code)',
+  },
+  {
+    title: 'Research Provenance & Evidence Grading',
+    badge: 'Epistemic Honesty',
+    description: 'Explicitly distinguishing verified facts from hypotheses, proposals, and prototype implementations.',
+    implementationInPortfolio: 'Formal 9-tier Evidence Classification Register applied to every performance or technical claim.',
+    nasaRef: 'NASA Open Science 101 — Research Lifecycle Standards',
+  },
+];
+
+export const ADR_RECORDS: ADRRecord[] = [
+  {
+    id: 'ADR-0001',
+    title: 'Integer Cent Representation for Financial Determinism',
+    status: 'Accepted',
+    date: '2026-10-24',
+    context:
+      'Hospitality revenue reconciliation involves summing hundreds of room folios, restaurant tickets, and payment terminal transactions. Standard IEEE-754 floating point numbers (e.g. 0.1 + 0.2 === 0.30000000000000004) introduce cumulative rounding errors that corrupt clearing account balance calculations.',
+    decision:
+      'Store and manipulate all currency amounts strictly as integer cents (e.g., €150.00 = 15000 cents). Conversion to decimal representation occurs exclusively at the final rendering layer.',
+    consequences: {
+      positive: [
+        '100% deterministic arithmetic without floating-point drift.',
+        'Guarantees exact matching down to the single cent between PMS and POS journals.',
+        'Simplifies database storage and hashing for immutable audit trails.',
+      ],
+      negative: [
+        'Requires developers to consistently use conversion helpers (toCents/fromCents).',
+      ],
+      neutral: [
+        'Standard pattern across enterprise banking and payment gateways (Stripe, Adyen).',
+      ],
+    },
+    complianceGuidelines: ['GAAP / IFRS financial ledger precision requirements'],
+  },
+  {
+    id: 'ADR-0002',
+    title: 'Seedable Pseudo-Random Number Generator for Synthetic Datasets',
+    status: 'Accepted',
+    date: '2026-10-24',
+    context:
+      'The public portfolio demonstrator must protect customer confidentiality by never loading real guest records. However, static mock data is unrealistic, while non-deterministic Math.random() produces unstable test results and makes peer review non-reproducible.',
+    decision:
+      'Implement a seedable 32-bit PRNG (Mulberry32) parameterized by default with Seed 42. Allow reviewers to toggle scenarios or change the seed while keeping each run strictly reproducible.',
+    consequences: {
+      positive: [
+        'Adheres directly to NASA Open Science 101 reproducibility requirements.',
+        'Unit tests in CI produce bit-for-bit identical assertions.',
+        'Reviewers can independently verify edge cases on their local machines.',
+      ],
+      negative: [
+        'Synthetic data may not capture all real-world chaotic human anomalies.',
+      ],
+    },
+    complianceGuidelines: ['FAIR Guiding Principles for scientific data management'],
+  },
+  {
+    id: 'ADR-0003',
+    title: 'Governed Human-in-the-Loop Workflow Gate for AI Assistance',
+    status: 'Accepted',
+    date: '2026-10-24',
+    context:
+      'Deploying LLMs or autonomous agents in hospitality or enterprise operations creates substantial risks of erroneous financial transactions, guest folio overwrites, or unauthorized communications.',
+    decision:
+      'Enforce an architectural boundary separating intelligence assistance from execution. The AI layer may generate summaries, explain discrepancies, and propose actions, but CANNOT execute modifications. Execution requires explicit human duty manager sign-off.',
+    consequences: {
+      positive: [
+        'Eliminates the risk of catastrophic autonomous financial mistakes.',
+        'Provides an auditable human-attributed event in the non-repudiation log.',
+        'Complies with EU AI Act High-Risk Human Oversight provisions.',
+      ],
+      negative: [
+        'Requires human availability during shift closings (standard operating procedure anyway).',
+      ],
+    },
+    complianceGuidelines: ['EU AI Act Article 14 (Human Oversight)', 'GDPR Article 22'],
+  },
+  {
+    id: 'ADR-0004',
+    title: 'Decoupled Internationalization (i18n) Architecture',
+    status: 'Accepted',
+    date: '2026-10-24',
+    context:
+      'The primary international portfolio language is English. However, to serve Portuguese-speaking markets (Portugal, Brazil) and demonstrate internationalization competence, the application must support Portuguese without restructuring the codebase.',
+    decision:
+      'Implement a typed translation dictionary structure (SupportedLocale = "en" | "pt") with fallback resolution and React context state, separating content strings from component layout.',
+    consequences: {
+      positive: [
+        'English remains authoritative while Portuguese is instantly switchable.',
+        'Zero schema redesign needed when adding additional languages (e.g., German, French).',
+      ],
+      negative: [
+        'Slight boilerplate for defining translation keys in types/i18n.ts.',
+      ],
+    },
+  },
+  {
+    id: 'ADR-0006',
+    title: 'Lightweight Automation via Governed Workspace APIs',
+    status: 'Accepted',
+    date: '2026-10-24',
+    context:
+      'For SME digital business hubs, deploying heavy Kubernetes clusters, custom databases, and dedicated microservices creates excessive maintenance overhead and billing costs for small teams.',
+    decision:
+      'Utilize Google Workspace, Google Apps Script (V8 runtime), Sheets, and AppSheet for operational automation and data centralization, wrapping them in governed schemas and validation rules.',
+    consequences: {
+      positive: [
+        'Zero server infrastructure to patch, monitor, or manage.',
+        'Familiar interface for business users with high adoption speed.',
+        'Drastically lower total cost of ownership (TCO) for small businesses.',
+      ],
+      negative: [
+        'Subject to Google Apps Script execution quotas (6 min execution timeout, trigger limits).',
+      ],
+    },
+  },
+];

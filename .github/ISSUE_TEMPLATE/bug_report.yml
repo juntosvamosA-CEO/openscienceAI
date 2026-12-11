@@ -1,0 +1,89 @@
+name: 🐛 Bug Report
+description: Report a defect in the reference prototype, documentation, or test suite.
+title: "[BUG] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug. Please fill in this form completely.
+        Incomplete reports will be closed without action.
+
+        This portfolio enforces the GOV-001 to GOV-011 governance framework — please explain **what** the bug is and **why** it matters.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Description
+      description: What is the defect? What did you observe vs. what did you expect?
+      placeholder: "Describe the bug clearly. Include what you expected to happen and what actually happened."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide the exact steps to reproduce the bug.
+      placeholder: |
+        1. Open the application at localhost:5173
+        2. Click on...
+        3. Observe that...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (GOV-005)
+      description: |
+        Provide supporting evidence. This could be:
+        - Console error messages
+        - Test failure output (`npm test`)
+        - Build error output (`npm run build`)
+        - Screenshots or recordings
+      placeholder: "Paste error output, test failure, or describe your observation."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Which part of the portfolio is affected?
+      options:
+        - Reconciliation Engine
+        - Breakfast Planning Engine
+        - Late Arrival Detection Engine
+        - KPI Engine
+        - Workflow State Machine
+        - UI Component
+        - Documentation / Case Study
+        - Test Suite
+        - Build / CI
+        - Governance Documents
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Node.js version, browser (if UI issue).
+      placeholder: "macOS 14.5, Node 20.11, Chrome 125"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification (GOV-010)
+      options:
+        - label: I have run `npm test` and confirmed the test failure (or noted it still passes).
+          required: false
+        - label: I have run `npm run build` and noted any compilation errors.
+          required: false
+        - label: I have searched existing issues to confirm this is not a duplicate.
+          required: true
+

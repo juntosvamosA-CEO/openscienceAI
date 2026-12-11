@@ -1,0 +1,85 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.3.0] — 2026-12-11
+
+### Added
+- `docs/governance/governance-framework.md` — Full GOV-001 to GOV-011 governance framework document.
+- `docs/governance/change-management-policy.md` — Formal change management policy, process, and clean-history synchronization workflow.
+- `docs/governance/methodology-register.md` — Registry of methodologies employed in the portfolio (`METH-001` to `METH-008`).
+- `docs/governance/evidence-register.md` — Master evidence register index across all case studies.
+- `docs/governance/decision-log.md` — Portfolio-level decision log (`DEC-001` to `DEC-005`).
+- `docs/methodology/operational-discovery.md` — Operational immersion and discovery methodology guide.
+- `docs/methodology/validation-framework.md` — Validation and verification methodology.
+- `CHANGELOG.md` — Versioned change history.
+- `CONTRIBUTING.md` — Contribution guidelines with governance alignment requirements.
+- `CODE_OF_CONDUCT.md` — Community standards based on Contributor Covenant 2.1.
+- `SECURITY.md` — Security policy, vulnerability reporting process, and publication checklist.
+- `.github/workflows/ci.yml` — GitHub Actions CI: TypeScript check, Vitest tests, production build, lint, and dependency security audit.
+- `.github/ISSUE_TEMPLATE/bug_report.yml` — Structured bug report template.
+- `.github/ISSUE_TEMPLATE/feature_request.yml` — Structured feature request template.
+- `.github/ISSUE_TEMPLATE/research_proposal.yml` — Research proposal template aligned to open-science lifecycle.
+- `.github/PULL_REQUEST_TEMPLATE.md` — Pull request template requiring GOV-001 to GOV-011 compliance.
+- `AGENTS.md` — Expanded with GOV-001 to GOV-011 framework, strict project scope separation rules, pre-commit checklist, and file structure reference.
+- `case-studies/hospitality-operations/demo/prototype-guide.md`, `research/problem-formulation.md`, `results/evidence-register.md`, `tests/testing-strategy.md`, `workflows/daily-closing-workflow.md` — Detailed operational research, workflow, and testing documentation.
+- `src/lib/sha256.ts` and `tests/hospitality/kpi.test.ts` — Pure-TypeScript SHA-256 audit hash utility and KPI engine edge-case test suite.
+
+### Changed
+- `README.md` — Updated portfolio structure, test counts (`37 / 37`), and independent case study scope.
+- `case-studies/hospitality-operations/README.md` — Strengthened operational context, direct observations, bottlenecks, management requirements, methodologies, implementation maturity, validation/limitations, and epistemic alignment (GOV-005, GOV-006, GOV-011).
+- `src/App.tsx`, `src/index.css`, `src/lib/currency.ts`, `src/prototypes/hospitality/*`, `src/types/hospitality.ts`, `tests/*` — Hardened deterministic hospitality engines, SHA-256 audit chaining, KPI divide-by-zero guards, and expanded test suite to 37 passing tests.
+- Portfolio scope cleanup — Removed out-of-scope external project references so OpenscienceAI remains a standalone, independent engineering portfolio.
+
+### Change Record
+| Field | Value |
+|-------|-------|
+| Change ID | GOV-CHG-003 |
+| Author | OpenscienceAI maintainer |
+| Date | 2026-12-11 |
+| Objective | Establish GOV-001 to GOV-011 governance framework, GitHub collaboration structure, hospitality documentation rigor, and standalone portfolio publication baseline. |
+| Methodology | GOV-001 to GOV-011 framework; Lean Gemba / Operational Immersion; NASA OS 101 evidence classification; GitHub CI/collaboration standards; security-first publication readiness. |
+| Tests | `tsc --noEmit` → 0 errors; `vitest run` → 7 files, 37/37 passing; `vite build` → clean; `npm audit` → 0 vulnerabilities; `oxlint` → 0 errors (2 pre-existing warnings). |
+| Verification | Full-tree audit of source, documentation, assets, and CI configuration; automated test and build verification. |
+
+---
+
+## [0.2.0] — 2026-10-29
+
+### Fixed
+- Modal close: Added escape key listener and backdrop click handler to case study modal.
+
+### Change Record
+| Field | Value |
+|-------|-------|
+| Change ID | GOV-CHG-002 |
+| Objective | Improve UX: allow standard keyboard and mouse dismissal of modal dialogs. |
+| Methodology | Standard accessibility and UX pattern. |
+
+---
+
+## [0.1.0] — 2026-10-24
+
+### Added
+- Initial engineering portfolio with:
+  - Hospitality Operations Intelligence case study and reference prototype.
+  - Digital Business Operations Hub consulting case study and reusable project template.
+  - Financial reconciliation engine using integer-cent arithmetic.
+  - Breakfast demand planning engine with PRNG Seed 42 synthetic data.
+  - Late-arrival detection engine.
+  - Governed approval workflow simulation.
+  - Management KPI engine (Occupancy, ADR, RevPAR, TrevPAR).
+  - Open-science evidence register and ADR viewer.
+  - STRIDE threat model and GDPR Article 25 compliance documentation.
+  - Automated Vitest unit test suite.
+
+### Change Record
+| Field | Value |
+|-------|-------|
+| Change ID | GOV-CHG-001 |
+| Objective | Establish foundational portfolio codebase with reproducible hospitality operations demonstrator. |
+| Note | This record was reconstructed retrospectively. |

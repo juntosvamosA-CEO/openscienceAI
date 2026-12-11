@@ -1,0 +1,50 @@
+name: CI — Validate, Test & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least-privilege permissions
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: TypeScript Check, Tests & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Security audit
+        run: npm audit --audit-level=high
+        # Fails CI on high or critical vulnerabilities.
+        # Moderate and low are reported but do not block.
+        continue-on-error: false
+
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+        # Lint warnings do not block CI; errors are surfaced for review.
+
