@@ -6,6 +6,26 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.4.1] — 2026-12-11
+
+### Changed
+- `case-studies/hospitality-operations/governance/gdpr-and-compliance.md`, `src/content/securityData.ts`, `docs/governance/methodology-register.md`, `docs/audits/phase5-scientific-integrity.md` — Corrected GDPR Article 35 framing to document DPIA screening and the legally conditional high-risk threshold (citing Regulation (EU) 2016/679 Art. 35(1)/(3)/(4) and EDPB/WP29 WP 248 rev.01); updated German *Bundesmeldegesetz* (§ 29 Abs. 2 BMG, effective 2025-01-01) to reflect domestic exemption for German nationals, obligation for foreign nationals, statutory exceptions, and permitted electronic procedures (§ 29 Abs. 5 / § 30 BMG).
+- `case-studies/hospitality-operations/governance/gdpr-and-compliance.md`, `case-studies/hospitality-operations/architecture/reference-architecture.md`, `src/content/securityData.ts` — Reclassified the proposed 30-day operational log retention window as an architectural assumption requiring legal and operational validation, not an approved retention policy.
+- `src/content/caseStudiesData.ts`, `case-studies/hospitality-operations/README.md`, `case-studies/hospitality-operations/results/evidence-register.md`, `docs/governance/evidence-register.md`, `docs/audits/phase5-scientific-integrity.md` — Qualified `EVID-HOSP-001` so observed manual reconciliation is not presented as proven copying errors or measured time loss, and preserved `EVID-HUB-001`/`002` as unverified estimates/targets pending owner confirmation (`OVR-001`–`OVR-006`).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-005 |
+| Author | OpenscienceAI maintainer (AI-assisted audit) |
+| Date | 2026-12-11 |
+| Objective | Phase 5.1 factual, legal, and evidentiary precision corrections on PR #1 (`docs/phase5-scientific-integrity`). |
+| Rationale | Ensure GDPR Art. 35 high-risk threshold, § 29 BMG (2025) obligations, 30-day retention assumption status, and qualitative operational observations are stated with strict legal and scientific accuracy. |
+| Methodology | Legal/regulatory accuracy review and evidence-classification audit (`GOV-005`, `GOV-006`). |
+| Verification | `tsc --noEmit` (0 errors), `vitest run` (7 files, 37/37 passing), `vite build` (clean), `oxlint` (0 errors, 2 pre-existing warnings). |
+
+---
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

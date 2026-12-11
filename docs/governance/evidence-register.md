@@ -32,7 +32,7 @@ Primary source: `src/content/caseStudiesData.ts` → `evidenceRegister` array fo
 
 | Evidence ID | Claim | Classification | CI Tested | Source / Verification |
 |-------------|-------|---------------|-----------|----------------------|
-| EVID-HOSP-001 | Nightly manual reconciliation required significant staff time and introduced spreadsheet copy-paste errors. | `Directly Observed` | No | Direct observation of duty manager closing routines during operational immersion. |
+| EVID-HOSP-001 | Nightly financial closing relied on manual spreadsheet cross-referencing across PMS, POS, and card terminal totals (time overhead and copy-paste error risk noted qualitatively; not formally measured). | `Directly Observed` | No | Direct observation of duty manager closing routines during operational immersion. |
 | EVID-HOSP-002 | Integer-cent arithmetic eliminates IEEE-754 binary floating-point rounding drift in addition and subtraction within safe integer bounds. | `Tested` | Yes | `tests/hospitality/reconciliation.test.ts` |
 | EVID-HOSP-003 | Deterministic breakfast rules exclude cancelled reservations and apply departure date boundaries on synthetic fixtures. | `Tested` | Yes | `tests/hospitality/breakfast.test.ts` |
 | EVID-HOSP-004 | Multi-property deployment will yield measurable enterprise-wide operational labor savings. | `Proposed` | No | Hypothesis requiring verified multi-property production data; not yet measured. |

@@ -39,7 +39,7 @@ In line with **GOV-005** and **GOV-006**, observations from the operational envi
 
 | Observation | Epistemic Classification | Basis & Limitations |
 |---|---|---|
-| Nightly financial closing required manual cross-checking across PMS folios, POS reports, and payment terminal batch slips via spreadsheets. | `Directly Observed` | Witnessed during duty manager closing routines; qualitative observation (no formal time-and-motion study recorded). |
+| Nightly financial closing relied on manual spreadsheet cross-referencing across PMS folios, POS reports, and payment terminal batch slips. | `Directly Observed` | Witnessed during duty manager closing routines; qualitative observation (no formal time-and-motion study or error-rate log recorded). |
 | Breakfast preparation relied on static printouts that did not dynamically reflect multi-occupancy adjustments, same-day cancellations, or departure date boundaries. | `Directly Observed` | Witnessed in daily kitchen/front-desk coordination; exact waste/shortage percentages are `Pending` measurement. |
 | Late-arrival handling during night audit handovers lacked a standardized urgency classification between guaranteed and non-guaranteed bookings. | `Directly Observed` | Witnessed during evening-to-night shift transitions. |
 | Multi-property standardization could yield measurable operational labor savings. | `Proposed` | Strategic hypothesis requiring verified multi-property production telemetry; not measured. |

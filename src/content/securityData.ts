@@ -21,7 +21,7 @@ export const RISK_REGISTER: SecurityRiskItem[] = [
   {
     id: 'RISK-02',
     category: 'Privacy / GDPR',
-    threat: 'Non-compliance with European and German hospitality guest registration obligations (Bundesmeldegesetz §29/§30).',
+    threat: 'Non-compliance with European and German hospitality guest registration obligations (§ 29 BMG for foreign nationals, permitted electronic procedures, and statutory exceptions).',
     severity: 'Medium',
     technicalMitigation: 'Digital Meldeschein data retained in PMS system of record; integration layer queries strictly non-PII operational counts.',
     governanceControl: 'Separation of statutory registration storage from daily operational business intelligence.',
@@ -76,8 +76,8 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 5(1)(e)',
     title: 'Storage Limitation',
     requirement: 'Kept in a form which permits identification of data subjects for no longer than is necessary.',
-    architecturalResponse: 'Operational daily logs are aggregated into anonymized monthly KPI benchmarks after 30 days. Synthetic test fixtures contain zero real data.',
-    status: 'Design Aligned',
+    architecturalResponse: 'Architectural assumption: 30-day operational log retention before anonymized KPI aggregation (requires legal/operational validation prior to production; not an approved policy). Synthetic test fixtures contain zero real data.',
+    status: 'Requires Production Validation',
   },
   {
     article: 'Article 25',
@@ -104,7 +104,7 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 35',
     title: 'Data Protection Impact Assessment (DPIA)',
     requirement: 'Assess high risk to rights and freedoms of natural persons prior to systematic processing.',
-    architecturalResponse: 'Preliminary architectural DPIA screening indicates low residual risk in the synthetic prototype (no biometrics, profiling, or autonomous Art. 22 decisions). A formal controller-executed GDPR Art. 35 DPIA is still required prior to any production deployment.',
+    architecturalResponse: 'Preliminary architectural DPIA screening indicates low residual risk in the synthetic prototype. Under GDPR Art. 35(1)/(3)/(4) (EDPB/WP29 WP 248 rev.01), a full controller-executed DPIA is required in production only if processing meets the conditional high-risk threshold.',
     status: 'Requires Production Validation',
   },
 ];

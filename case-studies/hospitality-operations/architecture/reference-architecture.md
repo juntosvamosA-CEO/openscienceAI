@@ -27,7 +27,7 @@
 - **Unified Operational Schema:** Decouples analytical reporting from proprietary PMS database layouts.
 - **Data Contracts:** Strict contract specifying field types, nullability, and currency constraints (all amounts in integer cents).
 - **Data Lineage:** Every record retains source attribution tags (`source_system`, `ingest_timestamp`, `raw_payload_checksum`).
-- **Retention Schedule:** Granular transaction logs retained for 30 days for operational auditing; aggregated daily totals persisted indefinitely for historical trend analysis.
+- **Retention Assumption (Pending Validation):** A 30-day retention window for granular transaction logs (prior to aggregation into anonymized daily totals) is an **architectural assumption** requiring formal legal, tax, and operational validation—not an approved retention policy.
 
 ### Layer D — Workflow Automation Layer
 - **Daily Closing Engine:**

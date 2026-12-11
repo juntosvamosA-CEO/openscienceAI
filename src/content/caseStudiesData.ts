@@ -20,7 +20,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     evidenceRegister: [
       {
         id: 'EVID-HOSP-001',
-        claim: 'Nightly manual reconciliation required significant staff time and introduced spreadsheet copy-paste errors.',
+        claim: 'Nightly financial closing relied on manual spreadsheet cross-referencing across PMS, POS, and card terminal totals (time overhead and copy-paste error risk noted qualitatively; not formally measured).',
         category: 'Directly Observed',
         context: 'Initial operational assessment during business closing across front desk and F&B outlets.',
         verificationMethod: 'Direct observation of duty manager closing routines.',
@@ -169,7 +169,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     evidenceRegister: [
       {
         id: 'EVID-HUB-001',
-        claim: 'Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (consulting discovery estimate: 12+ sheets; pending owner artifact confirmation).',
+        claim: 'Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (unverified discovery estimate: 12+ sheets; pending owner artifact confirmation).',
         category: 'Directly Observed',
         context: 'Initial technical discovery of client shared Google Drive folders.',
         verificationMethod: 'Consulting discovery observation; formal file inventory artifact pending.',
@@ -177,7 +177,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         id: 'EVID-HUB-002',
-        claim: 'Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (<2 minutes target).',
+        claim: 'Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (unverified design target; benchmark measurement pending).',
         category: 'Proposed',
         context: 'Proposed solution architecture design document submitted to client leadership.',
         verificationMethod: 'Architectural design target; benchmark sandbox/pilot measurement pending.',

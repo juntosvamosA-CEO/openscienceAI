@@ -4,7 +4,7 @@ In accordance with **NASA Open Science 101 principles** and **GOV-005 / GOV-006*
 
 | Claim ID | Claim Statement | Classification | Verification Artifact / Source | CI Verified |
 | :--- | :--- | :--- | :--- | :--- |
-| `EVID-HOSP-001` | Nightly manual reconciliation required significant staff time and introduced spreadsheet copy-paste errors | **Directly Observed** | Field observation of duty manager closing routines (qualitative; baseline duration `Pending` formal study) | No |
+| `EVID-HOSP-001` | Nightly financial closing relied on manual spreadsheet cross-referencing across PMS, POS, and card terminal totals (time overhead and copy-paste error risk noted qualitatively; not formally measured) | **Directly Observed** | Field observation of duty manager closing routines (qualitative; baseline duration `Pending` formal study) | No |
 | `EVID-HOSP-002` | Integer-cent arithmetic eliminates IEEE-754 binary floating-point rounding drift in addition/subtraction within safe integer bounds | **Tested** | `tests/hospitality/reconciliation.test.ts` | Yes |
 | `EVID-HOSP-003` | Deterministic breakfast rules exclude cancelled reservations and apply departure date boundaries on synthetic fixtures | **Tested** | `tests/hospitality/breakfast.test.ts` | Yes |
 | `EVID-HOSP-004` | Multi-property deployment will yield measurable enterprise-wide operational labor savings | **Proposed** | Architectural hypothesis requiring multi-property production telemetry; not yet measured | No |

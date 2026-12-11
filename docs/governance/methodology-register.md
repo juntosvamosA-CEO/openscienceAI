@@ -97,7 +97,7 @@ This register documents the engineering, scientific, and operational methodologi
 | **Application Scope** | Reference architecture design for hospitality operations system |
 | **Application Maturity** | Architectural specification; applied to the reference prototype design |
 | **Rationale** | Hospitality systems handle personal guest data including names, payment references, and stay records. Designing privacy controls into the architecture from the outset (data minimization, retention limits, encryption) is legally required under GDPR and reduces remediation risk. |
-| **Limitations** | Article 25 assessment is applied to the reference architecture design. The prototype operates on synthetic data and does not process personal data. Preliminary DPIA screening is not a substitute for a formal controller-executed GDPR Article 35 DPIA prior to production deployment. |
+| **Limitations** | Article 25 assessment is applied to the reference architecture design. The prototype operates on synthetic data and does not process personal data. Under GDPR Art. 35(1)/(3)/(4) (EDPB/WP29 WP 248 rev.01), a full controller-executed DPIA is required in production only if the conditional high-risk threshold is met. |
 
 ---
 
