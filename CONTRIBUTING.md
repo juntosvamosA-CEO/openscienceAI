@@ -57,15 +57,15 @@ Every contribution must comply with the GOV-001 to GOV-011 framework documented 
 
 ### Prerequisites
 
-- Node.js 20+ (LTS recommended)
-- npm 10+
+- Node.js 20+ (see `package.json` `engines`; CI uses Node 20 LTS)
+- npm 9+
 
 ### Local Setup
 
 ```bash
-git clone https://github.com/openscienceai/openscienceai.git
-cd openscienceai
-npm install
+git clone https://github.com/<owner>/openscienceAI.git
+cd openscienceAI
+npm ci          # Reproducible install from package-lock.json
 npm test        # All tests must pass
 npm run build   # Build must succeed
 npm run dev     # Start local development server
@@ -74,9 +74,12 @@ npm run dev     # Start local development server
 ### Verify Before You Start
 
 ```bash
-npm test        # 37+ tests must pass
-npm run build   # TypeScript compilation must succeed
+npm test           # Re-run for current totals (do not rely on hardcoded counts)
+npm run typecheck  # tsc -b across project references
+npm run build      # Production bundle must succeed
 ```
+
+Versioning policy: [`docs/governance/versioning-policy.md`](docs/governance/versioning-policy.md).
 
 ---
 

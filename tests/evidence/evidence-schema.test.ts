@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   ALL_EVIDENCE_REGISTERS,
@@ -8,22 +8,28 @@ import {
   PORTFOLIO_EVIDENCE,
   PORTFOLIO_EVIDENCE_GAPS,
 } from '../../src/content/evidenceCatalog';
-import { parseEvidenceRegister } from '../../src/lib/evidenceValidation';
+import {
+  assertArtifactRefsExist,
+  assertIndexConsistentWithCanonical,
+  extractEvidenceIdsFromMarkdown,
+  parseEvidenceRegister,
+} from '../../src/lib/evidenceValidation';
+
+const HISTORICAL_HOSP_IDS = [
+  'EVID-HOSP-001',
+  'EVID-HOSP-002',
+  'EVID-HOSP-003',
+  'EVID-HOSP-004',
+  'EVID-HOSP-005',
+  'EVID-HOSP-006',
+  'EVID-HOSP-007',
+  'EVID-HOSP-008',
+  'EVID-HOSP-009',
+] as const;
 
 describe('Canonical evidence registers', () => {
   it('loads hospitality evidence with preserved historical IDs including 008/009', () => {
-    const ids = HOSPITALITY_EVIDENCE.map((r) => r.id);
-    expect(ids).toEqual([
-      'EVID-HOSP-001',
-      'EVID-HOSP-002',
-      'EVID-HOSP-003',
-      'EVID-HOSP-004',
-      'EVID-HOSP-005',
-      'EVID-HOSP-006',
-      'EVID-HOSP-007',
-      'EVID-HOSP-008',
-      'EVID-HOSP-009',
-    ]);
+    expect(HOSPITALITY_EVIDENCE.map((r) => r.id)).toEqual([...HISTORICAL_HOSP_IDS]);
   });
 
   it('loads digital hub evidence with preserved IDs', () => {
@@ -111,5 +117,67 @@ describe('Canonical evidence registers', () => {
       expect(diskRecord?.claim).toBe(record.claim);
       expect(diskRecord?.category).toBe(record.category);
     }
+  });
+
+  it('requires provenance fields on every record (context + verificationMethod)', () => {
+    for (const register of ALL_EVIDENCE_REGISTERS) {
+      for (const record of register.records) {
+        expect(record.context.trim().length).toBeGreaterThan(0);
+        expect(record.verificationMethod.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('verifies referenced repository artifacts exist when artifactRef is set', () => {
+    const allRecords = ALL_EVIDENCE_REGISTERS.flatMap((r) => r.records);
+    expect(() =>
+      assertArtifactRefsExist(allRecords, (relativePath) =>
+        existsSync(resolve(process.cwd(), relativePath))
+      )
+    ).not.toThrow();
+  });
+
+  it('keeps human indexes consistent with canonical JSON IDs', () => {
+    const hospIndex = readFileSync(
+      resolve(process.cwd(), 'case-studies/hospitality-operations/results/evidence-register.md'),
+      'utf8'
+    );
+    const hubIndex = readFileSync(
+      resolve(process.cwd(), 'case-studies/digital-business-hub/results/evidence-register.md'),
+      'utf8'
+    );
+    const globalIndex = readFileSync(
+      resolve(process.cwd(), 'docs/governance/evidence-register.md'),
+      'utf8'
+    );
+
+    assertIndexConsistentWithCanonical(
+      HOSPITALITY_EVIDENCE.map((r) => r.id),
+      extractEvidenceIdsFromMarkdown(hospIndex)
+    );
+    assertIndexConsistentWithCanonical(
+      DIGITAL_HUB_EVIDENCE.map((r) => r.id),
+      extractEvidenceIdsFromMarkdown(hubIndex)
+    );
+
+    // Global index lists case-study + portfolio IDs (and may mention gaps).
+    const globalIds = extractEvidenceIdsFromMarkdown(globalIndex);
+    for (const id of [
+      ...HOSPITALITY_EVIDENCE.map((r) => r.id),
+      ...DIGITAL_HUB_EVIDENCE.map((r) => r.id),
+      ...PORTFOLIO_EVIDENCE.map((r) => r.id),
+    ]) {
+      expect(globalIds).toContain(id);
+    }
+  });
+
+  it('does not treat JSON schema validity as operational verification', () => {
+    // Structural validity is necessary but not sufficient for epistemic truth.
+    const observed = HOSPITALITY_EVIDENCE.find((r) => r.id === 'EVID-HOSP-001');
+    const proposed = HOSPITALITY_EVIDENCE.find((r) => r.id === 'EVID-HOSP-004');
+    expect(observed?.category).toBe('Directly Observed');
+    expect(observed?.testedInCi).toBe(false);
+    expect(proposed?.category).toBe('Proposed');
+    expect(proposed?.testedInCi).toBe(false);
   });
 });

@@ -153,3 +153,64 @@ export function assertUniqueAcrossRegisters(registers: EvidenceRegisterFile[]): 
     }
   }
 }
+
+/**
+ * Resolve a repository-relative artifact reference.
+ * Fragments after `#` (e.g. package.json#scripts.test) are ignored for existence checks.
+ */
+export function resolveArtifactPath(artifactRef: string): string {
+  return artifactRef.split('#')[0] ?? artifactRef;
+}
+
+/**
+ * Structural check only: referenced paths exist on disk.
+ * Does NOT elevate an operational claim to "verified" — epistemic category remains authoritative.
+ */
+export function assertArtifactRefsExist(
+  records: EvidenceRecord[],
+  exists: (relativePath: string) => boolean
+): void {
+  for (const record of records) {
+    if (!record.artifactRef) continue;
+    const path = resolveArtifactPath(record.artifactRef);
+    if (!path) {
+      throw new Error(`${record.id}: artifactRef is empty after normalization`);
+    }
+    if (!exists(path)) {
+      throw new Error(`${record.id}: artifactRef does not exist in repository: ${path}`);
+    }
+  }
+}
+
+/**
+ * Extract EVID-* identifiers from a human index markdown file.
+ */
+export function extractEvidenceIdsFromMarkdown(markdown: string): string[] {
+  const matches = markdown.match(/EVID-[A-Z]+-\d{3}/g) ?? [];
+  return [...new Set(matches)];
+}
+
+/**
+ * Ensure every canonical record ID appears in the human index, and the index
+ * does not introduce unknown claim IDs for the same register scope.
+ */
+export function assertIndexConsistentWithCanonical(
+  canonicalIds: string[],
+  indexIds: string[],
+  options?: { allowExtraIndexIds?: RegExp }
+): void {
+  const canonical = new Set(canonicalIds);
+  const index = new Set(indexIds);
+
+  for (const id of canonical) {
+    if (!index.has(id)) {
+      throw new Error(`Human evidence index missing canonical id: ${id}`);
+    }
+  }
+
+  for (const id of index) {
+    if (canonical.has(id)) continue;
+    if (options?.allowExtraIndexIds?.test(id)) continue;
+    throw new Error(`Human evidence index references unknown id: ${id}`);
+  }
+}

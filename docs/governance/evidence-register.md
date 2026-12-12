@@ -1,9 +1,9 @@
 # Evidence Register — Master Index
 
 **Document ID:** GOV-DOC-004  
-**Version:** 2.0  
-**Date:** 2026-12-12  
-**Change Reference:** GOV-CHG-006 (Phase 6 information architecture)  
+**Version:** 2.1  
+**Date:** 2026-12-13  
+**Change Reference:** GOV-CHG-007 (Phase 6.2 evidence index completeness)  
 **Status:** Active
 
 ---
@@ -33,8 +33,8 @@ Runtime validation and UI consumption: `src/content/evidenceCatalog.ts` + `src/l
 
 | Case Study | Canonical File | Human Index | Evidence IDs |
 |------------|----------------|-------------|--------------|
-| Hospitality Operations Intelligence | [`case-studies/hospitality-operations/results/evidence.json`](../../case-studies/hospitality-operations/results/evidence.json) | [evidence-register.md](../../case-studies/hospitality-operations/results/evidence-register.md) | `EVID-HOSP-001` … `EVID-HOSP-009` |
-| Digital Business Operations Hub | [`case-studies/digital-business-hub/results/evidence.json`](../../case-studies/digital-business-hub/results/evidence.json) | [evidence-register.md](../../case-studies/digital-business-hub/results/evidence-register.md) | `EVID-HUB-001` … `EVID-HUB-003` |
+| Hospitality Operations Intelligence | [`case-studies/hospitality-operations/results/evidence.json`](../../case-studies/hospitality-operations/results/evidence.json) | [evidence-register.md](../../case-studies/hospitality-operations/results/evidence-register.md) | `EVID-HOSP-001` `EVID-HOSP-002` `EVID-HOSP-003` `EVID-HOSP-004` `EVID-HOSP-005` `EVID-HOSP-006` `EVID-HOSP-007` `EVID-HOSP-008` `EVID-HOSP-009` |
+| Digital Business Operations Hub | [`case-studies/digital-business-hub/results/evidence.json`](../../case-studies/digital-business-hub/results/evidence.json) | [evidence-register.md](../../case-studies/digital-business-hub/results/evidence-register.md) | `EVID-HUB-001` `EVID-HUB-002` `EVID-HUB-003` |
 
 ---
 

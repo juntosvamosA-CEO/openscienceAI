@@ -6,6 +6,31 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.5.1] — 2026-12-13
+
+### Added
+- `docs/governance/versioning-policy.md` — SemVer / CHANGELOG alignment without automatic public releases.
+- Evidence integrity checks for artifact path existence, human-index ↔ JSON ID consistency, and explicit non-elevation of schema validity to operational verification.
+
+### Changed
+- `.github/workflows/ci.yml` — Run on all pull requests (dependent stacks included); use `tsc -b`; lint errors fail the job while warnings remain non-blocking; retain least-privilege `contents: read`.
+- `package.json` — Version aligned to changelog lineage (`0.5.0` baseline → `0.5.1` patch); declare `engines` for Node/npm; add `typecheck` script.
+- `README.md`, `CONTRIBUTING.md` — Prefer `npm ci`; remove stale hardcoded verification counts.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-007 |
+| Author | OpenscienceAI maintainer (AI-assisted CI/governance hardening) |
+| Date | 2026-12-13 |
+| Problem | Dependent PR #2 had no remote CI; package version drifted at `0.0.0`; evidence validation covered schema but not artifact/index integrity. |
+| Objective | Harden CI for stacked PRs, align versioning, deepen evidence structural checks without overstating epistemic maturity. |
+| Methodology | Incremental reversible changes on Phase 6 branch; Documentation-as-Code; GOV-001/009/010. |
+| Verification | `npm ci`/`npm test`/`npm run typecheck`/`npm run build`/`npm run lint`/`npm audit` locally; GitHub Actions expected after push. |
+| Limitations | Structural evidence checks do not prove operational claims; PR #1 merge still awaits owner authorization. |
+
+---
+
 ## [0.5.0] — 2026-12-12
 
 ### Added

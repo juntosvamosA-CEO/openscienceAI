@@ -68,12 +68,15 @@ The flagship browser prototype validates deterministic closing math, breakfast f
 **Prerequisites:** Node.js 20+ (LTS), npm 9+
 
 ```bash
-npm install
-npm test          # Vitest suite — authoritative pass/fail counts
+npm ci            # Clean install from package-lock.json (reproducible)
+npm test          # Vitest suite — re-run for current pass/fail counts
+npm run typecheck # TypeScript project references (`tsc -b`)
 npm run dev       # Local portfolio UI
 npm run build     # Production bundle
-npm run lint      # oxlint
+npm run lint      # oxlint (errors fail CI; warnings remain visible)
 ```
+
+Versioning: see [`docs/governance/versioning-policy.md`](docs/governance/versioning-policy.md). Package version tracks `CHANGELOG.md`; no automatic public release tags.
 
 ---
 

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    # Dependent / stacked PRs (e.g. Phase 6 → Phase 5) must run CI, not only PRs into main.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 # Least-privilege permissions
 permissions:
@@ -22,14 +23,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
+          # Matches package.json engines.node (Node 20 LTS). Local verification also exercised on Node 22.
           node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: TypeScript type check
-        run: npx tsc --noEmit
+      - name: TypeScript project build check
+        # Uses project references (tsconfig.json → tsconfig.app/node) rather than a single-file --noEmit.
+        run: npx tsc -b --pretty false
 
       - name: Run unit tests
         run: npm test
@@ -41,10 +44,7 @@ jobs:
         run: npm audit --audit-level=high
         # Fails CI on high or critical vulnerabilities.
         # Moderate and low are reported but do not block.
-        continue-on-error: false
 
-      - name: Lint
+      - name: Lint (errors fail; warnings do not)
+        # oxlint exits non-zero on errors. Warnings remain visible in the log without failing the job.
         run: npm run lint
-        continue-on-error: true
-        # Lint warnings do not block CI; errors are surfaced for review.
-
