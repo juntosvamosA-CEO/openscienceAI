@@ -32,13 +32,13 @@ Primary source: `src/content/caseStudiesData.ts` → `evidenceRegister` array fo
 
 | Evidence ID | Claim | Classification | CI Tested | Source / Verification |
 |-------------|-------|---------------|-----------|----------------------|
-| EVID-HOSP-001 | Nightly manual reconciliation required significant staff time and introduced spreadsheet copy-paste errors. | `Directly Observed` | No | Direct observation of duty manager closing routines during operational immersion. |
-| EVID-HOSP-002 | Integer cent arithmetic completely eliminates IEEE-754 floating-point inaccuracies in currency reconciliation. | `Tested` | Yes | `tests/hospitality/reconciliation.test.ts` |
-| EVID-HOSP-003 | Deterministic breakfast rules accurately exclude cancelled reservations and apply departure date boundaries. | `Implemented in Prototype` | Yes | `tests/hospitality/breakfast.test.ts` |
+| EVID-HOSP-001 | Nightly financial closing relied on manual spreadsheet cross-referencing across PMS, POS, and card terminal totals (time overhead and copy-paste error risk noted qualitatively; not formally measured). | `Directly Observed` | No | Direct observation of duty manager closing routines during operational immersion. |
+| EVID-HOSP-002 | Integer-cent arithmetic eliminates IEEE-754 binary floating-point rounding drift in addition and subtraction within safe integer bounds. | `Tested` | Yes | `tests/hospitality/reconciliation.test.ts` |
+| EVID-HOSP-003 | Deterministic breakfast rules exclude cancelled reservations and apply departure date boundaries on synthetic fixtures. | `Tested` | Yes | `tests/hospitality/breakfast.test.ts` |
 | EVID-HOSP-004 | Multi-property deployment will yield measurable enterprise-wide operational labor savings. | `Proposed` | No | Hypothesis requiring verified multi-property production data; not yet measured. |
 | EVID-HOSP-005 | Synthetic datasets generated with Seedable PRNG (Seed: 42) are 100% reproducible across environments. | `Tested` | Yes | `tests/hospitality/synthetic-data.test.ts` |
 | EVID-HOSP-006 | KPI engine (Occupancy, ADR, RevPAR, TrevPAR) is protected against divide-by-zero NaN when total rooms or occupied rooms are zero. | `Tested` | Yes | `tests/hospitality/kpi.test.ts` |
-| EVID-HOSP-007 | Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with immutable audit trail. | `Tested` | Yes | `tests/hospitality/workflow.test.ts` |
+| EVID-HOSP-007 | Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with simulated SHA-256 hash-chained audit entries. | `Tested` | Yes | `tests/hospitality/workflow.test.ts` |
 | EVID-HOSP-008 | Midnight rollover in late-arrival triage is correctly handled when clock crosses 00:00. | `Tested` | Yes | `tests/hospitality/late-arrival.test.ts` |
 | EVID-HOSP-009 | Zero PII, international phone numbers, or vendor proprietary brand names exist in public demonstrator fixtures. | `Tested` | Yes | `tests/security/privacy-audit.test.ts` |
 

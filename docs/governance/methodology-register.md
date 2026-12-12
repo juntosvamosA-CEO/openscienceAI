@@ -10,7 +10,23 @@
 
 ## Purpose
 
-This register documents the engineering, scientific, and operational methodologies applied within the OpenscienceAI portfolio. For each methodology, it records: the source definition, the rationale for selection, the scope of application within this portfolio, and the maturity of that application.
+This register documents the engineering, scientific, and operational methodologies applied within the OpenscienceAI portfolio. To prevent retrospective attribution bias (**GOV-004**, **GOV-006**), each entry explicitly distinguishes:
+- **Execution Mode:** `Formally Executed` (verified by code/tests/artefacts in this repository) vs. `Methodology-Aligned Practice` (practices aligned with an established framework or reconstructed retrospectively without formal contemporaneous artefacts).
+
+---
+
+## Summary Classification
+
+| ID | Methodology | Execution Mode | Primary Evidence |
+|---|---|---|---|
+| `METH-001` | NASA Open Science 101 Framework | `Methodology-Aligned Practice` | Portfolio documentation & evidence taxonomy |
+| `METH-002` | Operational Immersion / Lean Gemba | `Methodology-Aligned Practice` *(Retrospective)* | Qualitative field immersion (no formal Gemba logs retained) |
+| `METH-003` | Architecture Decision Records (ADR) | `Formally Executed` | `src/content/openScienceData.ts` (`ADR-0001`–`0004`, `0006`) |
+| `METH-004` | Integer-Cent Currency Arithmetic | `Formally Executed` | `src/lib/currency.ts`, `tests/hospitality/reconciliation.test.ts` |
+| `METH-005` | GDPR Article 25 — Privacy by Design | `Methodology-Aligned Practice` *(Design-Level)* | `governance/gdpr-and-compliance.md` (preliminary screening only) |
+| `METH-006` | STRIDE Threat Modelling | `Methodology-Aligned Practice` *(Design-Level)* | `docs/security/threat-model.md` (no formal pen-test) |
+| `METH-007` | Deterministic Synthetic Data (PRNG Seed 42) | `Formally Executed` | `src/lib/seedableRandom.ts`, `tests/hospitality/synthetic-data.test.ts` |
+| `METH-008` | Governed Workflow State Machine | `Formally Executed` | `src/prototypes/hospitality/workflowEngine.ts`, `tests/hospitality/workflow.test.ts` |
 
 ---
 
@@ -81,7 +97,7 @@ This register documents the engineering, scientific, and operational methodologi
 | **Application Scope** | Reference architecture design for hospitality operations system |
 | **Application Maturity** | Architectural specification; applied to the reference prototype design |
 | **Rationale** | Hospitality systems handle personal guest data including names, payment references, and stay records. Designing privacy controls into the architecture from the outset (data minimization, retention limits, encryption) is legally required under GDPR and reduces remediation risk. |
-| **Limitations** | Article 25 assessment is applied to the reference architecture design. The prototype operates on 100% synthetic data and does not process personal data. A production deployment would require a formal Data Protection Impact Assessment (DPIA). |
+| **Limitations** | Article 25 assessment is applied to the reference architecture design. The prototype operates on synthetic data and does not process personal data. Under GDPR Art. 35(1)/(3)/(4) (EDPB/WP29 WP 248 rev.01), a full controller-executed DPIA is required in production only if the conditional high-risk threshold is met. |
 
 ---
 

@@ -21,7 +21,7 @@ export const RISK_REGISTER: SecurityRiskItem[] = [
   {
     id: 'RISK-02',
     category: 'Privacy / GDPR',
-    threat: 'Non-compliance with European and German hospitality guest registration obligations (Bundesmeldegesetz §29/§30).',
+    threat: 'Non-compliance with European and German hospitality guest registration obligations (§ 29 BMG for foreign nationals, permitted electronic procedures, and statutory exceptions).',
     severity: 'Medium',
     technicalMitigation: 'Digital Meldeschein data retained in PMS system of record; integration layer queries strictly non-PII operational counts.',
     governanceControl: 'Separation of statutory registration storage from daily operational business intelligence.',
@@ -76,22 +76,22 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 5(1)(e)',
     title: 'Storage Limitation',
     requirement: 'Kept in a form which permits identification of data subjects for no longer than is necessary.',
-    architecturalResponse: 'Operational daily logs are aggregated into anonymized monthly KPI benchmarks after 30 days. Synthetic test fixtures contain zero real data.',
-    status: 'Design Aligned',
+    architecturalResponse: 'Architectural assumption: 30-day operational log retention before anonymized KPI aggregation (requires legal/operational validation prior to production; not an approved policy). Synthetic test fixtures contain zero real data.',
+    status: 'Requires Production Validation',
   },
   {
     article: 'Article 25',
     title: 'Data Protection by Design and by Default',
     requirement: 'Implement appropriate technical and organizational measures to implement data-protection principles effectively.',
-    architecturalResponse: 'Zero-trust integration boundaries, strict RBAC role segregation, automated pseudonymization, and tamper-evident audit trails.',
+    architecturalResponse: 'Zero-trust integration boundaries, strict RBAC role segregation, automated pseudonymization, and cryptographic hash-chained audit trails (simulated in-memory in prototype; WORM storage required in production).',
     status: 'Design Aligned',
   },
   {
     article: 'Article 28',
     title: 'Processor Obligations & Data Processing Agreements',
     requirement: 'Processing governed by binding contracts setting out subject matter, duration, purpose, and security.',
-    architecturalResponse: 'All third-party cloud components (e.g. Cloud Run, Firestore) must be bound by standard GDPR Data Processing Addenda (DPAs) within EU sovereign regions.',
-    status: 'Design Aligned',
+    architecturalResponse: 'All third-party cloud components (e.g. Cloud Run, Firestore) must be bound by standard GDPR Data Processing Addenda (DPAs) within EU sovereign regions prior to production.',
+    status: 'Requires Production Validation',
   },
   {
     article: 'Article 32',
@@ -104,8 +104,8 @@ export const GDPR_ANALYSIS: GDPRArticleAnalysis[] = [
     article: 'Article 35',
     title: 'Data Protection Impact Assessment (DPIA)',
     requirement: 'Assess high risk to rights and freedoms of natural persons prior to systematic processing.',
-    architecturalResponse: 'DPIA screening confirms low privacy risk due to absence of biometrics, profiling, or autonomous automated decision-making.',
-    status: 'Design Aligned',
+    architecturalResponse: 'Preliminary architectural DPIA screening indicates low residual risk in the synthetic prototype. Under GDPR Art. 35(1)/(3)/(4) (EDPB/WP29 WP 248 rev.01), a full controller-executed DPIA is required in production only if processing meets the conditional high-risk threshold.',
+    status: 'Requires Production Validation',
   },
 ];
 

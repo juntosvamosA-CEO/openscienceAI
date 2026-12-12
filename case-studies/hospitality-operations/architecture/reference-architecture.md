@@ -4,7 +4,7 @@
 1. **Domain Authority:** Existing operational systems remain authoritative for their respective business records. The Property Management System (PMS) is the single source of truth for reservation states and guest folios. The Point of Sale (POS) is authoritative for restaurant/bar checks. The Payment Terminals are authoritative for card authorization batches.
 2. **Deterministic Arithmetic:** Financial and counting workflows are handled strictly by deterministic software. Generative AI / LLMs are never permitted to execute arithmetic or make financial decisions.
 3. **Data Minimization (GDPR Art. 25):** The integration layer strips unnecessary personal identifying information (PII) before records enter the operational data store.
-4. **Non-Repudiation Auditability:** Every stage of the closing cycle generates an immutable audit record chained with a SHA-256 hash.
+4. **Auditability Pattern (Design vs. Prototype):** In the target production architecture, every stage of the closing cycle is designed to emit an append-only audit record chained with a cryptographic hash into WORM/server-side storage. In the browser prototype, this is **simulated in-memory** using SHA-256 hash chaining (`src/lib/sha256.ts`) to demonstrate the structural pattern without claiming enterprise tamper-resistance.
 
 ---
 
@@ -27,7 +27,7 @@
 - **Unified Operational Schema:** Decouples analytical reporting from proprietary PMS database layouts.
 - **Data Contracts:** Strict contract specifying field types, nullability, and currency constraints (all amounts in integer cents).
 - **Data Lineage:** Every record retains source attribution tags (`source_system`, `ingest_timestamp`, `raw_payload_checksum`).
-- **Retention Schedule:** Granular transaction logs retained for 30 days for operational auditing; aggregated daily totals persisted indefinitely for historical trend analysis.
+- **Retention Assumption (Pending Validation):** A 30-day retention window for granular transaction logs (prior to aggregation into anonymized daily totals) is an **architectural assumption** requiring formal legal, tax, and operational validation—not an approved retention policy.
 
 ### Layer D — Workflow Automation Layer
 - **Daily Closing Engine:**

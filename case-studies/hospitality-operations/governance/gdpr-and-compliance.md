@@ -15,7 +15,7 @@ The reference architecture enforces **Privacy by Design and by Default (GDPR Art
 
 ### Article 5(1)(e) — Storage Limitation
 - **Requirement:** Personal data shall be kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed.
-- **Architectural Implementation:** Detailed operational shift records are retained for 30 days to facilitate audit reviews and discrepancy resolution. After 30 days, individual records are rolled into fully anonymized aggregate KPI benchmarks, and raw logs are purged.
+- **Architectural Assumption (Pending Validation):** A 30-day retention window for detailed operational shift logs (followed by aggregation into anonymized KPI benchmarks) is proposed as an **architectural assumption** only. It is **not** an approved corporate retention policy and requires formal legal, tax/accounting, and operational validation prior to production deployment.
 
 ### Article 25 — Data Protection by Design & by Default
 - **Requirement:** Controllers must implement appropriate technical and organizational measures (such as pseudonymization) designed to implement data-protection principles.
@@ -37,10 +37,11 @@ The reference architecture enforces **Privacy by Design and by Default (GDPR Art
   - Continuous CI testing for privacy assertions (`tests/security/privacy-audit.test.ts`).
 
 ### Article 35 — Data Protection Impact Assessment (DPIA)
-- **Screening Outcome:** The system does not conduct large-scale profiling, track biometric identifiers, or make automated decisions producing legal effects (GDPR Art. 22). Therefore, residual privacy risk remains low, provided that human sign-off gates are strictly maintained.
+- **Legal Threshold & Screening:** Under **Regulation (EU) 2016/679 (GDPR) Article 35(1)**, a formal DPIA is legally required only where processing is *"likely to result in a high risk to the rights and freedoms of natural persons"* (further specified in Art. 35(3) and national supervisory authority lists under Art. 35(4), as interpreted in **EDPB / WP29 Guidelines on DPIA, WP 248 rev.01**).
+- **Preliminary Screening Outcome:** Preliminary architectural screening indicates that the synthetic reference prototype does not process real personal data, conduct large-scale profiling, or perform automated decision-making with legal effects (Art. 22). For any future production deployment, the data controller must perform a formal DPIA screening against Art. 35(1)/(3)/(4) criteria and execute a full DPIA **if** the high-risk threshold is met.
 
 ---
 
-## 3. German Hospitality Registration Obligations (*Bundesmeldegesetz*)
-- Under §§ 29-30 of the German *Bundesmeldegesetz* (BMG), guests must sign a registration form (*Meldeschein*) containing statutory identity fields upon check-in.
-- **Separation of Concerns:** The statutory Meldeschein data remains locked inside the accredited PMS system of record. The Operational Intelligence Platform only accesses an operational boolean flag (`registration_complete: true`) and never extracts or persists statutory registration documents.
+## 3. German Hospitality Registration Obligations (*Bundesmeldegesetz* § 29 BMG)
+- Under **§ 29 Abs. 2 BMG** (as amended by the *Viertes Bürokratieentlastungsgesetz*, effective 2025-01-01), German nationals are exempt from the hotel registration form (*Meldeschein*) requirement for domestic stays; the statutory registration obligation applies to **foreign nationals** (*ausländische Gäste*), subject to statutory exceptions (e.g., accompanied family or tour-group members and long-term stays). Permitted **electronic registration procedures** (§ 29 Abs. 5 / § 30 BMG) may be used where statutory conditions are satisfied.
+- **Separation of Concerns:** Statutory *Meldeschein* records remain locked inside the accredited PMS system of record. The Operational Intelligence Platform is designed to ingest only non-PII operational flags (`registration_complete: true`) and never extracts or persists statutory registration documents.

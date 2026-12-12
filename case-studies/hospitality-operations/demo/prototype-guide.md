@@ -25,7 +25,7 @@ The interactive demonstrator is an independent, browser-based implementation of 
 ### Module D — Workflow & Audit Trail
 - **Inputs:** 7-stage state machine, SHA-256 cryptographic chain.
 - **Engine:** `src/prototypes/hospitality/workflowEngine.ts`
-- **Output:** Tamper-evident audit ledger with simulated human duty manager sign-off.
+- **Output:** Simulated in-memory SHA-256 hash-chained audit log with simulated human duty manager sign-off (demonstrates audit-chain structure; not tamper-resistant enterprise storage).
 
 ### Module E — Management Intelligence
 - **Inputs:** Consolidated daily totals.

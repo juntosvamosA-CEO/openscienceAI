@@ -6,6 +6,54 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.4.1] — 2026-12-11
+
+### Changed
+- `case-studies/hospitality-operations/governance/gdpr-and-compliance.md`, `src/content/securityData.ts`, `docs/governance/methodology-register.md`, `docs/audits/phase5-scientific-integrity.md` — Corrected GDPR Article 35 framing to document DPIA screening and the legally conditional high-risk threshold (citing Regulation (EU) 2016/679 Art. 35(1)/(3)/(4) and EDPB/WP29 WP 248 rev.01); updated German *Bundesmeldegesetz* (§ 29 Abs. 2 BMG, effective 2025-01-01) to reflect domestic exemption for German nationals, obligation for foreign nationals, statutory exceptions, and permitted electronic procedures (§ 29 Abs. 5 / § 30 BMG).
+- `case-studies/hospitality-operations/governance/gdpr-and-compliance.md`, `case-studies/hospitality-operations/architecture/reference-architecture.md`, `src/content/securityData.ts` — Reclassified the proposed 30-day operational log retention window as an architectural assumption requiring legal and operational validation, not an approved retention policy.
+- `src/content/caseStudiesData.ts`, `case-studies/hospitality-operations/README.md`, `case-studies/hospitality-operations/results/evidence-register.md`, `docs/governance/evidence-register.md`, `docs/audits/phase5-scientific-integrity.md` — Qualified `EVID-HOSP-001` so observed manual reconciliation is not presented as proven copying errors or measured time loss, and preserved `EVID-HUB-001`/`002` as unverified estimates/targets pending owner confirmation (`OVR-001`–`OVR-006`).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-005 |
+| Author | OpenscienceAI maintainer (AI-assisted audit) |
+| Date | 2026-12-11 |
+| Objective | Phase 5.1 factual, legal, and evidentiary precision corrections on PR #1 (`docs/phase5-scientific-integrity`). |
+| Rationale | Ensure GDPR Art. 35 high-risk threshold, § 29 BMG (2025) obligations, 30-day retention assumption status, and qualitative operational observations are stated with strict legal and scientific accuracy. |
+| Methodology | Legal/regulatory accuracy review and evidence-classification audit (`GOV-005`, `GOV-006`). |
+| Verification | `tsc --noEmit` (0 errors), `vitest run` (7 files, 37/37 passing), `vite build` (clean), `oxlint` (0 errors, 2 pre-existing warnings). |
+
+---
+
+## [0.4.0] — 2026-12-11
+
+### Added
+- `docs/audits/phase5-scientific-integrity.md` — Phase 5 Scientific Integrity & Case Study Validation Audit (`GOV-AUD-005`), including Evidence-Quality Assessment and Owner-Verification Register (`OVR-001`–`OVR-006`).
+
+### Changed
+- `src/content/caseStudiesData.ts`, `case-studies/hospitality-operations/results/evidence-register.md`, `docs/governance/evidence-register.md` — Qualified `EVID-HOSP-002` (safe integer bounds for addition/subtraction), upgraded `EVID-HOSP-003` to `Tested` (matching 6 passing CI tests in `breakfast.test.ts`), qualified `EVID-HOSP-007` and Layer D from "immutable/tamper-evident" to simulated client-side SHA-256 hash chaining, and qualified `EVID-HUB-001` / `EVID-HUB-002` as discovery estimates / design targets pending owner verification.
+- `src/content/securityData.ts`, `case-studies/hospitality-operations/governance/gdpr-and-compliance.md` — Distinguished preliminary architectural DPIA screening from a mandatory controller-executed GDPR Article 35 DPIA; updated Articles 28 and 35 status to `Requires Production Validation`.
+- `case-studies/hospitality-operations/architecture/reference-architecture.md`, `case-studies/hospitality-operations/demo/prototype-guide.md`, `docs/security/threat-model.md` — Clarified simulated in-memory SHA-256 hash chaining vs. production WORM/server-side audit infrastructure, and marked production-only STRIDE controls as `Design Control (Pending Prod)` / `Design Control (Simulated in Prototype)`.
+- `src/content/openScienceData.ts` — Replaced absolute "100% / guarantees / eliminates the risk" phrasing in `ADR-0001` and `ADR-0003` with technically accurate descriptions.
+- `case-studies/digital-business-hub/README.md` — Marked unverified discovery baselines (`12+` sheets, `6–8 hours/week`, `24–48 hours`) and target metrics (`<15 mins`, `<2 minutes`) as estimates/targets pending owner artifact confirmation.
+- `docs/governance/methodology-register.md` — Added explicit `Formally Executed` vs. `Methodology-Aligned Practice` execution mode classification (`METH-001`–`METH-008`).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-004 |
+| Author | OpenscienceAI maintainer (AI-assisted audit) |
+| Date | 2026-12-11 |
+| Factual / Technical Reason | Editorial, legal, and technical audit identified overstated immutability/tamper-resistance claims on in-memory browser hash chains, conflation of DPIA screening with formal GDPR Art. 35 DPIA, absolute mathematical/AI phrasing, and unverified consulting discovery estimates lacking repo artefacts. |
+| Objective | Align all case studies, security models, and methodology registers with GOV-001 through GOV-011 epistemic rigor without inventing evidence. |
+| Supporting Evidence | Code inspection (`src/lib/sha256.ts`, `src/prototypes/hospitality/*`, `tests/*`), GDPR Art. 35/STRIDE review, and `docs/audits/phase5-scientific-integrity.md`. |
+| Methodology | Evidence-quality audit and epistemic classification review (`GOV-005`, `GOV-006`). |
+| Verification | `tsc --noEmit` (0 errors), `vitest run` (7 files, 37/37 passing), `vite build` (clean), `oxlint` (0 errors, 2 pre-existing warnings). |
+| Outstanding Uncertainty | Six firsthand/consulting statements (`OVR-001`–`OVR-006`) require owner confirmation prior to any public release. |
+
+---
+
 ## [0.3.0] — 2026-12-11
 
 ### Added
