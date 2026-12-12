@@ -1,13 +1,19 @@
-# Business Case — Options Comparison (Illustrative)
+# Business Case — FoodOps 365 (Illustrative)
 
-**Class:** Prospective analysis with synthetic cost/benefit parameters. **Zero assumed actual savings.**
+**Document class:** Prospective / sensitivity model. **Not verified financial results.**
 
-| Option | Description | Notes |
-|--------|-------------|-------|
-| A Retain incumbent F&B ERP | Continue as-is | Baseline friction remains |
-| B Improve workflows only | SOPs without platform | Limited automation |
-| C Targeted Power Platform modules | Incremental | License/capacity gates |
-| D Controlled replacement | Full FoodOps program | Requires parity, export rights, pilot gates |
+## Value hypotheses (unverified)
+- Faster exception closure through ownership and due dates.
+- Reduced silent stock drift via atomic receipts and paired transfers.
+- Better breakfast prep alignment via cover aggregates + standards.
 
-TCO components (illustrative): licenses, premium connectors, capacity, API/staging, implementation, migration, training, support.  
-ROI/payback: **not claimed as achieved** — synthetic sensitivity only.
+## Cost categories (illustrative TCO inputs)
+| Category | Reference note |
+|----------|----------------|
+| Licenses (Power Platform / Dataverse) | Production-only; not incurred by local reference |
+| Integration build (PMS/POS) | Pending supplier/IT validation |
+| Change management / training | Required for any pilot |
+| Local reference maintenance | Covered by portfolio engineering |
+
+## ROI sensitivity
+ROI is **not claimed**. Any pilot must measure before/after with agreed denominators. See `tco-roi-sensitivity.md`.

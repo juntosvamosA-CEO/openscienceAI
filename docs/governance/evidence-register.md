@@ -34,7 +34,7 @@ Runtime validation and UI consumption: `src/content/evidenceCatalog.ts` + `src/l
 | Case Study | Canonical File | Human Index | Evidence IDs |
 |------------|----------------|-------------|--------------|
 | Hospitality Operations Intelligence | [`case-studies/hospitality-operations/results/evidence.json`](../../case-studies/hospitality-operations/results/evidence.json) | [evidence-register.md](../../case-studies/hospitality-operations/results/evidence-register.md) | `EVID-HOSP-001` `EVID-HOSP-002` `EVID-HOSP-003` `EVID-HOSP-004` `EVID-HOSP-005` `EVID-HOSP-006` `EVID-HOSP-007` `EVID-HOSP-008` `EVID-HOSP-009` |
-| FoodOps 365 (F&B subprogram) | [`case-studies/hospitality-operations/foodops/results/evidence.json`](../../case-studies/hospitality-operations/foodops/results/evidence.json) | [evidence-register.md](../../case-studies/hospitality-operations/foodops/results/evidence-register.md) | `EVID-FOPS-001` `EVID-FOPS-002` `EVID-FOPS-003` `EVID-FOPS-004` `EVID-FOPS-005` `EVID-FOPS-006` |
+| FoodOps 365 (F&B subprogram) | [`case-studies/hospitality-operations/foodops/results/evidence.json`](../../case-studies/hospitality-operations/foodops/results/evidence.json) | [evidence-register.md](../../case-studies/hospitality-operations/foodops/results/evidence-register.md) | `EVID-FOPS-001` `EVID-FOPS-002` `EVID-FOPS-003` `EVID-FOPS-004` `EVID-FOPS-005` `EVID-FOPS-006` `EVID-FOPS-007` `EVID-FOPS-008` `EVID-FOPS-009` |
 | Digital Business Operations Hub | [`case-studies/digital-business-hub/results/evidence.json`](../../case-studies/digital-business-hub/results/evidence.json) | [evidence-register.md](../../case-studies/digital-business-hub/results/evidence-register.md) | `EVID-HUB-001` `EVID-HUB-002` `EVID-HUB-003` |
 
 ---

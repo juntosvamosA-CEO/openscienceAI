@@ -1,9 +1,14 @@
 # Requirements Traceability Matrix (excerpt)
 
-| Req ID | Observation / need | Hypothesis | Method | ADR / design | Test | Evidence |
-|--------|--------------------|------------|--------|--------------|------|----------|
-| REQ-FOPS-001 | Manual PO/receipt mismatch handling | Atomic receipt + exception | Domain command | ADR-0008 | T01,T03 | EVID-FOPS-001 |
-| REQ-FOPS-002 | POS sale/cancel integrity | Versioned recipe + reversal | POS command | ADR-0008 | T04,T05,T06 | EVID-FOPS-002 |
-| REQ-FOPS-003 | Breakfast covers → purchase suggestion | Aggregate-only PMS adapter | Forecast | ADR-0008 | T11 | EVID-FOPS-003 |
-| REQ-FOPS-004 | Invoice 3-way match without payment | Match engine + finance gate | Invoice commands | ADR-0008 | T01 | EVID-FOPS-004 |
-| REQ-FOPS-005 | Notification failure isolation | Outbox separate from ledger | Outbox | ADR-0008 | T12 | EVID-FOPS-005 |
+Full multi-status matrix: `results/implementation-matrix.md`.
+
+| Req ID | Source | Module | Domain | UI | Test | Production |
+|--------|--------|--------|--------|----|------|------------|
+| RQ-F01 | Phase7 §7 | F01 | Yes | Yes | E2E/UI | Pending |
+| RQ-F03 | Phase7 §7 | F03 | Yes | Yes | T01/T02 | Pending |
+| RQ-F04 | Phase7 §7 | F04 | Yes | Yes | T01/T03 | Pending |
+| RQ-F05 | Phase7 §7 | F05 | Yes | Yes | T07 | Pending |
+| RQ-F08 | Phase7 §7 | F08 | Yes | Yes | T04–T06 | Pending |
+| RQ-F09 | Phase7 §7 | F09 | Yes | Yes | T01/T09 | Pending |
+| RQ-F10 | Phase7 §7 | F10 | Yes | Yes | T11 | Pending |
+| RQ-T09 | Phase7 §13 | Docs | Yes | Yes | T09 | Pending |

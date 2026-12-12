@@ -56,6 +56,34 @@
       "verificationMethod": "Owner verification register (pending confirmation of phrasing).",
       "testedInCi": false,
       "notes": "Do not treat as production deployment evidence."
+    },
+    {
+      "id": "EVID-FOPS-007",
+      "claim": "Phase 7.1 enforces transfer idempotency/quantity guards, cumulative goods-receipt outstanding without unauthorized over-receive, count double-post prevention, versioned breakfast standards with inbound outstanding, and null analytics when denominators are unavailable.",
+      "category": "Tested",
+      "context": "Domain command boundary hardening on feat/phase7-foodops365.",
+      "verificationMethod": "Vitest invariants.test.ts + acceptance T01–T12",
+      "artifactRef": "tests/features/hospitality/foodops/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-008",
+      "claim": "Invalid supplier document attachments are quarantined with DOCUMENT_ATTACHMENT_FAIL exceptions and are not marked processed; snapshot schema validation is tested separately from T09.",
+      "category": "Tested",
+      "context": "ingestSupplierDocument + acceptance T09 restoration.",
+      "verificationMethod": "Vitest T09 in acceptance.test.ts",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-009",
+      "claim": "F01–F14 modules are operable through form/table interfaces in the FoodOps workbench; scenario runner is secondary; browser E2E covers form-driven PO→receive→exception without relying on scenario buttons.",
+      "category": "Implemented in Prototype",
+      "context": "Phase 7.1 UI completion + Playwright suite.",
+      "verificationMethod": "Playwright e2e/foodops-workflow.spec.ts; manual module review",
+      "artifactRef": "e2e/foodops-workflow.spec.ts",
+      "testedInCi": false,
+      "notes": "E2E runs via npm run test:e2e; not required for default Vitest CI job unless wired separately."
     }
   ]
 }

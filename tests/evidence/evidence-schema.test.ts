@@ -49,6 +49,9 @@ describe('Canonical evidence registers', () => {
       'EVID-FOPS-004',
       'EVID-FOPS-005',
       'EVID-FOPS-006',
+      'EVID-FOPS-007',
+      'EVID-FOPS-008',
+      'EVID-FOPS-009',
     ]);
   });
 

@@ -1,5 +1,18 @@
-# Slide 10: Issue control
+# Slide 10: Exceptions & control
 
-Exception lifecycle + escalation flag; auditable.
+**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
 
-*Synthetic / reference status — no client identity.*
+## Narrative
+Rule-based exceptions with ownership, due dates, escalation, evidence, reopen — auditable state machine.
+
+## Visual
+```mermaid
+flowchart LR
+  immerse[OperationalImmersion] --> design[Architecture]
+  design --> ref[LocalReference]
+  ref --> pilot[PilotGates]
+  pilot --> prod[ProductionPending]
+```
+
+## Speaker notes
+Emphasize reference vs production. Do not present simulated integrations as live.

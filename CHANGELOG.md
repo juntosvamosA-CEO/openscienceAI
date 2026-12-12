@@ -6,6 +6,32 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.6.1] — 2026-12-13
+
+### Added
+- Phase 7.1 domain invariant suite (`tests/features/hospitality/foodops/invariants.test.ts`).
+- `ingestSupplierDocument` for T09 attachment/quarantine path; breakfast consumption standards; F12 `computeFoodOpsAnalytics`.
+- Operable F01–F14 module forms (tables/forms replacing JSON-primary UI).
+- Playwright E2E (`e2e/foodops-workflow.spec.ts`, `npm run test:e2e`).
+- Substantive playbook chapters, executive slides, PM dossier (BPMN, FMEA, risk, TCO/ROI, control plan, lessons).
+- `phase71-gap-analysis.md` and multi-status implementation matrix.
+
+### Fixed
+- Transfer/receipt/count/POS/invoice/breakfast transactional guards (idempotency, cumulative outstanding, null analytics denominators).
+- Snapshot load on workbench init, import validation, id-sequence hydration, confirmed reset.
+- T09 restored to supplier-document failure (snapshot schema is a separate test).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-009 |
+| Objective | Phase 7.1 FoodOps completion, correctness & acceptance on PR #3. |
+| Methodology | Defect-driven domain hardening; Documentation-as-Code; GOV-005/006 multi-status claims. |
+| Verification | `npm test`, `npm run typecheck`, `npm run build`, `npm run lint`, `npm run test:e2e`. |
+| Limitations | Not a live Microsoft tenant; E2E is reference UI only; production gates Pending. |
+
+---
+
 ## [0.6.0] — 2026-12-13
 
 ### Added

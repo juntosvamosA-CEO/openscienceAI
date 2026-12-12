@@ -10,3 +10,6 @@
 | `EVID-FOPS-004` | Tested | Yes |
 | `EVID-FOPS-005` | Tested | Yes |
 | `EVID-FOPS-006` | Directly Observed | No |
+| `EVID-FOPS-007` | Tested | Yes |
+| `EVID-FOPS-008` | Tested | Yes |
+| `EVID-FOPS-009` | Implemented in Prototype | No |

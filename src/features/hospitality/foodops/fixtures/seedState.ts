@@ -251,6 +251,33 @@ export function createSeedFoodOpsState(
     posSales: [],
     theoreticalConsumption: [],
     breakfastForecasts: [],
+    breakfastStandards: [
+      {
+        id: 'BCS-EGG-1',
+        productId: productEgg,
+        perCoverBaseMicro: toMicro(2),
+        version: 1,
+        effectiveFrom: '2026-01-01',
+        status: 'active',
+      },
+      {
+        id: 'BCS-BREAD-1',
+        productId: productBread,
+        perCoverBaseMicro: toMicro(1),
+        version: 1,
+        effectiveFrom: '2026-01-01',
+        status: 'active',
+      },
+      {
+        id: 'BCS-MILK-1',
+        productId: productMilk,
+        perCoverBaseMicro: toMicro(0.2),
+        version: 1,
+        effectiveFrom: '2026-01-01',
+        status: 'active',
+      },
+    ],
+    idempotencyRecords: [],
     approvals: [],
     auditTrail: [
       {

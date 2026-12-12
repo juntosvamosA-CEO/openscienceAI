@@ -1,5 +1,10 @@
-# AS-IS / TO-BE Process Notes
+# AS-IS / TO-BE
 
-**AS-IS (known facts + gaps labeled):** Manual report handling and cross-system movement observed qualitatively; exact AS-IS ERP screens not reproduced.  
+## AS-IS (qualitative, owner-reported / observed)
+Fragmented recording; delayed mismatch detection; weak document-to-receipt linkage.
 
-**TO-BE (reference):** Command-centric posting, exception state machine, outbox notifications, human approval gates — implemented locally as simulation mapped to proposed Power Automate flows FL-01–FL-10.
+## TO-BE (reference)
+Unified command-backed recording with exceptions, three-way match staging, breakfast suggestions, audit trail — locally simulated.
+
+## TO-BE (production)
+Same process intent on approved Microsoft stack — **Pending production validation**.

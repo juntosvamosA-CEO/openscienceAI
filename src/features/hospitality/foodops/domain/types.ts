@@ -382,6 +382,18 @@ export interface BreakfastCoverAggregate {
   generatedAtUtc: string;
 }
 
+/** Versioned per-cover ingredient standard (synthetic; not operational hotel standard). */
+export interface BreakfastConsumptionStandard {
+  id: string;
+  productId: string;
+  /** Base micro-units per eligible adult-equivalent cover. */
+  perCoverBaseMicro: number;
+  version: number;
+  effectiveFrom: string;
+  effectiveTo?: string;
+  status: EntityStatus;
+}
+
 export interface BreakfastForecastLine {
   productId: string;
   needBaseMicro: number;
@@ -479,8 +491,11 @@ export interface FoodOpsState {
   posSales: PosSaleEvent[];
   theoreticalConsumption: TheoreticalConsumptionEntry[];
   breakfastForecasts: BreakfastForecast[];
+  breakfastStandards: BreakfastConsumptionStandard[];
   approvals: ApprovalRecord[];
   auditTrail: AuditEvent[];
   outbox: OutboxNotification[];
   rules: RuleDefinition[];
+  /** Fingerprints of successful idempotent command payloads by key. */
+  idempotencyRecords: Array<{ key: string; payloadHash: string; entityType: string; entityId: string }>;
 }

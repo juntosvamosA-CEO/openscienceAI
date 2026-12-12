@@ -1,11 +1,19 @@
 import { hashPayload, nextId } from '../domain/ids';
 import { projectStockBaseMicro } from '../domain/inventoryMath';
+import { max0, packsToBaseMicro, roundUpToPacks, toMicro } from '../domain/quantities';
 import {
-  max0,
-  packsToBaseMicro,
-  roundUpToPacks,
-  toMicro,
-} from '../domain/quantities';
+  assertNonNegativePacks,
+  assertPositiveFiniteQuantity,
+  cumulativeAcceptedPacks,
+  findIdempotency,
+  inboundOutstandingBaseMicro,
+  outstandingPacks,
+  rememberIdempotency,
+  requireLocation,
+  requireProduct,
+  requireSupplier,
+  requireUnit,
+} from '../domain/validation';
 import type {
   BreakfastCoverAggregate,
   BreakfastForecast,
@@ -15,17 +23,14 @@ import type {
   GoodsReceipt,
   InventoryCount,
   InventoryMovement,
+  Product,
   PurchaseOrder,
   SupplierInvoice,
   TheoreticalConsumptionEntry,
 } from '../domain/types';
+import { FoodOpsCommandError } from './commandErrors';
 
-export class FoodOpsCommandError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'FoodOpsCommandError';
-  }
-}
+export { FoodOpsCommandError };
 
 function audit(
   state: FoodOpsState,
@@ -65,7 +70,6 @@ function findPoByIdempotency(state: FoodOpsState, key: string): PurchaseOrder | 
   return state.purchaseOrders.find((p) => p.idempotencyKey === key);
 }
 
-/** Create draft purchase order. */
 export function createPurchaseOrder(
   state: FoodOpsState,
   input: {
@@ -82,9 +86,39 @@ export function createPurchaseOrder(
   }
 ): PurchaseOrder {
   requireRole(state, ['procurement', 'manager']);
+  requireSupplier(state, input.supplierId);
+  if (!input.lines.length) throw new FoodOpsCommandError('Purchase order requires at least one line');
+
+  for (const line of input.lines) {
+    requireProduct(state, line.productId);
+    requireUnit(state, line.packUnitId);
+    assertPositiveFiniteQuantity(line.quantityPacks, 'quantityPacks');
+    if (!Number.isInteger(line.quantityPacks)) {
+      throw new FoodOpsCommandError('quantityPacks must be an integer');
+    }
+    const sp = state.supplierProducts.find((s) => s.id === line.supplierProductId);
+    if (!sp || sp.status !== 'active') throw new FoodOpsCommandError('Supplier product missing or inactive');
+    if (sp.supplierId !== input.supplierId) throw new FoodOpsCommandError('Supplier product mismatch');
+    if (sp.productId !== line.productId) throw new FoodOpsCommandError('Supplier product/product mismatch');
+    if (line.quantityPacks < sp.moqPacks) {
+      throw new FoodOpsCommandError(`Quantity below MOQ (${sp.moqPacks})`);
+    }
+    if (!Number.isFinite(line.unitPriceMinor) || line.unitPriceMinor < 0 || !Number.isInteger(line.unitPriceMinor)) {
+      throw new FoodOpsCommandError('Invalid unit price');
+    }
+  }
+
   const existing = findPoByIdempotency(state, input.idempotencyKey);
   if (existing) {
-    const normalize = (lines: Array<{ productId: string; supplierProductId: string; quantityPacks: number; unitPriceMinor: number; currency: string }>) =>
+    const normalize = (
+      lines: Array<{
+        productId: string;
+        supplierProductId: string;
+        quantityPacks: number;
+        unitPriceMinor: number;
+        currency: string;
+      }>
+    ) =>
       lines.map((l) => ({
         productId: l.productId,
         supplierProductId: l.supplierProductId,
@@ -111,6 +145,7 @@ export function createPurchaseOrder(
     version: 1,
   };
   state.purchaseOrders.push(po);
+  rememberIdempotency(state, input.idempotencyKey, hashPayload(input.lines), 'PurchaseOrder', po.id);
   audit(state, 'create', 'PurchaseOrder', po.id, `Draft PO ${po.id}`, po.idempotencyKey);
   return po;
 }
@@ -124,7 +159,6 @@ export function submitPurchaseOrder(state: FoodOpsState, poId: string): Purchase
   po.status = 'submitted';
   po.version += 1;
   audit(state, 'submit', 'PurchaseOrder', po.id, 'Submitted for approval', po.idempotencyKey);
-  // FL-04
   state.outbox.push({
     id: nextId('OUT'),
     channel: 'internal',
@@ -168,11 +202,6 @@ export function simulateSendPurchaseOrder(state: FoodOpsState, poId: string): Pu
   return po;
 }
 
-/**
- * Atomic goods receipt. On failure mid-way, no movements/receipt persist.
- * T01: order 48 accept 42 → +42 only; exception for 6.
- * T03: failure on third line → zero partial postings.
- */
 export function postGoodsReceipt(
   state: FoodOpsState,
   input: {
@@ -184,25 +213,35 @@ export function postGoodsReceipt(
       rejectedPacks: number;
     }>;
     idempotencyKey: string;
-    /** Inject failure after N successful line applications (0-based). */
     failAfterLineIndex?: number;
+    allowOverReceive?: boolean;
   }
 ): GoodsReceipt {
   requireRole(state, ['crew', 'manager', 'procurement']);
 
-  const existing = state.goodsReceipts.find((g) => g.idempotencyKey === input.idempotencyKey);
-  if (existing) {
-    return existing;
+  const payloadHash = hashPayload({
+    purchaseOrderId: input.purchaseOrderId,
+    warehouseId: input.warehouseId,
+    lines: input.lines,
+  });
+  const prior = findIdempotency(state, input.idempotencyKey);
+  if (prior) {
+    if (prior.payloadHash !== payloadHash) {
+      throw new FoodOpsCommandError('Idempotency key reuse with different payload rejected');
+    }
+    const existing = state.goodsReceipts.find((g) => g.idempotencyKey === input.idempotencyKey);
+    if (existing) return existing;
   }
 
   const po = state.purchaseOrders.find((p) => p.id === input.purchaseOrderId);
   if (!po) throw new FoodOpsCommandError('PO not found');
   requireProperty(state, po.propertyId);
+  requireLocation(state, input.warehouseId, po.propertyId);
   if (!['approved', 'sent_simulated', 'partially_received'].includes(po.status)) {
     throw new FoodOpsCommandError('PO not receivable');
   }
+  if (!input.lines.length) throw new FoodOpsCommandError('Receipt requires lines');
 
-  // Work on a clone of movement/exception arrays for atomicity simulation
   const pendingMovements: InventoryMovement[] = [];
   const pendingExceptions: FoodOpsException[] = [];
   const receiptLines: GoodsReceipt['lines'] = [];
@@ -214,6 +253,17 @@ export function postGoodsReceipt(
       }
       const poLine = po.lines.find((l) => l.id === lineIn.purchaseOrderLineId);
       if (!poLine) throw new FoodOpsCommandError('PO line not found');
+      assertNonNegativePacks(lineIn.acceptedPacks, 'acceptedPacks');
+      assertNonNegativePacks(lineIn.rejectedPacks, 'rejectedPacks');
+
+      const priorAccepted = cumulativeAcceptedPacks(state, po.id, poLine.id);
+      const outstanding = outstandingPacks(state, po.id, poLine.id, poLine.quantityPacks);
+      if (lineIn.acceptedPacks > outstanding && !input.allowOverReceive) {
+        throw new FoodOpsCommandError(
+          `Unauthorized over-receive: accepted ${lineIn.acceptedPacks} exceeds outstanding ${outstanding}`
+        );
+      }
+
       const sp = state.supplierProducts.find((s) => s.id === poLine.supplierProductId);
       if (!sp) throw new FoodOpsCommandError('Supplier product missing');
 
@@ -245,8 +295,9 @@ export function postGoodsReceipt(
         });
       }
 
-      const shortfall = poLine.quantityPacks - lineIn.acceptedPacks;
-      if (shortfall > 0) {
+      const remainingAfter = Math.max(0, outstanding - lineIn.acceptedPacks);
+      const shortfallFromOrder = poLine.quantityPacks - (priorAccepted + lineIn.acceptedPacks);
+      if (shortfallFromOrder > 0 || lineIn.rejectedPacks > 0) {
         pendingExceptions.push({
           id: nextId('EXC'),
           type: 'RECEIPT_QTY_MISMATCH',
@@ -254,7 +305,7 @@ export function postGoodsReceipt(
           ownerRole: 'procurement',
           dueAtUtc: state.clockUtc,
           state: 'OPEN',
-          cause: `Ordered ${poLine.quantityPacks}, accepted ${lineIn.acceptedPacks}, shortfall ${shortfall}`,
+          cause: `Ordered ${poLine.quantityPacks}, prior accepted ${priorAccepted}, this accepted ${lineIn.acceptedPacks}, rejected ${lineIn.rejectedPacks}, outstanding after ${remainingAfter}`,
           evidenceRefs: [],
           sourceDocumentIds: [po.id],
           propertyId: po.propertyId,
@@ -278,19 +329,20 @@ export function postGoodsReceipt(
       version: 1,
     };
 
-    // Commit atomically
     state.movements.push(...pendingMovements);
     state.exceptions.push(...pendingExceptions);
     state.goodsReceipts.push(receipt);
+    rememberIdempotency(state, input.idempotencyKey, payloadHash, 'GoodsReceipt', receipt.id);
 
-    const anyShort = receiptLines.some((l) => l.acceptedPacks < l.orderedPacks);
-    po.status = anyShort ? 'partially_received' : 'closed';
+    const anyOutstanding = po.lines.some(
+      (l) => outstandingPacks(state, po.id, l.id, l.quantityPacks) > 0
+    );
+    po.status = anyOutstanding ? 'partially_received' : 'closed';
     po.version += 1;
 
     audit(state, 'post', 'GoodsReceipt', receipt.id, 'Receipt posted', input.idempotencyKey);
     return receipt;
   } catch (err) {
-    // Rollback: nothing committed above on throw before push — ensure no partial
     audit(
       state,
       'rollback',
@@ -313,9 +365,17 @@ export function postWaste(
     reason: string;
     idempotencyKey: string;
     evidenceRef?: string;
+    costMinor?: number;
+    currency?: string;
   }
 ): void {
   requireRole(state, ['crew', 'manager']);
+  requireProduct(state, input.productId);
+  requireUnit(state, input.unitId);
+  requireLocation(state, input.locationId, state.currentPropertyId);
+  assertPositiveFiniteQuantity(input.quantityBaseMicro, 'quantityBaseMicro');
+  if (!input.reason.trim()) throw new FoodOpsCommandError('Waste reason required');
+
   if (state.wasteEvents.some((w) => w.idempotencyKey === input.idempotencyKey)) return;
 
   const waste = {
@@ -328,6 +388,8 @@ export function postWaste(
     reason: input.reason,
     businessDate: state.businessDate,
     evidenceRef: input.evidenceRef,
+    costMinor: input.costMinor,
+    currency: input.currency,
     postedAt: state.clockUtc,
     idempotencyKey: input.idempotencyKey,
   };
@@ -361,16 +423,43 @@ export function transferStock(
   }
 ): void {
   requireRole(state, ['crew', 'manager']);
+  requireProduct(state, input.productId);
+  requireUnit(state, input.unitId);
+  requireLocation(state, input.fromLocationId, state.currentPropertyId);
+  requireLocation(state, input.toLocationId, state.currentPropertyId);
+  assertPositiveFiniteQuantity(input.quantityBaseMicro, 'quantityBaseMicro');
+
   if (input.fromLocationId === input.toLocationId) {
     throw new FoodOpsCommandError('Transfer source and destination must differ');
   }
-  const onHand = projectStockBaseMicro(state.movements, input.productId, input.fromLocationId);
+
+  const payloadHash = hashPayload({
+    productId: input.productId,
+    fromLocationId: input.fromLocationId,
+    toLocationId: input.toLocationId,
+    quantityBaseMicro: input.quantityBaseMicro,
+    unitId: input.unitId,
+  });
+  const prior = findIdempotency(state, input.idempotencyKey);
+  if (prior) {
+    if (prior.payloadHash !== payloadHash) {
+      throw new FoodOpsCommandError('Idempotency key reuse with different payload rejected');
+    }
+    return;
+  }
+
+  const onHand = projectStockBaseMicro(state.movements, input.productId, input.fromLocationId, {
+    includeTheoretical: false,
+  });
   if (onHand < input.quantityBaseMicro) {
     throw new FoodOpsCommandError('Insufficient stock for transfer');
   }
+
   const corr = input.idempotencyKey;
+  const outId = nextId('MOV');
+  const inId = nextId('MOV');
   state.movements.push({
-    id: nextId('MOV'),
+    id: outId,
     propertyId: state.currentPropertyId,
     locationId: input.fromLocationId,
     productId: input.productId,
@@ -382,7 +471,7 @@ export function transferStock(
     correlationId: corr,
   });
   state.movements.push({
-    id: nextId('MOV'),
+    id: inId,
     propertyId: state.currentPropertyId,
     locationId: input.toLocationId,
     productId: input.productId,
@@ -393,6 +482,7 @@ export function transferStock(
     occurredAtUtc: state.clockUtc,
     correlationId: corr,
   });
+  rememberIdempotency(state, input.idempotencyKey, payloadHash, 'InventoryTransfer', corr);
   audit(state, 'transfer', 'InventoryMovement', corr, 'Paired transfer', corr);
 }
 
@@ -408,9 +498,10 @@ export function applyPosSale(
   }
 ): TheoreticalConsumptionEntry[] {
   requireRole(state, ['crew', 'manager', 'platform_admin']);
+  assertPositiveFiniteQuantity(input.quantity, 'POS quantity');
+  requireLocation(state, input.outletId, state.currentPropertyId);
 
   if (state.posSales.some((s) => s.externalId === input.externalId)) {
-    // idempotent replay
     return state.theoreticalConsumption.filter((t) =>
       state.posSales.find((s) => s.externalId === input.externalId && s.id === t.sourceSaleEventId)
     );
@@ -477,38 +568,69 @@ export function applyPosSale(
 
   if (input.cancelled && input.cancelsExternalId) {
     const original = state.posSales.find((s) => s.externalId === input.cancelsExternalId);
-    if (original) {
-      const originals = state.theoreticalConsumption.filter(
-        (t) => t.sourceSaleEventId === original.id && !t.reversedById
-      );
-      for (const entry of originals) {
-        const reversal: TheoreticalConsumptionEntry = {
-          id: nextId('THC'),
-          productId: entry.productId,
-          quantityBaseMicro: entry.quantityBaseMicro,
-          sourceSaleEventId: saleId,
-          recipeVersionId: entry.recipeVersionId,
-          businessDate: state.businessDate,
-        };
-        state.theoreticalConsumption.push(reversal);
-        entry.reversedById = reversal.id;
-        state.movements.push({
-          id: nextId('MOV'),
-          propertyId: state.currentPropertyId,
-          locationId: input.outletId,
-          productId: entry.productId,
-          type: 'consumption_reversal',
-          quantityBaseMicro: entry.quantityBaseMicro,
-          unitId: 'U-EA',
-          businessDate: state.businessDate,
-          occurredAtUtc: state.clockUtc,
-          correlationId: input.externalId,
-          sourceDocumentId: saleId,
-          compensatingForId: entry.id,
-        });
-        created.push(reversal);
-      }
+    if (!original) {
+      state.integrationEvents.push({
+        id: nextId('IE'),
+        source: 'pos',
+        eventType: 'sale_cancelled',
+        externalId: input.externalId,
+        payloadHash: hashPayload(input),
+        payload: { ...input },
+        state: 'quarantined',
+        retryCount: 0,
+        correlationId: input.externalId,
+        businessDate: state.businessDate,
+        receivedAtUtc: state.clockUtc,
+        lastError: 'Original sale not found for cancellation',
+      });
+      return [];
     }
+    if (original.outletId !== input.outletId) {
+      throw new FoodOpsCommandError('Cancellation outlet must match original sale outlet');
+    }
+    const originals = state.theoreticalConsumption.filter(
+      (t) => t.sourceSaleEventId === original.id && !t.reversedById
+    );
+    for (const entry of originals) {
+      const reversal: TheoreticalConsumptionEntry = {
+        id: nextId('THC'),
+        productId: entry.productId,
+        quantityBaseMicro: entry.quantityBaseMicro,
+        sourceSaleEventId: saleId,
+        recipeVersionId: entry.recipeVersionId,
+        businessDate: state.businessDate,
+      };
+      state.theoreticalConsumption.push(reversal);
+      entry.reversedById = reversal.id;
+      state.movements.push({
+        id: nextId('MOV'),
+        propertyId: state.currentPropertyId,
+        locationId: input.outletId,
+        productId: entry.productId,
+        type: 'consumption_reversal',
+        quantityBaseMicro: entry.quantityBaseMicro,
+        unitId: 'U-EA',
+        businessDate: state.businessDate,
+        occurredAtUtc: state.clockUtc,
+        correlationId: input.externalId,
+        sourceDocumentId: saleId,
+        compensatingForId: entry.id,
+      });
+      created.push(reversal);
+    }
+    state.integrationEvents.push({
+      id: nextId('IE'),
+      source: 'pos',
+      eventType: 'sale_cancelled',
+      externalId: input.externalId,
+      payloadHash: hashPayload(input),
+      payload: { ...input },
+      state: 'applied',
+      retryCount: 0,
+      correlationId: input.externalId,
+      businessDate: state.businessDate,
+      receivedAtUtc: state.clockUtc,
+    });
     return created;
   }
 
@@ -556,6 +678,68 @@ export function applyPosSale(
   return created;
 }
 
+/** Stage a supplier document; attachment/schema failures quarantine without marking processed. */
+export function ingestSupplierDocument(
+  state: FoodOpsState,
+  input: {
+    externalId: string;
+    supplierId: string;
+    documentHash?: string;
+    attachmentValid: boolean;
+    failureReason?: string;
+  }
+): void {
+  requireRole(state, ['finance', 'manager', 'procurement', 'platform_admin']);
+  if (state.integrationEvents.some((e) => e.externalId === input.externalId && e.source === 'document')) {
+    return;
+  }
+  if (!input.attachmentValid || !input.documentHash) {
+    state.integrationEvents.push({
+      id: nextId('IE'),
+      source: 'document',
+      eventType: 'supplier_invoice_attachment',
+      externalId: input.externalId,
+      payloadHash: hashPayload(input),
+      payload: { ...input },
+      state: 'quarantined',
+      retryCount: 0,
+      correlationId: input.externalId,
+      businessDate: state.businessDate,
+      receivedAtUtc: state.clockUtc,
+      lastError: input.failureReason ?? 'Invalid or missing supplier document attachment',
+    });
+    state.exceptions.push({
+      id: nextId('EXC'),
+      type: 'DOCUMENT_ATTACHMENT_FAIL',
+      severity: 'high',
+      ownerRole: 'finance',
+      dueAtUtc: state.clockUtc,
+      state: 'OPEN',
+      cause: input.failureReason ?? 'Unsupported or corrupt supplier attachment',
+      evidenceRefs: [],
+      sourceDocumentIds: [input.externalId],
+      propertyId: state.currentPropertyId,
+      businessDate: state.businessDate,
+      createdAtUtc: state.clockUtc,
+      escalated: false,
+    });
+    return;
+  }
+  state.integrationEvents.push({
+    id: nextId('IE'),
+    source: 'document',
+    eventType: 'supplier_invoice_attachment',
+    externalId: input.externalId,
+    payloadHash: hashPayload(input),
+    payload: { ...input },
+    state: 'validated',
+    retryCount: 0,
+    correlationId: input.externalId,
+    businessDate: state.businessDate,
+    receivedAtUtc: state.clockUtc,
+  });
+}
+
 export function threeWayMatchInvoice(
   state: FoodOpsState,
   input: {
@@ -581,6 +765,23 @@ export function threeWayMatchInvoice(
   const existing = state.invoices.find((i) => i.idempotencyKey === input.idempotencyKey);
   if (existing) return existing;
 
+  requireSupplier(state, input.supplierId);
+  if (!input.lines.length) throw new FoodOpsCommandError('Invoice requires at least one line');
+  const lineKeys = new Set<string>();
+  for (const line of input.lines) {
+    assertNonNegativePacks(line.quantityPacks, 'invoice quantityPacks');
+    if (!Number.isFinite(line.unitPriceMinor) || line.unitPriceMinor < 0 || !Number.isInteger(line.unitPriceMinor)) {
+      throw new FoodOpsCommandError('Invalid invoice unit price');
+    }
+    if (!Number.isFinite(line.taxMinor) || line.taxMinor < 0 || !Number.isInteger(line.taxMinor)) {
+      throw new FoodOpsCommandError('Invalid invoice tax');
+    }
+    if (!line.currency) throw new FoodOpsCommandError('Invoice line currency required');
+    const key = `${line.purchaseOrderLineId ?? ''}:${line.description}:${line.quantityPacks}`;
+    if (lineKeys.has(key)) throw new FoodOpsCommandError('Duplicated invoice lines rejected');
+    lineKeys.add(key);
+  }
+
   if (state.invoices.some((i) => i.documentHash === input.documentHash)) {
     const dup: SupplierInvoice = {
       id: nextId('INV'),
@@ -605,6 +806,9 @@ export function threeWayMatchInvoice(
   const po = state.purchaseOrders.find((p) => p.id === input.purchaseOrderId);
   const gr = state.goodsReceipts.find((g) => g.id === input.goodsReceiptId);
   if (!po || !gr) throw new FoodOpsCommandError('PO or receipt missing for match');
+  requireProperty(state, po.propertyId);
+  if (gr.purchaseOrderId !== po.id) throw new FoodOpsCommandError('Receipt is not linked to purchase order');
+  if (po.supplierId !== input.supplierId) throw new FoodOpsCommandError('Invoice supplier does not match PO');
 
   let matchResult: SupplierInvoice['matchResult'] = 'matched';
   const tolerance = input.quantityTolerancePacks ?? 0;
@@ -632,12 +836,12 @@ export function threeWayMatchInvoice(
       matchResult = 'price_mismatch';
       break;
     }
-    if (grLine.acceptedPacks < poLine.quantityPacks && matchResult === 'matched') {
+    const cumulative = cumulativeAcceptedPacks(state, po.id, poLine.id);
+    if (cumulative < poLine.quantityPacks && matchResult === 'matched') {
       matchResult = 'partial_receipt_pending';
     }
   }
 
-  // Open receipt exceptions block auto-approval
   const openReceiptExc = state.exceptions.some(
     (e) =>
       e.sourceDocumentIds.includes(po.id) &&
@@ -693,6 +897,13 @@ export function approveInvoiceSimulated(state: FoodOpsState, invoiceId: string):
   if (inv.status === 'exception' || inv.matchResult !== 'matched') {
     throw new FoodOpsCommandError('Unresolved invoice cannot auto-approve');
   }
+  const openExc = state.exceptions.some(
+    (e) =>
+      e.sourceDocumentIds.includes(inv.id) &&
+      e.state !== 'CLOSED' &&
+      e.state !== 'RESOLVED'
+  );
+  if (openExc) throw new FoodOpsCommandError('Unresolved invoice cannot auto-approve');
   inv.financeApproved = true;
   inv.status = 'approved_simulated';
   state.approvals.push({
@@ -714,35 +925,40 @@ export function forecastBreakfast(
 ): BreakfastForecast {
   const eligible = covers.adultCovers + Math.floor(covers.childCovers * 0.5);
   const lines = [];
-  for (const product of state.products) {
-    // per-cover coefficients from scenario defaults (documented as synthetic params, not operational standards)
-    const perCover =
-      product.id === 'PRD-EGG' ? toMicro(2) : product.id === 'PRD-BREAD' ? toMicro(1) : product.id === 'PRD-MILK' ? toMicro(0.2) : 0;
-    if (perCover === 0) continue;
-    const need = Math.round((eligible * perCover * safetyFactorMicro) / toMicro(1));
+  const standards = state.breakfastStandards.filter(
+    (s) =>
+      s.status === 'active' &&
+      s.effectiveFrom <= covers.businessDate &&
+      (!s.effectiveTo || s.effectiveTo >= covers.businessDate)
+  );
+
+  for (const standard of standards) {
+    const product = state.products.find((p) => p.id === standard.productId);
+    if (!product || product.status !== 'active') continue;
+
+    const need = Math.round((eligible * standard.perCoverBaseMicro * safetyFactorMicro) / toMicro(1));
     const onHand = projectStockBaseMicro(state.movements, product.id, 'WH-MAIN', {
       includeTheoretical: true,
     });
-    const inbound = state.purchaseOrders
-      .filter((p) => ['approved', 'sent_simulated'].includes(p.status))
-      .flatMap((p) => p.lines)
-      .filter((l) => l.productId === product.id)
-      .reduce((sum, l) => {
-        const sp = state.supplierProducts.find((s) => s.id === l.supplierProductId);
-        return sum + (sp ? packsToBaseMicro(l.quantityPacks, sp.packSizeInBaseMicro) : 0);
-      }, 0);
+    const inbound = inboundOutstandingBaseMicro(state, product.id);
     const suggestedNet = max0(need - onHand - inbound);
-    const sp = state.supplierProducts.find((s) => s.productId === product.id);
-    const suggestedPacks = sp
-      ? roundUpToPacks(suggestedNet, sp.packSizeInBaseMicro, sp.moqPacks)
-      : 0;
+    const sp = state.supplierProducts.find(
+      (s) => s.productId === product.id && s.status === 'active'
+    );
+    const supplierOk = sp
+      ? state.suppliers.find((sup) => sup.id === sp.supplierId)?.status === 'active'
+      : false;
+    const suggestedPacks =
+      sp && supplierOk && suggestedNet > 0
+        ? roundUpToPacks(suggestedNet, sp.packSizeInBaseMicro, sp.moqPacks)
+        : 0;
     lines.push({
       productId: product.id,
       needBaseMicro: need,
       projectedOnHandBaseMicro: onHand,
       inboundBaseMicro: inbound,
       suggestedNetBaseMicro: suggestedNet,
-      suggestedPacks: suggestedNet > 0 ? suggestedPacks : 0,
+      suggestedPacks,
       packUnitId: sp?.packUnitId ?? 'U-PACK',
     });
   }
@@ -757,9 +973,47 @@ export function forecastBreakfast(
     humanApproved: false,
   };
   state.breakfastForecasts.push(forecast);
-  // Reservations never post physical stock
   audit(state, 'forecast', 'BreakfastForecast', forecast.id, `covers=${eligible}`, forecast.id);
   return forecast;
+}
+
+/** Human approval of breakfast suggestions may create a draft PO — never auto-send. */
+export function approveBreakfastSuggestionsAsDraftPo(
+  state: FoodOpsState,
+  forecastId: string,
+  idempotencyKey: string
+): PurchaseOrder | null {
+  requireRole(state, ['procurement', 'manager']);
+  const forecast = state.breakfastForecasts.find((f) => f.id === forecastId);
+  if (!forecast) throw new FoodOpsCommandError('Forecast not found');
+  forecast.humanApproved = true;
+  const lines: Array<{
+    productId: string;
+    supplierProductId: string;
+    quantityPacks: number;
+    packUnitId: string;
+    unitPriceMinor: number;
+    currency: string;
+  }> = [];
+  for (const line of forecast.lines) {
+    if (line.suggestedPacks <= 0) continue;
+    const sp = state.supplierProducts.find(
+      (s) => s.productId === line.productId && s.status === 'active'
+    );
+    if (!sp) continue;
+    const price = state.prices.find((p) => p.supplierProductId === sp.id);
+    lines.push({
+      productId: line.productId,
+      supplierProductId: sp.id,
+      quantityPacks: line.suggestedPacks,
+      packUnitId: sp.packUnitId,
+      unitPriceMinor: price?.netPriceMinor ?? 0,
+      currency: price?.currency ?? 'EUR',
+    });
+  }
+  if (!lines.length) return null;
+  const supplierId = state.supplierProducts.find((s) => s.id === lines[0].supplierProductId)!.supplierId;
+  return createPurchaseOrder(state, { supplierId, lines, idempotencyKey });
 }
 
 export function startInventoryCount(
@@ -768,15 +1022,19 @@ export function startInventoryCount(
   productIds: string[]
 ): InventoryCount {
   requireRole(state, ['crew', 'manager']);
-  const lines = productIds.map((productId) => ({
-    id: nextId('ICL'),
-    productId,
-    expectedBaseMicro: projectStockBaseMicro(state.movements, productId, locationId, {
-      includeTheoretical: false,
-    }),
-    countedBaseMicro: 0,
-    unitId: 'U-EA',
-  }));
+  requireLocation(state, locationId, state.currentPropertyId);
+  const lines = productIds.map((productId) => {
+    requireProduct(state, productId);
+    return {
+      id: nextId('ICL'),
+      productId,
+      expectedBaseMicro: projectStockBaseMicro(state.movements, productId, locationId, {
+        includeTheoretical: false,
+      }),
+      countedBaseMicro: 0,
+      unitId: 'U-EA',
+    };
+  });
   const count: InventoryCount = {
     id: nextId('IC'),
     propertyId: state.currentPropertyId,
@@ -797,7 +1055,13 @@ export function saveCountDraft(
 ): InventoryCount {
   const count = state.counts.find((c) => c.id === countId);
   if (!count) throw new FoodOpsCommandError('Count not found');
+  if (count.status === 'approved_posted') {
+    throw new FoodOpsCommandError('Cannot edit posted count');
+  }
   for (const c of counted) {
+    if (!Number.isFinite(c.countedBaseMicro) || c.countedBaseMicro < 0 || !Number.isInteger(c.countedBaseMicro)) {
+      throw new FoodOpsCommandError('countedBaseMicro must be a non-negative integer');
+    }
     const line = count.lines.find((l) => l.productId === c.productId);
     if (line) line.countedBaseMicro = c.countedBaseMicro;
   }
@@ -809,11 +1073,21 @@ export function approveCountAdjustment(state: FoodOpsState, countId: string): In
   requireRole(state, ['manager']);
   const count = state.counts.find((c) => c.id === countId);
   if (!count) throw new FoodOpsCommandError('Count not found');
+  if (count.status === 'approved_posted') {
+    throw new FoodOpsCommandError('Count adjustments already posted');
+  }
   if (count.status === 'offline_unsynced') {
     count.status = 'conflict';
     count.conflictNotes = 'Offline draft must sync/validate before approval';
     throw new FoodOpsCommandError(count.conflictNotes);
   }
+  if (count.status !== 'synced_pending_approval' && count.status !== 'draft') {
+    throw new FoodOpsCommandError(`Invalid count transition from ${count.status}`);
+  }
+  if (count.status === 'draft') {
+    throw new FoodOpsCommandError('Reconcile/sync count before posting adjustments');
+  }
+
   const adjustmentIds: string[] = [];
   for (const line of count.lines) {
     const variance = line.countedBaseMicro - line.expectedBaseMicro;
@@ -848,17 +1122,26 @@ export function acknowledgeException(state: FoodOpsState, exceptionId: string): 
   return ex;
 }
 
+export function startExceptionWork(state: FoodOpsState, exceptionId: string): FoodOpsException {
+  const ex = state.exceptions.find((e) => e.id === exceptionId);
+  if (!ex) throw new FoodOpsCommandError('Exception not found');
+  if (ex.state === 'ACKNOWLEDGED' || ex.state === 'REOPENED') ex.state = 'IN_PROGRESS';
+  return ex;
+}
+
 export function resolveException(
   state: FoodOpsState,
   exceptionId: string,
   cause: string,
-  resolution: string
+  resolution: string,
+  evidenceRef?: string
 ): FoodOpsException {
   requireRole(state, ['manager', 'finance', 'procurement']);
   const ex = state.exceptions.find((e) => e.id === exceptionId);
   if (!ex) throw new FoodOpsCommandError('Exception not found');
   ex.cause = cause;
   ex.resolution = resolution;
+  if (evidenceRef) ex.evidenceRefs.push(evidenceRef);
   ex.state = 'RESOLVED';
   return ex;
 }
@@ -868,6 +1151,25 @@ export function closeException(state: FoodOpsState, exceptionId: string): FoodOp
   if (!ex) throw new FoodOpsCommandError('Exception not found');
   if (ex.state !== 'RESOLVED') throw new FoodOpsCommandError('Resolve before close');
   ex.state = 'CLOSED';
+  return ex;
+}
+
+export function reopenException(state: FoodOpsState, exceptionId: string): FoodOpsException {
+  requireRole(state, ['manager', 'finance', 'procurement']);
+  const ex = state.exceptions.find((e) => e.id === exceptionId);
+  if (!ex) throw new FoodOpsCommandError('Exception not found');
+  if (ex.state !== 'CLOSED' && ex.state !== 'RESOLVED') {
+    throw new FoodOpsCommandError('Only resolved/closed exceptions can reopen');
+  }
+  ex.state = 'REOPENED';
+  return ex;
+}
+
+export function escalateException(state: FoodOpsState, exceptionId: string): FoodOpsException {
+  const ex = state.exceptions.find((e) => e.id === exceptionId);
+  if (!ex) throw new FoodOpsCommandError('Exception not found');
+  ex.escalated = true;
+  audit(state, 'escalate', 'Exception', ex.id, 'Escalation flag set (derived overdue simulation)', ex.id);
   return ex;
 }
 
@@ -887,7 +1189,47 @@ export function failOutboxNotification(state: FoodOpsState, outboxId: string, er
   n.lastError = error;
 }
 
+export function replayQuarantinedEvent(state: FoodOpsState, eventId: string): void {
+  requireRole(state, ['manager', 'platform_admin']);
+  const ev = state.integrationEvents.find((e) => e.id === eventId);
+  if (!ev) throw new FoodOpsCommandError('Integration event not found');
+  if (ev.state !== 'quarantined' && ev.state !== 'failed') {
+    throw new FoodOpsCommandError('Only quarantined/failed events can replay');
+  }
+  ev.retryCount += 1;
+  ev.state = 'retrying';
+  audit(state, 'replay', 'IntegrationEvent', ev.id, 'Controlled replay requested', ev.correlationId);
+}
+
 export function setRole(state: FoodOpsState, role: FoodOpsRole): void {
   state.currentRole = role;
   audit(state, 'switch_role', 'Session', role, `Simulation role=${role}`, 'ROLE');
+}
+
+export function upsertProduct(
+  state: FoodOpsState,
+  input: { id?: string; sku: string; name: string; category: string; baseUnitId: string; status: 'active' | 'inactive' }
+): Product {
+  requireRole(state, ['manager', 'platform_admin', 'procurement']);
+  requireUnit(state, input.baseUnitId);
+  if (input.id) {
+    const existing = state.products.find((p) => p.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Product not found');
+    existing.sku = input.sku;
+    existing.name = input.name;
+    existing.category = input.category;
+    existing.baseUnitId = input.baseUnitId;
+    existing.status = input.status;
+    return existing;
+  }
+  const product: Product = {
+    id: nextId('PRD'),
+    sku: input.sku,
+    name: input.name,
+    category: input.category,
+    baseUnitId: input.baseUnitId,
+    status: input.status,
+  };
+  state.products.push(product);
+  return product;
 }

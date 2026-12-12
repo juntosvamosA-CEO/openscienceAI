@@ -1,9 +1,11 @@
-# DMAIC Plan — FoodOps (Methodology-Aligned)
+# DMAIC Roadmap — FoodOps
 
-Historical formal DMAIC execution is **not invented**. This plan is prospective for the reference program and uses synthetic experiments for critical workflows (scenarios A–F).
+| Phase | Activities | Artifacts |
+|-------|------------|-----------|
+| Define | Charter, scope, SIPOC | charter, sipoc |
+| Measure | Fixtures, scenarios, metrics defs | seed, analytics |
+| Analyze | Exceptions, variance, FMEA | fmea, risk register |
+| Improve | Domain invariants, UI modules | commands, workbench |
+| Control | Tests, evidence, control plan | Vitest, E2E, evidence.json |
 
-- Define: VOC/CTQ via charter  
-- Measure: Gemba-aligned observation plan; baseline pending  
-- Analyze: 5 Whys/Ishikawa as hypotheses; FMEA illustrative  
-- Improve: PDCA via reference prototype  
-- Control: control plan + standard work (docs)
+Prospective methodology application for the reference program; not a claim of completed Six Sigma certification.

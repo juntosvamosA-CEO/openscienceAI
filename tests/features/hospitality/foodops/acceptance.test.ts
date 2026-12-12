@@ -8,6 +8,7 @@ import {
   failOutboxNotification,
   FoodOpsCommandError,
   forecastBreakfast,
+  ingestSupplierDocument,
   postGoodsReceipt,
   saveCountDraft,
   setRole,
@@ -270,7 +271,22 @@ describe('FoodOps acceptance T01–T12', () => {
     expect(count.status).toBe('conflict');
   });
 
-  it('T09 invalid snapshot import → visible exception', () => {
+  it('T09 invalid supplier document/attachment → visible exception; not marked processed', () => {
+    const state = createSeedFoodOpsState('t09', 42);
+    ingestSupplierDocument(state, {
+      externalId: 'T09-DOC',
+      supplierId: 'SUP-NORDIC',
+      attachmentValid: false,
+      failureReason: 'Unsupported attachment type',
+    });
+    const ev = state.integrationEvents.find((e) => e.externalId === 'T09-DOC');
+    expect(ev?.state).toBe('quarantined');
+    expect(ev?.state).not.toBe('applied');
+    expect(state.exceptions.some((e) => e.type === 'DOCUMENT_ATTACHMENT_FAIL')).toBe(true);
+    expect(state.invoices.length).toBe(0);
+  });
+
+  it('snapshot schema validation is separate from T09 document handling', () => {
     expect(() => importSnapshot('{"schemaVersion":"0.0.0","state":{}}')).toThrow(/Unsupported/);
   });
 

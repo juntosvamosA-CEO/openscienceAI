@@ -1,5 +1,18 @@
 # Slide 6: Purchasing & receiving
 
-Draft→approve→simulate send→atomic receive with shortfall exceptions.
+**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
 
-*Synthetic / reference status — no client identity.*
+## Narrative
+Draft→submit→approve→simulate send→partial receive with cumulative outstanding and mismatch exceptions.
+
+## Visual
+```mermaid
+flowchart LR
+  immerse[OperationalImmersion] --> design[Architecture]
+  design --> ref[LocalReference]
+  ref --> pilot[PilotGates]
+  pilot --> prod[ProductionPending]
+```
+
+## Speaker notes
+Emphasize reference vs production. Do not present simulated integrations as live.
