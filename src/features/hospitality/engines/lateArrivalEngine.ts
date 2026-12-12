@@ -1,5 +1,5 @@
-import type { SyntheticDataset } from './syntheticData';
-import type { LateArrivalException } from '../../types/hospitality';
+import type { SyntheticDataset } from '../fixtures/syntheticData';
+import type { LateArrivalException } from '../types';
 
 export interface LateArrivalSummary {
   simulatedCurrentTime: string; // e.g. "21:30"

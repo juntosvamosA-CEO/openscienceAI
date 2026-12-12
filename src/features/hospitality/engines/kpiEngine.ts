@@ -1,6 +1,6 @@
-import { fromCents, sumCents } from '../../lib/currency';
-import type { SyntheticDataset } from './syntheticData';
-import type { MetricDefinition } from '../../types/caseStudy';
+import { fromCents, sumCents } from '../../../lib/currency';
+import type { SyntheticDataset } from '../fixtures/syntheticData';
+import type { MetricDefinition } from '../../../types/caseStudy';
 
 export interface CalculatedManagementMetrics {
   totalRooms: number;

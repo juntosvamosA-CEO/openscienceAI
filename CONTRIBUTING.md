@@ -122,7 +122,9 @@ The PR template requires:
 
 ## 6. Case Study Standards
 
-New case studies must follow the open-science research lifecycle:
+New case studies must follow the template in [`case-studies/_project-template/README.md`](case-studies/_project-template/README.md), including mandatory vs conditional sections.
+
+Research lifecycle:
 
 ```
 Problem → Research Question → Evidence → Hypotheses →
@@ -138,7 +140,9 @@ Each stage must:
   - `Tested` — Verified by automated tests in CI.
   - `Proposed` — Architectural or theoretical; not yet implemented.
 
-Do not invent interviews, approvals, observations, numerical results, or technical implementations. If evidence is unavailable, mark it as `Pending`.
+**Evidence SSOT:** Put claim text only in `case-studies/<id>/results/evidence.json`. Keep `evidence-register.md` as an ID index. The UI loads JSON via `src/content/evidenceCatalog.ts`.
+
+Do not invent interviews, approvals, observations, numerical results, or technical implementations. If evidence is unavailable, mark it as `Pending`. Do not create empty folders merely to match the template.
 
 ---
 
@@ -160,16 +164,18 @@ All case study content must be strictly anonymized:
 - **Framework:** React 19 + Vite.
 - **Styling:** Tailwind CSS v4 — no inline styles.
 - **Financial math:** Integer-cent arithmetic only via `lib/currency.ts`. Never use floating-point for money.
+- **Feature modules:** Domain logic (e.g. hospitality) lives under `src/features/<domain>/`; shared portfolio UI stays in `src/components/` and `src/sections/`.
 - **State:** Deterministic and auditable. No non-deterministic side effects in business logic.
 - **No external API calls** at runtime. All data must be synthetic or static.
 - **No LLM calls** for arithmetic, reconciliation, or filtering logic.
+- **Out of scope:** Do not import, commit, or reference unrelated external/proprietary projects.
 
 ---
 
 ## 9. Testing Requirements
 
 - Every business logic change requires a corresponding Vitest unit test.
-- Test files live in `tests/` mirroring the `src/` structure.
+- Test files live in `tests/` mirroring features (e.g. `tests/features/hospitality/`).
 - All tests must pass before any PR is merged:
 
 ```bash

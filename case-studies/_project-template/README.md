@@ -7,26 +7,56 @@
 
 ---
 
+## Section requirements (mandatory vs conditional)
+
+| # | Section | Requirement | Notes |
+|---|---------|-------------|-------|
+| 1 | Executive Summary | **Mandatory** | Scope, maturity, and epistemic boundaries. |
+| 2 | Operational Discovery | **Conditional** | Required when the case originates from firsthand immersion; otherwise mark N/A. |
+| 3 | Problem Definition | **Mandatory** | Concrete bottleneck and research questions. |
+| 4 | Stakeholder Requirements | **Conditional** | Required when management/stakeholder consultation occurred. |
+| 5 | Research and Methodology | **Mandatory** | List only methods that were actually applied (GOV-004). |
+| 6 | Architecture and Decision Rationale | **Mandatory** | Link ADRs; document rejected options. |
+| 7 | Implementation Status | **Mandatory** | Distinguish design / prototype / production. |
+| 8 | Evidence and Validation | **Mandatory** | Canonical `results/evidence.json` + human index. |
+| 9 | Results, Limitations, and Lessons Learned | **Mandatory** | Separate facts from interpretations. |
+| 10 | Future Roadmap | **Conditional** | Include when next steps are known; otherwise omit rather than invent. |
+
+Do **not** create empty directories merely to match this template. Add folders only when they contain real content.
+
+---
+
 ## 1. Executive Summary
-[Concise 2-3 paragraph overview of the business problem, proposed architecture, and technical solution.]
+[Concise overview of the business problem, architecture, and technical solution. State maturity honestly.]
 
 ---
 
-## 2. Research Lifecycle & Problem Statement
-Following the **NASA Open Science 101 Research Lifecycle**:
-- **Problem:** [What concrete operational or engineering limitation was encountered?]
-- **Research Question:** [What technical question does this project investigate?]
-- **Existing Evidence:** [What existing benchmarks or baseline metrics were documented?]
-- **Hypotheses:** [What architectural assumptions were formulated?]
-- **Architecture Options:** [What trade-offs were evaluated between competing approaches?]
-- **Prototype:** [How was the concept prototyped or validated?]
-- **Results & Limitations:** [What worked, what failed, and what remains unverified?]
-- **Future Roadmap:** [What engineering steps are required for production scaling?]
+## 2. Operational Discovery *(conditional)*
+[How the problem was discovered. Preserve firsthand observations without inventing measurements.]
 
 ---
 
-## 3. Architecture Specification
-[Include text diagram or Mermaid architectural diagram]
+## 3. Problem Definition
+- **Problem:** …
+- **Research Question:** …
+- **Existing Evidence / Gaps:** …
+
+---
+
+## 4. Stakeholder Requirements *(conditional)*
+[Requirements that stakeholders actually raised.]
+
+---
+
+## 5. Research and Methodology
+| Methodology | Where Applied | Justification | Artifact |
+|---|---|---|---|
+| … | … | … | … |
+
+---
+
+## 6. Architecture and Decision Rationale
+[Diagram / layers / ADRs. Document negative trade-offs.]
 
 ```mermaid
 graph TD
@@ -39,23 +69,41 @@ graph TD
 
 ---
 
-## 4. Evidence Classification Register
-
-| Claim ID | Architectural Claim | Category | Verification Method | Tested in CI |
-| :--- | :--- | :--- | :--- | :--- |
-| `EVID-001` | [State the claim] | [Directly Observed / Implemented in Prototype / Proposed / Tested] | [How was it checked?] | [Yes/No] |
+## 7. Implementation Status
+[What exists as design vs code vs production.]
 
 ---
 
-## 5. Security, Privacy & Governance
-- **Confidentiality Safeguards:** [How is client data protected?]
-- **Data Minimization:** [What data is excluded or pseudonymized?]
-- **Failure Modes & Mitigations:** [What happens during network, security, or service failures?]
+## 8. Evidence and Validation
 
----
+Canonical machine-readable register:
 
-## 6. How to Reproduce Locally
-```bash
-# Steps to execute test fixtures or run demonstrator
-npm test -- -t "ProjectName"
+```text
+results/evidence.json
 ```
+
+Human index (IDs only — no duplicated claim prose):
+
+```text
+results/evidence-register.md
+```
+
+| Claim ID | Classification | CI Tested |
+| :--- | :--- | :---: |
+| `EVID-XXX-001` | … | Yes/No |
+
+---
+
+## 9. Results, Limitations, and Lessons Learned
+[Verified results vs unverified assumptions.]
+
+---
+
+## 10. Future Roadmap *(conditional)*
+[Concrete next engineering steps only when known.]
+
+---
+
+## Security, Privacy & How to Reproduce
+- **Confidentiality:** …
+- **Local verification:** `npm test` (and feature-scoped filters when available)

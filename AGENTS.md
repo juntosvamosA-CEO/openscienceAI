@@ -140,21 +140,29 @@ Before generating any commit, an AI agent MUST verify:
 
 ```
 OpenscienceAI/
-├── case-studies/
-│   └── hospitality-operations/   ← Flagship anonymized case study
-├── docs/
-│   ├── governance/               ← GOV framework documents
-│   └── methodology/              ← Methodology guides
-├── src/                          ← React + TypeScript application
-│   ├── prototypes/hospitality/   ← Deterministic business engines
-│   ├── components/               ← UI components
-│   ├── content/                  ← Case study and evidence data
-│   └── lib/                      ← Shared utilities (currency.ts, etc.)
-├── tests/                        ← Vitest unit tests
-├── .github/                      ← CI/CD and collaboration templates
-├── AGENTS.md                     ← This file
-├── CHANGELOG.md                  ← Versioned change log
-├── CONTRIBUTING.md               ← Contribution guidelines
-├── CODE_OF_CONDUCT.md            ← Community standards
-└── SECURITY.md                   ← Security policy
+├── case-studies/                 ← A. Case study documentation + evidence.json
+│   ├── hospitality-operations/
+│   ├── digital-business-hub/
+│   └── _project-template/
+├── docs/                         ← C. Governance, methodology, security, ADR index
+│   ├── governance/
+│   ├── methodology/
+│   ├── decisions/
+│   └── security/
+├── src/                          ← B. Application source
+│   ├── features/hospitality/     ← Hospitality engines, fixtures, types, workbench
+│   ├── sections/                 ← Portfolio page sections
+│   ├── components/               ← Shared / portfolio UI
+│   ├── content/                  ← Presentation data + evidence catalog loader
+│   ├── lib/                      ← Shared utilities (currency, PRNG, evidence validation)
+│   └── types/                    ← Shared portfolio types
+├── tests/                        ← D. Vitest suites (mirrors features/)
+├── .github/                      ← D. CI & contributor workflows
+├── AGENTS.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── SECURITY.md
 ```
+
+**Evidence SSOT:** Edit claim text only in `case-studies/<id>/results/evidence.json` (or `docs/governance/portfolio-evidence.json` for portfolio-level IDs). Do not duplicate claim prose in Markdown or TypeScript.

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { evaluateLateArrivals } from '../../src/prototypes/hospitality/lateArrivalEngine';
-import type { SyntheticReservation } from '../../src/types/hospitality';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { evaluateLateArrivals } from '../../../src/features/hospitality/engines/lateArrivalEngine';
+import type { SyntheticReservation } from '../../../src/features/hospitality/types';
 
 describe('Late Arrival Detection & Exception Escalation', () => {
   it('identifies overdue arrivals past simulated cutoff time', () => {

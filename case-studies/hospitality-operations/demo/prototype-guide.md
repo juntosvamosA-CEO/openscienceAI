@@ -9,27 +9,27 @@ The interactive demonstrator is an independent, browser-based implementation of 
 
 ### Module A — Daily Closing Dashboard
 - **Inputs:** Synthetic PMS folios, POS transactions, Payment Terminal batch slips.
-- **Engine:** `src/prototypes/hospitality/reconciliationEngine.ts`
+- **Engine:** `src/features/hospitality/engines/reconciliationEngine.ts`
 - **Output:** Exact cent totals, POS-to-PMS variance, Acquirer desync alerts, and automated exception attribution.
 
 ### Module B — Breakfast Demand Planning (FoodOps Sub-System)
 - **Inputs:** Multi-occupancy room records, entitlement flags, date boundaries.
-- **Engine:** `src/prototypes/hospitality/breakfastEngine.ts`
+- **Engine:** `src/features/hospitality/engines/breakfastEngine.ts`
 - **Output:** Total in-house guests, contracted breakfasts, estimated walk-in count, 5% kitchen buffer prep covers, and dynamic cancellation tracking.
 
 ### Module C — Late Arrival Detection
 - **Inputs:** Confirmed arrivals, simulated clock, guarantee status.
-- **Engine:** `src/prototypes/hospitality/lateArrivalEngine.ts`
+- **Engine:** `src/features/hospitality/engines/lateArrivalEngine.ts`
 - **Output:** Triage queue sorted by urgency (Critical, Medium, Low), handling midnight rollovers and pre-cutoff afternoon states.
 
 ### Module D — Workflow & Audit Trail
 - **Inputs:** 7-stage state machine, SHA-256 cryptographic chain.
-- **Engine:** `src/prototypes/hospitality/workflowEngine.ts`
+- **Engine:** `src/features/hospitality/engines/workflowEngine.ts`
 - **Output:** Simulated in-memory SHA-256 hash-chained audit log with simulated human duty manager sign-off (demonstrates audit-chain structure; not tamper-resistant enterprise storage).
 
 ### Module E — Management Intelligence
 - **Inputs:** Consolidated daily totals.
-- **Engine:** `src/prototypes/hospitality/kpiEngine.ts`
+- **Engine:** `src/features/hospitality/engines/kpiEngine.ts`
 - **Output:** Occupancy %, ADR, RevPAR, and TrevPAR with clickable formula definitions.
 
 ---

@@ -1,6 +1,6 @@
-import { sha256Sync } from '../../lib/sha256';
-import type { SyntheticDataset } from './syntheticData';
-import type { DailyClosingReconciliationResult, WorkflowAuditEntry, WorkflowStage } from '../../types/hospitality';
+import { sha256Sync } from '../../../lib/sha256';
+import type { SyntheticDataset } from '../fixtures/syntheticData';
+import type { DailyClosingReconciliationResult, WorkflowAuditEntry, WorkflowStage } from '../types';
 
 export interface WorkflowState {
   currentStage: WorkflowStage;

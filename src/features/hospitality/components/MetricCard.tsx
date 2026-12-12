@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { MetricDefinition } from '../types/caseStudy';
+import type { MetricDefinition } from '../../../types/caseStudy';
 import { Info, HelpCircle } from 'lucide-react';
 
 interface MetricCardProps {

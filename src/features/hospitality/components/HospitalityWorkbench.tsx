@@ -2,17 +2,17 @@ import React, { useState, useMemo } from 'react';
 import {
   generateSyntheticHospitalityData,
   type ScenarioType,
-} from '../prototypes/hospitality/syntheticData';
-import { runDailyClosingReconciliation } from '../prototypes/hospitality/reconciliationEngine';
-import { generateBreakfastPlan } from '../prototypes/hospitality/breakfastEngine';
-import { evaluateLateArrivals } from '../prototypes/hospitality/lateArrivalEngine';
+} from '../fixtures/syntheticData';
+import { runDailyClosingReconciliation } from '../engines/reconciliationEngine';
+import { generateBreakfastPlan } from '../engines/breakfastEngine';
+import { evaluateLateArrivals } from '../engines/lateArrivalEngine';
 import {
   initializeWorkflow,
   executeSimulatedHumanApproval,
   type WorkflowState,
-} from '../prototypes/hospitality/workflowEngine';
-import { computeManagementMetrics } from '../prototypes/hospitality/kpiEngine';
-import { formatCents } from '../lib/currency';
+} from '../engines/workflowEngine';
+import { computeManagementMetrics } from '../engines/kpiEngine';
+import { formatCents } from '../../../lib/currency';
 import { MetricCard } from './MetricCard';
 import {
   AlertTriangle,
