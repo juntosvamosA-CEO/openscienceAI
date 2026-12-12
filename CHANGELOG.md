@@ -6,6 +6,29 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.6.0] — 2026-12-13
+
+### Added
+- `src/features/hospitality/foodops/` — FoodOps 365 reference platform: domain model, commands, synthetic adapters, local snapshot storage, scenarios A–F, workbench F01–F14.
+- `tests/features/hospitality/foodops/acceptance.test.ts` — Acceptance T01–T12 + scenario suite.
+- `case-studies/hospitality-operations/foodops/` — Executive dossier: PM, research, processes, architecture, 17-chapter playbook, 12-section presentation, validation, evidence `EVID-FOPS-001`–`006`.
+- `ADR-0008` — FoodOps local synthetic reference with Microsoft target mapping.
+
+### Changed
+- Portfolio UI `#foodops` workbench entry; evidence catalog imports FoodOps register.
+- Package version `0.6.0` per versioning policy (minor: additive flagship program).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-008 |
+| Objective | Phase 7 FoodOps 365 full reference implementation + sanitized documentation. |
+| Methodology | Domain-driven local simulation; Documentation-as-Code; evidence classification GOV-005/006. |
+| Verification | `npm test`, `npm run typecheck`, `npm run build`, `npm run lint`, `npm audit`. |
+| Limitations | Not a live Microsoft tenant; production gates 0–6 pending; browser authZ is simulation only. |
+
+---
+
 ## [0.5.1] — 2026-12-13
 
 ### Added

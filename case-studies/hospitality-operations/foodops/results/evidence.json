@@ -1,0 +1,61 @@
+{
+  "caseStudyId": "foodops-365",
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "EVID-FOPS-001",
+      "claim": "Atomic goods-receipt posting accepts only confirmed quantities and rolls back to zero partial ledger writes when a mid-receipt failure is injected.",
+      "category": "Tested",
+      "context": "FoodOps reference domain command postGoodsReceipt with failAfterLineIndex.",
+      "verificationMethod": "Vitest T01/T03 in tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true,
+      "notes": "Local simulation of atomicity; not Dataverse ExecuteTransaction proof."
+    },
+    {
+      "id": "EVID-FOPS-002",
+      "claim": "POS sale cancellation reverses theoretical ingredient consumption while preserving the original sale’s applied recipe version id.",
+      "category": "Tested",
+      "context": "applyPosSale with cancel linkage and recipe version retention.",
+      "verificationMethod": "Vitest T04/T06",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-003",
+      "claim": "Breakfast replenishment forecast from synthetic PMS cover aggregates does not post physical inventory movements.",
+      "category": "Tested",
+      "context": "forecastBreakfast + synthetic PMS adapter.",
+      "verificationMethod": "Vitest T11",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-004",
+      "claim": "Three-way match leaves invoices in exception when receipt shortfall exceptions remain open; finance approval cannot auto-approve unresolved matches; no bank payment is executed.",
+      "category": "Tested",
+      "context": "threeWayMatchInvoice + approveInvoiceSimulated guards.",
+      "verificationMethod": "Vitest T01",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-005",
+      "claim": "Outbox notification failure after a committed domain action does not mutate inventory balances; retry affects notification state only.",
+      "category": "Tested",
+      "context": "FL-style outbox isolation.",
+      "verificationMethod": "Vitest T12",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-006",
+      "claim": "FoodOps originated from firsthand operational immersion and owner-reported early implementation interest in October 2026; enterprise go-live, budget authority and measured savings are not established in this repository.",
+      "category": "Directly Observed",
+      "context": "SRC-FOPS-004 owner-reported professional initiative; qualitative discovery.",
+      "verificationMethod": "Owner verification register (pending confirmation of phrasing).",
+      "testedInCi": false,
+      "notes": "Do not treat as production deployment evidence."
+    }
+  ]
+}

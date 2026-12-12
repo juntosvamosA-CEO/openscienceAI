@@ -24,3 +24,5 @@ export {
 export type { CalculatedManagementMetrics } from './engines/kpiEngine';
 
 export type * from './types';
+
+export { FoodOpsWorkbench } from './foodops';

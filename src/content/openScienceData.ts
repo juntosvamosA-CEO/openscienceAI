@@ -174,4 +174,27 @@ export const ADR_RECORDS: ADRRecord[] = [
     },
     complianceGuidelines: ['GOV-001', 'GOV-005', 'GOV-006', 'GOV-008'],
   },
+  {
+    id: 'ADR-0008',
+    title: 'FoodOps 365 local synthetic reference with Microsoft target mapping',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'FoodOps requires a full F&B transactional reference (procurement, inventory, POS theoretical consumption, breakfast, invoices, exceptions) while the enterprise target remains Microsoft 365 / Power Platform. Live tenant access, vendor APIs and bank payments are out of scope for the public-safe portfolio.',
+    decision:
+      'Implement FoodOps as src/features/hospitality/foodops with typed domain commands, synthetic PMS/POS/document/notification adapters, localStorage snapshot persistence (explicit single-writer limitation), and a unified workbench. Document Microsoft mapping as proposed architecture only; never claim live Dataverse/Power Automate deployment.',
+    consequences: {
+      positive: [
+        'Independently runnable scenarios A–F and acceptance tests T01–T12.',
+        'Clear epistemic separation between reference software and production gates.',
+        'Preserves parent hospitality demos and Phase 5 integrity wording.',
+      ],
+      negative: [
+        'Browser role simulation is not Entra/Dataverse security.',
+        'Snapshot persistence is not multi-writer transactional storage.',
+        'OCR/AI Builder and live connectors remain mocked or pending.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
+  },
 ];
