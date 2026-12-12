@@ -46,12 +46,12 @@ All changes to `main` must pass Levels 1–5 before merge. Level 6 is required b
 
 | Test File | Scenarios Covered | Count |
 |-----------|------------------|-------|
-| `tests/hospitality/reconciliation.test.ts` | Integer-cent arithmetic; floating-point elimination; multi-outlet totals | 9 |
-| `tests/hospitality/breakfast.test.ts` | Multi-occupancy counts; cancellation exclusion; departure boundary | 6 |
-| `tests/hospitality/late-arrival.test.ts` | Urgency classification; guaranteed vs non-guaranteed rooms | 5 |
-| `tests/hospitality/workflow.test.ts` | State transition sequence; discrepancy halt; human approval side-effect | 5 |
-| `tests/hospitality/kpi.test.ts` | Occupancy/ADR/RevPAR/TrevPAR; divide-by-zero protection | 4 |
-| `tests/hospitality/synthetic-data.test.ts` | PRNG reproducibility (100 iterations); FAIR data compliance | 2 |
+| `tests/features/hospitality/reconciliation.test.ts` | Integer-cent arithmetic; floating-point elimination; multi-outlet totals | 9 |
+| `tests/features/hospitality/breakfast.test.ts` | Multi-occupancy counts; cancellation exclusion; departure boundary | 6 |
+| `tests/features/hospitality/late-arrival.test.ts` | Urgency classification; guaranteed vs non-guaranteed rooms | 5 |
+| `tests/features/hospitality/workflow.test.ts` | State transition sequence; discrepancy halt; human approval side-effect | 5 |
+| `tests/features/hospitality/kpi.test.ts` | Occupancy/ADR/RevPAR/TrevPAR; divide-by-zero protection | 4 |
+| `tests/features/hospitality/synthetic-data.test.ts` | PRNG reproducibility (100 iterations); FAIR data compliance | 2 |
 | `tests/security/privacy-audit.test.ts` | No real client identifiers in fixture data | 6 |
 | **Total** | | **37** |
 

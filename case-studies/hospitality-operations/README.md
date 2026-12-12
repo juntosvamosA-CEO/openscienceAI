@@ -76,8 +76,8 @@ Each methodology below is documented only where its application can be demonstra
 |---|---|---|---|
 | **Operational Immersion / Lean Gemba** | Field discovery across front desk, night audit, and kitchen coordination | Identified real handoff defects invisible in abstract architecture reviews | `docs/methodology/operational-discovery.md` (qualitative; no formal time study) |
 | **NASA Open Science 101 Alignment** | Evidence taxonomy, reproducible fixtures (`SEED = 42`), FAIR data schemas | Separates observed facts, hypotheses, prototype code, and CI-verified assertions | `docs/methodology/nasa-open-science-framework.md`, `results/evidence-register.md` |
-| **Integer-Cent Currency Arithmetic** | Financial reconciliation engine (`src/lib/currency.ts`) | Eliminates IEEE-754 floating-point drift in multi-folio summation | `tests/hospitality/reconciliation.test.ts` (ADR-0001) |
-| **Finite State Machine (FSM) + SHA-256 Chain** | 7-stage daily closing workflow (`src/prototypes/hospitality/workflowEngine.ts`) | Enforces sequential validation, discrepancy halt, and tamper-evident audit logging | `tests/hospitality/workflow.test.ts` |
+| **Integer-Cent Currency Arithmetic** | Financial reconciliation engine (`src/lib/currency.ts`) | Eliminates IEEE-754 floating-point drift in multi-folio summation | `tests/features/hospitality/reconciliation.test.ts` (ADR-0001) |
+| **Finite State Machine (FSM) + SHA-256 Chain** | 7-stage daily closing workflow (`src/features/hospitality/engines/workflowEngine.ts`) | Enforces sequential validation, discrepancy halt, and tamper-evident audit logging | `tests/features/hospitality/workflow.test.ts` |
 | **GDPR Article 25 & STRIDE Threat Modeling** | Reference architecture security & privacy controls | Ensures PII minimization and tenant/domain boundary isolation by design | `governance/gdpr-and-compliance.md`, `docs/security/threat-model.md` |
 | **Architecture Decision Records (ADRs)** | Technical decision documentation (`ADR-0001`–`ADR-0004`) | Preserves architectural rationale, compliance links, and negative trade-offs | `src/content/openScienceData.ts` |
 
@@ -136,7 +136,7 @@ Full technical specification: [`architecture/reference-architecture.md`](archite
 
 ## 8. Interactive Reference Prototype Modules
 
-The independent browser-based prototype implements five deterministic modules using synthetic data (`src/prototypes/hospitality/`):
+The independent browser-based prototype implements five deterministic modules using synthetic data (`src/features/hospitality/` engines + fixtures):
 
 1. **Financial Reconciliation (`reconciliationEngine.ts`):** Exact integer-cent balancing across PMS revenue categories, POS room charges, and card terminal settlement batches, with variance attribution, duplicate ID detection, and business-date mismatch guards.
 2. **Breakfast Demand Planning (`breakfastEngine.ts`):** Evaluates reservation stay boundaries against the target service date, filters out cancelled bookings, accounts for multi-occupancy (adults + children), and applies a 5% operational prep buffer.
@@ -159,7 +159,7 @@ The independent browser-based prototype implements five deterministic modules us
 ## 10. Validation, Evidence Register & Limitations
 
 ### Automated Validation (`Tested`)
-- **Unit & Security Suite:** 37 automated Vitest assertions across 7 test files (`tests/hospitality/*` and `tests/security/privacy-audit.test.ts`).
+- **Unit & Security Suite:** Automated Vitest assertions across hospitality feature tests and `tests/security/privacy-audit.test.ts` (run `npm test` for current totals).
 - **Build & Type Safety:** Strict TypeScript compilation (`tsc -b` and `tsc --noEmit`) and Vite production bundle build.
 - **Evidence Register:** Detailed claim-by-claim tracking in [`results/evidence-register.md`](results/evidence-register.md) and [`src/content/caseStudiesData.ts`](../../src/content/caseStudiesData.ts).
 

@@ -1,10 +1,10 @@
-import { SeedableRandom } from '../../lib/seedableRandom';
+import { SeedableRandom } from '../../../lib/seedableRandom';
 import type {
   SyntheticReservation,
   SyntheticPOSTransaction,
   SyntheticPaymentTerminalBatch,
   ReservationStatus,
-} from '../../types/hospitality';
+} from '../types';
 
 export type ScenarioType = 'balanced' | 'discrepancy' | 'late_arrival_surge' | 'breakfast_surge';
 

@@ -19,14 +19,16 @@
 npm test
 ```
 
-## 3. Test Matrix (37 Tests Total)
+## 3. Test Matrix
+
+Run `npm test` for authoritative current totals. Per-file counts below are descriptive and may drift:
 
 | Suite | File | Focus | Tests |
 | :--- | :--- | :--- | :--- |
-| **Reconciliation** | `tests/hospitality/reconciliation.test.ts` | Currency math, variance attribution, duplicates, date mismatches | 9 |
-| **Breakfast** | `tests/hospitality/breakfast.test.ts` | Date boundaries, multi-occupancy, dynamic cancellations, inverted dates | 6 |
-| **Late Arrival** | `tests/hospitality/late-arrival.test.ts` | Cutoff filtering, urgency ranking, midnight rollover (22:30 -> 01:30) | 5 |
-| **Workflow** | `tests/hospitality/workflow.test.ts` | 7-stage state machine, SHA-256 hash chaining, idempotency, XSS sanitization | 5 |
-| **KPI Engine** | `tests/hospitality/kpi.test.ts` | Divide-by-zero safety, zero occupancy ADR, RevPAR formulas | 4 |
-| **Determinism** | `tests/hospitality/synthetic-data.test.ts` | Mulberry32 PRNG seed invariance | 2 |
+| **Reconciliation** | `tests/features/hospitality/reconciliation.test.ts` | Currency math, variance attribution, duplicates, date mismatches | 9 |
+| **Breakfast** | `tests/features/hospitality/breakfast.test.ts` | Date boundaries, multi-occupancy, dynamic cancellations, inverted dates | 6 |
+| **Late Arrival** | `tests/features/hospitality/late-arrival.test.ts` | Cutoff filtering, urgency ranking, midnight rollover (22:30 -> 01:30) | 5 |
+| **Workflow** | `tests/features/hospitality/workflow.test.ts` | 7-stage state machine, SHA-256 hash chaining, idempotency, XSS sanitization | 5 |
+| **KPI Engine** | `tests/features/hospitality/kpi.test.ts` | Divide-by-zero safety, zero occupancy ADR, RevPAR formulas | 4 |
+| **Determinism** | `tests/features/hospitality/synthetic-data.test.ts` | Mulberry32 PRNG seed invariance | 2 |
 | **Privacy Audit** | `tests/security/privacy-audit.test.ts` | Zero emails, PANs, phone numbers, vendor brands, anonymized IDs | 6 |

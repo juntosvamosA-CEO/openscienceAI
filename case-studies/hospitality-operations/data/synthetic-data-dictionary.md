@@ -2,7 +2,7 @@
 
 > **FAIR Principles Compliance:**  
 > - **Findable:** Schema definitions documented with explicit unique identifiers.  
-> - **Accessible:** Open TypeScript interfaces in `src/types/hospitality.ts`.  
+> - **Accessible:** Open TypeScript interfaces in `src/features/hospitality/types.ts`.  
 > - **Interoperable:** Standard ISO 8601 timestamps and integer-cent currency representations.  
 > - **Reusable:** Deterministic generator with Mulberry32 Seed 42 for reproducible benchmarking.
 

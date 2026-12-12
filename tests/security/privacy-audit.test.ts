@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
+import { generateSyntheticHospitalityData } from '../../src/features/hospitality/fixtures/syntheticData';
 
 describe('Privacy, Confidentiality & Anti-Leakage Audit', () => {
   it('ensures no real email addresses exist in synthetic records', () => {

@@ -1,5 +1,5 @@
-import type { SyntheticDataset } from './syntheticData';
-import type { BreakfastDailyForecast } from '../../types/hospitality';
+import type { SyntheticDataset } from '../fixtures/syntheticData';
+import type { BreakfastDailyForecast } from '../types';
 
 /**
  * Calculates deterministic breakfast demand forecast and room-by-room kitchen service list.

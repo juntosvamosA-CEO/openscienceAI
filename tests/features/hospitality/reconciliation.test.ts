@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { runDailyClosingReconciliation } from '../../src/prototypes/hospitality/reconciliationEngine';
-import { toCents, fromCents, sumCents, safeToCents } from '../../src/lib/currency';
-import type { SyntheticPOSTransaction } from '../../src/types/hospitality';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { runDailyClosingReconciliation } from '../../../src/features/hospitality/engines/reconciliationEngine';
+import { toCents, fromCents, sumCents, safeToCents } from '../../../src/lib/currency';
+import type { SyntheticPOSTransaction } from '../../../src/features/hospitality/types';
 
 describe('Financial Reconciliation Engine & Currency Arithmetic', () => {
   it('prevents IEEE-754 floating point errors with integer cents', () => {

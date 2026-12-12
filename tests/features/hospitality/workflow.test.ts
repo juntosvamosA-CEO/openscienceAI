@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { runDailyClosingReconciliation } from '../../src/prototypes/hospitality/reconciliationEngine';
-import { initializeWorkflow, executeSimulatedHumanApproval } from '../../src/prototypes/hospitality/workflowEngine';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { runDailyClosingReconciliation } from '../../../src/features/hospitality/engines/reconciliationEngine';
+import { initializeWorkflow, executeSimulatedHumanApproval } from '../../../src/features/hospitality/engines/workflowEngine';
 
 describe('Governed Workflow & Audit Trail Engine', () => {
   it('initializes 6 sequential audit trail stages ending in Human Review', () => {

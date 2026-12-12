@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { SeedableRandom } from '../../src/lib/seedableRandom';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { SeedableRandom } from '../../../src/lib/seedableRandom';
 
 describe('Synthetic Dataset Determinism (FAIR / Open Science)', () => {
   it('guarantees identical outputs for identical random seeds', () => {

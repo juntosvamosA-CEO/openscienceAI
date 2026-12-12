@@ -1,0 +1,72 @@
+{
+  "scope": "portfolio-governance",
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "EVID-GOV-001",
+      "claim": "All Vitest unit tests in the portfolio test suite pass.",
+      "category": "Tested",
+      "context": "CI and local verification gate.",
+      "verificationMethod": "Run `npm test` (vitest run).",
+      "artifactRef": "package.json#scripts.test",
+      "testedInCi": true,
+      "notes": "Do not hardcode test counts in documentation; re-run to confirm current totals."
+    },
+    {
+      "id": "EVID-GOV-002",
+      "claim": "Production build and strict TypeScript checks pass without errors.",
+      "category": "Tested",
+      "context": "Release readiness verification.",
+      "verificationMethod": "`npx tsc --noEmit` and `npm run build`.",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-GOV-003",
+      "claim": "No real hotel names, corporate entities, or credentials are present in active source files.",
+      "category": "Tested",
+      "context": "Publication anonymization boundary.",
+      "verificationMethod": "tests/security/privacy-audit.test.ts; manual review of case-study content.",
+      "artifactRef": "tests/security/privacy-audit.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-GOV-004",
+      "claim": "Sanitized publication tree contains zero unrelated external project references, credentials, or client-identifying details in tracked files.",
+      "category": "Tested",
+      "context": "Project boundary and confidentiality policy (AGENTS.md §2.2).",
+      "verificationMethod": "Tracked-tree review and privacy-audit tests.",
+      "artifactRef": "tests/security/privacy-audit.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-GOV-005",
+      "claim": "Dependency audit reports no known high-or-critical vulnerabilities at last CI run.",
+      "category": "Tested",
+      "context": "Supply-chain hygiene gate in GitHub Actions.",
+      "verificationMethod": "`npm audit --audit-level=high` in CI.",
+      "artifactRef": ".github/workflows/ci.yml",
+      "testedInCi": true,
+      "notes": "Severity threshold follows CI policy; re-run audit for current status."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "EVID-GAP-001",
+      "description": "No formal DPIA (Data Protection Impact Assessment) for a production deployment scenario.",
+      "priority": "Low",
+      "owner": "Future work"
+    },
+    {
+      "id": "EVID-GAP-002",
+      "description": "EVID-HOSP-001 (manual reconciliation observation) has no written field notes retained from the time of observation; baseline time-and-motion duration is Pending.",
+      "priority": "Medium",
+      "owner": "Portfolio owner"
+    },
+    {
+      "id": "EVID-GAP-003",
+      "description": "Late arrival detection accuracy in a production environment has not been measured.",
+      "priority": "Low",
+      "owner": "Pending production data"
+    }
+  ]
+}

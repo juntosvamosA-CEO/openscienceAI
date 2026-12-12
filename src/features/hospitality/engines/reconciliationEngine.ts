@@ -1,6 +1,6 @@
-import { sumCents } from '../../lib/currency';
-import type { SyntheticDataset } from './syntheticData';
-import type { DailyClosingReconciliationResult, SyntheticPOSTransaction } from '../../types/hospitality';
+import { sumCents } from '../../../lib/currency';
+import type { SyntheticDataset } from '../fixtures/syntheticData';
+import type { DailyClosingReconciliationResult, SyntheticPOSTransaction } from '../types';
 
 export function runDailyClosingReconciliation(
   dataset: SyntheticDataset,

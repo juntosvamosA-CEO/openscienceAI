@@ -1,0 +1,44 @@
+/**
+ * Canonical evidence catalog — single import surface for the portfolio UI.
+ * Claim text lives only in case-study / governance evidence.json files.
+ */
+
+import hospitalityEvidenceJson from '../../case-studies/hospitality-operations/results/evidence.json';
+import hubEvidenceJson from '../../case-studies/digital-business-hub/results/evidence.json';
+import portfolioEvidenceJson from '../../docs/governance/portfolio-evidence.json';
+import {
+  assertUniqueAcrossRegisters,
+  parseEvidenceRegister,
+  type EvidenceRegisterFile,
+} from '../lib/evidenceValidation';
+import type { EvidenceRecord } from '../types/evidence';
+
+const hospitalityRegister = parseEvidenceRegister(hospitalityEvidenceJson, 'hospitality-operations');
+const hubRegister = parseEvidenceRegister(hubEvidenceJson, 'digital-business-hub');
+const portfolioRegister = parseEvidenceRegister(portfolioEvidenceJson);
+
+assertUniqueAcrossRegisters([hospitalityRegister, hubRegister, portfolioRegister]);
+
+export const HOSPITALITY_EVIDENCE: EvidenceRecord[] = hospitalityRegister.records;
+export const DIGITAL_HUB_EVIDENCE: EvidenceRecord[] = hubRegister.records;
+export const PORTFOLIO_EVIDENCE: EvidenceRecord[] = portfolioRegister.records;
+export const PORTFOLIO_EVIDENCE_GAPS = portfolioRegister.gaps ?? [];
+
+export const ALL_CASE_STUDY_EVIDENCE_REGISTERS: EvidenceRegisterFile[] = [
+  hospitalityRegister,
+  hubRegister,
+];
+
+export const ALL_EVIDENCE_REGISTERS: EvidenceRegisterFile[] = [
+  hospitalityRegister,
+  hubRegister,
+  portfolioRegister,
+];
+
+export function getEvidenceByCaseStudyId(caseStudyId: string): EvidenceRecord[] {
+  const match = ALL_CASE_STUDY_EVIDENCE_REGISTERS.find((r) => r.caseStudyId === caseStudyId);
+  if (!match) {
+    throw new Error(`No canonical evidence register for case study: ${caseStudyId}`);
+  }
+  return match.records;
+}

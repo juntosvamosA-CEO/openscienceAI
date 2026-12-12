@@ -152,4 +152,26 @@ export const ADR_RECORDS: ADRRecord[] = [
       ],
     },
   },
+  {
+    id: 'ADR-0007',
+    title: 'Feature-Module Information Architecture with Canonical Evidence JSON',
+    status: 'Accepted',
+    date: '2026-12-12',
+    context:
+      'Portfolio chrome, hospitality domain engines, and case-study evidence claim text were mixed across flat component folders and duplicated Markdown/TypeScript registers, creating discoverability and SSOT drift risks.',
+    decision:
+      'Organize hospitality engines, fixtures, types, and workbench UI under src/features/hospitality; extract portfolio sections under src/sections; store canonical evidence claims in case-studies/*/results/evidence.json with runtime schema validation; keep the global evidence register as an ID/path index only.',
+    consequences: {
+      positive: [
+        'Clear domain boundaries for contributors and reviewers.',
+        'Single editable claim corpus per case study consumed by the UI.',
+        'Preserved historical evidence IDs while closing gaps (EVID-HOSP-008/009 in the app surface).',
+      ],
+      negative: [
+        'One-time import-path migration cost.',
+        'Contributors must edit JSON (not Markdown prose) when changing claim wording.',
+      ],
+    },
+    complianceGuidelines: ['GOV-001', 'GOV-005', 'GOV-006', 'GOV-008'],
+  },
 ];

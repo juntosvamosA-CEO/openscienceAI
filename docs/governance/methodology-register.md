@@ -21,12 +21,12 @@ This register documents the engineering, scientific, and operational methodologi
 |---|---|---|---|
 | `METH-001` | NASA Open Science 101 Framework | `Methodology-Aligned Practice` | Portfolio documentation & evidence taxonomy |
 | `METH-002` | Operational Immersion / Lean Gemba | `Methodology-Aligned Practice` *(Retrospective)* | Qualitative field immersion (no formal Gemba logs retained) |
-| `METH-003` | Architecture Decision Records (ADR) | `Formally Executed` | `src/content/openScienceData.ts` (`ADR-0001`–`0004`, `0006`) |
-| `METH-004` | Integer-Cent Currency Arithmetic | `Formally Executed` | `src/lib/currency.ts`, `tests/hospitality/reconciliation.test.ts` |
+| `METH-003` | Architecture Decision Records (ADR) | `Formally Executed` | `src/content/openScienceData.ts` (`ADR-0001`–`0004`, `0006`, `0007`) |
+| `METH-004` | Integer-Cent Currency Arithmetic | `Formally Executed` | `src/lib/currency.ts`, `tests/features/hospitality/reconciliation.test.ts` |
 | `METH-005` | GDPR Article 25 — Privacy by Design | `Methodology-Aligned Practice` *(Design-Level)* | `governance/gdpr-and-compliance.md` (preliminary screening only) |
 | `METH-006` | STRIDE Threat Modelling | `Methodology-Aligned Practice` *(Design-Level)* | `docs/security/threat-model.md` (no formal pen-test) |
-| `METH-007` | Deterministic Synthetic Data (PRNG Seed 42) | `Formally Executed` | `src/lib/seedableRandom.ts`, `tests/hospitality/synthetic-data.test.ts` |
-| `METH-008` | Governed Workflow State Machine | `Formally Executed` | `src/prototypes/hospitality/workflowEngine.ts`, `tests/hospitality/workflow.test.ts` |
+| `METH-007` | Deterministic Synthetic Data (PRNG Seed 42) | `Formally Executed` | `src/lib/seedableRandom.ts`, `tests/features/hospitality/synthetic-data.test.ts` |
+| `METH-008` | Governed Workflow State Machine | `Formally Executed` | `src/features/hospitality/engines/workflowEngine.ts`, `tests/features/hospitality/workflow.test.ts` |
 
 ---
 
@@ -81,10 +81,10 @@ This register documents the engineering, scientific, and operational methodologi
 |-------|-------|
 | **Category** | Financial Engineering |
 | **Source** | IEEE 754 floating-point standard documentation; Martin Fowler, "Money" pattern |
-| **Application Scope** | All financial reconciliation in `src/lib/currency.ts` and `src/prototypes/hospitality/reconciliationEngine.ts` |
+| **Application Scope** | All financial reconciliation in `src/lib/currency.ts` and `src/features/hospitality/engines/reconciliationEngine.ts` |
 | **Application Maturity** | Tested — automated Vitest assertions verify elimination of floating-point rounding errors |
 | **Rationale** | IEEE 754 double-precision floating point cannot represent all decimal currency values exactly. For financial reconciliation, even sub-cent rounding errors can accumulate into material discrepancies. Integer-cent arithmetic completely avoids this class of defect. |
-| **Evidence** | `EVID-HOSP-002` — Tested in `tests/hospitality/reconciliation.test.ts`. |
+| **Evidence** | `EVID-HOSP-002` — Tested in `tests/features/hospitality/reconciliation.test.ts`. |
 
 ---
 
@@ -121,7 +121,7 @@ This register documents the engineering, scientific, and operational methodologi
 | **Category** | Reproducibility / Open Science |
 | **Source** | FAIR data principles (Findable, Accessible, Interoperable, Reusable); Mulberry32 PRNG algorithm |
 | **Application Scope** | All demonstration data in `src/lib/seedableRandom.ts` and hospitality engines |
-| **Application Maturity** | Tested — `tests/hospitality/synthetic-data.test.ts` verifies byte-for-byte reproducibility over 100 iterations |
+| **Application Maturity** | Tested — `tests/features/hospitality/synthetic-data.test.ts` verifies byte-for-byte reproducibility over 100 iterations |
 | **Rationale** | Reproducible synthetic data enables any contributor, reviewer, or evaluator to independently regenerate identical test scenarios, satisfying the FAIR reusability principle and supporting open-science transparency. |
 | **Evidence** | `EVID-HOSP-005` — Tested in CI. |
 
@@ -133,8 +133,8 @@ This register documents the engineering, scientific, and operational methodologi
 |-------|-------|
 | **Category** | Workflow Automation |
 | **Source** | Finite State Machine (FSM) design pattern; workflow orchestration literature |
-| **Application Scope** | Nightly closing workflow in `src/prototypes/hospitality/workflowEngine.ts` |
-| **Application Maturity** | Tested — `tests/hospitality/workflow.test.ts` verifies all state transitions |
+| **Application Scope** | Nightly closing workflow in `src/features/hospitality/engines/workflowEngine.ts` |
+| **Application Maturity** | Tested — `tests/features/hospitality/workflow.test.ts` verifies all state transitions |
 | **Rationale** | A deterministic FSM ensures that the closing process always follows the defined sequence (INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED) and halts with a traceable audit entry if any step fails. This eliminates the ambiguity and inconsistency of manual processes. |
 | **Evidence** | `EVID-HOSP-007` — Tested in CI. |
 

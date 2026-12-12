@@ -6,6 +6,76 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.5.1] — 2026-12-13
+
+### Added
+- `docs/governance/versioning-policy.md` — SemVer / CHANGELOG alignment without automatic public releases.
+- Evidence integrity checks for artifact path existence, human-index ↔ JSON ID consistency, and explicit non-elevation of schema validity to operational verification.
+
+### Changed
+- `.github/workflows/ci.yml` — Run on all pull requests (dependent stacks included); use `tsc -b`; lint errors fail the job while warnings remain non-blocking; retain least-privilege `contents: read`.
+- `package.json` — Version aligned to changelog lineage (`0.5.0` baseline → `0.5.1` patch); declare `engines` for Node/npm; add `typecheck` script.
+- `README.md`, `CONTRIBUTING.md` — Prefer `npm ci`; remove stale hardcoded verification counts.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-007 |
+| Author | OpenscienceAI maintainer (AI-assisted CI/governance hardening) |
+| Date | 2026-12-13 |
+| Problem | Dependent PR #2 had no remote CI; package version drifted at `0.0.0`; evidence validation covered schema but not artifact/index integrity. |
+| Objective | Harden CI for stacked PRs, align versioning, deepen evidence structural checks without overstating epistemic maturity. |
+| Methodology | Incremental reversible changes on Phase 6 branch; Documentation-as-Code; GOV-001/009/010. |
+| Verification | `npm ci`/`npm test`/`npm run typecheck`/`npm run build`/`npm run lint`/`npm audit` locally; GitHub Actions expected after push. |
+| Limitations | Structural evidence checks do not prove operational claims; PR #1 merge still awaits owner authorization. |
+
+---
+
+## [0.5.0] — 2026-12-12
+
+### Added
+- `src/features/hospitality/` — Cohesive hospitality feature module (engines, fixtures, types, workbench UI).
+- `src/sections/` — Portfolio composition sections extracted from `App.tsx`.
+- `case-studies/*/results/evidence.json` — Canonical FAIR evidence registers per case study.
+- `docs/governance/portfolio-evidence.json` — Portfolio-level evidence and gaps.
+- `src/lib/evidenceValidation.ts`, `src/content/evidenceCatalog.ts`, `tests/evidence/evidence-schema.test.ts` — Schema validation and UI catalog.
+- `docs/decisions/README.md` — ADR index including `ADR-0007`.
+- `ADR-0007` — Feature-module information architecture with canonical evidence JSON.
+
+### Changed
+- Hospitality engines moved from `src/prototypes/hospitality/` → `src/features/hospitality/engines/` (+ fixtures).
+- `HospitalityWorkbench` / `MetricCard` moved from `src/components/` → `src/features/hospitality/components/`.
+- Domain types moved from `src/types/hospitality.ts` → `src/features/hospitality/types.ts`.
+- Hospitality tests moved from `tests/hospitality/` → `tests/features/hospitality/`.
+- `src/content/caseStudiesData.ts` now consumes canonical evidence JSON (no duplicated claim prose).
+- Global `docs/governance/evidence-register.md` reduced to an ID/path index.
+- Root `README.md` simplified to navigation entry point (removed exhaustive inventory and hardcoded test counts).
+- `case-studies/_project-template/README.md` documents mandatory vs conditional sections.
+- `AGENTS.md`, `CONTRIBUTING.md`, and live case-study docs updated for the new layout.
+
+### Removed
+- Unused Vite scaffolding: `src/App.css`, `src/assets/react.svg`, `src/assets/vite.svg`, `public/icons.svg`.
+- Empty placeholder directories (`src/app`, `src/layouts`, `src/pages`, `src/styles`, `docs/architecture`, `docs/open-science`, `docs/portfolio-content`, `public/diagrams`, `public/images`, empty hub subfolders).
+
+### Preserved
+- `src/assets/hero.png` retained pending visual review.
+- Existing evidence IDs and Phase 5 scientific-integrity claim wording.
+- Business rules, KPI formulas, and workflow behavior unchanged.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-006 |
+| Author | OpenscienceAI maintainer (AI-assisted architectural refactor) |
+| Date | 2026-12-12 |
+| Objective | Phase 6 repository information architecture: cohesion, discoverability, evidence SSOT. |
+| Rationale | Flat mixed folders and triple-copied evidence claim text impaired maintainability and invited classification drift. |
+| Methodology | Incremental reversible refactoring; feature-based frontend boundaries; Documentation-as-Code; FAIR evidence JSON (`ADR-0007`). |
+| Previous → New | See migration table in Phase 6 PR description. |
+| Verification | `tsc --noEmit`, `npm test`, `npm run build`, `npm run lint`, `npm audit`; staged-file review excludes out-of-scope external project trees. |
+
+---
+
 ## [0.4.1] — 2026-12-11
 
 ### Changed

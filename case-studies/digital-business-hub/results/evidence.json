@@ -1,0 +1,32 @@
+{
+  "caseStudyId": "digital-business-hub",
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "EVID-HUB-001",
+      "claim": "Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (unverified discovery estimate: 12+ sheets; pending owner artifact confirmation).",
+      "category": "Directly Observed",
+      "context": "Initial technical discovery of client shared Google Drive folders.",
+      "verificationMethod": "Consulting discovery observation; formal file inventory artifact pending.",
+      "testedInCi": false,
+      "notes": "OVR-004 — confirm consulting discovery figure or keep qualitative."
+    },
+    {
+      "id": "EVID-HUB-002",
+      "claim": "Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (unverified design target; benchmark measurement pending).",
+      "category": "Proposed",
+      "context": "Proposed solution architecture design document submitted to client leadership.",
+      "verificationMethod": "Architectural design target; benchmark sandbox/pilot measurement pending.",
+      "testedInCi": false,
+      "notes": "OVR-006 — no Apps Script sandbox in this repository."
+    },
+    {
+      "id": "EVID-HUB-003",
+      "claim": "Google AppSheet provides native mobile-friendly access with granular role-based permissions without server maintenance.",
+      "category": "Publicly Documented",
+      "context": "Google Workspace enterprise documentation and AppSheet security whitepaper.",
+      "verificationMethod": "Review of Google Cloud security documentation and tenant isolation policies.",
+      "testedInCi": false
+    }
+  ]
+}

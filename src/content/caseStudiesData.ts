@@ -1,5 +1,6 @@
 import type { CaseStudy } from '../types/caseStudy';
-import { HOSPITALITY_METRIC_DEFINITIONS } from '../prototypes/hospitality/kpiEngine';
+import { HOSPITALITY_METRIC_DEFINITIONS } from '../features/hospitality';
+import { DIGITAL_HUB_EVIDENCE, HOSPITALITY_EVIDENCE } from './evidenceCatalog';
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -17,69 +18,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     demoAvailable: true,
     tags: ['Systems Integration', 'Data Reconciliation', 'Workflow Automation', 'Open Science', 'GDPR Art. 25'],
     metricDefinitions: HOSPITALITY_METRIC_DEFINITIONS,
-    evidenceRegister: [
-      {
-        id: 'EVID-HOSP-001',
-        claim: 'Nightly financial closing relied on manual spreadsheet cross-referencing across PMS, POS, and card terminal totals (time overhead and copy-paste error risk noted qualitatively; not formally measured).',
-        category: 'Directly Observed',
-        context: 'Initial operational assessment during business closing across front desk and F&B outlets.',
-        verificationMethod: 'Direct observation of duty manager closing routines.',
-        testedInCi: false,
-      },
-      {
-        id: 'EVID-HOSP-002',
-        claim: 'Integer-cent arithmetic eliminates IEEE-754 binary floating-point rounding drift in addition and subtraction within safe integer bounds.',
-        category: 'Tested',
-        context: 'Unit test suite in tests/hospitality/reconciliation.test.ts comparing direct floating point vs integer cents.',
-        verificationMethod: 'Automated Vitest assertion in CI/local runner.',
-        artifactRef: 'tests/hospitality/reconciliation.test.ts',
-        testedInCi: true,
-      },
-      {
-        id: 'EVID-HOSP-003',
-        claim: 'Deterministic breakfast rules exclude cancelled reservations and apply departure date boundaries on synthetic fixtures.',
-        category: 'Tested',
-        context: 'Tested in breakfastEngine.ts against synthetic dataset fixtures.',
-        verificationMethod: 'Vitest unit tests validating multi-occupancy counts and cancellation exclusions.',
-        artifactRef: 'tests/hospitality/breakfast.test.ts',
-        testedInCi: true,
-      },
-      {
-        id: 'EVID-HOSP-004',
-        claim: 'Multi-property deployment will yield measurable enterprise-wide operational labor savings.',
-        category: 'Proposed',
-        context: 'Long-term architectural goal discussed as organizational objective.',
-        verificationMethod: 'Hypothesis requiring verified multi-property production data; not yet measured.',
-        testedInCi: false,
-      },
-      {
-        id: 'EVID-HOSP-005',
-        claim: 'Synthetic datasets generated with Seedable PRNG (Seed: 42) are 100% reproducible across environments.',
-        category: 'Tested',
-        context: 'FAIR data verification in tests/hospitality/synthetic-data.test.ts.',
-        verificationMethod: 'Automated assertion of byte-for-byte identical output over 100 iterations.',
-        artifactRef: 'tests/hospitality/synthetic-data.test.ts',
-        testedInCi: true,
-      },
-      {
-        id: 'EVID-HOSP-006',
-        claim: 'KPI engine (Occupancy, ADR, RevPAR, TrevPAR) is protected against divide-by-zero NaN when total rooms or occupied rooms are zero.',
-        category: 'Tested',
-        context: 'Guard clauses in kpiEngine.ts verified by kpi.test.ts edge-case suite.',
-        verificationMethod: 'Vitest assertions confirm finite non-NaN values for zero-room and zero-occupancy scenarios.',
-        artifactRef: 'tests/hospitality/kpi.test.ts',
-        testedInCi: true,
-      },
-      {
-        id: 'EVID-HOSP-007',
-        claim: 'Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with simulated SHA-256 hash-chained audit entries.',
-        category: 'Tested',
-        context: 'workflow.test.ts verifies state transitions, halt on discrepancy, and simulated human approval side-effects.',
-        verificationMethod: 'Vitest assertions on WorkflowState shape, status codes, and audit log entries.',
-        artifactRef: 'tests/hospitality/workflow.test.ts',
-        testedInCi: true,
-      },
-    ],
+    /** Canonical source: case-studies/hospitality-operations/results/evidence.json */
+    evidenceRegister: HOSPITALITY_EVIDENCE,
 
     architectureLayers: [
       {
@@ -166,32 +106,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         limitations: 'Estimated baseline delay from consulting discovery; timestamp audit sample pending owner verification.',
       },
     ],
-    evidenceRegister: [
-      {
-        id: 'EVID-HUB-001',
-        claim: 'Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (unverified discovery estimate: 12+ sheets; pending owner artifact confirmation).',
-        category: 'Directly Observed',
-        context: 'Initial technical discovery of client shared Google Drive folders.',
-        verificationMethod: 'Consulting discovery observation; formal file inventory artifact pending.',
-        testedInCi: false,
-      },
-      {
-        id: 'EVID-HUB-002',
-        claim: 'Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (unverified design target; benchmark measurement pending).',
-        category: 'Proposed',
-        context: 'Proposed solution architecture design document submitted to client leadership.',
-        verificationMethod: 'Architectural design target; benchmark sandbox/pilot measurement pending.',
-        testedInCi: false,
-      },
-      {
-        id: 'EVID-HUB-003',
-        claim: 'Google AppSheet provides native mobile-friendly access with granular role-based permissions without server maintenance.',
-        category: 'Publicly Documented',
-        context: 'Google Workspace enterprise documentation and AppSheet security whitepaper.',
-        verificationMethod: 'Review of Google Cloud security documentation and tenant isolation policies.',
-        testedInCi: false,
-      },
-    ],
+    /** Canonical source: case-studies/digital-business-hub/results/evidence.json */
+    evidenceRegister: DIGITAL_HUB_EVIDENCE,
     architectureLayers: [
       {
         layer: 'Layer A — Systems of Record',

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { computeManagementMetrics, HOSPITALITY_METRIC_DEFINITIONS } from '../../src/prototypes/hospitality/kpiEngine';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { computeManagementMetrics, HOSPITALITY_METRIC_DEFINITIONS } from '../../../src/features/hospitality/engines/kpiEngine';
 
 describe('Management Intelligence & KPI Engine', () => {
   it('computes standard benchmarks accurately on balanced scenario', () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { generateSyntheticHospitalityData } from '../../src/prototypes/hospitality/syntheticData';
-import { generateBreakfastPlan } from '../../src/prototypes/hospitality/breakfastEngine';
-import type { SyntheticReservation } from '../../src/types/hospitality';
+import { generateSyntheticHospitalityData } from '../../../src/features/hospitality/fixtures/syntheticData';
+import { generateBreakfastPlan } from '../../../src/features/hospitality/engines/breakfastEngine';
+import type { SyntheticReservation } from '../../../src/features/hospitality/types';
 
 describe('Breakfast Planning Engine', () => {
   it('correctly handles date boundaries and excludes same-day afternoon arrivals', () => {
