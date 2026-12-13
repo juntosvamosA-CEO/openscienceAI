@@ -948,7 +948,7 @@ function F06({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
       </button>
       {active && (
         <div className="space-y-2 text-xs">
-          <div className="font-mono text-slate-300">
+          <div className="font-mono text-slate-300" data-testid="count-status">
             {active.id} · {active.status}
           </div>
           {active.lines.map((l) => (
@@ -1280,6 +1280,7 @@ function F09({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
                   <button
                     type="button"
                     className="text-emerald-300"
+                    data-testid={`finance-approve-${inv.id}`}
                     onClick={() => mutate((s) => approveInvoiceSimulated(s, inv.id), `Approve ${inv.id}`)}
                   >
                     Finance approve (sim)

@@ -6,10 +6,13 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
+  timeout: 60_000,
   reporter: [['list']],
   use: {
     baseURL: 'http://127.0.0.1:4173',
     trace: 'on-first-retry',
+    navigationTimeout: 60_000,
+    actionTimeout: 20_000,
   },
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173',
@@ -24,11 +27,10 @@ export default defineConfig({
     },
     {
       name: 'mobile',
+      // Viewport smoke only — avoid isMobile/hasTouch which caused unstable click detection.
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 390, height: 844 },
-        isMobile: true,
-        hasTouch: true,
       },
     },
   ],

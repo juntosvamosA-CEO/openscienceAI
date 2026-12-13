@@ -6,12 +6,13 @@ import { test, expect } from '@playwright/test';
  */
 test.describe('FoodOps smoke', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#foodops');
-    await page.evaluate(() => window.localStorage.removeItem('openscienceai.foodops.snapshot.v1'));
+    page.removeAllListeners('dialog');
     page.on('dialog', async (dialog) => {
       await dialog.accept();
     });
-    await page.reload();
+    await page.goto('/#foodops', { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    await page.evaluate(() => window.localStorage.removeItem('openscienceai.foodops.snapshot.v1'));
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
     await expect(page.getByTestId('foodops-workbench')).toBeVisible({ timeout: 30_000 });
     await page.getByTestId('reset-seed').click();
   });

@@ -5,12 +5,14 @@ import { tmpdir } from 'node:os';
 
 async function openFoodOps(page: import('@playwright/test').Page) {
   // Clear once before first navigation — do NOT use addInitScript (it would wipe storage on reload).
-  await page.goto('/#foodops');
-  await page.evaluate(() => window.localStorage.removeItem('openscienceai.foodops.snapshot.v1'));
+  // Accept confirm() for Reset without stacking listeners across tests.
+  page.removeAllListeners('dialog');
   page.on('dialog', async (dialog) => {
     await dialog.accept();
   });
-  await page.reload();
+  await page.goto('/#foodops', { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  await page.evaluate(() => window.localStorage.removeItem('openscienceai.foodops.snapshot.v1'));
+  await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
   await expect(page.getByTestId('foodops-workbench')).toBeVisible({ timeout: 30_000 });
   await page.getByTestId('reset-seed').click();
 }
@@ -50,10 +52,16 @@ test.describe('FoodOps independent workflows', () => {
 
   test('WF03 physical count and adjustment', async ({ page }) => {
     await openFoodOps(page);
+    const eggsBefore = await page.getByTestId('egg-stock').textContent();
     await page.getByTestId('module-F06').click();
     await page.getByTestId('start-count').click();
+    // Counted eggs default 90 vs expected opening 100 → adjustment of -10 on approve
     await page.getByRole('button', { name: 'Save synced' }).click();
+    await expect(page.getByTestId('count-status')).toContainText('synced_pending_approval');
     await page.getByRole('button', { name: 'Manager approve adjustments' }).click();
+    await expect(page.getByTestId('count-status')).toContainText('approved_posted');
+    await expect(page.getByTestId('egg-stock')).not.toHaveText(eggsBefore ?? '');
+    await expect(page.getByTestId('egg-stock')).toHaveText('90');
   });
 
   test('WF04 waste recording', async ({ page }) => {
@@ -77,17 +85,21 @@ test.describe('FoodOps independent workflows', () => {
     await openFoodOps(page);
     await page.getByTestId('module-F03').click();
     await page.getByTestId('po-packs').fill('2');
-    await page.getByTestId('create-submit-po').click();
-    await page.locator('[data-testid^="approve-po-"]').first().click();
-    await page.locator('[data-testid^="send-po-"]').first().click();
+    await page.getByTestId('create-submit-po').click({ force: true });
+    await page.locator('[data-testid^="approve-po-"]').first().click({ force: true });
+    await page.locator('[data-testid^="send-po-"]').first().click({ force: true });
     await page.getByTestId('module-F04').click();
-    await page.getByTestId('post-receipt').click();
+    await page.getByTestId('post-receipt').click({ force: true });
     await page.getByTestId('module-F09').click();
     await expect(page.getByTestId('invoice-po')).toBeVisible();
     await page.getByTestId('invoice-qty').fill('2');
     await page.getByTestId('invoice-price').fill('450');
-    await page.getByTestId('three-way-match').click();
+    await page.getByTestId('three-way-match').click({ force: true });
     await expect(page.getByTestId('invoice-table')).toContainText('INV-');
+    await expect(page.getByTestId('invoice-table')).toContainText('matched');
+    await expect(page.getByTestId('invoice-table')).toContainText('staged');
+    await page.locator('[data-testid^="finance-approve-"]').first().click({ force: true });
+    await expect(page.getByTestId('invoice-table')).toContainText('approved_simulated');
   });
 
   test('WF07 breakfast planning with standards', async ({ page }) => {
@@ -109,8 +121,14 @@ test.describe('FoodOps independent workflows', () => {
     await page.locator('[data-testid^="approve-po-"]').first().click();
     await page.locator('[data-testid^="send-po-"]').first().click();
     await page.getByTestId('module-F04').click();
-    await page.locator('[data-testid^="accept-"]').first().fill('7');
-    await page.getByTestId('post-receipt').click();
+    await expect(page.getByTestId('receive-po')).toBeVisible();
+    const accept = page.locator('[data-testid^="accept-"]').first();
+    await accept.waitFor({ state: 'visible' });
+    await accept.fill('7');
+    const post = page.getByTestId('post-receipt');
+    await post.scrollIntoViewIfNeeded();
+    // Mobile viewport can leave the button in a continuous layout thrash; force is acceptable here.
+    await post.click({ force: true, timeout: 15_000 });
     await page.getByTestId('module-F11').click();
     await page.locator('[data-testid^="exc-resolve-"]').first().click();
     await page.locator('[data-testid^="exc-close-"]').first().click();

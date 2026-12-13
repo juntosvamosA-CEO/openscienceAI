@@ -6,6 +6,40 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.6.3] — 2026-12-13
+
+### Changed
+- Phase 7.3 acceptance: strengthen Playwright WF03 (approved_posted + stock adjustment) and WF06 (matched → staged → approved_simulated).
+- Record FoodOps reference backlog for deferred documentation polish and production-only validation.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-011 |
+| Objective | Final reference baseline acceptance gates before merging PR #3 to main. |
+| Methodology | Acceptance-gate strengthening; GOV-001/010 verification; no production claims. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR. |
+| Limitations | Production Microsoft tenant and live integrations remain Pending. |
+
+---
+
+## [0.6.3] — 2026-12-13
+
+### Changed
+- Phase 7.3 acceptance: strengthen Playwright WF03 (approved_posted + stock adjustment) and WF06 (matched → staged → approved_simulated).
+- Record FoodOps reference backlog for deferred documentation polish and production-only validation.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-011 |
+| Objective | Final reference baseline acceptance gates before merging PR #3 to main. |
+| Methodology | Acceptance-gate strengthening; GOV-001/010 verification; no production claims. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR. |
+| Limitations | Production Microsoft tenant and live integrations remain Pending. |
+
+---
+
 ## [0.6.2] — 2026-12-13
 
 ### Added

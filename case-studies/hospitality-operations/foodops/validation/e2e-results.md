@@ -10,10 +10,10 @@ Runner: Playwright Chromium — projects `desktop` (1280×800) and `mobile` (390
 | SMOKE01 | Module navigation + analytics n/a | Passed |
 | WF01 | Procurement multi-line + partial receiving | Passed |
 | WF02 | Inventory transfer | Passed |
-| WF03 | Physical count and adjustment | Passed |
+| WF03 | Physical count → approved_posted + stock adjustment | Passed (Phase 7.3 strengthened) |
 | WF04 | Waste recording | Passed |
 | WF05 | POS sale and cancellation | Passed |
-| WF06 | Invoice matching | Passed |
+| WF06 | Invoice match → staged → finance approve simulated | Passed (Phase 7.3 strengthened) |
 | WF07 | Breakfast planning + standards | Passed |
 | WF08 | Exception ownership/resolution | Passed |
 | WF09 | Snapshot persistence after reload | Passed |

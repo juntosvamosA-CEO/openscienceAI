@@ -4,7 +4,8 @@
 > **Maturity:** Domain + UI implemented in reference; Vitest + Playwright verified. **Not** a live Microsoft 365 / Power Platform tenant deployment.  
 > **Working name:** FoodOps 365 (publication naming approval pending).  
 > **Provenance:** Reconstructed from recovered planning sources `SRC-FOPS-001` … `SRC-FOPS-004` (sanitized derivatives only).  
-> **Change:** Phase 7.1 (GOV-CHG-009) completion & correctness on PR #3.
+> **Change:** Phase 7.3 reference baseline acceptance (GOV-CHG-011) on PR #3.  
+> **Backlog:** [`results/backlog.md`](results/backlog.md) — deferred docs polish + production-only Pending items.
 
 ## Status
 
