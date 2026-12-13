@@ -7,6 +7,7 @@ import hospitalityEvidenceJson from '../../case-studies/hospitality-operations/r
 import foodopsEvidenceJson from '../../case-studies/hospitality-operations/foodops/results/evidence.json';
 import hubEvidenceJson from '../../case-studies/digital-business-hub/results/evidence.json';
 import warehouseEvidenceJson from '../../case-studies/warehouse-operations/results/evidence.json';
+import enterpriseEvidenceJson from '../../case-studies/enterprise-operations/results/evidence.json';
 import portfolioEvidenceJson from '../../docs/governance/portfolio-evidence.json';
 import {
   assertUniqueAcrossRegisters,
@@ -19,6 +20,7 @@ const hospitalityRegister = parseEvidenceRegister(hospitalityEvidenceJson, 'hosp
 const foodopsRegister = parseEvidenceRegister(foodopsEvidenceJson, 'foodops-365');
 const hubRegister = parseEvidenceRegister(hubEvidenceJson, 'digital-business-hub');
 const warehouseRegister = parseEvidenceRegister(warehouseEvidenceJson, 'warehouse-operations');
+const enterpriseRegister = parseEvidenceRegister(enterpriseEvidenceJson, 'enterprise-operations');
 const portfolioRegister = parseEvidenceRegister(portfolioEvidenceJson);
 
 assertUniqueAcrossRegisters([
@@ -26,6 +28,7 @@ assertUniqueAcrossRegisters([
   foodopsRegister,
   hubRegister,
   warehouseRegister,
+  enterpriseRegister,
   portfolioRegister,
 ]);
 
@@ -33,6 +36,7 @@ export const HOSPITALITY_EVIDENCE: EvidenceRecord[] = hospitalityRegister.record
 export const FOODOPS_EVIDENCE: EvidenceRecord[] = foodopsRegister.records;
 export const DIGITAL_HUB_EVIDENCE: EvidenceRecord[] = hubRegister.records;
 export const WAREHOUSE_EVIDENCE: EvidenceRecord[] = warehouseRegister.records;
+export const ENTERPRISE_EVIDENCE: EvidenceRecord[] = enterpriseRegister.records;
 export const PORTFOLIO_EVIDENCE: EvidenceRecord[] = portfolioRegister.records;
 export const PORTFOLIO_EVIDENCE_GAPS = portfolioRegister.gaps ?? [];
 
@@ -41,6 +45,7 @@ export const ALL_CASE_STUDY_EVIDENCE_REGISTERS: EvidenceRegisterFile[] = [
   foodopsRegister,
   hubRegister,
   warehouseRegister,
+  enterpriseRegister,
 ];
 
 export const ALL_EVIDENCE_REGISTERS: EvidenceRegisterFile[] = [
@@ -48,6 +53,7 @@ export const ALL_EVIDENCE_REGISTERS: EvidenceRegisterFile[] = [
   foodopsRegister,
   hubRegister,
   warehouseRegister,
+  enterpriseRegister,
   portfolioRegister,
 ];
 

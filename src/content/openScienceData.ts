@@ -242,4 +242,49 @@ export const ADR_RECORDS: ADRRecord[] = [
     },
     complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-010', 'GOV-011'],
   },
+  {
+    id: 'ADR-0011',
+    title: 'Enterprise operations as third flagship with L1–L4 authority and SoR separation',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'July 2026 independent strategic blueprint for ICT outsourcing AI operations must be reconstructed as an OpenscienceAI case study without claiming corporate approval, live CCAI deployment, or measured savings. FoodOps and Warehouse must remain untouched. A-CEO must not be referenced.',
+    decision:
+      'Implement AI-Native Enterprise Operations as case-studies/enterprise-operations + src/features/enterprise-operations with synthetic multi-tenant fixtures (Aurora/Borealis), E01–E16 modules, historical authority L1 Assist→L4 Execute with approval, MCP-inspired tool gateway simulation (not MCP transport), lexical knowledge retrieval (not generative RAG), deterministic eight-agent catalog, and explicit client SoR separation.',
+    consequences: {
+      positive: [
+        'Third flagship with contact-center and enterprise governance depth.',
+        'Clear epistemic separation of historical proposal vs reference implementation vs Pending production.',
+        'Tenant isolation and approval binding encoded as testable domain invariants.',
+      ],
+      negative: [
+        'Synthetic KPIs cannot be marketed as production outcomes.',
+        'Google product mappings remain target architecture only.',
+        'Additional CI E2E runtime for enterprise workbench.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
+  },
+  {
+    id: 'ADR-0012',
+    title: 'Identity-derived simulated authorization with cryptographic approval binding',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'Phase 9.0 laboratory allowed role simulation patterns that reviewers found insufficiently coherent: possible role elevation, broad mutation permissions, non-cryptographic fingerprints, and confusion between gateway execution and external SoR delivery.',
+    decision:
+      'Derive effective permissions strictly from the selected synthetic identity (setRole elevation blocked); enforce operation-specific permissions and tenant membership at every command/query; bind L4 approvals to SHA-256 canonical payload digests with separation of duties; scope idempotency to identity+tenant; distinguish delivery_failed from SoR sync success; validate snapshots comprehensively; treat browser simulation and localStorage as non-production security boundaries.',
+    consequences: {
+      positive: [
+        'Defensible simulated governance for educational laboratory use.',
+        'Clearer defect-to-test traceability for auth, isolation, gateway, KPI and integration semantics.',
+        'SoD and replay controls prevent common approval misuse paths in the demo.',
+      ],
+      negative: [
+        'Workbench flows must switch identities for approve vs execute (educational friction).',
+        'Still not production IAM/VPC-SC/IAP; must not be marketed as hardened auth.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-010'],
+  },
 ];

@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLocale, onLocaleChange })
     { label: t.flagshipDemo, href: '#prototype' },
     { label: 'FoodOps', href: '#foodops' },
     { label: 'Warehouse', href: '#warehouse' },
+    { label: 'Enterprise', href: '#enterprise' },
     { label: t.methodology, href: '#methodology' },
     { label: t.architecture, href: '#architecture' },
     { label: t.about, href: '#about' },

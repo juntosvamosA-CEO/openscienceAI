@@ -50,7 +50,7 @@ jobs:
         run: npm run lint
 
   e2e:
-    name: Playwright E2E (FoodOps + Warehouse)
+    name: Playwright E2E (FoodOps + Warehouse + Enterprise)
     # Pin 24.04: newer ubuntu-latest images can break Playwright --with-deps install.
     runs-on: ubuntu-24.04
     needs: validate

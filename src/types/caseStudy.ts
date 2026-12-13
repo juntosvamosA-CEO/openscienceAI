@@ -39,7 +39,8 @@ export interface CaseStudy {
     | 'Hospitality Tech & Data Integration'
     | 'AI SaaS & Systems Orchestration'
     | 'Digital Transformation & SME Cloud'
-    | 'Warehouse Ops & Industrial Engineering';
+    | 'Warehouse Ops & Industrial Engineering'
+    | 'Enterprise AI Operations & Contact Center Architecture';
   maturity: MaturityStatus;
   executiveSummary: string;
   problemStatement: string;

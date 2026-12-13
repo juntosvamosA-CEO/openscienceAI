@@ -1,6 +1,11 @@
 import type { CaseStudy } from '../types/caseStudy';
 import { HOSPITALITY_METRIC_DEFINITIONS } from '../features/hospitality';
-import { DIGITAL_HUB_EVIDENCE, HOSPITALITY_EVIDENCE, WAREHOUSE_EVIDENCE } from './evidenceCatalog';
+import {
+  DIGITAL_HUB_EVIDENCE,
+  ENTERPRISE_EVIDENCE,
+  HOSPITALITY_EVIDENCE,
+  WAREHOUSE_EVIDENCE,
+} from './evidenceCatalog';
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -265,6 +270,115 @@ export const CASE_STUDIES: CaseStudy[] = [
         technologies: ['Local SOP corpus', 'Explainable recommendation text'],
         securityControls: ['Approved documents only', 'Responsible-AI limitations surfaced in W12'],
         deterministic: false,
+      },
+    ],
+  },
+  {
+    id: 'enterprise-operations',
+    title: 'AI-Native Enterprise Operations',
+    publicAlternativeTitle:
+      'Transforming ICT Outsourcing into Governed AI-Enabled Enterprise Service Delivery',
+    category: 'Enterprise AI Operations & Contact Center Architecture',
+    maturity: 'Independent Reference Prototype',
+    executiveSummary:
+      'An independent reconstruction of a July 2026 strategic implementation blueprint for an ICT outsourcing and managed-services environment. The provider-owned platform combines human agents, AI copilots, contact-center operations, trusted operational data, client integrations, QA intelligence, supervisor decision support, client transparency and enterprise governance — without replacing client CRM/ITSM/ERP systems of record. Reference laboratory E01–E16 runs on synthetic multi-tenant fixtures only.',
+    problemStatement:
+      'Traditional ICT outsourcing depends on client-owned stacks for case context, knowledge and reporting, fragmenting agent experience and limiting provider-owned operational intelligence, quality governance and transparent client trust surfaces. Unconstrained chatbots are insufficient; the need is a governed operations platform with explicit autonomy levels and integration discipline.',
+    anonymizationNotice:
+      'Sanitized independent concept study. Original employer, client identities, internal tools, proprietary workflows and confidential blueprint text are withheld. Synthetic tenants Aurora and Borealis do not represent real contractual clients. The July 2026 blueprint was an independent conceptual proposal — not an approved corporate strategy or completed production deployment.',
+    demoAvailable: true,
+    tags: [
+      'Contact Center',
+      'Governed AI',
+      'Multi-Tenant Isolation',
+      'MCP-Inspired Gateway',
+      'FinOps',
+      'Open Science',
+    ],
+    metricDefinitions: [
+      {
+        name: 'Average Handle Time',
+        code: 'AHT',
+        formula: 'mean(handleTimeSec) for completed interactions',
+        source: 'Synthetic interaction fixtures',
+        unit: 'seconds',
+        description: 'Primary contact-center efficiency metric.',
+        limitations: 'Synthetic timing; not calibrated to production ACD.',
+      },
+      {
+        name: 'First Contact Resolution',
+        code: 'FCR',
+        formula: 'Explicit interaction.firstContactResolved flag — resolved ticket ≠ FCR',
+        source: 'Synthetic interaction flags',
+        unit: 'ratio',
+        description: 'Requires explicit FCR observation; never inferred from ticket status alone.',
+        limitations: 'Laboratory does not manufacture CSAT or business improvement claims.',
+      },
+      {
+        name: 'Cost per Contact',
+        code: 'CPC',
+        formula: 'allocated period costCents / contactsInPeriod',
+        source: 'E16 FinOps synthetic cost records',
+        unit: 'cents',
+        description: 'Illustrative commercial metric for FTE vs outcome pricing sensitivity.',
+        limitations: 'Not audited TCO; not measured savings.',
+      },
+    ],
+    evidenceRegister: ENTERPRISE_EVIDENCE,
+    architectureLayers: [
+      {
+        layer: 'Layer A — Systems of Record',
+        title: 'Client CRM / ITSM / ERP (External Authority)',
+        description:
+          'Clients retain authoritative business systems. The provider platform never replaces systems of record; failed sync must not silently claim SoR success.',
+        technologies: ['External CRM/ITSM/ERP (not integrated live)', 'Synthetic adapters only'],
+        securityControls: ['Hard SoR separation', 'No live credentials', 'Failed sync visibility'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer B — Integration Layer',
+        title: 'Governed Events, Outbox & MCP-Inspired Tool Gateway',
+        description:
+          'Synthetic CRM/ITSM adapters with retries, DLQ, reconciliation and L4 approval-bound writes. MCP is interoperability inspiration, not a security boundary; no live MCP transport.',
+        technologies: ['Outbox / DLQ simulation', 'Idempotent receipts', 'Apigee/Application Integration (target mapping)'],
+        securityControls: ['Allowlist tools', 'Tenant binding', 'Consume-once approvals'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer C — Governed Operational Data',
+        title: 'Multi-Tenant Operational Store',
+        description:
+          'Tenant-scoped interactions, tickets, knowledge versions, QA, costs and audit with domain-boundary isolation.',
+        technologies: ['Typed domain model', 'Seeded fixtures', 'Canonical KPI registry'],
+        securityControls: ['Tenant scope on every command/query', 'PII redaction demos'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer D — Workflow Automation',
+        title: 'Contact Center, Ticketing & Approval Workflows',
+        description:
+          'Synthetic voice/chat lifecycle, ticket state machine, L4 approval-bound writes and supervisor SLA risk workflows.',
+        technologies: ['CCAI Platform / Agent Assist (target mapping)', 'Deterministic copilots', 'Approval gates'],
+        securityControls: ['No real telephony', 'Assist outputs require human verification'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer E — Business Intelligence',
+        title: 'Command Center, Client Portal & FinOps',
+        description:
+          'Canonical KPI registry, tenant-scoped client transparency, illustrative TCO/ROI sensitivity — never manufactured CSAT or savings.',
+        technologies: ['KPI registry', 'Client portal export', 'FinOps model'],
+        securityControls: ['Null-safe denominators', 'Role-gated exports'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer F — Governed AI Assistance',
+        title: 'Eight-Agent Catalog & Evaluation Laboratory',
+        description:
+          'Knowledge, Triage, QA, SLA, Reporting, RCA, Compliance and Integration agents as deterministic/lexical reference implementations with reproducible evaluation scenarios.',
+        technologies: ['ADK / Gemini (target mapping only)', 'Rule-based agents', 'Lexical knowledge retrieval'],
+        securityControls: ['Declared autonomy L1–L4', 'Abstention', 'No fake LLM hallucination rates'],
+        deterministic: true,
       },
     ],
   },
