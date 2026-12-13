@@ -14,6 +14,7 @@ This directory is the documentation entry point so contributors can find decisio
 | `ADR-0004` | Typed i18n dictionary (EN primary, PT ready) | Accepted |
 | `ADR-0006` | Lightweight Automation via Governed Workspace APIs | Accepted |
 | `ADR-0007` | Feature-module information architecture (Phase 6) | Accepted |
+| `ADR-0008` | FoodOps 365 local synthetic reference + Microsoft mapping | Accepted |
 
 Viewer: portfolio UI `#architecture` → ADR panel.
 

@@ -1,7 +1,7 @@
 {
   "name": "openscienceai",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.6.3",
   "type": "module",
   "engines": {
     "node": ">=20 <25",
@@ -12,16 +12,18 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "export:foodops-pdfs": "node scripts/export-foodops-pdfs.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false"
   },
-
   "dependencies": {
     "lucide-react": "^1.61.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",

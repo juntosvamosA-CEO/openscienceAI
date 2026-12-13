@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ArchitectureViewer } from './components/ArchitectureViewer';
 import { HospitalityWorkbench } from './features/hospitality';
+import { FoodOpsWorkbench } from './features/hospitality/foodops';
 import { ADRViewer } from './components/ADRViewer';
 import { SecurityComplianceView } from './components/SecurityComplianceView';
 import { CredentialsView } from './components/CredentialsView';
@@ -40,6 +41,20 @@ export function App() {
 
         <section id="prototype" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <HospitalityWorkbench />
+        </section>
+
+        <section id="foodops" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+              <div className="text-xs font-mono text-amber-300 uppercase tracking-wider">Flagship F&amp;B Program</div>
+              <h2 className="text-2xl font-bold text-white">FoodOps 365 Reference Platform</h2>
+            </div>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Local synthetic reference for procurement, inventory, POS theoretical consumption, breakfast replenishment,
+              invoice matching and exception control. Not a live Microsoft tenant deployment.
+            </p>
+          </div>
+          <FoodOpsWorkbench />
         </section>
 
         <MethodologySection />

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "program": "FoodOps 365",
+  "maturity": "Independent local synthetic reference prototype",
+  "simulationLabel": "Not a live Microsoft 365 / Power Platform deployment",
+  "modules": [
+    { "id": "F01", "name": "Today / operations control", "status": "implemented_in_reference", "tested": true },
+    { "id": "F02", "name": "Master data", "status": "implemented_in_reference", "tested": true },
+    { "id": "F03", "name": "Procurement", "status": "implemented_in_reference", "tested": true },
+    { "id": "F04", "name": "Receiving", "status": "implemented_in_reference", "tested": true },
+    { "id": "F05", "name": "Stock and transfer", "status": "implemented_in_reference", "tested": true },
+    { "id": "F06", "name": "Physical count and adjustment", "status": "implemented_in_reference", "tested": true },
+    { "id": "F07", "name": "Waste", "status": "implemented_in_reference", "tested": true },
+    { "id": "F08", "name": "POS events and recipes", "status": "implemented_in_reference", "tested": true },
+    { "id": "F09", "name": "Supplier invoice capture & 3-way match", "status": "implemented_in_reference", "tested": true },
+    { "id": "F10", "name": "Breakfast demand & replenishment", "status": "implemented_in_reference", "tested": true },
+    { "id": "F11", "name": "Control engine / exceptions", "status": "implemented_in_reference", "tested": true },
+    { "id": "F12", "name": "Analytics", "status": "implemented_in_reference", "tested": true },
+    { "id": "F13", "name": "Integration, migration & troubleshooting", "status": "implemented_in_reference", "tested": true },
+    { "id": "F14", "name": "Governance & audit", "status": "implemented_in_reference", "tested": true }
+  ],
+  "workflows": ["FL-01", "FL-02", "FL-03", "FL-04", "FL-05", "FL-06", "FL-07", "FL-08", "FL-09", "FL-10"],
+  "scenarios": ["A", "B", "C", "D", "E", "F"],
+  "acceptanceTests": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12"]
+}

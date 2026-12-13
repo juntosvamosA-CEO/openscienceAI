@@ -6,6 +6,111 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.6.3] — 2026-12-13
+
+### Changed
+- Phase 7.3 acceptance: strengthen Playwright WF03 (approved_posted + stock adjustment) and WF06 (matched → staged → approved_simulated).
+- Record FoodOps reference backlog for deferred documentation polish and production-only validation.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-011 |
+| Objective | Final reference baseline acceptance gates before merging PR #3 to main. |
+| Methodology | Acceptance-gate strengthening; GOV-001/010 verification; no production claims. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR. |
+| Limitations | Production Microsoft tenant and live integrations remain Pending. |
+
+---
+
+## [0.6.3] — 2026-12-13
+
+### Changed
+- Phase 7.3 acceptance: strengthen Playwright WF03 (approved_posted + stock adjustment) and WF06 (matched → staged → approved_simulated).
+- Record FoodOps reference backlog for deferred documentation polish and production-only validation.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-011 |
+| Objective | Final reference baseline acceptance gates before merging PR #3 to main. |
+| Methodology | Acceptance-gate strengthening; GOV-001/010 verification; no production claims. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR. |
+| Limitations | Production Microsoft tenant and live integrations remain Pending. |
+
+---
+
+## [0.6.2] — 2026-12-13
+
+### Added
+- Phase 7.2 final acceptance: unique playbook chapters/slides, sanitized PDF exports (`npm run export:foodops-pdfs`), expanded Playwright workflows WF01–WF11 + CI e2e job.
+- Master-data commands (suppliers, packs, prices, recipes, POS maps, breakfast standards); multi-line PO with supplier selection; invoice PO/GR selection with editable lines.
+- Exception owner assignment and integration reconcile; configurable count sessions and breakfast service dates/standards.
+
+### Fixed
+- KPI honesty: breakfast cost/served cover classified **unavailable** (forecast ≠ served; egg waste ≠ COGS); mixed-unit waste quantity not aggregated; SLA label demoted to closure **ratio** proxy.
+- E2E persistence (avoid clearing localStorage on reload); invalid import assertion specificity.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-010 |
+| Objective | Phase 7.2 FoodOps final reference acceptance & documentation recovery on PR #3. |
+| Methodology | Defect/KPI honesty pass; Documentation-as-Code with unique chapter content; GOV-005/006. |
+| Verification | `npm test` (76), `npm run test:e2e` (12 cases / 24 viewport runs), typecheck, build, lint, audit, PDF export. |
+| Limitations | Not a live Microsoft tenant; PDF is sanitized print of Markdown sources. |
+
+---
+
+## [0.6.1] — 2026-12-13
+
+### Added
+- Phase 7.1 domain invariant suite (`tests/features/hospitality/foodops/invariants.test.ts`).
+- `ingestSupplierDocument` for T09 attachment/quarantine path; breakfast consumption standards; F12 `computeFoodOpsAnalytics`.
+- Operable F01–F14 module forms (tables/forms replacing JSON-primary UI).
+- Playwright E2E (`e2e/foodops-workflow.spec.ts`, `npm run test:e2e`).
+- Substantive playbook chapters, executive slides, PM dossier (BPMN, FMEA, risk, TCO/ROI, control plan, lessons).
+- `phase71-gap-analysis.md` and multi-status implementation matrix.
+
+### Fixed
+- Transfer/receipt/count/POS/invoice/breakfast transactional guards (idempotency, cumulative outstanding, null analytics denominators).
+- Snapshot load on workbench init, import validation, id-sequence hydration, confirmed reset.
+- T09 restored to supplier-document failure (snapshot schema is a separate test).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-009 |
+| Objective | Phase 7.1 FoodOps completion, correctness & acceptance on PR #3. |
+| Methodology | Defect-driven domain hardening; Documentation-as-Code; GOV-005/006 multi-status claims. |
+| Verification | `npm test`, `npm run typecheck`, `npm run build`, `npm run lint`, `npm run test:e2e`. |
+| Limitations | Not a live Microsoft tenant; E2E is reference UI only; production gates Pending. |
+
+---
+
+## [0.6.0] — 2026-12-13
+
+### Added
+- `src/features/hospitality/foodops/` — FoodOps 365 reference platform: domain model, commands, synthetic adapters, local snapshot storage, scenarios A–F, workbench F01–F14.
+- `tests/features/hospitality/foodops/acceptance.test.ts` — Acceptance T01–T12 + scenario suite.
+- `case-studies/hospitality-operations/foodops/` — Executive dossier: PM, research, processes, architecture, 17-chapter playbook, 12-section presentation, validation, evidence `EVID-FOPS-001`–`006`.
+- `ADR-0008` — FoodOps local synthetic reference with Microsoft target mapping.
+
+### Changed
+- Portfolio UI `#foodops` workbench entry; evidence catalog imports FoodOps register.
+- Package version `0.6.0` per versioning policy (minor: additive flagship program).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-008 |
+| Objective | Phase 7 FoodOps 365 full reference implementation + sanitized documentation. |
+| Methodology | Domain-driven local simulation; Documentation-as-Code; evidence classification GOV-005/006. |
+| Verification | `npm test`, `npm run typecheck`, `npm run build`, `npm run lint`, `npm audit`. |
+| Limitations | Not a live Microsoft tenant; production gates 0–6 pending; browser authZ is simulation only. |
+
+---
+
 ## [0.5.1] — 2026-12-13
 
 ### Added

@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import {
   ALL_EVIDENCE_REGISTERS,
   DIGITAL_HUB_EVIDENCE,
+  FOODOPS_EVIDENCE,
   HOSPITALITY_EVIDENCE,
   PORTFOLIO_EVIDENCE,
   PORTFOLIO_EVIDENCE_GAPS,
@@ -37,6 +38,22 @@ describe('Canonical evidence registers', () => {
       'EVID-HUB-001',
       'EVID-HUB-002',
       'EVID-HUB-003',
+    ]);
+  });
+
+  it('loads FoodOps evidence with preserved FOPS IDs', () => {
+    expect(FOODOPS_EVIDENCE.map((r) => r.id)).toEqual([
+      'EVID-FOPS-001',
+      'EVID-FOPS-002',
+      'EVID-FOPS-003',
+      'EVID-FOPS-004',
+      'EVID-FOPS-005',
+      'EVID-FOPS-006',
+      'EVID-FOPS-007',
+      'EVID-FOPS-008',
+      'EVID-FOPS-009',
+      'EVID-FOPS-010',
+      'EVID-FOPS-011',
     ]);
   });
 
@@ -162,8 +179,18 @@ describe('Canonical evidence registers', () => {
 
     // Global index lists case-study + portfolio IDs (and may mention gaps).
     const globalIds = extractEvidenceIdsFromMarkdown(globalIndex);
+    const foodopsIndex = readFileSync(
+      resolve(process.cwd(), 'case-studies/hospitality-operations/foodops/results/evidence-register.md'),
+      'utf8'
+    );
+    assertIndexConsistentWithCanonical(
+      FOODOPS_EVIDENCE.map((r) => r.id),
+      extractEvidenceIdsFromMarkdown(foodopsIndex)
+    );
+
     for (const id of [
       ...HOSPITALITY_EVIDENCE.map((r) => r.id),
+      ...FOODOPS_EVIDENCE.map((r) => r.id),
       ...DIGITAL_HUB_EVIDENCE.map((r) => r.id),
       ...PORTFOLIO_EVIDENCE.map((r) => r.id),
     ]) {

@@ -1,0 +1,108 @@
+{
+  "caseStudyId": "foodops-365",
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "EVID-FOPS-001",
+      "claim": "Atomic goods-receipt posting accepts only confirmed quantities and rolls back to zero partial ledger writes when a mid-receipt failure is injected.",
+      "category": "Tested",
+      "context": "FoodOps reference domain command postGoodsReceipt with failAfterLineIndex.",
+      "verificationMethod": "Vitest T01/T03 in tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true,
+      "notes": "Local simulation of atomicity; not Dataverse ExecuteTransaction proof."
+    },
+    {
+      "id": "EVID-FOPS-002",
+      "claim": "POS sale cancellation reverses theoretical ingredient consumption while preserving the original sale’s applied recipe version id.",
+      "category": "Tested",
+      "context": "applyPosSale with cancel linkage and recipe version retention.",
+      "verificationMethod": "Vitest T04/T06",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-003",
+      "claim": "Breakfast replenishment forecast from synthetic PMS cover aggregates does not post physical inventory movements.",
+      "category": "Tested",
+      "context": "forecastBreakfast + synthetic PMS adapter.",
+      "verificationMethod": "Vitest T11",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-004",
+      "claim": "Three-way match leaves invoices in exception when receipt shortfall exceptions remain open; finance approval cannot auto-approve unresolved matches; no bank payment is executed.",
+      "category": "Tested",
+      "context": "threeWayMatchInvoice + approveInvoiceSimulated guards.",
+      "verificationMethod": "Vitest T01",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-005",
+      "claim": "Outbox notification failure after a committed domain action does not mutate inventory balances; retry affects notification state only.",
+      "category": "Tested",
+      "context": "FL-style outbox isolation.",
+      "verificationMethod": "Vitest T12",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-006",
+      "claim": "FoodOps originated from firsthand operational immersion and owner-reported early implementation interest in October 2026; enterprise go-live, budget authority and measured savings are not established in this repository.",
+      "category": "Directly Observed",
+      "context": "SRC-FOPS-004 owner-reported professional initiative; qualitative discovery.",
+      "verificationMethod": "Owner verification register (pending confirmation of phrasing).",
+      "testedInCi": false,
+      "notes": "Do not treat as production deployment evidence."
+    },
+    {
+      "id": "EVID-FOPS-007",
+      "claim": "Phase 7.1 enforces transfer idempotency/quantity guards, cumulative goods-receipt outstanding without unauthorized over-receive, count double-post prevention, versioned breakfast standards with inbound outstanding, and null analytics when denominators are unavailable.",
+      "category": "Tested",
+      "context": "Domain command boundary hardening on feat/phase7-foodops365.",
+      "verificationMethod": "Vitest invariants.test.ts + acceptance T01–T12",
+      "artifactRef": "tests/features/hospitality/foodops/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-008",
+      "claim": "Invalid supplier document attachments are quarantined with DOCUMENT_ATTACHMENT_FAIL exceptions and are not marked processed; snapshot schema validation is tested separately from T09.",
+      "category": "Tested",
+      "context": "ingestSupplierDocument + acceptance T09 restoration.",
+      "verificationMethod": "Vitest T09 in acceptance.test.ts",
+      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-009",
+      "claim": "F01–F14 modules are operable through form/table interfaces in the FoodOps workbench; scenario runner is secondary; browser E2E covers form-driven PO→receive→exception without relying on scenario buttons.",
+      "category": "Tested",
+      "context": "Phase 7.2 UI completion + Playwright suite in CI.",
+      "verificationMethod": "Playwright e2e/foodops-workflows.spec.ts WF01–WF11; CI job Playwright E2E (FoodOps)",
+      "artifactRef": "e2e/foodops-workflows.spec.ts",
+      "testedInCi": true,
+      "notes": "12 distinct cases × 2 viewports = 24 executions; see validation/e2e-results.md."
+    },
+    {
+      "id": "EVID-FOPS-010",
+      "claim": "Breakfast cost per served cover is classified unavailable in reference analytics because forecast covers are not served covers and egg waste is not total breakfast COGS; mixed-unit waste quantities are not aggregated into a misleading total.",
+      "category": "Tested",
+      "context": "Phase 7.2 KPI semantic correction in computeFoodOpsAnalytics.",
+      "verificationMethod": "Vitest analytics tests + Playwright WF11",
+      "artifactRef": "src/features/hospitality/foodops/application/analytics.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-FOPS-011",
+      "claim": "Sanitized PDF exports of the executive presentation, technical playbook and project-management dossier are generated from editable Markdown sources without client identity.",
+      "category": "Implemented in Prototype",
+      "context": "scripts/export-foodops-pdfs.mjs → case-studies/.../foodops/exports/",
+      "verificationMethod": "npm run export:foodops-pdfs; artifact presence review",
+      "artifactRef": "case-studies/hospitality-operations/foodops/exports/README.md",
+      "testedInCi": false,
+      "notes": "PDF generation is a local/export script; not required for Vitest gate."
+    }
+  ]
+}
