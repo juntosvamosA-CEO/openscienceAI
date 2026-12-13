@@ -197,4 +197,49 @@ export const ADR_RECORDS: ADRRecord[] = [
     },
     complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
   },
+  {
+    id: 'ADR-0009',
+    title: 'Warehouse operations as independent synthetic laboratory with L0–L3 autonomy cap',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'August 2026 field immersion identified stow search friction, target controllability and control-room decision support as priorities. Live WMS/WES/WCS access is unavailable and must not be claimed. FoodOps must remain untouched.',
+    decision:
+      'Implement AI-Augmented Warehouse Operations as case-studies/warehouse-operations + src/features/warehouse with deterministic synthetic fixtures, constrained slotting, experimental arms A–D, and governance that allows L0–L3 demonstration while blocking L4–L5 and industrial control connections. Publish only sanitized derivatives of the field blueprint.',
+    consequences: {
+      positive: [
+        'Second flagship case study with testable OR/IE methods.',
+        'Clear epistemic separation of observed, reported, hypothesized and synthetic results.',
+        'Responsible-AI boundaries encoded in domain logic and documentation.',
+      ],
+      negative: [
+        'Synthetic results cannot be marketed as facility improvements.',
+        'Production pilot still requires authorized data access and legal review.',
+        'Additional portfolio surface area and CI E2E runtime.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
+  },
+  {
+    id: 'ADR-0010',
+    title: 'Paired CRN experimental design and bound L3 approvals for warehouse laboratory',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'Phase 8.0 simulation used arm-contaminated randomness, task-level pseudo-samples, arm-exclusive quality bias, and unbound L3 approvals. Physical fit did not model fragmentation or reserved-product exclusivity.',
+    decision:
+      'Adopt paired common-random-number replications with Fisher–Yates policy shuffle; treat sample size as replications; return null throughput when undefined; use discrete contiguous compartments; bind L3 approvals to immutable operations with consume-once semantics; keep safety non-overridable; use illustrative synthetic productivity bases without publishing exact field target rates.',
+    consequences: {
+      positive: [
+        'Scientifically defensible comparative experiments on synthetic data.',
+        'Stronger transactional and approval integrity.',
+        'Reduced indirect identification risk from exact target rates in code/UI.',
+      ],
+      negative: [
+        'Compartment model is still not full 3D packing.',
+        'Illustrative productivity coefficients remain uncalibrated.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-010', 'GOV-011'],
+  },
 ];

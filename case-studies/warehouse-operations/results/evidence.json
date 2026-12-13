@@ -1,0 +1,171 @@
+{
+  "caseStudyId": "warehouse-operations",
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "EVID-WH-001",
+      "claim": "During August 2026 operational immersion in a highly automated European e-commerce fulfillment environment, stow operators searched for feasible storage locations rather than being guided to a specific free location, while picking was scanner-guided item by item.",
+      "category": "Directly Observed",
+      "context": "Independent field observations by the portfolio owner (anonymized facility). Not an official corporate statement.",
+      "verificationMethod": "Owner field notes; reconstructed sanitized field blueprint (SRC-WH-FIELD-001 derivative).",
+      "testedInCi": false,
+      "notes": "Do not expose employer, client, facility location, or proprietary system details."
+    },
+    {
+      "id": "EVID-WH-002",
+      "claim": "Trainers reportedly stated that required pick and stow productivity targets are difficult for many operators, that favorable conditions materially affect success, and that many operators do not consistently reach them.",
+      "category": "User-Reported",
+      "context": "Trainer statements during August 2026 immersion; not a statistical distribution. Exact numeric rates withheld from public derivatives to reduce indirect re-identification risk.",
+      "verificationMethod": "Classified as reported; formal shift/zone/tenure distributions Pending.",
+      "testedInCi": false,
+      "notes": "Insufficient as proof that targets are invalid; sufficient to investigate context adjustment. Numeric rates remain only in private source materials."
+    },
+    {
+      "id": "EVID-WH-003",
+      "claim": "High facility automation does not imply uniform decision automation at every operational step; stow retains a human search-and-decision burden sensitive to occupancy and item characteristics.",
+      "category": "Inferred",
+      "context": "Interpretation of Directly Observed asymmetry between pick and stow decision structures.",
+      "verificationMethod": "Logical inference from EVID-WH-001; broader multi-zone validation Pending.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-WH-004",
+      "claim": "Constrained slotting ranks only hard-feasible locations using physical fit, capacity, restrictions, availability and safety; volume alone does not prove physical fit.",
+      "category": "Tested",
+      "context": "Synthetic domain engines in src/features/warehouse.",
+      "verificationMethod": "Vitest invariants: dimension mismatch with sufficient volume; hard-constraint suite.",
+      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-005",
+      "claim": "Paired CRN synthetic experiments compare manual search, visibility, ranked recommendations and congestion-aware policies on identical seeded initial states; sample size equals replications; throughput is null when undefined.",
+      "category": "Tested",
+      "context": "W08 Simulation Laboratory Phase 8.1 protocol — synthetic only.",
+      "verificationMethod": "Vitest phase81-validity + acceptance paired-design assertions.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true,
+      "notes": "Synthetic deltas are not measured warehouse improvements. Within-replication tasks are not independent observations."
+    },
+    {
+      "id": "EVID-WH-006",
+      "claim": "Reference implementation demonstrates autonomy L0–L3 on synthetic data; L4–L5 remain conceptual and are blocked by governance gates.",
+      "category": "Tested",
+      "context": "W12 Governance autonomy cap L3.",
+      "verificationMethod": "Vitest human approval boundary tests.",
+      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-007",
+      "claim": "Inventory conservation holds across synthetic stow and pick mutations; location unit/volume aggregates stay consistent.",
+      "category": "Tested",
+      "context": "domain/inventory.ts",
+      "verificationMethod": "Vitest inventory conservation tests.",
+      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-008",
+      "claim": "Context-adjusted productivity analysis is designed for process diagnosis and explicitly disclaims automated employment discipline, ranking or individual responsibility conclusions.",
+      "category": "Implemented in Prototype",
+      "context": "W06 Productivity Intelligence + responsible-AI policy SOP.",
+      "verificationMethod": "Unit assertions on disclaimer text; UI module W06.",
+      "artifactRef": "src/features/warehouse/application/productivity.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-009",
+      "claim": "No access to internal WMS/WES/WCS data models, contractual KPIs or network topology is claimed; architecture discussions are hypotheses or patterns to validate.",
+      "category": "Proposed",
+      "context": "Field blueprint boundary statement (sanitized).",
+      "verificationMethod": "Documentation review; absence of live connectors in codebase.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-WH-010",
+      "claim": "Pilot productivity improvement percentages, formal management approval and financial savings are not established in this repository.",
+      "category": "Not Verified",
+      "context": "Illustrative pilot gates and sensitivity scenarios are synthetic/prospective only.",
+      "verificationMethod": "Acceptance matrix marks production readiness Pending.",
+      "artifactRef": "case-studies/warehouse-operations/results/acceptance-matrix.md",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-WH-011",
+      "claim": "W01–W12 modules are operable in the warehouse workbench with domain logic, tests and documentation.",
+      "category": "Implemented in Prototype",
+      "context": "src/features/warehouse + case-studies/warehouse-operations.",
+      "verificationMethod": "Vitest acceptance + Playwright E2E warehouse workflows.",
+      "artifactRef": "e2e/warehouse-workflows.spec.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-012",
+      "claim": "Knowledge assistant retrieves only approved synthetic SOPs with source attribution and does not require external LLM credentials.",
+      "category": "Tested",
+      "context": "W11 keyword retrieval over local knowledgeDocs.",
+      "verificationMethod": "Vitest knowledge assistant tests.",
+      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-013",
+      "claim": "L3 approvals bind an immutable operation descriptor and are consumed once; safety-blocked locations cannot be overridden by approval; viewer roles cannot mutate domain state.",
+      "category": "Tested",
+      "context": "Phase 8.1 governance + command boundaries.",
+      "verificationMethod": "Vitest phase81-validity approval/role suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-014",
+      "claim": "Discrete contiguous-compartment placement rejects spatial fragmentation; reserved locations reject unrelated products; volume alone remains insufficient for fit.",
+      "category": "Tested",
+      "context": "Phase 8.1 geometry model — not full 3D packing.",
+      "verificationMethod": "Vitest phase81 physical-fit suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true,
+      "notes": "Orientation/rotation/weight/stacking assumptions documented; full 3D packing not claimed."
+    },
+    {
+      "id": "EVID-WH-015",
+      "claim": "Stow/pick commands enforce positive safe-integer quantities, container sufficiency, duplicate-completion rejection, and atomic rollback on failure.",
+      "category": "Tested",
+      "context": "Phase 8.1 transactional inventory corrections.",
+      "verificationMethod": "Vitest phase81 transactional suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-016",
+      "claim": "Simulation successful stows use the same contiguous-compartment applyStow path as operational inventory; W04 recommendations bind to selected task product/quantity; recommendation-driven stow requires consumed L3 approval while manual mode does not; hypothesis-aligned H1/H2/H3 paired contrasts are reported; import rejects elevated autonomy and unbound L3 approvals.",
+      "category": "Tested",
+      "context": "Phase 8.2 final acceptance gates.",
+      "verificationMethod": "Vitest phase82-acceptance + Playwright WH04/WH08/WH12.",
+      "artifactRef": "tests/features/warehouse/phase82-acceptance.test.ts",
+      "testedInCi": true,
+      "notes": "Synthetic laboratory acceptance — not a validated real-world warehouse deployment."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-WH-001",
+      "description": "Authorized baseline measurement of search time and failed location attempts in a real zone.",
+      "priority": "P1",
+      "owner": "Portfolio owner / future pilot sponsor"
+    },
+    {
+      "id": "GAP-WH-002",
+      "description": "Reconstruction of production picking routing objectives with system-of-record access.",
+      "priority": "P2",
+      "owner": "Pending authorized technical discovery"
+    },
+    {
+      "id": "GAP-WH-003",
+      "description": "Legal/DPIA and employment-context review before any worker-data processing.",
+      "priority": "P1",
+      "owner": "Legal / HR / privacy (production only)"
+    }
+  ]
+}

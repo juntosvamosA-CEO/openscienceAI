@@ -42,6 +42,25 @@ export class SeedableRandom {
   boolean(chance: number = 0.5): boolean {
     return this.next() < chance;
   }
+
+  /**
+   * In-place Fisher–Yates shuffle (deterministic for a given seed stream).
+   * Prefer this over Array.sort with random comparators (which are not valid CRN).
+   */
+  shuffle<T>(items: T[]): T[] {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = this.nextInt(0, i);
+      const tmp = items[i]!;
+      items[i] = items[j]!;
+      items[j] = tmp;
+    }
+    return items;
+  }
+
+  /** Clone with independent stream starting at the same state. */
+  fork(): SeedableRandom {
+    return new SeedableRandom(this.state);
+  }
 }
 
 export const defaultPRNG = new SeedableRandom(42);

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "program": "AI-Augmented Warehouse Operations",
+  "maturity": "Independent local synthetic reference prototype",
+  "simulationLabel": "Not a live WMS/WES/WCS deployment",
+  "immersionAnchor": "August 2026 operational immersion (anonymized facility descriptor only)",
+  "modules": [
+    { "id": "W01", "name": "Control Room", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-01.md" },
+    { "id": "W02", "name": "Warehouse Model", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-02.md" },
+    { "id": "W03", "name": "Storage Intelligence", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-03.md" },
+    { "id": "W04", "name": "Dynamic Slotting", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-04.md" },
+    { "id": "W05", "name": "Picking Analysis", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-05.md" },
+    { "id": "W06", "name": "Productivity Intelligence", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-06.md" },
+    { "id": "W07", "name": "Exceptions", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-07.md" },
+    { "id": "W08", "name": "Simulation Laboratory", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-08.md" },
+    { "id": "W09", "name": "Capacity Forecast", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-09.md" },
+    { "id": "W10", "name": "BI / Sensitivity", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-10.md" },
+    { "id": "W11", "name": "Knowledge Assistant", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-11.md" },
+    { "id": "W12", "name": "Governance", "status": "implemented_in_reference", "tested": true, "doc": "implementation/playbook/chapter-12.md" }
+  ],
+  "experimentArms": ["A_manual", "B_visibility", "C_ranked", "D_combined"],
+  "evidenceSsot": "results/evidence.json",
+  "acceptanceTests": ["invariants.test.ts", "acceptance.test.ts", "e2e/warehouse-workflows.spec.ts"]
+}

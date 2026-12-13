@@ -6,6 +6,80 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.7.2] — 2026-12-13
+
+### Fixed
+- Phase 8.2 final acceptance: simulation uses the same contiguous-compartment `applyStow` path as operational inventory.
+- W04 recommendations bound to selected task product/quantity; manual vs recommendation-driven stow modes with L3 required only for recommendation execution.
+- Throughput = 0 when completed=0 and elapsed>0; null only when elapsed time is zero.
+- Duplicate replication seeds rejected; non-overridable HARD_MAX_SEEDS / HARD_MAX_TASKS_PER_SEED.
+- Hypothesis-aligned paired contrasts H1/H2/H3; Student-t CI for small n.
+- Snapshot import rejects elevated autonomy, unbound L3 approvals, and invalid weights.
+
+### Added
+- `tests/features/warehouse/phase82-acceptance.test.ts`; regenerated warehouse PDF exports.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-014 |
+| Objective | Close final scientific/integration gates and authorize merge of Warehouse Operations to main. |
+| Methodology | Defect-driven acceptance; paired CRN preserved; GOV-001…011. |
+| Verification | Full Vitest + Playwright (FoodOps+Warehouse), typecheck, build, lint, audit; GitHub Actions on PR #4. |
+| Limitations | See backlog.md — not a validated real-world warehouse deployment. |
+
+---
+
+## [0.7.1] — 2026-12-13
+
+### Fixed
+- Phase 8.1 scientific validity: paired CRN experimental design, Fisher–Yates policy shuffle, replication-level sample size, null throughput when undefined, identical safety/quality rules across arms.
+- Physical fit: contiguous compartment fragmentation, reserved-product exclusivity, documented geometry assumptions (not full 3D packing); safety non-overridable by approval.
+- Transactional inventory: positive safe-integer quantities, container sufficiency, duplicate completion rejection, atomic rollback, conservation across container→storage→pick.
+- Optimization: finite non-negative weights, unreachable candidates excluded, normalized score components, heuristic ≠ optimum (routing counterexample support).
+- Governance: L3 approvals bound to immutable operations, consume-once, stale/unrelated rejection, role enforcement at domain commands; autonomy labels aligned to Observe→…→Autonomous orchestration.
+- Productivity: illustrative configurable synthetic bases; field-reported exact rates withheld from executable model/public docs; unavailable when observations missing.
+
+### Added
+- `tests/features/warehouse/phase81-validity.test.ts`; experimental protocol; ADR-0010; EVID-WH-013…015; known-issues backlog.
+- Regenerated sanitized warehouse PDF exports.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-013 |
+| Objective | Make the warehouse laboratory scientifically defensible and transactionally correct without claiming measured facility outcomes. |
+| Methodology | Defect-driven correction; paired experimental design; GOV-005/006/010. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR #4. |
+| Limitations | See `case-studies/warehouse-operations/results/backlog.md`. |
+
+---
+
+## [0.7.0] — 2026-12-13
+
+### Added
+- Phase 8: AI-Augmented Warehouse Operations independent case study (`case-studies/warehouse-operations/`) with sanitized field blueprint reconstruction, PM/methodology dossier, W01–W12 playbook, and three PDF export artifacts (`npm run export:warehouse-pdfs`).
+- Executable synthetic warehouse laboratory (`src/features/warehouse/`): facility model, constrained slotting, storage intelligence, picking analysis, context-adjusted productivity, exceptions, simulation arms A–D, capacity forecast, BI sensitivity, knowledge assistant, governance (L0–L3 cap).
+- Vitest invariant/acceptance suites and Playwright warehouse E2E workflows; ADR-0009; evidence register EVID-WH-001…012.
+
+### Changed
+- Portfolio registration: warehouse case study card, `#warehouse` workbench, navbar links; evidence catalog includes warehouse register.
+- CI E2E job covers FoodOps and Warehouse suites.
+
+### Preserved
+- FoodOps 365 reference platform and hospitality demos unchanged in behavior.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-012 |
+| Objective | Deliver second flagship applied-engineering case study as a reproducible warehouse operational-intelligence laboratory grounded in anonymized August 2026 field immersion. |
+| Methodology | Operational immersion → evidence classification → OR constrained slotting → DMAIC/Lean dossier → synthetic experimental design; GOV-001…011. |
+| Verification | `npm test` (FoodOps + warehouse), `npm run test:e2e`, typecheck, build, lint, audit, PDF export. |
+| Limitations | Synthetic results ≠ measured facility improvements; live WMS/WES/WCS, DPIA, and pilot outcomes remain Pending / Not Verified. |
+
+---
+
 ## [0.6.3] — 2026-12-13
 
 ### Changed

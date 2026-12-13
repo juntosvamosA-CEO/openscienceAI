@@ -1,6 +1,6 @@
 import type { CaseStudy } from '../types/caseStudy';
 import { HOSPITALITY_METRIC_DEFINITIONS } from '../features/hospitality';
-import { DIGITAL_HUB_EVIDENCE, HOSPITALITY_EVIDENCE } from './evidenceCatalog';
+import { DIGITAL_HUB_EVIDENCE, HOSPITALITY_EVIDENCE, WAREHOUSE_EVIDENCE } from './evidenceCatalog';
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -155,6 +155,115 @@ export const CASE_STUDIES: CaseStudy[] = [
         description: 'Optional Gemini in Google Workspace integration for drafting meeting summaries and standard client communications from approved sheet data.',
         technologies: ['Gemini for Google Workspace (Optional)'],
         securityControls: ['Zero training on customer Workspace data', 'Human review before sending'],
+        deterministic: false,
+      },
+    ],
+  },
+  {
+    id: 'warehouse-operations',
+    title: 'AI-Augmented Warehouse Operations',
+    publicAlternativeTitle:
+      'Closing Decision Gaps Between Automation and Floor Work in a Highly Automated Fulfillment Environment',
+    category: 'Warehouse Ops & Industrial Engineering',
+    maturity: 'Independent Reference Prototype',
+    executiveSummary:
+      'An independent field-based engineering concept translating August 2026 operational immersion in a highly automated European e-commerce fulfillment environment into a testable operational-intelligence laboratory. Priority focus: stow search friction, storage availability intelligence, context-adjusted productivity, control-room decision support and progressive AI autonomy — without claiming live WMS access or measured production savings.',
+    problemStatement:
+      'High facility automation does not imply uniform decision automation. Field observation indicates picking is scanner-guided item by item while stow operators independently search for feasible storage space, creating measurable search waste sensitive to occupancy, dimensions and congestion. Trainer-reported productivity targets raise fairness and controllability questions that require context adjustment before individual performance conclusions.',
+    anonymizationNotice:
+      'Sanitized independent concept study. Original employer, client, facility location, proprietary WMS/WES/WCS details and identifying combinations of operational information are withheld. Synthetic facility layout does not reproduce any real warehouse. Public facility descriptors that would enable re-identification are omitted.',
+    demoAvailable: true,
+    tags: [
+      'Operations Research',
+      'Dynamic Slotting',
+      'Lean / DMAIC',
+      'Responsible AI',
+      'Synthetic Digital Twin',
+      'Open Science',
+    ],
+    metricDefinitions: [
+      {
+        name: 'Search Duration per Stow',
+        code: 'SDS',
+        formula: 'Sum of synthetic search + travel time components per completed stow task',
+        source: 'Synthetic simulation laboratory (W08)',
+        unit: 'seconds/stow',
+        description: 'Primary friction metric for storage-availability interventions.',
+        limitations: 'Synthetic timing model only; not calibrated to a live facility time study.',
+      },
+      {
+        name: 'Failed Location Attempts',
+        code: 'FLA',
+        formula: 'Count of hard-constraint failures before a successful stow',
+        source: 'Synthetic domain events',
+        unit: 'attempts/task',
+        description: 'Direct measure of search waste under occupancy and fit constraints.',
+        limitations: 'Event taxonomy is synthetic; production scanner telemetry Pending.',
+      },
+      {
+        name: 'Context-Adjusted Productivity Variance',
+        code: 'CAPV',
+        formula: 'Observed rate − expected rate under occupancy, travel, failures and downtime',
+        source: 'W06 productivity model (synthetic coefficients)',
+        unit: 'tasks/hour',
+        description: 'Separates process friction from residual variance; not an employment score.',
+        limitations: 'Coefficients are illustrative; must not be used for individual discipline.',
+      },
+    ],
+    evidenceRegister: WAREHOUSE_EVIDENCE,
+    architectureLayers: [
+      {
+        layer: 'Layer A — Systems of Record',
+        title: 'Existing WMS / WES / WCS (External Authority)',
+        description:
+          'Authoritative warehouse execution systems remain outside this reference. The laboratory never connects to industrial equipment, PLCs or live task orchestration.',
+        technologies: ['External WMS/WES/WCS (not integrated)', 'Handheld task UIs (observed pattern only)'],
+        securityControls: ['Hard separation from safety-critical controls', 'No credential storage'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer B — Integration Layer',
+        title: 'Synthetic Event & State Fabric',
+        description:
+          'Seeded events for tasks, occupancy, congestion, equipment delay and exceptions. Proposed production pattern: event bus over replicated operational data (Pending authorization).',
+        technologies: ['Deterministic fixtures', 'Local snapshot persistence'],
+        securityControls: ['Synthetic data only', 'No live network connectors'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer C — Governed Operational Data',
+        title: 'Warehouse Digital Model',
+        description:
+          'Floors, zones, aisles, locations, products, capacity, restrictions, travel graph and occupancy with physical-fit invariants.',
+        technologies: ['Typed domain model', 'Travel-distance graph', 'Evidence register'],
+        securityControls: ['Anonymous operator IDs', 'Purpose limitation documented'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer D — Workflow Automation',
+        title: 'Constrained Slotting & Exception Workflows',
+        description:
+          'Hard-constraint filtering, interpretable ranking, exception lifecycle with audit history, and L3 human-approved actions.',
+        technologies: ['Operations-research style scoring', 'Exception state machine', 'Approval gates'],
+        securityControls: ['Autonomy cap L3', 'L4/L5 blocked in reference'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer E — Business Intelligence',
+        title: 'Control Room, Forecast & Sensitivity',
+        description:
+          'Backlog/occupancy/exception KPIs, capacity forecasting under explicit assumptions, and illustrative economic sensitivity — never presented as measured ROI.',
+        technologies: ['Control-room snapshot', 'Forecast model', 'Sensitivity scenarios'],
+        securityControls: ['Null-safe KPI denominators', 'Assumption disclosure'],
+        deterministic: true,
+      },
+      {
+        layer: 'Layer F — Governed AI Assistance',
+        title: 'Knowledge Retrieval & Explainable Recommendations',
+        description:
+          'Approved-SOP keyword retrieval without external LLM credentials; slotting explanations and progressive autonomy L0–L3.',
+        technologies: ['Local SOP corpus', 'Explainable recommendation text'],
+        securityControls: ['Approved documents only', 'Responsible-AI limitations surfaced in W12'],
         deterministic: false,
       },
     ],

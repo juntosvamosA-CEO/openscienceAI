@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { ArchitectureViewer } from './components/ArchitectureViewer';
 import { HospitalityWorkbench } from './features/hospitality';
 import { FoodOpsWorkbench } from './features/hospitality/foodops';
+import { WarehouseWorkbench } from './features/warehouse';
 import { ADRViewer } from './components/ADRViewer';
 import { SecurityComplianceView } from './components/SecurityComplianceView';
 import { CredentialsView } from './components/CredentialsView';
@@ -55,6 +56,22 @@ export function App() {
             </p>
           </div>
           <FoodOpsWorkbench />
+        </section>
+
+        <section id="warehouse" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+              <div className="text-xs font-mono text-teal-300 uppercase tracking-wider">
+                Flagship Warehouse Program
+              </div>
+              <h2 className="text-2xl font-bold text-white">AI-Augmented Warehouse Operations</h2>
+            </div>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Synthetic fulfillment intelligence laboratory (W01–W12) grounded in anonymized August 2026 field
+              immersion. Not a live WMS/WES/WCS integration or measured production deployment.
+            </p>
+          </div>
+          <WarehouseWorkbench />
         </section>
 
         <MethodologySection />
