@@ -242,4 +242,27 @@ export const ADR_RECORDS: ADRRecord[] = [
     },
     complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-010', 'GOV-011'],
   },
+  {
+    id: 'ADR-0011',
+    title: 'Enterprise operations as third flagship with L1–L4 authority and SoR separation',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'July 2026 independent strategic blueprint for ICT outsourcing AI operations must be reconstructed as an OpenscienceAI case study without claiming corporate approval, live CCAI deployment, or measured savings. FoodOps and Warehouse must remain untouched. A-CEO must not be referenced.',
+    decision:
+      'Implement AI-Native Enterprise Operations as case-studies/enterprise-operations + src/features/enterprise-operations with synthetic multi-tenant fixtures (Aurora/Borealis), E01–E16 modules, historical authority L1 Assist→L4 Execute with approval, MCP-inspired tool gateway simulation (not MCP transport), lexical knowledge retrieval (not generative RAG), deterministic eight-agent catalog, and explicit client SoR separation.',
+    consequences: {
+      positive: [
+        'Third flagship with contact-center and enterprise governance depth.',
+        'Clear epistemic separation of historical proposal vs reference implementation vs Pending production.',
+        'Tenant isolation and approval binding encoded as testable domain invariants.',
+      ],
+      negative: [
+        'Synthetic KPIs cannot be marketed as production outcomes.',
+        'Google product mappings remain target architecture only.',
+        'Additional CI E2E runtime for enterprise workbench.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
+  },
 ];

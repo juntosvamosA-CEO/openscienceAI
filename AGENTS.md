@@ -15,7 +15,7 @@ It contains:
 - Open Science (NASA OS 101 aligned) evidence registers, methodology guides, and ADRs.
 - Zero customer confidential information, proprietary vendor APIs, or identifying details.
 
-**The flagship project is:** Hospitality Operations Intelligence — an anonymized hospitality technology and operational transformation case study.
+**Flagship case studies include:** Hospitality Operations Intelligence, AI-Augmented Warehouse Operations, and AI-Native Enterprise Operations — anonymized applied-engineering case studies with synthetic reference laboratories.
 
 Additional independent case studies may be added when explicitly authorized by the portfolio owner.
 
@@ -143,6 +143,8 @@ OpenscienceAI/
 ├── case-studies/                 ← A. Case study documentation + evidence.json
 │   ├── hospitality-operations/
 │   ├── digital-business-hub/
+│   ├── warehouse-operations/
+│   ├── enterprise-operations/
 │   └── _project-template/
 ├── docs/                         ← C. Governance, methodology, security, ADR index
 │   ├── governance/
@@ -151,6 +153,8 @@ OpenscienceAI/
 │   └── security/
 ├── src/                          ← B. Application source
 │   ├── features/hospitality/     ← Hospitality engines, fixtures, types, workbench
+│   ├── features/warehouse/       ← Warehouse laboratory (W01–W12)
+│   ├── features/enterprise-operations/ ← Enterprise laboratory (E01–E16)
 │   ├── sections/                 ← Portfolio page sections
 │   ├── components/               ← Shared / portfolio UI
 │   ├── content/                  ← Presentation data + evidence catalog loader

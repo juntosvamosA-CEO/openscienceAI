@@ -7,6 +7,7 @@ import { ArchitectureViewer } from './components/ArchitectureViewer';
 import { HospitalityWorkbench } from './features/hospitality';
 import { FoodOpsWorkbench } from './features/hospitality/foodops';
 import { WarehouseWorkbench } from './features/warehouse';
+import { EnterpriseWorkbench } from './features/enterprise-operations';
 import { ADRViewer } from './components/ADRViewer';
 import { SecurityComplianceView } from './components/SecurityComplianceView';
 import { CredentialsView } from './components/CredentialsView';
@@ -72,6 +73,22 @@ export function App() {
             </p>
           </div>
           <WarehouseWorkbench />
+        </section>
+
+        <section id="enterprise" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+            <div>
+              <div className="text-xs font-mono text-indigo-300 uppercase tracking-wider">
+                Flagship Enterprise Program
+              </div>
+              <h2 className="text-2xl font-bold text-white">AI-Native Enterprise Operations</h2>
+            </div>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Synthetic multi-tenant ICT outsourcing laboratory (E01–E16) reconstructing a July 2026 strategic
+              blueprint. Not an approved corporate strategy or live CCAI / client-system deployment.
+            </p>
+          </div>
+          <EnterpriseWorkbench />
         </section>
 
         <MethodologySection />

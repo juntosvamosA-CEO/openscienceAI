@@ -6,6 +6,29 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.8.0] — 2026-12-13
+
+### Added
+- Phase 9 — AI-Native Enterprise Operations third flagship (`case-studies/enterprise-operations`, `src/features/enterprise-operations`, `tests/features/enterprise-operations`, `e2e/enterprise-workflows.spec.ts`).
+- E01–E16 modules with domain logic: command center, clients/contracts, contact center, agent workspace, ticketing, knowledge, QA, SLA/capacity, RCA, client portal, agent registry, MCP-inspired tool gateway, integrations, BI, security/governance, FinOps.
+- Synthetic multi-tenant fixtures (Aurora / Borealis), eight deterministic specialized agents, lexical knowledge retrieval with prompt-injection defenses, L1–L4 authority model, evaluation laboratory, PDF export script.
+- ADR-0011; evidence EVID-EO-001…018; reconstructed strategic blueprint, PM dossier, and executive presentation.
+
+### Changed
+- Portfolio App/Navbar/case-study catalog wire Enterprise workbench; CI E2E covers FoodOps + Warehouse + Enterprise.
+- Package version 0.8.0.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-015 |
+| Objective | Deliver a scientifically defensible enterprise AI operations reference platform grounded in the July 2026 strategic blueprint without claiming corporate approval or production outcomes. |
+| Methodology | Open Science lifecycle; ADR; domain-boundary tenant isolation; GOV-001…011. |
+| Verification | Full Vitest (incl. FoodOps/Warehouse), Playwright enterprise workflows, typecheck, build, lint, audit; GitHub Actions on PR. |
+| Limitations | Synthetic only; Google CCAI/ADK mappings are targets; no measured savings/CSAT; browser role simulation ≠ production auth. |
+
+---
+
 ## [0.7.2] — 2026-12-13
 
 ### Fixed
