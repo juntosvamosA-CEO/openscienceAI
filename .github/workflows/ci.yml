@@ -51,7 +51,8 @@ jobs:
 
   e2e:
     name: Playwright E2E (FoodOps)
-    runs-on: ubuntu-latest
+    # Pin 24.04: newer ubuntu-latest images can break Playwright --with-deps install.
+    runs-on: ubuntu-24.04
     needs: validate
     steps:
       - name: Checkout repository
