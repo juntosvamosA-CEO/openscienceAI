@@ -2,21 +2,21 @@
 
 | Module | Docs | Manifest | Code | Unit tests | E2E |
 |--------|------|----------|------|------------|-----|
-| E01 Ops Command Center | ✓ | ✓ | Pending | Pending | Pending |
-| E02 Tenant Boundary | ✓ | ✓ | Pending | Pending | Pending |
-| E03 Queue & Workforce | ✓ | ✓ | Pending | Pending | Pending |
-| E04 Agent Assist | ✓ | ✓ | Pending | Pending | Pending |
-| E05 Knowledge Corpus | ✓ | ✓ | Pending | Pending | Pending |
-| E06 Work-Item Routing | ✓ | ✓ | Pending | Pending | Pending |
-| E07 Exceptions | ✓ | ✓ | Pending | Pending | Pending |
-| E08 Quality | ✓ | ✓ | Pending | Pending | Pending |
-| E09 Capacity | ✓ | ✓ | Pending | Pending | Pending |
-| E10 Executive Analytics | ✓ | ✓ | Pending | Pending | Pending |
-| E11 Integration Fabric | ✓ | ✓ | Pending | Pending | Pending |
-| E12 Tool Gateway | ✓ | ✓ | Pending | Pending | Pending |
-| E13 Evaluation Lab | ✓ | ✓ | Pending | Pending | Pending |
-| E14 Autonomy & Approvals | ✓ | ✓ | Pending | Pending | Pending |
-| E15 FinOps Telemetry | ✓ | ✓ | Pending | Pending | Pending |
-| E16 Governance Console | ✓ | ✓ | Pending | Pending | Pending |
+| E01 Command Center | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E02 Clients & Contracts | ✓ | ✓ | ✓ | ✓ isolation | ✓ |
+| E03 Contact Center | ✓ | ✓ | ✓ | ✓ domain | ✓ |
+| E04 Agent Workspace | ✓ | ✓ | ✓ | ✓ | ✓ (module) |
+| E05 Ticketing | ✓ | ✓ | ✓ | ✓ domain | ✓ |
+| E06 Knowledge | ✓ | ✓ | ✓ | ✓ knowledge | ✓ |
+| E07 QA Intelligence | ✓ | ✓ | ✓ | ✓ | ✓ (module) |
+| E08 SLA / Capacity | ✓ | ✓ | ✓ | ✓ | ✓ (module) |
+| E09 RCA | ✓ | ✓ | ✓ | ✓ domain | ✓ (module) |
+| E10 Client Portal | ✓ | ✓ | ✓ | ✓ isolation | ✓ (module) |
+| E11 Agent Registry | ✓ | ✓ | ✓ | ✓ evaluation | ✓ |
+| E12 Tool Gateway | ✓ | ✓ | ✓ | ✓ gateway | ✓ |
+| E13 Integrations | ✓ | ✓ | ✓ | ✓ integration | ✓ (module) |
+| E14 Data / BI | ✓ | ✓ | ✓ | ✓ kpis | ✓ |
+| E15 Security & Governance | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E16 FinOps | ✓ | ✓ | ✓ | ✓ | ✓ (module) |
 
-Phase 9: documentation column complete.
+Phase 9.0: documentation + reference laboratory complete. Production connectors and measured outcomes remain Pending (EVID-EO-010).

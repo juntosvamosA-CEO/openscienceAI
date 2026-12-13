@@ -4,7 +4,7 @@
 
 ---
 
-# Enterprise Operations Intelligence — Case Study Documentation
+# AI-Native Enterprise Operations — Case Study Documentation
 
 > **Classification:** Independent conceptual strategic proposal (July 2026) within the OpenscienceAI portfolio, plus a **reference prototype** on synthetic data. **Not** an approved corporate strategy, production deployment, or measured savings claim.  
 > **Boundary:** The **provider** owns the operational intelligence layer; each **client** retains CRM, ITSM, ERP, and related systems of record.  
@@ -21,9 +21,9 @@ Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN
 | Strategic blueprint (July 2026 reconstruction) | Documented | Sections 1–26 in [`research/strategic-blueprint.md`](research/strategic-blueprint.md) |
 | Historical vs portfolio separation | Documented | [`research/historical-design-choices.md`](research/historical-design-choices.md) |
 | Target Google reference architecture | Documented | [`architecture/google-reference.md`](architecture/google-reference.md) — **not deployed** |
-| Domain engines / workbench E01–E16 | **Phase 9 documentation** | Playbook + manifest; code path `src/features/enterprise` **Pending** |
+| Domain engines / workbench E01–E16 | **Implemented in Prototype / Tested** | `src/features/enterprise-operations` + Vitest + Playwright |
 | Live CRM/ITSM connectors, AHT/CSAT deltas, ROI | **Pending** | EVID-EO-010; no invented outcomes |
-| Autonomy above L4 unsupervised execute | **Blocked** | L4 requires explicit human approval in blueprint |
+| Autonomy above L4 unsupervised execute | **Blocked** | L4 requires explicit human approval in blueprint and gateway |
 
 ## Navigate
 
@@ -43,39 +43,44 @@ Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN
 | Responsible AI | [`governance/responsible-ai.md`](governance/responsible-ai.md) |
 | Consolidated exports | [`exports/`](exports/) |
 
-## Reproduce (when prototype lands)
+## Reproduce
 
 ```bash
 npm ci
-npm test -- tests/features/enterprise   # Pending — Phase 9 docs-first
+npm test -- tests/features/enterprise-operations
 npm run build
-npm run dev        # portfolio section #enterprise — E01–E16 (Pending)
+npm run test:e2e -- e2e/enterprise-workflows.spec.ts
+npm run export:enterprise-pdfs
+npm run dev        # portfolio section #enterprise — E01–E16
 ```
 
-## Module map (docs ↔ planned code)
+Synthetic seed and snapshot export are available from the workbench toolbar (`enterprise-snapshot.json`).
 
-| Module | Name | Playbook |
-|--------|------|----------|
-| E01 | Ops Command Center | [`implementation/playbook/chapter-01.md`](implementation/playbook/chapter-01.md) |
-| E02 | Tenant & Client Boundary | chapter-02 |
-| E03 | Queue & Workforce Model | chapter-03 |
-| E04 | Real-Time Agent Assist | chapter-04 |
-| E05 | Knowledge & Policy Corpus | chapter-05 |
-| E06 | Work-Item Routing | chapter-06 |
-| E07 | Exceptions & Escalations | chapter-07 |
-| E08 | Quality & Compliance | chapter-08 |
-| E09 | Capacity & Forecast | chapter-09 |
-| E10 | Executive Analytics | chapter-10 |
-| E11 | Integration Fabric | chapter-11 |
-| E12 | Governed Tool Gateway | chapter-12 |
-| E13 | Agent Evaluation Lab | chapter-13 |
-| E14 | Autonomy & Approvals | chapter-14 |
-| E15 | FinOps Telemetry | chapter-15 |
-| E16 | Governance Console | chapter-16 |
+## Module map (code ↔ docs)
+
+| Module | Workbench | Playbook |
+|--------|-----------|----------|
+| E01 | Command Center | [`implementation/playbook/chapter-01.md`](implementation/playbook/chapter-01.md) |
+| E02 | Clients & Contracts | chapter-02 |
+| E03 | Contact Center | chapter-03 |
+| E04 | Agent Workspace | chapter-04 |
+| E05 | Ticketing | chapter-05 |
+| E06 | Knowledge | chapter-06 |
+| E07 | QA Intelligence | chapter-07 |
+| E08 | SLA / Capacity | chapter-08 |
+| E09 | RCA | chapter-09 |
+| E10 | Client Portal | chapter-10 |
+| E11 | Agent Registry | chapter-11 |
+| E12 | Tool Gateway | chapter-12 |
+| E13 | Integrations | chapter-13 |
+| E14 | Data / BI | chapter-14 |
+| E15 | Security & Governance | chapter-15 |
+| E16 | FinOps | chapter-16 |
 
 Manifest: [`data/module-manifest.json`](data/module-manifest.json).
 
-Parent portfolio: [`../README.md`](../README.md) (if present).
+Application code: `src/features/enterprise-operations/`.
+
 
 
 ---

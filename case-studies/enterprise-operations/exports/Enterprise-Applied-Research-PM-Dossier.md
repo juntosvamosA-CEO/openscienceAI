@@ -836,25 +836,28 @@ No deception of end customers; shadow is internal-only. Production ethics review
 ## What Phase 9 delivers
 
 - Reconstructed July 2026 strategic blueprint (26 sections) with TARGET Google mappings.  
-- Full PM, process, architecture, validation, and presentation documentation for enterprise operations intelligence.  
-- Evidence register with explicit **Not Verified** boundary on business outcomes.
+- Full PM, process, architecture, validation, and presentation documentation.  
+- Functional synthetic reference laboratory (`src/features/enterprise-operations`) with E01–E16, multi-tenant isolation, L1–L4 governed tool gateway, lexical knowledge, eight deterministic agents, KPI registry, evaluation lab, and Playwright coverage.  
+- Evidence register with **Tested** prototype claims and explicit **Not Verified** boundary on business outcomes (EVID-EO-010).
 
 ## What is not demonstrated
 
-- Live CCAI, Apigee, or client CRM connectivity.  
-- Handle-time, FCR, CSAT, or financial savings (EVID-EO-010).  
-- Executed 20–50 agent pilot (design parameters only).  
-- Legal sign-off for workforce analytics or logging.
+- Live CCAI, Apigee, ADK, or client CRM/ITSM connectivity.  
+- Handle-time, FCR, CSAT, or financial savings as measured production results.  
+- Executed 20–50 agent pilot (historical design parameters only).  
+- Legal sign-off for workforce analytics or logging.  
+- Production authentication/authorization (browser role/tenant simulation only).
 
 ## Limitations
 
 | Limitation | Impact |
 |------------|--------|
-| Documentation-first | No Vitest invariants yet (GAP-EO-002) |
-| Synthetic tenants | Do not validate real client contracts |
-| TARGET labels | Architecture not as-built |
-| Sparse Directly Observed | Professional memory, not formal study |
+| Synthetic fixtures | Do not validate real client contracts or ACD telemetry |
+| TARGET architecture labels | Google products are mappings, not as-built |
+| Lexical retrieval | Not generative RAG; not vector search |
+| Deterministic agents | Not live Gemini/LLM evaluation; no empirical hallucination rates |
+| Sparse Directly Observed | Professional memory sanitized; not a formal multi-site study |
 
 ## Future work
 
-Implement `src/features/enterprise`, close GAP-EO-001 with authorized pilot sponsor, extend evidence categories to **Tested** with CI artifacts.
+Authorized pilot baselines (GAP-EO-001), production privacy review (GAP-EO-002), and optional non-prod GCP mapping validation (GAP-EO-003) — see [`backlog.md`](backlog.md).

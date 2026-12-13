@@ -167,7 +167,7 @@
     },
     {
       "id": "GAP-EO-002",
-      "description": "Legal/privacy review for interaction logging, SDP classification, and workforce analytics in production.",
+      "description": "Legal/privacy review for interaction logging, Sensitive Data Protection classification, and workforce analytics in production.",
       "priority": "P1",
       "owner": "Legal / privacy (production only)"
     },

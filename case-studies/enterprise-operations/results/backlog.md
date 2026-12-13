@@ -1,14 +1,11 @@
 # Backlog
 
-| ID | Item | Priority | Depends |
-|----|------|----------|---------|
-| BL-EO-001 | Scaffold `src/features/enterprise` fixtures SEED=42 | P0 | — |
-| BL-EO-002 | E02 tenancy negative tests | P0 | BL-EO-001 |
-| BL-EO-003 | E12 gateway schema validator | P0 | BL-EO-001 |
-| BL-EO-004 | E14 approval state machine | P0 | BL-EO-003 |
-| BL-EO-005 | Portfolio `#enterprise` section shell | P1 | BL-EO-001 |
-| BL-EO-006 | E05 local keyword retrieval | P1 | BL-EO-001 |
-| BL-EO-007 | E13 offline replay harness | P2 | BL-EO-006 |
-| BL-EO-008 | E2E enterprise-workflows.spec.ts | P2 | BL-EO-005 |
-| BL-EO-009 | export:enterprise-pdfs script | P3 | slides stable |
-| BL-EO-010 | Register case study in portfolio loader | P1 | content index |
+Closed by Phase 9.0 reference laboratory (GOV-CHG-015): BL-EO-001…010 scaffolding, tenancy tests, gateway/approvals, knowledge retrieval, evaluation lab, `#enterprise` workbench, E2E, PDF export, portfolio registration.
+
+| ID | Item | Priority | Status |
+|----|------|----------|--------|
+| BL-EO-011 | Calibrate synthetic AHT/ACW coefficients against authorized pilot telemetry | P1 | Open — requires sponsor |
+| BL-EO-012 | Production DPIA / workforce-analytics legal review | P1 | Open — GAP-EO-002 |
+| BL-EO-013 | Live CCAI Platform / Agent Assist / ADK mapping validation in a non-prod GCP project | P2 | Open — GAP-EO-003 |
+| BL-EO-014 | Align playbook chapter titles with implemented E01–E16 module names where historical naming differs | P3 | Open — docs hygiene |
+| BL-EO-015 | Optional vector retrieval experiment — must remain labeled separately from lexical retrieval | P3 | Open — do not claim RAG |
