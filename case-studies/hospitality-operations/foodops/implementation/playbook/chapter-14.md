@@ -1,62 +1,53 @@
 # Chapter 14: Analytics & reporting
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Metric definitions, denominators, null vs zero, limitations; no fabricated savings.
+Publish honest KPIs with formulas, denominators, units and availability classification.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- inventory_accuracy, stockout_rate (proxy), waste_value, mapping coverage, supplier variance, reopen_rate, freshness.
+- breakfast_cost_per_cover unavailable until served covers + COGS exist.
+- waste_quantity unavailable as cross-SKU total.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- computeFoodOpsAnalytics
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Compute each metric independently.
+2. Set availability available|proxy|unavailable.
+3. Render n/a when value null.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- MetricValue {key,label,value,unit,definition,denominator,limitation,availability}
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Never display 0 for undefined.
+- Never sum incompatible physical units.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  a[Chapter14Input] --> b[Chapter14Process]
+  b --> c[Chapter14Output]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Labeling proxy as SLA
+- Using forecast as served
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- analytics unit tests
+- F12 UI
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- All metrics documented; breakfast cost unavailable.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Power BI semantic model
+- Served-cover fact table
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

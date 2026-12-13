@@ -1,62 +1,63 @@
 # Chapter 1: Fundamental decisions & ownership
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Systems of record, license/export gates, FoodOps ownership boundaries vs PMS/POS/accounting.
+Establish ownership boundaries between FoodOps, PMS, POS and accounting systems of record for an anonymized hospitality property.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- FoodOps owns F&B master data, procurement, inventory ledger, theoretical consumption, breakfast suggestions, supplier invoice staging.
+- PMS remains authoritative for reservations and cover aggregates.
+- POS remains authoritative for sold items; FoodOps maps recipes only.
+- Accounting remains authoritative for payment; FoodOps never executes bank payment.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- Property identity PROP-EU-001 (synthetic)
+- Role simulation enum in reference app
+- Proposed Microsoft Entra/Dataverse security (Pending production)
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Document system-of-record matrix for each entity class.
+2. Register export/license gates before any tenant copy of proprietary schema.
+3. Implement command-level role checks (not UI hiding alone).
+4. Publish simulation banners on every workbench surface.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Entity ownership table: Product/Supplier/PO/GR/InvoiceMatch → FoodOps; Reservation → PMS; SaleEvent → POS; GL payment → Accounting.
+- Correlation ID required on every inventory movement.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- No silent overwrite of POS or PMS source totals.
+- Deactivate master data rather than hard-delete when history exists.
+- Cross-property access denied in simulation.
 
-## Workflow
+## Workflow diagram
 ```mermaid
-flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+flowchart LR
+  pms[PMS] --> covers[CoverAggregates]
+  pos[POS] --> sales[SaleEvents]
+  food[FoodOps] --> ledger[InventoryLedger]
+  acct[Accounting] --> pay[Payments]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Misassigned ownership → duplicate postings across systems.
+- Missing license gate → blocked ALM promotion (production).
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- Review ownership matrix in architecture/overview.md.
+- T10 cross-property denial.
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Ownership matrix published and reviewed.
+- Reference role checks enforced on commands.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Entra ID app registration
+- Dataverse security roles
+- DLP / export approval
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

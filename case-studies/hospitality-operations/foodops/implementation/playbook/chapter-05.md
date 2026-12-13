@@ -1,62 +1,62 @@
 # Chapter 5: Transactional operations
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Command boundary, idempotency, atomic receipt/transfer/waste/count, outbox isolation from committed stock.
+Specify the command boundary for atomic inventory and document operations in the reference and proposed Dataverse target.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Validate role, property, quantities, units, idempotency before mutate.
+- Commit all related movements/exceptions or none.
+- Separate outbox notifications from committed stock.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- commands.ts
+- validation.ts
+- idempotencyRecords
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Begin command; validate inputs.
+2. Stage pending movements/exceptions in memory.
+3. On injected failure before commit → throw; no array push.
+4. On success push + remember idempotency fingerprint.
+5. Enqueue outbox after commit when needed.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Idempotency: same key+hash → replay; same key+different hash → reject.
+- failAfterLineIndex supported only in reference for T03.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Notification failure must not roll back stock.
+- Over-receive blocked unless explicitly authorized.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  cmd[Command] --> val[Validate]
+  val -->|ok| stage[Stage]
+  stage --> commit[AtomicCommit]
+  stage -->|fail| roll[Rollback]
+  commit --> out[Outbox]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Partial GR lines posted
+- Transfer without paired in/out
+- Key reuse with different payload
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- T01–T03, T07, T12
+- invariants.test.ts
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- All atomicity tests green; rollback audit recorded.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- ExecuteTransaction or synchronous Custom API
+- Outbox processor with retry policy
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

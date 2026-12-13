@@ -1,18 +1,17 @@
 # Slide 6: Purchasing & receiving
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Draft→submit→approve→simulate send→partial receive with cumulative outstanding and mismatch exceptions.
+Multi-line PO with supplier selection → approve → simulate send → cumulative partial receive with mismatch exceptions.
 
-## Visual
+## Diagram
 ```mermaid
 flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+  po[MultiLinePO] --> appr[Approve]
+  appr --> recv[PartialReceive]
+  recv --> exc[MismatchException]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

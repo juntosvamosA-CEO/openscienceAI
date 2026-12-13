@@ -1,18 +1,16 @@
 # Slide 5: Master data & recipes
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Products, packs, MOQ, price history, versioned recipes and POS mappings with effective dating; deactivate rather than hard-delete.
+Products, packs, MOQ, price history, versioned recipes and effective-dated POS mappings; deactivate instead of hard-delete.
 
-## Visual
+## Diagram
 ```mermaid
 flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+  prod[Products] --> pack[SupplierPacks]
+  recipe[RecipeVersions] --> map[POSMappings]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

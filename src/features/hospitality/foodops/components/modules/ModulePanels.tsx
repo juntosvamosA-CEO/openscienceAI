@@ -2,11 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { computeFoodOpsAnalytics } from '../../application/analytics';
 import {
   acknowledgeException,
+  addPriceHistory,
+  addRecipeVersion,
   approveBreakfastSuggestionsAsDraftPo,
   approveCountAdjustment,
   approveInvoiceSimulated,
   approvePurchaseOrder,
   applyPosSale,
+  assignExceptionOwner,
   closeException,
   createPurchaseOrder,
   escalateException,
@@ -14,6 +17,7 @@ import {
   ingestSupplierDocument,
   postGoodsReceipt,
   postWaste,
+  reconcileIntegrationEvent,
   reopenException,
   replayQuarantinedEvent,
   resolveException,
@@ -25,13 +29,18 @@ import {
   submitPurchaseOrder,
   threeWayMatchInvoice,
   transferStock,
+  upsertBreakfastStandard,
+  upsertPosMapping,
   upsertProduct,
+  upsertRecipe,
+  upsertSupplier,
+  upsertSupplierProduct,
 } from '../../application/commands';
 import { createSyntheticPmsAdapter } from '../../adapters/syntheticAdapters';
 import { projectStockBaseMicro } from '../../domain/inventoryMath';
 import { fromMicro, toMicro } from '../../domain/quantities';
 import { outstandingPacks } from '../../domain/validation';
-import type { FoodOpsState } from '../../domain/types';
+import type { FoodOpsRole, FoodOpsState } from '../../domain/types';
 
 export type ModuleId =
   | 'F01'
@@ -196,9 +205,12 @@ function ActionCard({
 }
 
 function F02({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
+  const [tab, setTab] = useState<'products' | 'suppliers' | 'prices' | 'recipes' | 'pos'>('products');
   const [filter, setFilter] = useState('');
   const [sku, setSku] = useState('');
   const [name, setName] = useState('');
+  const [supCode, setSupCode] = useState('SUP-NEW');
+  const [supName, setSupName] = useState('New Supplier');
   const products = state.products.filter(
     (p) =>
       !filter ||
@@ -208,6 +220,19 @@ function F02({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
   return (
     <Panel title="F02 — Master Data">
       <div className="flex flex-wrap gap-2 mb-3">
+        {(['products', 'suppliers', 'prices', 'recipes', 'pos'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            data-testid={`master-tab-${t}`}
+            className={`px-2 py-1 rounded text-[11px] font-mono border ${
+              tab === t ? 'border-cyan-600 text-cyan-200' : 'border-slate-700 text-slate-400'
+            }`}
+            onClick={() => setTab(t)}
+          >
+            {t}
+          </button>
+        ))}
         <input
           className={inputCls}
           placeholder="Search SKU/name"
@@ -216,112 +241,300 @@ function F02({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
           data-testid="master-search"
         />
       </div>
-      <div className="overflow-auto max-h-48 mb-4">
-        <table className="w-full text-xs text-left">
-          <thead className="text-slate-500">
-            <tr>
-              <th className="py-1">SKU</th>
-              <th>Name</th>
-              <th>Status</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id} className="border-t border-slate-800 text-slate-200">
-                <td className="py-1 font-mono">{p.sku}</td>
-                <td>{p.name}</td>
-                <td>{p.status}</td>
-                <td>
-                  <button
-                    type="button"
-                    className="text-cyan-300 text-[11px]"
-                    onClick={() =>
-                      mutate((s) => {
-                        upsertProduct(s, {
-                          id: p.id,
-                          sku: p.sku,
-                          name: p.name,
-                          category: p.category,
-                          baseUnitId: p.baseUnitId,
-                          status: p.status === 'active' ? 'inactive' : 'active',
-                        });
-                      }, `Toggle ${p.sku}`)
-                    }
-                  >
-                    {p.status === 'active' ? 'Deactivate' : 'Activate'}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="grid sm:grid-cols-3 gap-2 items-end">
-        <Field label="New SKU">
-          <input className={inputCls} value={sku} onChange={(e) => setSku(e.target.value)} data-testid="new-sku" />
-        </Field>
-        <Field label="Name">
-          <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} data-testid="new-name" />
-        </Field>
-        <button
-          type="button"
-          className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs"
-          data-testid="create-product"
-          onClick={() =>
-            mutate((s) => {
-              upsertProduct(s, {
-                sku: sku || 'NEW-SKU',
-                name: name || 'New product',
-                category: 'General',
-                baseUnitId: 'U-EA',
-                status: 'active',
-              });
-            }, 'Create product')
-          }
-        >
-          Create product
-        </button>
-      </div>
-      <div className="mt-4 grid md:grid-cols-2 gap-3 text-[11px] text-slate-400">
-        <div>
-          <div className="text-slate-500 mb-1">Suppliers</div>
-          <ul>
+      {tab === 'products' && (
+        <>
+          <div className="overflow-auto max-h-40 mb-3">
+            <table className="w-full text-xs text-left">
+              <thead className="text-slate-500">
+                <tr>
+                  <th>SKU</th>
+                  <th>Name</th>
+                  <th>Unit</th>
+                  <th>Status</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {products.map((p) => (
+                  <tr key={p.id} className="border-t border-slate-800 text-slate-200">
+                    <td className="py-1 font-mono">{p.sku}</td>
+                    <td>{p.name}</td>
+                    <td>{p.baseUnitId}</td>
+                    <td>{p.status}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="text-cyan-300 text-[11px]"
+                        onClick={() =>
+                          mutate((s) => {
+                            upsertProduct(s, {
+                              id: p.id,
+                              sku: p.sku,
+                              name: p.name,
+                              category: p.category,
+                              baseUnitId: p.baseUnitId,
+                              status: p.status === 'active' ? 'inactive' : 'active',
+                            });
+                          }, `Toggle ${p.sku}`)
+                        }
+                      >
+                        {p.status === 'active' ? 'Deactivate' : 'Activate'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-2 items-end">
+            <Field label="New SKU">
+              <input className={inputCls} value={sku} onChange={(e) => setSku(e.target.value)} data-testid="new-sku" />
+            </Field>
+            <Field label="Name">
+              <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} data-testid="new-name" />
+            </Field>
+            <button
+              type="button"
+              className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs"
+              data-testid="create-product"
+              onClick={() =>
+                mutate((s) => {
+                  upsertProduct(s, {
+                    sku: sku || 'NEW-SKU',
+                    name: name || 'New product',
+                    category: 'General',
+                    baseUnitId: 'U-EA',
+                    status: 'active',
+                  });
+                }, 'Create product')
+              }
+            >
+              Create product
+            </button>
+          </div>
+          <div className="mt-3 text-[11px] text-slate-500">
+            Units: {state.units.map((u) => u.code).join(', ')} · Conversions:{' '}
+            {state.conversions.map((c) => `${c.fromUnitId}→${c.toUnitId}`).join(', ') || 'none'}
+          </div>
+        </>
+      )}
+      {tab === 'suppliers' && (
+        <div className="space-y-3 text-xs">
+          <ul className="space-y-1">
             {state.suppliers.map((s) => (
-              <li key={s.id}>
-                {s.code} — {s.name} ({s.status})
+              <li key={s.id} className="flex justify-between border-b border-slate-800 py-1">
+                <span>
+                  {s.code} — {s.name} (lead {s.defaultLeadTimeDays}d)
+                </span>
+                <button
+                  type="button"
+                  className="text-cyan-300"
+                  onClick={() =>
+                    mutate(
+                      (st) =>
+                        upsertSupplier(st, {
+                          id: s.id,
+                          code: s.code,
+                          name: s.name,
+                          status: s.status === 'active' ? 'inactive' : 'active',
+                          defaultLeadTimeDays: s.defaultLeadTimeDays,
+                        }),
+                      `Toggle supplier ${s.code}`
+                    )
+                  }
+                >
+                  {s.status}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="grid sm:grid-cols-3 gap-2">
+            <Field label="Code">
+              <input className={inputCls} value={supCode} onChange={(e) => setSupCode(e.target.value)} data-testid="new-supplier-code" />
+            </Field>
+            <Field label="Name">
+              <input className={inputCls} value={supName} onChange={(e) => setSupName(e.target.value)} />
+            </Field>
+            <button
+              type="button"
+              className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs self-end"
+              data-testid="create-supplier"
+              onClick={() =>
+                mutate(
+                  (s) =>
+                    upsertSupplier(s, {
+                      code: supCode,
+                      name: supName,
+                      status: 'active',
+                      defaultLeadTimeDays: 1,
+                    }),
+                  'Create supplier'
+                )
+              }
+            >
+              Create supplier
+            </button>
+          </div>
+          <div className="text-slate-500">Supplier packs</div>
+          <ul>
+            {state.supplierProducts.map((sp) => (
+              <li key={sp.id}>
+                {sp.id}: {sp.productId} @ {sp.supplierId} MOQ={sp.moqPacks} pack=
+                {sp.packSizeInBaseMicro}
+                <button
+                  type="button"
+                  className="ml-2 text-cyan-300"
+                  onClick={() =>
+                    mutate(
+                      (s) =>
+                        upsertSupplierProduct(s, {
+                          ...sp,
+                          status: sp.status === 'active' ? 'inactive' : 'active',
+                        }),
+                      `Toggle SP ${sp.id}`
+                    )
+                  }
+                >
+                  {sp.status}
+                </button>
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <div className="text-slate-500 mb-1">Recipes / POS maps</div>
+      )}
+      {tab === 'prices' && (
+        <div className="space-y-2 text-xs">
+          <ul>
+            {state.prices.map((p) => (
+              <li key={p.id}>
+                {p.supplierProductId}: {p.netPriceMinor} {p.currency} from {p.validFrom}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs"
+            data-testid="add-price"
+            onClick={() =>
+              mutate((s) => {
+                addPriceHistory(s, {
+                  supplierProductId: 'SP-EGG',
+                  currency: 'EUR',
+                  netPriceMinor: 475,
+                  taxCategory: 'reduced',
+                  validFrom: s.businessDate,
+                });
+              }, 'Add egg price history')
+            }
+          >
+            Add egg price history row
+          </button>
+        </div>
+      )}
+      {tab === 'recipes' && (
+        <div className="space-y-2 text-xs">
           <ul>
             {state.recipes.map((r) => (
               <li key={r.id}>
-                {r.code} v
-                {state.recipeVersions.find((v) => v.recipeId === r.id)?.version ?? '?'}
-              </li>
-            ))}
-            {state.posMappings.map((m) => (
-              <li key={m.id}>
-                {m.posItemId} → {m.recipeVersionId}
+                {r.code} ({r.status}) versions:{' '}
+                {state.recipeVersions
+                  .filter((v) => v.recipeId === r.id)
+                  .map((v) => `v${v.version}`)
+                  .join(', ')}
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs mr-2"
+            data-testid="add-recipe"
+            onClick={() =>
+              mutate((s) => {
+                const r = upsertRecipe(s, { code: 'BF-ALT', name: 'Alt Breakfast', status: 'active' });
+                addRecipeVersion(s, {
+                  recipeId: r.id,
+                  version: 1,
+                  effectiveFrom: s.businessDate,
+                  ingredients: [
+                    {
+                      productId: 'PRD-EGG',
+                      quantityBaseMicro: toMicro(1),
+                      yieldFactorMicro: toMicro(1),
+                      lossFactorMicro: 0,
+                    },
+                  ],
+                });
+              }, 'Add recipe+version')
+            }
+          >
+            Add recipe + version
+          </button>
         </div>
-      </div>
+      )}
+      {tab === 'pos' && (
+        <div className="space-y-2 text-xs">
+          <ul>
+            {state.posMappings.map((m) => (
+              <li key={m.id}>
+                {m.posItemId} → {m.recipeVersionId} ({m.effectiveFrom}
+                {m.effectiveTo ? `–${m.effectiveTo}` : ''})
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs"
+            data-testid="add-pos-map"
+            onClick={() =>
+              mutate((s) => {
+                const ver = s.recipeVersions[0];
+                if (!ver) throw new Error('No recipe version');
+                upsertPosMapping(s, {
+                  posItemId: 'POS-BF-PLATE',
+                  recipeId: ver.recipeId,
+                  recipeVersionId: ver.id,
+                  effectiveFrom: s.businessDate,
+                });
+              }, 'Add/update POS mapping')
+            }
+          >
+            Upsert POS mapping
+          </button>
+        </div>
+      )}
     </Panel>
   );
 }
 
 function F03({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
+  const [supplierId, setSupplierId] = useState(state.suppliers[0]?.id ?? 'SUP-NORDIC');
   const [packs, setPacks] = useState(48);
   const [productId, setProductId] = useState('PRD-EGG');
-  const sp = state.supplierProducts.find((s) => s.productId === productId);
+  const [draftLines, setDraftLines] = useState<
+    Array<{ productId: string; supplierProductId: string; quantityPacks: number; packUnitId: string; unitPriceMinor: number; currency: string }>
+  >([]);
+  const sp = state.supplierProducts.find(
+    (s) => s.productId === productId && s.supplierId === supplierId && s.status === 'active'
+  );
   return (
     <Panel title="F03 — Procurement">
-      <div className="grid sm:grid-cols-3 gap-2 mb-3">
+      <div className="grid sm:grid-cols-4 gap-2 mb-3">
+        <Field label="Supplier">
+          <select
+            className={inputCls}
+            value={supplierId}
+            onChange={(e) => setSupplierId(e.target.value)}
+            data-testid="po-supplier"
+          >
+            {state.suppliers
+              .filter((s) => s.status === 'active')
+              .map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+          </select>
+        </Field>
         <Field label="Product">
           <select
             className={inputCls}
@@ -329,11 +542,13 @@ function F03({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
             onChange={(e) => setProductId(e.target.value)}
             data-testid="po-product"
           >
-            {state.products.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
+            {state.products
+              .filter((p) => p.status === 'active')
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
           </select>
         </Field>
         <Field label="Quantity (packs)">
@@ -348,28 +563,67 @@ function F03({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
         </Field>
         <button
           type="button"
-          className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs self-end"
+          className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs self-end"
+          data-testid="add-po-line"
+          onClick={() => {
+            if (!sp) return;
+            const price = state.prices.find((p) => p.supplierProductId === sp.id);
+            setDraftLines((prev) => [
+              ...prev,
+              {
+                productId,
+                supplierProductId: sp.id,
+                quantityPacks: packs,
+                packUnitId: sp.packUnitId,
+                unitPriceMinor: price?.netPriceMinor ?? 450,
+                currency: price?.currency ?? 'EUR',
+              },
+            ]);
+          }}
+        >
+          Add line
+        </button>
+      </div>
+      <ul className="text-[11px] text-slate-400 mb-2" data-testid="po-draft-lines">
+        {draftLines.map((l, i) => (
+          <li key={i}>
+            {l.productId} × {l.quantityPacks} packs @ {l.unitPriceMinor} {l.currency}
+          </li>
+        ))}
+        {!draftLines.length && <li>No draft lines — add at least one</li>}
+      </ul>
+      <div className="flex flex-wrap gap-2 mb-3">
+        <button
+          type="button"
+          className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs"
           data-testid="create-submit-po"
           onClick={() =>
             mutate((s) => {
-              if (!sp) throw new Error('No supplier product');
-              const price = s.prices.find((p) => p.supplierProductId === sp.id);
+              const lines =
+                draftLines.length > 0
+                  ? draftLines
+                  : sp
+                    ? [
+                        {
+                          productId,
+                          supplierProductId: sp.id,
+                          quantityPacks: packs,
+                          packUnitId: sp.packUnitId,
+                          unitPriceMinor:
+                            s.prices.find((p) => p.supplierProductId === sp.id)?.netPriceMinor ?? 450,
+                          currency: 'EUR',
+                        },
+                      ]
+                    : [];
+              if (!lines.length) throw new Error('No lines');
               const po = createPurchaseOrder(s, {
-                supplierId: sp.supplierId,
+                supplierId,
                 idempotencyKey: `UI-PO-${s.purchaseOrders.length + 1}-${Date.now()}`,
-                lines: [
-                  {
-                    productId,
-                    supplierProductId: sp.id,
-                    quantityPacks: packs,
-                    packUnitId: sp.packUnitId,
-                    unitPriceMinor: price?.netPriceMinor ?? 450,
-                    currency: price?.currency ?? 'EUR',
-                  },
-                ],
+                lines,
               });
               submitPurchaseOrder(s, po.id);
-            }, `Create+submit PO ${packs} packs`)
+              setDraftLines([]);
+            }, 'Create+submit multi-line PO')
           }
         >
           Create & submit
@@ -640,21 +894,57 @@ function F05({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
 function F06({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
   const [countId, setCountId] = useState(state.counts[0]?.id ?? '');
   const [counted, setCounted] = useState(90);
+  const [locationId, setLocationId] = useState('WH-MAIN');
+  const [selectedProducts, setSelectedProducts] = useState<string[]>(['PRD-EGG']);
   const active = state.counts.find((c) => c.id === countId) ?? state.counts[0];
   return (
     <Panel title="F06 — Physical Counts">
+      <div className="grid sm:grid-cols-2 gap-2 mb-3">
+        <Field label="Location">
+          <select
+            className={inputCls}
+            value={locationId}
+            onChange={(e) => setLocationId(e.target.value)}
+            data-testid="count-location"
+          >
+            {state.locations.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.code} — {l.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Products (multi)">
+          <select
+            multiple
+            className={`${inputCls} h-20`}
+            value={selectedProducts}
+            data-testid="count-products"
+            onChange={(e) =>
+              setSelectedProducts(Array.from(e.target.selectedOptions).map((o) => o.value))
+            }
+          >
+            {state.products.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
       <button
         type="button"
         className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs mb-3"
         data-testid="start-count"
         onClick={() =>
           mutate((s) => {
-            const c = startInventoryCount(s, 'WH-MAIN', ['PRD-EGG', 'PRD-BREAD', 'PRD-MILK']);
+            const ids = selectedProducts.length ? selectedProducts : ['PRD-EGG'];
+            const c = startInventoryCount(s, locationId, ids);
             setCountId(c.id);
           }, 'Start count session')
         }
       >
-        Start WH count session
+        Start count session
       </button>
       {active && (
         <div className="space-y-2 text-xs">
@@ -852,30 +1142,62 @@ function F08({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
 }
 
 function F09({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
+  const [poId, setPoId] = useState(state.purchaseOrders[0]?.id ?? '');
+  const [grId, setGrId] = useState(state.goodsReceipts[0]?.id ?? '');
+  const po = state.purchaseOrders.find((p) => p.id === poId) ?? state.purchaseOrders[0];
+  const gr =
+    state.goodsReceipts.find((g) => g.id === grId) ??
+    state.goodsReceipts.find((g) => g.purchaseOrderId === po?.id) ??
+    state.goodsReceipts[0];
   const [qty, setQty] = useState(42);
+  const [unitPrice, setUnitPrice] = useState(450);
+  const [tax, setTax] = useState(0);
   const [confidence, setConfidence] = useState(0.9);
+  const [lineDesc, setLineDesc] = useState('Eggs');
   return (
     <Panel title="F09 — Invoice Management">
-      <div className="flex flex-wrap gap-2 mb-3">
-        <button
-          type="button"
-          className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs"
-          data-testid="ingest-bad-doc"
-          onClick={() =>
-            mutate((s) => {
-              ingestSupplierDocument(s, {
-                externalId: `DOC-BAD-${Date.now()}`,
-                supplierId: 'SUP-NORDIC',
-                attachmentValid: false,
-                failureReason: 'Corrupt PDF attachment',
-              });
-            }, 'Ingest invalid attachment')
-          }
-        >
-          Simulate bad attachment
-        </button>
-        <Field label="Invoice qty packs">
-          <input type="number" className={inputCls} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
+      <div className="grid sm:grid-cols-2 gap-2 mb-3">
+        <Field label="Purchase order">
+          <select
+            className={inputCls}
+            value={po?.id ?? ''}
+            onChange={(e) => setPoId(e.target.value)}
+            data-testid="invoice-po"
+          >
+            {state.purchaseOrders.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.id} ({p.status})
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Goods receipt">
+          <select
+            className={inputCls}
+            value={gr?.id ?? ''}
+            onChange={(e) => setGrId(e.target.value)}
+            data-testid="invoice-gr"
+          >
+            {state.goodsReceipts
+              .filter((g) => !po || g.purchaseOrderId === po.id)
+              .map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.id}
+                </option>
+              ))}
+          </select>
+        </Field>
+        <Field label="Line description">
+          <input className={inputCls} value={lineDesc} onChange={(e) => setLineDesc(e.target.value)} data-testid="invoice-desc" />
+        </Field>
+        <Field label="Qty packs">
+          <input type="number" className={inputCls} value={qty} onChange={(e) => setQty(Number(e.target.value))} data-testid="invoice-qty" />
+        </Field>
+        <Field label="Unit price (minor)">
+          <input type="number" className={inputCls} value={unitPrice} onChange={(e) => setUnitPrice(Number(e.target.value))} data-testid="invoice-price" />
+        </Field>
+        <Field label="Tax (minor)">
+          <input type="number" className={inputCls} value={tax} onChange={(e) => setTax(Number(e.target.value))} />
         </Field>
         <Field label="OCR confidence">
           <input
@@ -886,17 +1208,35 @@ function F09({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
             onChange={(e) => setConfidence(Number(e.target.value))}
           />
         </Field>
+      </div>
+      <div className="flex flex-wrap gap-2 mb-3">
         <button
           type="button"
-          className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs self-end"
+          className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs"
+          data-testid="ingest-bad-doc"
+          onClick={() =>
+            mutate((s) => {
+              ingestSupplierDocument(s, {
+                externalId: `DOC-BAD-${Date.now()}`,
+                supplierId: po?.supplierId ?? 'SUP-NORDIC',
+                attachmentValid: false,
+                failureReason: 'Corrupt PDF attachment',
+              });
+            }, 'Ingest invalid attachment')
+          }
+        >
+          Simulate bad attachment
+        </button>
+        <button
+          type="button"
+          className="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-800 text-xs"
           data-testid="three-way-match"
           onClick={() =>
             mutate((s) => {
-              const po = s.purchaseOrders[0];
-              const gr = s.goodsReceipts[0];
-              if (!po || !gr) throw new Error('Need PO+GR first');
+              if (!po || !gr) throw new Error('Select PO and receipt');
+              const poLine = po.lines[0];
               threeWayMatchInvoice(s, {
-                supplierId: 'SUP-NORDIC',
+                supplierId: po.supplierId,
                 documentHash: `ui-doc-${s.invoices.length}-${Date.now()}`,
                 purchaseOrderId: po.id,
                 goodsReceiptId: gr.id,
@@ -904,20 +1244,20 @@ function F09({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
                 idempotencyKey: `UI-INV-${s.invoices.length + 1}-${Date.now()}`,
                 lines: [
                   {
-                    description: 'Eggs',
-                    productId: 'PRD-EGG',
+                    description: lineDesc,
+                    productId: poLine.productId,
                     quantityPacks: qty,
-                    unitPriceMinor: po.lines[0].unitPriceMinor,
-                    taxMinor: 0,
-                    currency: 'EUR',
-                    purchaseOrderLineId: po.lines[0].id,
+                    unitPriceMinor: unitPrice,
+                    taxMinor: tax,
+                    currency: poLine.currency,
+                    purchaseOrderLineId: poLine.id,
                   },
                 ],
               });
             }, 'Three-way match')
           }
         >
-          Stage & match
+          Stage & match selected
         </button>
       </div>
       <table className="w-full text-xs" data-testid="invoice-table">
@@ -958,10 +1298,22 @@ function F10({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
   const [adults, setAdults] = useState(40);
   const [children, setChildren] = useState(10);
   const [safety, setSafety] = useState(1.05);
+  const [serviceDate, setServiceDate] = useState(state.businessDate);
+  const [stdProduct, setStdProduct] = useState('PRD-EGG');
+  const [stdPerCover, setStdPerCover] = useState(2);
   const latest = state.breakfastForecasts.at(-1);
   return (
     <Panel title="F10 — Breakfast Intelligence">
-      <div className="grid sm:grid-cols-3 gap-2 mb-2">
+      <div className="grid sm:grid-cols-4 gap-2 mb-2">
+        <Field label="Service date">
+          <input
+            type="date"
+            className={inputCls}
+            value={serviceDate}
+            onChange={(e) => setServiceDate(e.target.value)}
+            data-testid="bf-service-date"
+          />
+        </Field>
         <Field label="Adult covers">
           <input type="number" className={inputCls} value={adults} onChange={(e) => setAdults(Number(e.target.value))} data-testid="bf-adults" />
         </Field>
@@ -971,6 +1323,49 @@ function F10({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
         <Field label="Safety factor">
           <input type="number" step="0.01" className={inputCls} value={safety} onChange={(e) => setSafety(Number(e.target.value))} />
         </Field>
+      </div>
+      <div className="grid sm:grid-cols-3 gap-2 mb-2 p-2 rounded-lg border border-slate-800">
+        <Field label="Standard product">
+          <select className={inputCls} value={stdProduct} onChange={(e) => setStdProduct(e.target.value)} data-testid="bf-std-product">
+            {state.products.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Per-cover qty">
+          <input
+            type="number"
+            step="0.1"
+            className={inputCls}
+            value={stdPerCover}
+            onChange={(e) => setStdPerCover(Number(e.target.value))}
+            data-testid="bf-std-qty"
+          />
+        </Field>
+        <button
+          type="button"
+          className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs self-end"
+          data-testid="bf-upsert-standard"
+          onClick={() =>
+            mutate((s) => {
+              const existing = s.breakfastStandards.find(
+                (b) => b.productId === stdProduct && b.status === 'active'
+              );
+              upsertBreakfastStandard(s, {
+                id: existing?.id,
+                productId: stdProduct,
+                perCoverBaseMicro: toMicro(stdPerCover),
+                version: (existing?.version ?? 0) + 1,
+                effectiveFrom: serviceDate,
+                status: 'active',
+              });
+            }, 'Upsert breakfast standard')
+          }
+        >
+          Save standard
+        </button>
       </div>
       <div className="flex flex-wrap gap-2">
         <button
@@ -989,7 +1384,7 @@ function F10({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
                 s,
                 {
                   propertyId: s.currentPropertyId,
-                  businessDate: s.businessDate,
+                  businessDate: serviceDate || s.businessDate,
                   service: 'breakfast',
                   adultCovers: adults || covers.adultCovers,
                   childCovers: children || covers.childCovers,
@@ -1066,8 +1461,25 @@ function F11({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
               {e.escalated ? ' · ESCALATED' : ''}
             </div>
             <div className="text-slate-400">{e.cause}</div>
-            <div className="flex flex-wrap gap-2 mt-2">
-              <button type="button" className="text-cyan-300" onClick={() => mutate((s) => acknowledgeException(s, e.id), 'Ack')}>
+            <div className="flex flex-wrap gap-2 mt-2 items-center">
+              <select
+                className={inputCls}
+                value={e.ownerRole}
+                data-testid={`exc-owner-${e.id}`}
+                onChange={(ev) =>
+                  mutate(
+                    (s) => assignExceptionOwner(s, e.id, ev.target.value as FoodOpsRole),
+                    `Owner → ${ev.target.value}`
+                  )
+                }
+              >
+                {(['crew', 'manager', 'finance', 'procurement', 'platform_admin'] as FoodOpsRole[]).map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+              <button type="button" className="text-cyan-300" data-testid={`exc-ack-${e.id}`} onClick={() => mutate((s) => acknowledgeException(s, e.id), 'Ack')}>
                 Ack
               </button>
               <button type="button" className="text-cyan-300" onClick={() => mutate((s) => startExceptionWork(s, e.id), 'In progress')}>
@@ -1076,16 +1488,24 @@ function F11({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
               <button
                 type="button"
                 className="text-emerald-300"
+                data-testid={`exc-resolve-${e.id}`}
                 onClick={() =>
                   mutate(
-                    (s) => resolveException(s, e.id, e.cause ?? 'reviewed', 'Corrected in reference', 'EVD-1'),
+                    (s) =>
+                      resolveException(
+                        s,
+                        e.id,
+                        e.cause ?? 'reviewed',
+                        'Corrected in reference with evidence',
+                        `EVD-${e.id}`
+                      ),
                     'Resolve'
                   )
                 }
               >
-                Resolve
+                Resolve + evidence
               </button>
-              <button type="button" className="text-emerald-300" onClick={() => mutate((s) => closeException(s, e.id), 'Close')}>
+              <button type="button" className="text-emerald-300" data-testid={`exc-close-${e.id}`} onClick={() => mutate((s) => closeException(s, e.id), 'Close')}>
                 Close
               </button>
               <button type="button" className="text-amber-300" onClick={() => mutate((s) => escalateException(s, e.id), 'Escalate')}>
@@ -1095,6 +1515,10 @@ function F11({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
                 Reopen
               </button>
             </div>
+            {e.evidenceRefs.length > 0 && (
+              <div className="text-[11px] text-slate-500 mt-1">Evidence: {e.evidenceRefs.join(', ')}</div>
+            )}
+            {e.resolution && <div className="text-[11px] text-slate-400">Resolution: {e.resolution}</div>}
           </li>
         ))}
         {state.exceptions.length === 0 && <li className="text-slate-500">No exceptions</li>}
@@ -1108,14 +1532,15 @@ function F12({ state }: { state: FoodOpsState }) {
   return (
     <Panel title="F12 — Business Intelligence">
       <p className="text-xs text-slate-400 mb-3">
-        Metrics computed from synthetic records. Null means denominator unavailable — not displayed as zero.
+        Formulas, denominators and availability are explicit. Unavailable metrics show n/a — never a fake zero.
       </p>
       <div className="space-y-3" data-testid="analytics-panel">
         {metrics.map((m) => (
-          <div key={m.key} className="p-3 rounded-xl border border-slate-800 bg-slate-950">
-            <div className="flex justify-between text-xs">
+          <div key={m.key} className="p-3 rounded-xl border border-slate-800 bg-slate-950" data-testid={`metric-${m.key}`}>
+            <div className="flex justify-between text-xs gap-2">
               <span className="text-white font-bold">{m.label}</span>
-              <span className="font-mono text-cyan-200">
+              <span className="font-mono text-cyan-200 shrink-0">
+                [{m.availability}]{' '}
                 {m.value === null ? 'n/a' : typeof m.value === 'number' ? m.value.toFixed(3) : m.value}
                 {m.value !== null ? ` ${m.unit}` : ''}
               </span>
@@ -1146,10 +1571,21 @@ function F13({ state, mutate }: { state: FoodOpsState; mutate: Mutate }) {
                 {(e.state === 'quarantined' || e.state === 'failed') && (
                   <button
                     type="button"
-                    className="text-cyan-300 mt-1"
+                    className="text-cyan-300 mt-1 mr-2"
+                    data-testid={`replay-${e.id}`}
                     onClick={() => mutate((s) => replayQuarantinedEvent(s, e.id), `Replay ${e.id}`)}
                   >
                     Controlled replay
+                  </button>
+                )}
+                {(e.state === 'retrying' || e.state === 'quarantined' || e.state === 'validated') && (
+                  <button
+                    type="button"
+                    className="text-emerald-300 mt-1"
+                    data-testid={`reconcile-${e.id}`}
+                    onClick={() => mutate((s) => reconcileIntegrationEvent(s, e.id), `Reconcile ${e.id}`)}
+                  >
+                    Reconcile
                   </button>
                 )}
               </li>

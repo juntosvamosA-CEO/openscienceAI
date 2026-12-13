@@ -1,62 +1,60 @@
 # Chapter 13: Exceptions & control engine
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-State machine OPEN→…→CLOSED/REOPENED, escalation, evidence, ownership.
+Operate the exception state machine with ownership, evidence, escalation and reopen.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- States OPEN→ACKNOWLEDGED→IN_PROGRESS→RESOLVED→CLOSED / REOPENED.
+- Assignable ownerRole.
+- Evidence refs on resolve.
+- Escalation flag auditable.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- assignExceptionOwner
+- resolveException
+- escalateException
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Create via domain rules (receipt mismatch, unmapped POS, invoice fail, doc fail).
+2. Assign owner; acknowledge; work; resolve with evidence; close.
+3. Reopen if needed; escalate when overdue.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- FoodOpsException fields
+- dueAtUtc for proxy closure ratio
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Escalation does not destroy state history.
+- Closure ratio is not timed SLA.
 
-## Workflow
+## Workflow diagram
 ```mermaid
-flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+stateDiagram-v2
+  [*] --> OPEN
+  OPEN --> ACKNOWLEDGED
+  ACKNOWLEDGED --> IN_PROGRESS
+  IN_PROGRESS --> RESOLVED
+  RESOLVED --> CLOSED
+  CLOSED --> REOPENED
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Close before resolve
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- Exception UI E2E
+- reopen_rate metric
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Full lifecycle operable with evidence.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Teams adaptive cards
+- SLA clocks
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

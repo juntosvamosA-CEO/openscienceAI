@@ -1,62 +1,55 @@
 # Chapter 6: Power Apps UX
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Proposed Canvas/Model-driven surfaces for Today/Receive/Count/Waste/Transfer; local workbench is the operable reference.
+Map reference workbench modules F01–F14 to proposed Canvas/Model-driven Power Apps surfaces.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Today/Receive/Count/Waste/Transfer/My Exceptions mobile Canvas apps (proposed).
+- Model-driven forms for master data and finance review.
+- Keyboard-accessible forms; empty/error states.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- Local FoodOpsWorkbench as UX prototype
+- Dataverse tables from ch.4
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Prototype interactions in React reference first.
+2. Translate each module to Canvas screens with same field set.
+3. Bind to Custom API actions for posts.
+4. Keep simulation labels until Prod Gate 6.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Screen field → Dataverse column map in microsoft-mapping.md.
+- Offline draft for counts maps to local draft status then sync.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Hidden buttons ≠ authorization.
+- Scenario runner is educational only in reference.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  a[Chapter6Input] --> b[Chapter6Process]
+  b --> c[Chapter6Output]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Posting from Canvas without Custom API atomicity.
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- Manual UI walkthrough F01–F14
+- Playwright form workflows
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Each module operable without scenario buttons.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Canvas app publish
+- Offline profile configuration
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

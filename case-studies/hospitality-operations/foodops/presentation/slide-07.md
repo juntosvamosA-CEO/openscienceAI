@@ -1,18 +1,17 @@
 # Slide 7: Invoice capture & match
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Synthetic document ingest, confidence staging, PO↔receipt↔invoice match, finance approval simulation, no payment.
+Select PO and receipt, edit extracted lines, three-way match, finance approve simulation — never payment.
 
-## Visual
+## Diagram
 ```mermaid
-flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+flowchart TD
+  doc[Document] --> edit[EditFields]
+  edit --> match[ThreeWayMatch]
+  match --> fin[FinanceApproveSim]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

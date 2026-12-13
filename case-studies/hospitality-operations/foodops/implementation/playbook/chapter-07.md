@@ -1,62 +1,64 @@
 # Chapter 7: POS integration
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Event catalog, recipe mapping effective dating, cancel compensation, quarantine, shift reconciliation.
+Define synthetic POS event handling: book, cancel, map recipes, quarantine unmapped items.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Idempotent externalId apply.
+- Effective-dated PosRecipeMapping.
+- Cancellation compensates theoretical consumption without deleting history.
+- Unmapped items quarantine + UNMAPPED_POS exception.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- applyPosSale
+- synthetic POS adapter
+- recipe versions
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Receive item_booked event.
+2. Resolve mapping for businessDate.
+3. If missing → quarantine; stop.
+4. Apply consumption movements; store recipeVersionIdApplied.
+5. On cancel → locate original; reverse open theoretical entries.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Event: {externalId, posItemId, outletId, quantity, cancelled?, cancelsExternalId?}
+- Outlet must match on cancel.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Never equate theoretical use to physical count.
+- Preserve original recipe version on past sales (T06).
 
-## Workflow
+## Workflow diagram
 ```mermaid
-flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+sequenceDiagram
+  POS->>FoodOps: item_booked
+  FoodOps->>FoodOps: map recipe
+  alt unmapped
+    FoodOps->>FoodOps: quarantine
+  else mapped
+    FoodOps->>FoodOps: consume
+  end
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Duplicate externalId silent double consume (prevented).
+- Cancel without original → quarantine.
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- T04 T05 T06
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Cancel net zero theoretical impact; unmapped quarantined.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Vendor webhook signature validation
+- Rate limits
+- Shift close reconciliation API
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

@@ -206,6 +206,23 @@ describe('FoodOps analytics null denominators', () => {
     const metrics = computeFoodOpsAnalytics(state);
     const acc = metrics.find((m) => m.key === 'inventory_accuracy');
     expect(acc?.value).toBeNull();
+    expect(acc?.availability).toBe('unavailable');
+  });
+
+  it('classifies breakfast cost per served cover as unavailable (forecast ≠ served)', () => {
+    const state = createSeedFoodOpsState('an2', 42);
+    const metrics = computeFoodOpsAnalytics(state);
+    const bf = metrics.find((m) => m.key === 'breakfast_cost_per_cover');
+    expect(bf?.value).toBeNull();
+    expect(bf?.availability).toBe('unavailable');
+  });
+
+  it('does not aggregate mixed-unit waste quantities', () => {
+    const state = createSeedFoodOpsState('an3', 42);
+    const metrics = computeFoodOpsAnalytics(state);
+    const wq = metrics.find((m) => m.key === 'waste_quantity');
+    expect(wq?.value).toBeNull();
+    expect(wq?.availability).toBe('unavailable');
   });
 });
 

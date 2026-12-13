@@ -252,7 +252,11 @@ export const FoodOpsWorkbench: React.FC = () => {
                 }
               }}
             />
-            {importError && <p className="text-xs text-rose-400 mt-2">{importError}</p>}
+            {importError && (
+              <p className="text-xs text-rose-400 mt-2" data-testid="import-error">
+                {importError}
+              </p>
+            )}
           </div>
         </div>
       </div>

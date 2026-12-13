@@ -1,7 +1,7 @@
 {
   "name": "openscienceai",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "type": "module",
   "engines": {
     "node": ">=20 <25",
@@ -13,6 +13,7 @@
     "lint": "oxlint",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "export:foodops-pdfs": "node scripts/export-foodops-pdfs.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false"
   },

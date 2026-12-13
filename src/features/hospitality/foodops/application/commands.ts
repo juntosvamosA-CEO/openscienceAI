@@ -15,6 +15,7 @@ import {
   requireUnit,
 } from '../domain/validation';
 import type {
+  BreakfastConsumptionStandard,
   BreakfastCoverAggregate,
   BreakfastForecast,
   FoodOpsException,
@@ -23,9 +24,15 @@ import type {
   GoodsReceipt,
   InventoryCount,
   InventoryMovement,
+  PosRecipeMapping,
+  PriceHistoryEntry,
   Product,
   PurchaseOrder,
+  Recipe,
+  RecipeVersion,
+  Supplier,
   SupplierInvoice,
+  SupplierProduct,
   TheoreticalConsumptionEntry,
 } from '../domain/types';
 import { FoodOpsCommandError } from './commandErrors';
@@ -1232,4 +1239,169 @@ export function upsertProduct(
   };
   state.products.push(product);
   return product;
+}
+
+export function upsertSupplier(
+  state: FoodOpsState,
+  input: {
+    id?: string;
+    code: string;
+    name: string;
+    status: 'active' | 'inactive';
+    defaultLeadTimeDays: number;
+  }
+): Supplier {
+  requireRole(state, ['manager', 'platform_admin', 'procurement']);
+  if (input.defaultLeadTimeDays < 0 || !Number.isInteger(input.defaultLeadTimeDays)) {
+    throw new FoodOpsCommandError('Lead time must be a non-negative integer');
+  }
+  if (input.id) {
+    const existing = state.suppliers.find((s) => s.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Supplier not found');
+    Object.assign(existing, {
+      code: input.code,
+      name: input.name,
+      status: input.status,
+      defaultLeadTimeDays: input.defaultLeadTimeDays,
+    });
+    return existing;
+  }
+  const supplier: Supplier = {
+    id: nextId('SUP'),
+    code: input.code,
+    name: input.name,
+    status: input.status,
+    defaultLeadTimeDays: input.defaultLeadTimeDays,
+  };
+  state.suppliers.push(supplier);
+  return supplier;
+}
+
+export function upsertSupplierProduct(
+  state: FoodOpsState,
+  input: Omit<SupplierProduct, 'id'> & { id?: string }
+): SupplierProduct {
+  requireRole(state, ['manager', 'platform_admin', 'procurement']);
+  requireSupplier(state, input.supplierId);
+  requireProduct(state, input.productId);
+  requireUnit(state, input.packUnitId);
+  if (input.id) {
+    const existing = state.supplierProducts.find((s) => s.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Supplier product not found');
+    Object.assign(existing, input);
+    return existing;
+  }
+  const sp: SupplierProduct = { ...input, id: nextId('SP') };
+  state.supplierProducts.push(sp);
+  return sp;
+}
+
+export function addPriceHistory(
+  state: FoodOpsState,
+  input: Omit<PriceHistoryEntry, 'id'>
+): PriceHistoryEntry {
+  requireRole(state, ['manager', 'finance', 'procurement']);
+  if (!state.supplierProducts.some((s) => s.id === input.supplierProductId)) {
+    throw new FoodOpsCommandError('Supplier product missing for price');
+  }
+  const entry: PriceHistoryEntry = { ...input, id: nextId('PRC') };
+  state.prices.push(entry);
+  return entry;
+}
+
+export function upsertRecipe(
+  state: FoodOpsState,
+  input: { id?: string; code: string; name: string; status: 'active' | 'inactive' }
+): Recipe {
+  requireRole(state, ['manager', 'platform_admin']);
+  if (input.id) {
+    const existing = state.recipes.find((r) => r.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Recipe not found');
+    Object.assign(existing, input);
+    return existing;
+  }
+  const recipe: Recipe = { id: nextId('RCP'), ...input };
+  state.recipes.push(recipe);
+  return recipe;
+}
+
+export function addRecipeVersion(
+  state: FoodOpsState,
+  input: Omit<RecipeVersion, 'id'>
+): RecipeVersion {
+  requireRole(state, ['manager', 'platform_admin']);
+  if (!state.recipes.some((r) => r.id === input.recipeId)) {
+    throw new FoodOpsCommandError('Recipe missing');
+  }
+  for (const ing of input.ingredients) requireProduct(state, ing.productId);
+  const version: RecipeVersion = { ...input, id: nextId('RCPV') };
+  state.recipeVersions.push(version);
+  return version;
+}
+
+export function upsertPosMapping(
+  state: FoodOpsState,
+  input: Omit<PosRecipeMapping, 'id'> & { id?: string }
+): PosRecipeMapping {
+  requireRole(state, ['manager', 'platform_admin']);
+  if (!state.posItems.some((p) => p.id === input.posItemId)) {
+    throw new FoodOpsCommandError('POS item missing');
+  }
+  if (!state.recipeVersions.some((v) => v.id === input.recipeVersionId)) {
+    throw new FoodOpsCommandError('Recipe version missing');
+  }
+  if (input.id) {
+    const existing = state.posMappings.find((m) => m.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Mapping not found');
+    Object.assign(existing, input);
+    return existing;
+  }
+  const mapping: PosRecipeMapping = { ...input, id: nextId('MAP') };
+  state.posMappings.push(mapping);
+  return mapping;
+}
+
+export function upsertBreakfastStandard(
+  state: FoodOpsState,
+  input: Omit<BreakfastConsumptionStandard, 'id'> & { id?: string }
+): BreakfastConsumptionStandard {
+  requireRole(state, ['manager', 'procurement', 'platform_admin']);
+  requireProduct(state, input.productId);
+  if (input.perCoverBaseMicro <= 0) {
+    throw new FoodOpsCommandError('perCoverBaseMicro must be positive');
+  }
+  if (input.id) {
+    const existing = state.breakfastStandards.find((b) => b.id === input.id);
+    if (!existing) throw new FoodOpsCommandError('Standard not found');
+    Object.assign(existing, input);
+    return existing;
+  }
+  const standard: BreakfastConsumptionStandard = { ...input, id: nextId('BCS') };
+  state.breakfastStandards.push(standard);
+  return standard;
+}
+
+export function assignExceptionOwner(
+  state: FoodOpsState,
+  exceptionId: string,
+  ownerRole: FoodOpsRole
+): FoodOpsException {
+  requireRole(state, ['manager', 'platform_admin']);
+  const ex = state.exceptions.find((e) => e.id === exceptionId);
+  if (!ex) throw new FoodOpsCommandError('Exception not found');
+  ex.ownerRole = ownerRole;
+  audit(state, 'assign_owner', 'Exception', ex.id, `owner=${ownerRole}`, ex.id);
+  return ex;
+}
+
+export function reconcileIntegrationEvent(state: FoodOpsState, eventId: string): void {
+  requireRole(state, ['manager', 'platform_admin']);
+  const ev = state.integrationEvents.find((e) => e.id === eventId);
+  if (!ev) throw new FoodOpsCommandError('Integration event not found');
+  if (ev.state !== 'retrying' && ev.state !== 'quarantined' && ev.state !== 'validated') {
+    throw new FoodOpsCommandError('Event not eligible for reconciliation');
+  }
+  ev.state = 'applied';
+  ev.lastError = undefined;
+  audit(state, 'reconcile', 'IntegrationEvent', ev.id, 'Marked applied after controlled review', ev.correlationId);
 }

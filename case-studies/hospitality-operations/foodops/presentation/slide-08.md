@@ -1,18 +1,16 @@
 # Slide 8: Stock & POS consumption
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Append-only ledger; paired transfers; theoretical consumption with cancel compensation; never equate theoretical to physical counts.
+Append-only ledger; paired transfers; theoretical consumption with cancel compensation; theoretical ≠ physical.
 
-## Visual
+## Diagram
 ```mermaid
 flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+  sale[POSSale] --> theo[TheoreticalUse]
+  cancel[Cancel] --> rev[Compensation]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

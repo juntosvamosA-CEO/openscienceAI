@@ -1,5 +1,4 @@
 import { projectStockBaseMicro } from '../domain/inventoryMath';
-import { fromMicro } from '../domain/quantities';
 import type { FoodOpsState } from '../domain/types';
 
 export type MetricValue = {
@@ -10,6 +9,8 @@ export type MetricValue = {
   definition: string;
   denominator: string;
   limitation: string;
+  /** Explicit classification when the metric cannot be computed honestly. */
+  availability: 'available' | 'unavailable' | 'proxy';
 };
 
 function pct(numerator: number, denominator: number): number | null {
@@ -17,7 +18,11 @@ function pct(numerator: number, denominator: number): number | null {
   return numerator / denominator;
 }
 
-/** Compute F12 metrics from synthetic records. Never returns 0 when undefined. */
+/**
+ * F12 metrics from synthetic records.
+ * Never returns 0 when the metric is undefined.
+ * Never aggregates incompatible physical units into a single quantity total.
+ */
 export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
   const metrics: MetricValue[] = [];
 
@@ -28,9 +33,10 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
       label: 'Inventory accuracy',
       value: null,
       unit: 'ratio',
-      definition: '1 − Σ|counted−expected| / Σ expected (posted counts only)',
-      denominator: 'Sum of expected quantities on posted counts',
+      definition: '1 − Σ|counted−expected| / Σ|expected| on posted count lines (same base micro-units)',
+      denominator: 'Σ|expected| on posted counts',
       limitation: 'Undefined until at least one count is approved and posted',
+      availability: 'unavailable',
     });
   } else {
     let absVar = 0;
@@ -49,6 +55,7 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
       definition: '1 − Σ|variance| / Σ|expected| across posted count lines',
       denominator: 'Σ|expected| on posted counts',
       limitation: 'Synthetic counts only; not a physical audit result',
+      availability: 'available',
     });
   }
 
@@ -64,37 +71,51 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
   });
   metrics.push({
     key: 'stockout_rate',
-    label: 'Stockout rate',
+    label: 'Stockout rate (SKU point-in-time)',
     value: skus.length ? stockoutSkus.length / skus.length : null,
     unit: 'ratio',
     definition: 'Active SKUs with ≤0 physical balance across locations / active SKUs',
     denominator: 'Count of active products',
-    limitation: 'Point-in-time synthetic balances; no service-period occupancy',
+    limitation:
+      'Proxy: not a service-period stockout rate; does not measure guest-facing shortage events',
+    availability: skus.length ? 'proxy' : 'unavailable',
   });
 
-  const wasteQty = state.wasteEvents.reduce((s, w) => s + w.quantityBaseMicro, 0);
-  const wasteValue = state.wasteEvents.reduce((s, w) => s + (w.costMinor ?? 0), 0);
+  // Waste value (currency) is aggregable; mixed base-unit quantities are not.
+  const wasteWithCost = state.wasteEvents.filter((w) => w.costMinor !== undefined);
   metrics.push({
     key: 'waste_quantity',
-    label: 'Waste quantity',
-    value: state.wasteEvents.length ? fromMicro(wasteQty) : state.wasteEvents.length === 0 ? 0 : null,
-    unit: 'base units',
-    definition: 'Sum of posted waste quantities (base units)',
-    denominator: 'Waste events in snapshot',
-    limitation: 'Zero means no waste events posted, not “perfect operations”',
+    label: 'Waste quantity (mixed units)',
+    value: null,
+    unit: 'n/a',
+    definition:
+      'Not reported as a single total — waste events use product-specific base units that must not be summed across SKUs',
+    denominator: 'Per-product waste events only',
+    limitation:
+      state.wasteEvents.length === 0
+        ? 'No waste events; see waste_value for currency totals when costMinor is present'
+        : `Reference has ${state.wasteEvents.length} waste event(s); inspect F07 per product — no cross-SKU quantity total`,
+    availability: 'unavailable',
   });
+
   metrics.push({
     key: 'waste_value',
     label: 'Waste value',
-    value: state.wasteEvents.some((w) => w.costMinor !== undefined)
-      ? wasteValue
-      : state.wasteEvents.length === 0
-        ? 0
-        : null,
+    value:
+      wasteWithCost.length > 0
+        ? wasteWithCost.reduce((s, w) => s + (w.costMinor ?? 0), 0)
+        : state.wasteEvents.length === 0
+          ? 0
+          : null,
     unit: 'minor currency',
-    definition: 'Sum of optional costMinor on waste events',
-    denominator: 'Waste events with cost attribution',
-    limitation: 'Null when waste exists without cost fields',
+    definition: 'Sum of costMinor on waste events that carry cost attribution',
+    denominator: 'Waste events with costMinor',
+    limitation:
+      wasteWithCost.length === 0 && state.wasteEvents.length > 0
+        ? 'Waste exists without cost fields — value unavailable'
+        : 'Currency-only total; does not imply quantity accuracy',
+    availability:
+      wasteWithCost.length > 0 || state.wasteEvents.length === 0 ? 'available' : 'unavailable',
   });
 
   const mapped = state.posItems.filter((item) =>
@@ -105,52 +126,65 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
     label: 'POS mapping coverage',
     value: state.posItems.length ? mapped.length / state.posItems.length : null,
     unit: 'ratio',
-    definition: 'POS items with at least one recipe mapping / POS items',
+    definition: 'POS items with ≥1 recipe mapping / POS items',
     denominator: 'POS item count',
-    limitation: 'Does not prove effective-dated coverage for every sale day',
+    limitation: 'Catalog coverage only — not effective-dated coverage for every sale day',
+    availability: state.posItems.length ? 'available' : 'unavailable',
   });
 
   const pricedInvoices = state.invoices.filter((i) => i.matchResult !== 'duplicate');
   const varianceInvoices = pricedInvoices.filter((i) =>
-    ['quantity_mismatch', 'price_mismatch', 'tax_mismatch', 'currency_mismatch'].includes(i.matchResult)
+    ['quantity_mismatch', 'price_mismatch', 'tax_mismatch', 'currency_mismatch'].includes(
+      i.matchResult
+    )
   );
   metrics.push({
     key: 'supplier_variance',
-    label: 'Supplier variance rate',
+    label: 'Supplier document variance rate',
     value: pricedInvoices.length ? varianceInvoices.length / pricedInvoices.length : null,
     unit: 'ratio',
-    definition: 'Invoices with qty/price/tax/currency mismatch / invoices (excl. duplicate records)',
+    definition:
+      'Invoices with qty/price/tax/currency mismatch / non-duplicate invoices (document-level)',
     denominator: 'Non-duplicate invoices',
-    limitation: 'Undefined when no invoices staged',
+    limitation: 'Undefined when no invoices staged; not a supplier performance KPI',
+    availability: pricedInvoices.length ? 'available' : 'unavailable',
   });
 
-  const served = state.breakfastForecasts.reduce(
-    (s, f) => s + f.covers.adultCovers + Math.floor(f.covers.childCovers * 0.5),
-    0
+  /**
+   * Breakfast cost / served cover requires:
+   * - served-cover records (not forecast projections), and
+   * - complete breakfast COGS attribution (not egg waste alone).
+   * Reference currently has forecast aggregates only → metric unavailable.
+   */
+  const hasServedCoverRecords = state.integrationEvents.some(
+    (e) => e.eventType === 'breakfast_served_covers' && e.state === 'applied'
   );
-  const eggWasteCost = state.wasteEvents
-    .filter((w) => w.productId === 'PRD-EGG')
-    .reduce((s, w) => s + (w.costMinor ?? 0), 0);
   metrics.push({
     key: 'breakfast_cost_per_cover',
     label: 'Breakfast cost per served cover',
-    value: served > 0 ? eggWasteCost / served : null,
-    unit: 'minor / cover',
-    definition: 'Illustrative: attributed egg waste cost / eligible covers in forecasts',
-    denominator: 'Eligible adult-equivalent covers from forecasts',
-    limitation: 'Not full recipe COGS; null when no covers forecast',
+    value: null,
+    unit: 'minor / served cover',
+    definition:
+      'Σ attributed breakfast ingredient COGS for service date / served covers (adult-equivalent)',
+    denominator: 'Served-cover records for the service date',
+    limitation: hasServedCoverRecords
+      ? 'Served-cover events present but full breakfast COGS attribution is not implemented in reference — unavailable'
+      : 'Forecast covers ≠ served covers; egg waste ≠ breakfast COGS. Metric classified unavailable until served-cover + COGS records exist',
+    availability: 'unavailable',
   });
 
   const closed = state.exceptions.filter((e) => e.state === 'CLOSED');
   const withDue = state.exceptions.filter((e) => e.dueAtUtc);
   metrics.push({
-    key: 'exception_closure_sla',
-    label: 'Exception closure SLA (illustrative)',
+    key: 'exception_closure_ratio',
+    label: 'Exception closure ratio (proxy)',
     value: withDue.length ? closed.length / withDue.length : null,
     unit: 'ratio',
-    definition: 'Closed exceptions / exceptions with due timestamps (proxy SLA hit rate)',
+    definition: 'CLOSED exceptions / exceptions with dueAtUtc (count ratio — not timed SLA)',
     denominator: 'Exceptions with dueAtUtc',
-    limitation: 'No real wall-clock SLA measurement in reference sim',
+    limitation:
+      'Proxy only: does not measure hours-to-close or contractual SLA; label must not imply timed SLA',
+    availability: withDue.length ? 'proxy' : 'unavailable',
   });
 
   const reopened = state.exceptions.filter((e) => e.state === 'REOPENED').length;
@@ -162,9 +196,10 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
     label: 'Exception reopen rate',
     value: resolvedOrClosed ? reopened / resolvedOrClosed : null,
     unit: 'ratio',
-    definition: 'Currently REOPENED / (RESOLVED+CLOSED+REOPENED)',
+    definition: 'Currently REOPENED / (RESOLVED + CLOSED + REOPENED)',
     denominator: 'Exceptions that reached resolution lifecycle',
-    limitation: 'Undefined when no resolved exceptions exist',
+    limitation: 'Point-in-time reopen share; undefined when none resolved',
+    availability: resolvedOrClosed ? 'available' : 'unavailable',
   });
 
   const events = state.integrationEvents;
@@ -177,6 +212,7 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
       definition: 'Hours since latest integration event receivedAtUtc vs clockUtc',
       denominator: 'Latest integration event timestamp',
       limitation: 'Undefined when inbox is empty',
+      availability: 'unavailable',
     });
   } else {
     const latest = events.reduce((a, b) => (a.receivedAtUtc > b.receivedAtUtc ? a : b));
@@ -189,7 +225,8 @@ export function computeFoodOpsAnalytics(state: FoodOpsState): MetricValue[] {
       unit: 'hours',
       definition: 'clockUtc − max(receivedAtUtc) in hours',
       denominator: 'Latest integration event',
-      limitation: 'Simulated clock; not live connector heartbeat',
+      limitation: 'Simulated clock; not a live connector heartbeat',
+      availability: 'proxy',
     });
   }
 

@@ -1,62 +1,58 @@
 # Chapter 10: Supplier invoices & 3-way match
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Document ingest, OCR confidence staging, match tolerances, finance approval simulation, no payment.
+Stage supplier documents, edit extracted fields, match PO↔receipt↔invoice, block finance approval on unresolved issues.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Select specific PO and GR (not first-only).
+- Editable qty/price/tax/description.
+- Duplicate documentHash → exception.
+- Attachment failure quarantines (T09).
+- No bank payment.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- threeWayMatchInvoice
+- ingestSupplierDocument
+- approveInvoiceSimulated
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Ingest document metadata.
+2. Select PO/GR; edit lines; run match.
+3. If matched and no open receipt exceptions → staged.
+4. Finance approve simulated record only.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- documentHash, extractionConfidenceMicro, matchResult enum
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Open RECEIPT_QTY_MISMATCH blocks auto-approve.
+- Partial receipt may yield partial_receipt_pending.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  a[Chapter10Input] --> b[Chapter10Process]
+  b --> c[Chapter10Output]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Matching wrong GR to PO
+- Approving exception status
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- T01 T09
+- invoice UI selection E2E
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Editable match path; payment never executed.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- AI Builder invoice model
+- AP system handoff
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

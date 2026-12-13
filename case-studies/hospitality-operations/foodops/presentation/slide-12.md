@@ -1,18 +1,17 @@
 # Slide 12: Pilot strategy & gates
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
 Gates 0–6 from discovery to single-property acceptance. Scale only after verified benefit. No fabricated ROI.
 
-## Visual
+## Diagram
 ```mermaid
 flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+  g0[Gate0] --> g3[Gate3]
+  g3 --> g6[Gate6]
+  g6 --> scale[ScaleDecision]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

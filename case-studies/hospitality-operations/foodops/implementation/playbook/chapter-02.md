@@ -1,62 +1,58 @@
 # Chapter 2: Discovery & Lean DMAIC
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Operational immersion, SIPOC, voice of customer, Define–Measure–Analyze–Improve–Control roadmap for F&B recording.
+Capture how operational immersion and DMAIC structure the FoodOps problem without fabricating measured savings.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Preserve firsthand immersion vs owner-reported vs proposed design classes.
+- SIPOC for purchasing, receiving, POS consumption, breakfast, waste, counts, exceptions.
+- Voice-of-customer themes limited to anonymized qualitative notes.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- SRC-FOPS-004 qualitative discovery notes (sanitized)
+- Existing hospitality case study context
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Define: charter problem statement and in/out scope.
+2. Measure: fixture baselines and exception counts in synthetic scenarios only.
+3. Analyze: FMEA for partial receipt, unmapped POS, bad attachments.
+4. Improve: domain invariants + operable modules.
+5. Control: Vitest, Playwright, evidence register.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Evidence category vocabulary: Directly Observed / Proposed / Implemented / Tested.
+- No ROI numeric claim without Gate 5–6 measurement.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Do not elevate design proposals to Directly Observed.
+- Separate AS-IS qualitative narrative from TO-BE reference behavior.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  a[Chapter2Input] --> b[Chapter2Process]
+  b --> c[Chapter2Output]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Conflating forecast covers with served covers in KPI claims.
+- Treating scenario buttons as UAT evidence for module acceptance.
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- phase71-gap-analysis.md and evidence.json categories.
+- DMAIC roadmap file consistency.
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- DMAIC artifacts exist with prospective/retrospective labels.
+- SIPOC and FMEA present.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- On-property time studies
+- Approved VoC survey instruments
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

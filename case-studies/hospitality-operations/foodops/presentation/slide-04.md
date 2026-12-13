@@ -1,18 +1,17 @@
 # Slide 4: Architecture overview
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Local React workbench + pure domain commands simulate Dataverse/Custom API semantics. Adapters are synthetic. See architecture/overview.md.
+React workbench + pure domain commands simulate transactional semantics. Synthetic adapters stand in for PMS/POS/documents.
 
-## Visual
+## Diagram
 ```mermaid
-flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+flowchart TB
+  ui[WorkbenchF01-F14] --> cmd[DomainCommands]
+  cmd --> store[LocalSnapshot]
+  adapt[SyntheticAdapters] --> cmd
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

@@ -6,6 +6,28 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.6.2] — 2026-12-13
+
+### Added
+- Phase 7.2 final acceptance: unique playbook chapters/slides, sanitized PDF exports (`npm run export:foodops-pdfs`), expanded Playwright workflows WF01–WF11 + CI e2e job.
+- Master-data commands (suppliers, packs, prices, recipes, POS maps, breakfast standards); multi-line PO with supplier selection; invoice PO/GR selection with editable lines.
+- Exception owner assignment and integration reconcile; configurable count sessions and breakfast service dates/standards.
+
+### Fixed
+- KPI honesty: breakfast cost/served cover classified **unavailable** (forecast ≠ served; egg waste ≠ COGS); mixed-unit waste quantity not aggregated; SLA label demoted to closure **ratio** proxy.
+- E2E persistence (avoid clearing localStorage on reload); invalid import assertion specificity.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-010 |
+| Objective | Phase 7.2 FoodOps final reference acceptance & documentation recovery on PR #3. |
+| Methodology | Defect/KPI honesty pass; Documentation-as-Code with unique chapter content; GOV-005/006. |
+| Verification | `npm test` (76), `npm run test:e2e` (12 cases / 24 viewport runs), typecheck, build, lint, audit, PDF export. |
+| Limitations | Not a live Microsoft tenant; PDF is sanitized print of Markdown sources. |
+
+---
+
 ## [0.6.1] — 2026-12-13
 
 ### Added

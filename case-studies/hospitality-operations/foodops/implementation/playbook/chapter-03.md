@@ -1,62 +1,56 @@
 # Chapter 3: Microsoft environments & ALM
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-Proposed Dev/Test/Prod environment strategy, solution layering, ALM pipelines — production tenant Pending.
+Describe the proposed Dev/Test/Prod ALM path for a future Microsoft implementation without claiming tenant existence.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Solution layering strategy (unmanaged Dev → managed Test/Prod).
+- Environment variables for connector endpoints stored outside git.
+- ALM pipeline gates tied to pilot gates 0–6.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- Power Platform pipelines (proposed)
+- Azure DevOps or GitHub Actions for solution import (proposed)
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Create Dev environment with synthetic publisher prefix.
+2. Build unmanaged solution containing tables/apps/flows.
+3. Export managed to Test; run UAT gates.
+4. Promote to Prod only after Gate 6 go/no-go.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- Solution unique name: openscienceai_foodops (proposed).
+- Connection references parameterized; no secrets in repo.
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Local React reference is NOT a substitute for Dataverse ALM.
+- No production connector credentials in portfolio.
 
-## Workflow
+## Workflow diagram
 ```mermaid
 flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+  a[Chapter3Input] --> b[Chapter3Process]
+  b --> c[Chapter3Output]
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Unmanaged solution in Prod → drift.
+- Hard-coded org URLs in flows.
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- implementation/microsoft-mapping.md reviewed as Proposed only.
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- ALM narrative published; production status remains Pending.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Actual Power Platform tenant
+- Pipeline service principal
+- Environment DLP policies
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

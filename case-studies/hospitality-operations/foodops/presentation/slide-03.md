@@ -1,18 +1,17 @@
 # Slide 3: Business objectives
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Correct recording, exception ownership, three-way match discipline, breakfast suggestions with human approval — without replacing PMS/POS/accounting authority.
+Correct recording, owned exceptions, three-way match discipline, breakfast suggestions with human approval — without replacing PMS/POS/accounting authority.
 
-## Visual
+## Diagram
 ```mermaid
 flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+  obj[Objectives] --> rec[RecordCorrectly]
+  obj --> exc[OwnExceptions]
+  obj --> match[MatchDocuments]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.

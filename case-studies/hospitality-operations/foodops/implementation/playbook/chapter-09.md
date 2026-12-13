@@ -1,62 +1,64 @@
 # Chapter 9: Procurement & receiving
 
-**Document class:** Sanitized implementation playbook derivative (SRC-FOPS-002). **Not deployment evidence.**
+**Document class:** Sanitized implementation playbook (SRC-FOPS-002 derivative). **Not deployment evidence.**
 
 ## Purpose and scope
-PO states, MOQ/pack/lead time, partial receipts, cumulative outstanding, mismatch exceptions.
+Operate multi-line POs with supplier selection, MOQ/pack rules, cumulative partial receipts.
 
 ## Requirements
-- Align to Phase 7 functional modules and transactional invariants.
-- Preserve anonymization; synthetic data only in this repository.
+- Draft→submit→approve/reject→simulate send.
+- Multi-line PO UI with supplier filter.
+- Cumulative outstanding; unauthorized over-receive rejected.
+- Receipt shortfall opens RECEIPT_QTY_MISMATCH.
 
 ## Dependencies
-- Local FoodOps domain commands and fixtures (`src/features/hospitality/foodops/`).
-- Proposed Microsoft mapping documented separately — not deployed here.
+- createPurchaseOrder
+- postGoodsReceipt
+- outstandingPacks
 
-## Detailed implementation procedure (reference)
-1. Validate role, property, quantities, units, and idempotency at the command boundary.
-2. Stage related movements/exceptions in memory; commit atomically or roll back.
-3. Emit outbox/integration events only after successful commit where applicable.
-4. Record audit entries with correlation ids.
+## Detailed implementation procedure
+1. Select supplier and add lines.
+2. Submit; manager approve; simulate send.
+3. Receive accepted/rejected per line against outstanding.
+4. Repeat partials until closed.
 
 ## Data contracts
-- Fixed-point micro-units for quantities; integer minor currency units.
-- Explicit UTC timestamps and property business dates.
-- Idempotency: same key + same payload → original result; same key + different payload → reject.
+- PO line: productId, supplierProductId, quantityPacks, unitPriceMinor, currency
+- GR line: acceptedPacks, rejectedPacks, purchaseOrderLineId
 
 ## Business rules
-- Partial receipts never auto-close full ordered quantity.
-- Theoretical consumption ≠ physical stock.
-- Finance approval never executes payment.
-- Breakfast forecast never posts physical inventory.
+- Human approval required before send.
+- No real supplier email/API in reference.
 
-## Workflow
+## Workflow diagram
 ```mermaid
-flowchart TD
-  cmd[Command] --> validate[Validate]
-  validate -->|ok| apply[Apply atomically]
-  validate -->|fail| reject[Reject / quarantine]
-  apply --> audit[Audit + outbox]
+stateDiagram-v2
+  [*] --> draft
+  draft --> submitted
+  submitted --> approved
+  submitted --> rejected
+  approved --> sent_simulated
+  sent_simulated --> partially_received
+  partially_received --> closed
 ```
 
 ## Failure modes
-- Mid-command failure → no partial ledger writes.
-- Missing mapping / bad attachment → quarantine + exception.
-- Notification failure after commit → retry notification only.
+- Over-receive
+- Receive on draft PO
+- T03 mid-line failure
 
 ## Verification procedures
-- Vitest acceptance T01–T12 and invariant suite.
-- Scenario runners A–F.
-- Browser E2E form workflows where configured.
+- T01 T03
+- Playwright procurement/receiving
 
-## Acceptance criteria (reference)
-- Behavior demonstrated via domain tests and operable UI forms.
-- Claims classified per GOV-005/006; production validation Pending.
+## Acceptance criteria
+- Partial receive updates stock by accepted only; exception owned.
 
 ## Production-only dependencies
-- Live Microsoft 365 tenant, Dataverse plug-ins, real PMS/POS connectors, OCR, bank payment — **Pending production**.
+- Supplier EDI/email connector
+- Approval thresholds
 
 ## References
-- Phase 7 implementation brief (SRC-FOPS-001/002 sanitized recovery).
-- `docs/decisions/ADR-0008` (if present) and FoodOps evidence register.
-
+- Phase 7 implementation brief (sanitized)
+- `src/features/hospitality/foodops/`
+- Evidence register `EVID-FOPS-*`

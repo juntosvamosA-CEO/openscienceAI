@@ -1,18 +1,16 @@
 # Slide 2: Operational problem
 
-**Status:** Sanitized executive presentation recovery (SRC-FOPS-001). No client identity.
+**Status:** Sanitized executive presentation (SRC-FOPS-001). No client identity.
 
 ## Narrative
-Fragmented recording across stock, POS, supplier documents and breakfast planning creates exception lag and weak provenance. Observations are qualitative unless separately evidenced.
+Fragmented F&B recording across stock, POS, supplier documents and breakfast planning creates exception lag. Qualitative immersion informs scope; metrics remain Pending until measured.
 
-## Visual
+## Diagram
 ```mermaid
-flowchart LR
-  immerse[OperationalImmersion] --> design[Architecture]
-  design --> ref[LocalReference]
-  ref --> pilot[PilotGates]
-  pilot --> prod[ProductionPending]
+flowchart TD
+  frag[FragmentedTools] --> lag[ExceptionLag]
+  lag --> risk[WeakProvenance]
 ```
 
 ## Speaker notes
-Emphasize reference vs production. Do not present simulated integrations as live.
+Distinguish reference implementation from production Microsoft deployment. Do not present adapters as live integrations.
