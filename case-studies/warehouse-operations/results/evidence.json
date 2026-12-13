@@ -136,6 +136,16 @@
       "verificationMethod": "Vitest phase81 transactional suites.",
       "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-016",
+      "claim": "Simulation successful stows use the same contiguous-compartment applyStow path as operational inventory; W04 recommendations bind to selected task product/quantity; recommendation-driven stow requires consumed L3 approval while manual mode does not; hypothesis-aligned H1/H2/H3 paired contrasts are reported; import rejects elevated autonomy and unbound L3 approvals.",
+      "category": "Tested",
+      "context": "Phase 8.2 final acceptance gates.",
+      "verificationMethod": "Vitest phase82-acceptance + Playwright WH04/WH08/WH12.",
+      "artifactRef": "tests/features/warehouse/phase82-acceptance.test.ts",
+      "testedInCi": true,
+      "notes": "Synthetic laboratory acceptance — not a validated real-world warehouse deployment."
     }
   ],
   "gaps": [

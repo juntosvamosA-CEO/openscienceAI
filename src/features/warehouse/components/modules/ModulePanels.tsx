@@ -223,24 +223,55 @@ function SlottingPanel({
   state: WarehouseState;
   mutate: Props['mutate'];
 }) {
-  const [productId, setProductId] = useState('PRD-S');
-  const recs = useMemo(() => topFeasibleRecommendations(state, productId, 1, 5), [state, productId]);
-  const task = state.tasks.find((t) => t.kind === 'stow' && t.status === 'queued');
+  const queuedStows = state.tasks.filter((t) => t.kind === 'stow' && t.status === 'queued');
+  const [taskId, setTaskId] = useState(queuedStows[0]?.id ?? '');
+  const task = state.tasks.find((t) => t.id === taskId && t.status === 'queued') ?? queuedStows[0];
+  const recs = useMemo(
+    () =>
+      task
+        ? topFeasibleRecommendations(state, task.productId, task.units, 5)
+        : [],
+    [state, task]
+  );
+  const pendingForTask = state.approvals.find(
+    (a) =>
+      a.status === 'pending' &&
+      a.operation?.taskId === task?.id &&
+      a.operation?.destinationLocationId === recs[0]?.locationId
+  );
+  const approvedForTask = state.approvals.find(
+    (a) =>
+      a.status === 'approved' &&
+      a.operation?.taskId === task?.id &&
+      a.operation?.destinationLocationId === recs[0]?.locationId
+  );
   return (
     <PanelShell title="W04 — Dynamic Slotting">
-      <div className="flex flex-wrap gap-2 text-xs">
-        <select
-          className="bg-slate-950 border border-slate-700 rounded px-2 py-1"
-          data-testid="slot-product"
-          value={productId}
-          onChange={(e) => setProductId(e.target.value)}
-        >
-          {state.products.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.sku}
-            </option>
-          ))}
-        </select>
+      <p className="text-xs text-slate-400">
+        Recommendations are bound to the selected task&apos;s product, quantity and current state.
+        Manual execution ≠ recommendation-driven L3 assignment.
+      </p>
+      <div className="flex flex-wrap gap-2 text-xs" data-testid="slot-task-bind">
+        <label className="flex items-center gap-2">
+          Task
+          <select
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1"
+            data-testid="slot-task"
+            value={task?.id ?? ''}
+            onChange={(e) => setTaskId(e.target.value)}
+          >
+            {queuedStows.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.id} · {t.productId} ×{t.units}
+              </option>
+            ))}
+          </select>
+        </label>
+        {task && (
+          <span className="font-mono text-teal-300" data-testid="slot-task-meta">
+            product={task.productId} qty={task.units} stateVersion={state.meta.stateVersion}
+          </span>
+        )}
         <button
           type="button"
           className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
@@ -250,19 +281,66 @@ function SlottingPanel({
           +travel weight
         </button>
         {task && recs[0] && (
-          <button
-            type="button"
-            className="px-2 py-1 rounded bg-cyan-900 border border-cyan-600"
-            data-testid="apply-top-slot"
-            onClick={() =>
-              mutate((s) => {
-                const r = attemptStow(s, task.id, recs[0].locationId);
-                if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
-              }, `stow ${task.id} → ${recs[0].locationId}`)
-            }
-          >
-            Stow task via top recommendation
-          </button>
+          <>
+            <button
+              type="button"
+              className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
+              data-testid="manual-stow-top"
+              onClick={() =>
+                mutate((s) => {
+                  const r = attemptStow(s, task.id, recs[0]!.locationId, { executionMode: 'manual' });
+                  if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
+                }, `manual stow ${task.id} → ${recs[0]!.locationId}`)
+              }
+            >
+              Manual stow at top location
+            </button>
+            <button
+              type="button"
+              className="px-2 py-1 rounded bg-cyan-900 border border-cyan-600"
+              data-testid="request-l3-top"
+              onClick={() =>
+                mutate((s) => {
+                  requestBoundStowApproval(s, task.id, recs[0]!.locationId);
+                }, `L3 request ${task.id} → ${recs[0]!.locationId}`)
+              }
+            >
+              Request L3 for top recommendation
+            </button>
+            {pendingForTask && (
+              <button
+                type="button"
+                className="px-2 py-1 rounded bg-emerald-900 border border-emerald-700"
+                data-testid="approve-slot-l3"
+                onClick={() =>
+                  mutate((s) => {
+                    s.currentRole = 'ops_manager';
+                    decideApproval(s, pendingForTask.id, 'approved', 'Approve top recommendation');
+                  }, 'approved top recommendation')
+                }
+              >
+                Approve L3 (ops_manager)
+              </button>
+            )}
+            {approvedForTask && (
+              <button
+                type="button"
+                className="px-2 py-1 rounded bg-teal-900 border border-teal-600"
+                data-testid="apply-top-slot"
+                onClick={() =>
+                  mutate((s) => {
+                    const r = attemptStow(s, task.id, recs[0]!.locationId, {
+                      executionMode: 'recommendation',
+                      approvalId: approvedForTask.id,
+                    });
+                    if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
+                  }, `recommendation stow ${task.id} → ${recs[0]!.locationId}`)
+                }
+              >
+                Execute approved recommendation
+              </button>
+            )}
+          </>
         )}
       </div>
       <ul className="text-xs space-y-2" data-testid="slot-recommendations">
@@ -274,6 +352,7 @@ function SlottingPanel({
             <div className="text-slate-400">{r.explanation}</div>
           </li>
         ))}
+        {!task && <li className="text-slate-500">No queued stow task — recommendations unavailable</li>}
       </ul>
     </PanelShell>
   );
@@ -462,8 +541,8 @@ function SimulationPanel({
           </table>
           <div className="mt-2 space-y-1" data-testid="paired-differences">
             {result.pairedDifferences.map((p) => (
-              <div key={p.treatmentArm}>
-                {p.baselineArm}→{p.treatmentArm}: Δsearch {p.meanSearchDeltaSec}s · Δfail{' '}
+              <div key={p.hypothesisId}>
+                {p.hypothesisId} {p.baselineArm}→{p.treatmentArm}: Δsearch {p.meanSearchDeltaSec}s · Δfail{' '}
                 {p.meanFailedAttemptsDelta} · Δcompletion {p.completionRateDelta}
               </div>
             ))}
@@ -651,7 +730,7 @@ function GovernancePanel({
                   if (!apr?.operation) throw new Error('No approved bound operation');
                   const r = attemptStow(s, apr.operation.taskId, apr.operation.destinationLocationId, {
                     approvalId: apr.id,
-                    requireL3: true,
+                    executionMode: 'recommendation',
                   });
                   if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
                 }, 'L3 stow executed')

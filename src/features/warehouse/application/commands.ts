@@ -8,7 +8,12 @@ import {
 } from '../domain/inventory';
 import { evaluateHardConstraints } from '../domain/constraints';
 import { assertPositiveSafeInt } from '../domain/quantities';
-import type { ApprovalOperation, WarehouseRole, WarehouseState } from '../domain/types';
+import type {
+  ApprovalOperation,
+  StowExecutionMode,
+  WarehouseRole,
+  WarehouseState,
+} from '../domain/types';
 import {
   assertRoleCanMutate,
   consumeApprovalForOperation,
@@ -96,18 +101,28 @@ export function requestBoundStowApproval(
 
 /**
  * Attempt stow with transactional integrity.
+ * - executionMode 'manual': operator-chosen location; no L3 approval.
+ * - executionMode 'recommendation': system recommendation-driven; bound L3 approval required.
  * Safety-blocked locations cannot be overridden by approval.
- * L3 approval authorizes assignment preference only when hard constraints pass.
  */
 export function attemptStow(
   state: WarehouseState,
   taskId: string,
   locationId: string,
-  opts?: { approvalId?: string; requireL3?: boolean }
+  opts?: {
+    approvalId?: string;
+    /** @deprecated use executionMode: 'recommendation' */
+    requireL3?: boolean;
+    executionMode?: StowExecutionMode;
+  }
 ): { ok: boolean; reasons?: string[] } {
   assertRoleCanMutate(state);
   const prior = snapshot(state);
   try {
+    const mode: StowExecutionMode =
+      opts?.executionMode ??
+      (opts?.requireL3 || opts?.approvalId ? 'recommendation' : 'manual');
+
     const task = state.tasks.find((t) => t.id === taskId);
     if (!task) throw new Error(`Unknown task ${taskId}`);
     if (task.kind !== 'stow') throw new Error('Task is not a stow task');
@@ -119,6 +134,12 @@ export function attemptStow(
     if (!product) throw new Error(`Unknown product ${task.productId}`);
     const loc = state.locations.find((l) => l.id === locationId);
     if (!loc) throw new Error(`Unknown location ${locationId}`);
+
+    if (mode === 'recommendation') {
+      if (!opts?.approvalId) {
+        throw new Error('Recommendation-driven stow requires a bound L3 approvalId');
+      }
+    }
 
     if (task.containerId) {
       const available = containerUnitsOnHand(state, task.containerId, task.productId);
@@ -136,7 +157,7 @@ export function attemptStow(
         bumpVersion(state);
         return { ok: false, reasons: hard.reasons };
       }
-      if (opts?.requireL3 || opts?.approvalId) {
+      if (mode === 'recommendation') {
         // Even with approval, hard constraints (reserved, fit, etc.) still apply.
         recordFailedAttempt(
           state,
@@ -164,9 +185,8 @@ export function attemptStow(
       return { ok: false, reasons: hard.reasons };
     }
 
-    if (opts?.requireL3 || opts?.approvalId) {
-      if (!opts.approvalId) throw new Error('L3 stow requires approvalId');
-      consumeApprovalForOperation(state, opts.approvalId, {
+    if (mode === 'recommendation') {
+      consumeApprovalForOperation(state, opts!.approvalId!, {
         taskId,
         productId: task.productId,
         units: task.units,
@@ -204,7 +224,7 @@ export function attemptStow(
       at: new Date().toISOString(),
       actorRole: state.currentRole,
       action: 'stow_completed',
-      detail: `${taskId} → ${locationId}`,
+      detail: `${taskId} → ${locationId} [${mode}]`,
     });
     return { ok: true };
   } catch (e) {

@@ -22,12 +22,14 @@
 ## Limitations (explicit)
 
 1. **No live WMS/WES/WCS access** — routing and slotting rules in production unknown (EVID-WH-009).  
-2. **Synthetic timing** — SDS/FLA deltas are not measured warehouse improvements.  
+2. **Synthetic timing / workload / productivity coefficients** — uncalibrated illustrative parameters; SDS/FLA deltas are not measured warehouse improvements.  
 3. **No pilot execution** — gates are illustrative.  
-4. **No ROI** — sensitivity scenarios are structural only (EVID-WH-010).  
+4. **No ROI / realized financial benefits** — sensitivity scenarios are structural only (EVID-WH-010); do not claim measured operational improvements.  
 5. **Worker analytics** — production use requires DPIA and purpose limitation (GAP-WH-003).  
 6. **Pick optimization** — intentionally deferred pending diagnosis.  
-7. **Facility layout** — synthetic seed does not map to any real building.
+7. **Facility layout** — synthetic seed does not map to any real building.  
+8. **Compartment model** — contiguous-compartment abstraction ≠ full 3D packing (rotation/weight/stacking omitted).  
+9. **Phase 8.2 acceptance** — reference laboratory integrated for portfolio use; **not** a validated real-world warehouse deployment.
 
 ## Future work
 

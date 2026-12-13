@@ -263,6 +263,8 @@ export interface ExperimentArmResult {
 }
 
 export interface ExperimentPairedDifference {
+  /** Maps to documented protocol hypotheses (H1/H2/H3). */
+  hypothesisId: 'H1' | 'H2' | 'H3';
   baselineArm: ExperimentArmResult['arm'];
   treatmentArm: ExperimentArmResult['arm'];
   meanSearchDeltaSec: number;
@@ -271,6 +273,9 @@ export interface ExperimentPairedDifference {
   nPairs: number;
   note: string;
 }
+
+/** Stow command execution modes — recommendation-driven requires bound L3 approval. */
+export type StowExecutionMode = 'manual' | 'recommendation';
 
 export interface SlottingWeights {
   travel: number;

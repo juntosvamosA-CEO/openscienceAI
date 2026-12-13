@@ -6,6 +6,30 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.7.2] — 2026-12-13
+
+### Fixed
+- Phase 8.2 final acceptance: simulation uses the same contiguous-compartment `applyStow` path as operational inventory.
+- W04 recommendations bound to selected task product/quantity; manual vs recommendation-driven stow modes with L3 required only for recommendation execution.
+- Throughput = 0 when completed=0 and elapsed>0; null only when elapsed time is zero.
+- Duplicate replication seeds rejected; non-overridable HARD_MAX_SEEDS / HARD_MAX_TASKS_PER_SEED.
+- Hypothesis-aligned paired contrasts H1/H2/H3; Student-t CI for small n.
+- Snapshot import rejects elevated autonomy, unbound L3 approvals, and invalid weights.
+
+### Added
+- `tests/features/warehouse/phase82-acceptance.test.ts`; regenerated warehouse PDF exports.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-014 |
+| Objective | Close final scientific/integration gates and authorize merge of Warehouse Operations to main. |
+| Methodology | Defect-driven acceptance; paired CRN preserved; GOV-001…011. |
+| Verification | Full Vitest + Playwright (FoodOps+Warehouse), typecheck, build, lint, audit; GitHub Actions on PR #4. |
+| Limitations | See backlog.md — not a validated real-world warehouse deployment. |
+
+---
+
 ## [0.7.1] — 2026-12-13
 
 ### Fixed

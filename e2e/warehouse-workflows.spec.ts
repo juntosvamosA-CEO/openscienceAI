@@ -36,14 +36,25 @@ test.describe('Warehouse workflows', () => {
     await expect(page.getByTestId('storage-summary')).toContainText('volume alone');
   });
 
-  test('WH04 slotting recommendation completes a stow task', async ({ page }) => {
+  test('WH04 task-bound recommendations; manual stow completes without L3', async ({ page }) => {
     await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText('Stow backlog: 2');
     await page.getByTestId('module-W04').click();
+    await expect(page.getByTestId('slot-task-meta')).toContainText('product=');
     await expect(page.getByTestId('slot-recommendations')).toContainText('score=');
     await expect(page.getByTestId('slot-recommendations')).toContainText('not proven global optimum');
-    await page.getByTestId('apply-top-slot').click();
-    await expect(page.getByTestId('wh-log')).toContainText(/stow TSK-/);
+    await page.getByTestId('manual-stow-top').click();
+    await expect(page.getByTestId('wh-log')).toContainText(/manual stow TSK-/);
     await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText('Stow backlog: 1');
+  });
+
+  test('WH04 recommendation-driven execution requires L3 approve+execute', async ({ page }) => {
+    await page.getByTestId('module-W04').click();
+    await page.getByTestId('request-l3-top').click();
+    await expect(page.getByTestId('wh-log')).toContainText(/L3 request/);
+    await page.getByTestId('approve-slot-l3').click();
+    await page.getByTestId('apply-top-slot').click();
+    await expect(page.getByTestId('wh-log')).toContainText(/recommendation stow/);
+    await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText(/Stow backlog: [01]/);
   });
 
   test('WH07 exception resolve reduces open count and keeps audit path', async ({ page }) => {
@@ -61,12 +72,14 @@ test.describe('Warehouse workflows', () => {
     await expect(results).toContainText('A_manual');
     await expect(results).toContainText('D_combined');
     await expect(results).toContainText('Not measured');
-    await expect(page.getByTestId('paired-differences')).toContainText('A_manual→');
-    // Throughput must never render a coerced zero when undefined — either a positive rate or n/a
+    await expect(page.getByTestId('paired-differences')).toContainText('H1');
+    await expect(page.getByTestId('paired-differences')).toContainText('H2');
+    await expect(page.getByTestId('paired-differences')).toContainText('H3');
     const thru = page.getByTestId('thru-A_manual');
     await expect(thru).toBeVisible();
     const text = (await thru.innerText()).trim();
-    expect(text === 'n/a' || Number(text) > 0).toBeTruthy();
+    // Positive completed → positive rate; zero completed with elapsed → 0; elapsed=0 → n/a
+    expect(text === 'n/a' || text === '0' || Number(text) > 0).toBeTruthy();
   });
 
   test('WH11 knowledge returns attributed approved SOP', async ({ page }) => {

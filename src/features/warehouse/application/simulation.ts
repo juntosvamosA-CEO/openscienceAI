@@ -2,6 +2,7 @@ import { SeedableRandom } from '../../../lib/seedableRandom';
 import { evaluateHardConstraints } from '../domain/constraints';
 import { occupancyPct } from '../domain/geometry';
 import { tryShortestPathDistanceM } from '../domain/graph';
+import { applyStow } from '../domain/inventory';
 import { assertPositiveSafeInt } from '../domain/quantities';
 import { createSeedWarehouseState } from '../fixtures/seedState';
 import { recommendSlots } from './dynamicSlotting';
@@ -14,13 +15,15 @@ import type {
 
 export type ExperimentArm = ExperimentArmResult['arm'];
 
+/** Non-overridable laboratory ceilings (callers cannot raise these). */
+export const HARD_MAX_SEEDS = 50;
+export const HARD_MAX_TASKS_PER_SEED = 200;
+
 export interface ExperimentParams {
   seeds: number[];
   tasksPerSeed: number;
   productId: string;
   units: number;
-  maxTasksPerSeed: number;
-  maxSeeds: number;
 }
 
 const TIMING = {
@@ -45,10 +48,59 @@ function stddev(xs: number[]): number {
   return Math.sqrt(v);
 }
 
-function ci95HalfWidth(xs: number[]): number | null {
-  if (xs.length < 2) return null;
-  // Approximate normal CI using t≈1.96 for n≥30; for small n still report as approximate.
-  return (1.96 * stddev(xs)) / Math.sqrt(xs.length);
+/**
+ * Two-sided 95% critical t (approx) for small samples; uses 1.96 when n≥30.
+ * Returns null when n<2 (CI not supported — report descriptive variability only).
+ */
+function tCrit95(df: number): number {
+  // Compact table for df=1..29; asymptotic 1.96 thereafter.
+  const table: Record<number, number> = {
+    1: 12.706,
+    2: 4.303,
+    3: 3.182,
+    4: 2.776,
+    5: 2.571,
+    6: 2.447,
+    7: 2.365,
+    8: 2.306,
+    9: 2.262,
+    10: 2.228,
+    12: 2.179,
+    15: 2.131,
+    20: 2.086,
+    25: 2.06,
+    29: 2.045,
+  };
+  if (df >= 30) return 1.96;
+  if (table[df] !== undefined) return table[df]!;
+  // Nearest lower tabulated df
+  const keys = Object.keys(table)
+    .map(Number)
+    .sort((a, b) => a - b);
+  let chosen = keys[0]!;
+  for (const k of keys) {
+    if (k <= df) chosen = k;
+  }
+  return table[chosen]!;
+}
+
+function ci95HalfWidth(xs: number[]): { halfWidth: number | null; method: string } {
+  if (xs.length < 2) {
+    return {
+      halfWidth: null,
+      method: 'n<2 — CI unavailable; report descriptive variability only',
+    };
+  }
+  const df = xs.length - 1;
+  const t = tCrit95(df);
+  const hw = (t * stddev(xs)) / Math.sqrt(xs.length);
+  return {
+    halfWidth: hw,
+    method:
+      xs.length < 30
+        ? `Student-t 95% CI (df=${df}); assumes approx. i.i.d. replication means`
+        : 'Normal approx z=1.96; assumes approx. i.i.d. replication means',
+  };
 }
 
 interface TrialMetrics {
@@ -74,16 +126,21 @@ function validateParams(params: ExperimentParams): void {
   if (!Array.isArray(params.seeds) || params.seeds.length === 0) {
     throw new Error('seeds must be a non-empty array');
   }
-  if (params.seeds.length > params.maxSeeds) {
-    throw new Error(`seeds length exceeds maxSeeds (${params.maxSeeds})`);
+  if (params.seeds.length > HARD_MAX_SEEDS) {
+    throw new Error(`seeds length exceeds hard limit HARD_MAX_SEEDS (${HARD_MAX_SEEDS})`);
+  }
+  if (new Set(params.seeds).size !== params.seeds.length) {
+    throw new Error('duplicate replication seeds are not allowed');
   }
   for (const s of params.seeds) {
     if (!Number.isSafeInteger(s)) throw new Error('each seed must be a safe integer');
   }
   assertPositiveSafeInt(params.tasksPerSeed, 'tasksPerSeed');
   assertPositiveSafeInt(params.units, 'units');
-  if (params.tasksPerSeed > params.maxTasksPerSeed) {
-    throw new Error(`tasksPerSeed exceeds maxTasksPerSeed (${params.maxTasksPerSeed})`);
+  if (params.tasksPerSeed > HARD_MAX_TASKS_PER_SEED) {
+    throw new Error(
+      `tasksPerSeed exceeds hard limit HARD_MAX_TASKS_PER_SEED (${HARD_MAX_TASKS_PER_SEED})`
+    );
   }
   if (typeof params.productId !== 'string' || params.productId.length === 0) {
     throw new Error('productId required');
@@ -192,22 +249,8 @@ function simulateOneStow(
       continue;
     }
 
-    // Identical quality/safety rules for all arms — no arm-exclusive violation probability.
-    loc.occupiedUnits += units;
-    loc.occupiedVolumeCm3 += product.unitVolumeCm3 * units;
-    if (!Array.isArray(loc.compartmentOccupied) || loc.compartmentOccupied.length !== loc.maxUnits) {
-      loc.compartmentOccupied = Array.from({ length: loc.maxUnits }, (_, i) => i < loc.occupiedUnits - units);
-    }
-    let placed = 0;
-    for (let i = 0; i < loc.compartmentOccupied.length && placed < units; i++) {
-      if (!loc.compartmentOccupied[i]) {
-        loc.compartmentOccupied[i] = true;
-        placed += 1;
-      }
-    }
-    const existing = state.occupancy.find((o) => o.locationId === loc.id && o.productId === productId);
-    if (existing) existing.units += units;
-    else state.occupancy.push({ locationId: loc.id, productId, units });
+    // Same contiguous-compartment placement as the operational inventory engine.
+    applyStow(state, loc.id, product, units);
 
     searchDurationSec += TIMING.handleSuccessSec + TIMING.scanConfirmSec;
 
@@ -282,8 +325,14 @@ function aggregateArm(
   const incomplete = reps.reduce((s, r) => s + r.incomplete, 0);
   const attempted = reps.reduce((s, r) => s + r.attempted, 0);
   const totalHours = reps.reduce((s, r) => s + r.totalSearchSec, 0) / 3600;
-  const throughput =
-    completed === 0 || totalHours === 0 ? null : Math.round((completed / totalHours) * 10) / 10;
+  // Zero completed with positive elapsed time → throughput 0.
+  // Null only when the time denominator is unavailable/zero.
+  let throughput: number | null;
+  if (totalHours === 0) throughput = null;
+  else if (completed === 0) throughput = 0;
+  else throughput = Math.round((completed / totalHours) * 10) / 10;
+
+  const ci = ci95HalfWidth(meanSearches);
 
   return {
     arm,
@@ -302,10 +351,7 @@ function aggregateArm(
     qualityViolations: reps.reduce((s, r) => s + r.qualityViolations, 0),
     simulatedThroughputPerHour: throughput,
     variabilityStdDevSearch: Math.round(stddev(meanSearches) * 10) / 10,
-    searchMeanCi95HalfWidth: (() => {
-      const hw = ci95HalfWidth(meanSearches);
-      return hw === null ? null : Math.round(hw * 10) / 10;
-    })(),
+    searchMeanCi95HalfWidth: ci.halfWidth === null ? null : Math.round(ci.halfWidth * 10) / 10,
   };
 }
 
@@ -323,8 +369,6 @@ export function runStowExperiment(params: Partial<ExperimentParams> = {}): {
     tasksPerSeed: params.tasksPerSeed ?? 12,
     productId: params.productId ?? 'PRD-S',
     units: params.units ?? 1,
-    maxTasksPerSeed: params.maxTasksPerSeed ?? 200,
-    maxSeeds: params.maxSeeds ?? 50,
   };
   validateParams(resolved);
 
@@ -347,33 +391,58 @@ export function runStowExperiment(params: Partial<ExperimentParams> = {}): {
 
   const results = arms.map((arm) => aggregateArm(arm, resolved, repsByArm.get(arm)!));
 
-  const baseline = 'A_manual' as const;
-  const pairedDifferences: ExperimentPairedDifference[] = arms
-    .filter((a) => a !== baseline)
-    .map((treatment) => {
-      const baseReps = repsByArm.get(baseline)!;
-      const treatReps = repsByArm.get(treatment)!;
-      const nPairs = baseReps.length;
-      let searchDelta = 0;
-      let failDelta = 0;
-      let completionDelta = 0;
-      for (let i = 0; i < nPairs; i++) {
-        searchDelta += treatReps[i]!.meanSearchSec - baseReps[i]!.meanSearchSec;
-        failDelta += treatReps[i]!.meanFailedAttempts - baseReps[i]!.meanFailedAttempts;
-        const bRate = baseReps[i]!.completed / baseReps[i]!.attempted;
-        const tRate = treatReps[i]!.completed / treatReps[i]!.attempted;
-        completionDelta += tRate - bRate;
-      }
-      return {
-        baselineArm: baseline,
-        treatmentArm: treatment,
-        meanSearchDeltaSec: Math.round((searchDelta / nPairs) * 10) / 10,
-        meanFailedAttemptsDelta: Math.round((failDelta / nPairs) * 100) / 100,
-        completionRateDelta: Math.round((completionDelta / nPairs) * 1000) / 1000,
-        nPairs,
-        note: 'Paired differences on common seeds; synthetic only — not measured facility improvements.',
-      };
-    });
+  // Hypothesis-aligned paired contrasts (see experimental-protocol.md).
+  const hypothesisPairs: Array<{
+    hypothesisId: ExperimentPairedDifference['hypothesisId'];
+    baseline: ExperimentArm;
+    treatment: ExperimentArm;
+    focus: string;
+  }> = [
+    {
+      hypothesisId: 'H1',
+      baseline: 'A_manual',
+      treatment: 'B_visibility',
+      focus: 'visibility reduces mean search vs manual',
+    },
+    {
+      hypothesisId: 'H2',
+      baseline: 'B_visibility',
+      treatment: 'C_ranked',
+      focus: 'ranked recommendations reduce failed attempts vs visibility',
+    },
+    {
+      hypothesisId: 'H3',
+      baseline: 'C_ranked',
+      treatment: 'D_combined',
+      focus: 'congestion-aware ranking changes travel/failure trade-offs vs plain ranking',
+    },
+  ];
+
+  const pairedDifferences: ExperimentPairedDifference[] = hypothesisPairs.map((hp) => {
+    const baseReps = repsByArm.get(hp.baseline)!;
+    const treatReps = repsByArm.get(hp.treatment)!;
+    const nPairs = baseReps.length;
+    let searchDelta = 0;
+    let failDelta = 0;
+    let completionDelta = 0;
+    for (let i = 0; i < nPairs; i++) {
+      searchDelta += treatReps[i]!.meanSearchSec - baseReps[i]!.meanSearchSec;
+      failDelta += treatReps[i]!.meanFailedAttempts - baseReps[i]!.meanFailedAttempts;
+      const bRate = baseReps[i]!.completed / baseReps[i]!.attempted;
+      const tRate = treatReps[i]!.completed / treatReps[i]!.attempted;
+      completionDelta += tRate - bRate;
+    }
+    return {
+      hypothesisId: hp.hypothesisId,
+      baselineArm: hp.baseline,
+      treatmentArm: hp.treatment,
+      meanSearchDeltaSec: Math.round((searchDelta / nPairs) * 10) / 10,
+      meanFailedAttemptsDelta: Math.round((failDelta / nPairs) * 100) / 100,
+      completionRateDelta: Math.round((completionDelta / nPairs) * 1000) / 1000,
+      nPairs,
+      note: `${hp.hypothesisId}: ${hp.focus}. Synthetic paired CRN only — not measured facility improvements.`,
+    };
+  });
 
   return {
     results,
@@ -385,8 +454,10 @@ export function runStowExperiment(params: Partial<ExperimentParams> = {}): {
       'Identical hard safety/quality constraints for all arms',
       'No arm-exclusive quality-violation probability',
       'Sample size = replications (seeds); within-replication tasks are not independent',
-      'Timing includes travel, scan/check, failed-attempt handling, and success confirm',
-      'Throughput is null when undefined (no completed work / zero time) — never coerced to 0',
+      'Timing coefficients are synthetic (not calibrated to a facility time study)',
+      'Placement uses the same contiguous-compartment engine as operational inventory',
+      'Throughput is 0 when completed=0 and elapsed>0; null only when elapsed time is zero',
+      `Hard experiment ceilings: seeds≤${HARD_MAX_SEEDS}, tasks/seed≤${HARD_MAX_TASKS_PER_SEED}`,
     ],
     disclaimer:
       'Synthetic experimental results for methodology demonstration only. Not measured facility improvements. Policy differences only — do not attribute deltas to confounded assumptions.',
@@ -395,6 +466,8 @@ export function runStowExperiment(params: Partial<ExperimentParams> = {}): {
       'Common random numbers: environment noise keyed by (seed, taskIndex, attemptIndex).',
       'Policy stream differs by arm so selection order can diverge without contaminating exogenous noise.',
       'Incomplete tasks remain in reported completion rates and timing totals.',
+      'Paired contrasts: H1 A→B, H2 B→C, H3 C→D (hypothesis-aligned).',
+      'Small-n CI uses Student-t when n≥2; descriptive variability always reported.',
     ],
   };
 }

@@ -1043,8 +1043,13 @@ Distinguishes layers of readiness (per EVID-WH-010, EVID-WH-011).
 | W10 Sensitivity | Met | Met | Met | Vitest | Illustrative only |
 | W11 Knowledge | Met | Met | Met | Vitest | Corpus governance Pending |
 | W12 Governance (bound L3) | Met | Met | Met | Vitest phase81 + E2E | L4/L5 blocked |
-| Physical fit / compartments | Met | Met | Met | Vitest phase81 | Not full 3D packing |
-| Transactional inventory | Met | Met | Met | Vitest phase81 | Pending multi-writer store |
+| Physical fit / compartments | Met | Met | Met | Vitest phase81/82 | Not full 3D packing |
+| Transactional inventory | Met | Met | Met | Vitest phase81/82 | Pending multi-writer store |
+| Manual vs L3 recommendation modes | Met | Met | Met | Vitest phase82 + E2E | Production RBAC Pending |
+| Snapshot import security | Met | Met | Met | Vitest phase82 | Multi-writer store Pending |
+| Hypothesis-aligned H1/H2/H3 pairs | Met (protocol) | Met | Met | Vitest phase82 + E2E | Synthetic only |
+
+**Phase 8.2 status:** Reference laboratory accepted for portfolio integration. **Not** a validated real-world warehouse deployment.
 | Live WMS integration | Met (proposed) | n/a | n/a | n/a | **Not started** |
 | Measured ROI / pilot outcomes | Met (disclaimer) | n/a | n/a | n/a | **Not verified** |
 

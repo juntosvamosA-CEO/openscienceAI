@@ -32,7 +32,13 @@ export {
   FIELD_REPORTED_BENCHMARK_NOTE,
 } from './application/productivity';
 export { openException, assignException, resolveException } from './application/exceptions';
-export { runStowExperiment, persistExperimentResults } from './application/simulation';
+export {
+  runStowExperiment,
+  persistExperimentResults,
+  HARD_MAX_SEEDS,
+  HARD_MAX_TASKS_PER_SEED,
+} from './application/simulation';
+export { enforceImportSecurity } from './storage/localStore';
 export { forecastCapacity } from './application/capacityForecast';
 export {
   computeOperationalIndicators,

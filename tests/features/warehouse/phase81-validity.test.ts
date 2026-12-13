@@ -46,20 +46,17 @@ describe('Phase 8.1 — experimental validity', () => {
   it('rejects invalid experiment parameters', () => {
     expect(() => runStowExperiment({ seeds: [], tasksPerSeed: 1 })).toThrow(/seeds/);
     expect(() => runStowExperiment({ seeds: [42], tasksPerSeed: 0 })).toThrow(/positive/);
-    expect(() => runStowExperiment({ seeds: [42], tasksPerSeed: 9999, maxTasksPerSeed: 10 })).toThrow(
-      /maxTasksPerSeed/
-    );
+    expect(() => runStowExperiment({ seeds: [42], tasksPerSeed: 9999 })).toThrow(/HARD_MAX_TASKS/);
     expect(() => runStowExperiment({ seeds: [42], productId: 'NOPE' })).toThrow(/Unknown product/);
   });
 
-  it('does not coerce undefined throughput to zero', () => {
-    // Extreme product that may complete poorly — still assert type allows null
+  it('throughput is 0 when completed=0 with elapsed time; null only if elapsed=0', () => {
     const exp = runStowExperiment({ seeds: [42], tasksPerSeed: 2, productId: 'PRD-S', units: 1 });
     for (const r of exp.results) {
       if (r.completedTasks === 0) {
-        expect(r.simulatedThroughputPerHour).toBeNull();
+        expect(r.simulatedThroughputPerHour).toBe(0);
       } else {
-        expect(r.simulatedThroughputPerHour === null || r.simulatedThroughputPerHour > 0).toBe(true);
+        expect(r.simulatedThroughputPerHour).toBeGreaterThan(0);
       }
     }
   });
@@ -103,7 +100,7 @@ describe('Phase 8.1 — physical fit & reserved locations', () => {
     const apr = requestBoundStowApproval(state, task.id, maint.id);
     setRole(state, 'ops_manager');
     decideApproval(state, apr.id, 'approved', 'ok');
-    const r = attemptStow(state, task.id, maint.id, { approvalId: apr.id, requireL3: true });
+    const r = attemptStow(state, task.id, maint.id, { approvalId: apr.id, executionMode: 'recommendation' });
     expect(r.ok).toBe(false);
     expect(r.reasons).toContain('safety_blocked');
   });
@@ -244,13 +241,13 @@ describe('Phase 8.1 — approval binding & roles', () => {
     const apr = requestBoundStowApproval(state, task.id, loc);
     setRole(state, 'ops_manager');
     decideApproval(state, apr.id, 'approved', 'ok');
-    expect(attemptStow(state, task.id, loc, { approvalId: apr.id, requireL3: true }).ok).toBe(true);
+    expect(attemptStow(state, task.id, loc, { approvalId: apr.id, executionMode: 'recommendation' }).ok).toBe(true);
     expect(apr.status).toBe('consumed');
     // Second consume rejected
     const task2 = state.tasks.find((t) => t.id === 'TSK-0002');
     if (task2) {
       expect(() =>
-        attemptStow(state, task2.id, loc, { approvalId: apr.id, requireL3: true })
+        attemptStow(state, task2.id, loc, { approvalId: apr.id, executionMode: 'recommendation' })
       ).toThrow(/consumed|does not match|already/);
     }
   });

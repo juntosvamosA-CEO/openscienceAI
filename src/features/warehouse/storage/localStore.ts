@@ -1,8 +1,10 @@
-import type { WarehouseState } from '../domain/types';
+import type { AutonomyLevel, WarehouseRole, WarehouseState } from '../domain/types';
 import { WAREHOUSE_SCHEMA_VERSION, createSeedWarehouseState } from '../fixtures/seedState';
 import { hydrateWarehouseIdSequence } from '../domain/ids';
 import { assertGlobalInventoryConsistent } from '../domain/inventory';
 import { ensureCompartments } from '../domain/geometry';
+import { assertFiniteNonNegativeWeights } from '../application/dynamicSlotting';
+import { autonomyRank, parseAutonomyLevel } from '../application/governance';
 
 function migrateState(state: WarehouseState): void {
   if (typeof state.meta.stateVersion !== 'number') {
@@ -17,6 +19,16 @@ const STORAGE_KEY = 'openscienceai.warehouse.snapshot.v1';
 
 export const PERSISTENCE_LIMITATION =
   'localStorage snapshot persistence is single-writer / same-browser only. Not multi-user durable storage.';
+
+const VALID_ROLES: WarehouseRole[] = [
+  'operator',
+  'team_leader',
+  'problem_solver',
+  'control_room',
+  'ops_manager',
+  'platform_admin',
+  'viewer',
+];
 
 const REQUIRED_ARRAYS: Array<keyof WarehouseState> = [
   'floors',
@@ -39,6 +51,49 @@ const REQUIRED_ARRAYS: Array<keyof WarehouseState> = [
   'auditLog',
 ];
 
+/**
+ * Security / integrity gates for imported snapshots.
+ * Prevents elevating autonomy, forging L3 approvals without bound ops, or invalid weights/roles.
+ */
+export function enforceImportSecurity(state: WarehouseState): void {
+  if (!VALID_ROLES.includes(state.currentRole)) {
+    throw new Error(`Invalid role in snapshot: ${state.currentRole}`);
+  }
+
+  let cap: AutonomyLevel;
+  try {
+    cap = parseAutonomyLevel(state.meta.autonomyCap);
+  } catch {
+    throw new Error(`Invalid autonomyCap in snapshot: ${state.meta.autonomyCap}`);
+  }
+  if (autonomyRank(cap) > autonomyRank('L3')) {
+    throw new Error('Imported snapshot cannot raise autonomyCap above L3');
+  }
+  state.meta.autonomyCap = cap;
+
+  assertFiniteNonNegativeWeights(state.slottingWeights);
+
+  for (const apr of state.approvals) {
+    if (apr.autonomyRequired === 'L4' || apr.autonomyRequired === 'L5') {
+      throw new Error('Imported snapshot contains forbidden L4/L5 approval records');
+    }
+    if (
+      apr.autonomyRequired === 'L3' &&
+      (apr.status === 'approved' || apr.status === 'pending' || apr.status === 'consumed') &&
+      !apr.operation
+    ) {
+      throw new Error('Imported L3 approval missing bound operation — rejected');
+    }
+  }
+
+  // Locations must not claim reserved without a product binding
+  for (const loc of state.locations) {
+    if (loc.status === 'reserved' && !loc.reservedForProductId) {
+      throw new Error(`Reserved location ${loc.id} missing reservedForProductId`);
+    }
+  }
+}
+
 export function validateWarehouseState(state: WarehouseState): void {
   if (!state.meta || state.meta.schemaVersion !== WAREHOUSE_SCHEMA_VERSION) {
     throw new Error(
@@ -52,6 +107,7 @@ export function validateWarehouseState(state: WarehouseState): void {
   }
   if (!state.slottingWeights) throw new Error('slottingWeights required');
   migrateState(state);
+  enforceImportSecurity(state);
   assertGlobalInventoryConsistent(state);
 }
 
