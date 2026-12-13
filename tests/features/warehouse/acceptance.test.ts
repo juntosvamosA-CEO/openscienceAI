@@ -54,14 +54,17 @@ describe('W01–W12 acceptance smoke', () => {
     expect(stored.state).toBe('resolved');
   });
 
-  it('W08 reports required experimental statistics', () => {
+  it('W08 reports required experimental statistics at replication level', () => {
     const exp = runStowExperiment({ seeds: [42, 43], tasksPerSeed: 4 });
     for (const r of exp.results) {
-      expect(r.sampleSize).toBe(8);
+      expect(r.sampleSize).toBe(2);
+      expect(r.tasksAttempted).toBe(8);
+      expect(r.completedTasks + r.incompleteTasks).toBe(r.tasksAttempted);
       expect(r.searchDurationSecMean).toBeGreaterThanOrEqual(0);
       expect(r.searchDurationSecMedian).toBeGreaterThanOrEqual(0);
       expect(r.variabilityStdDevSearch).toBeGreaterThanOrEqual(0);
     }
+    expect(exp.pairedDifferences.length).toBeGreaterThan(0);
     expect(exp.disclaimer.toLowerCase()).toContain('not measured');
   });
 

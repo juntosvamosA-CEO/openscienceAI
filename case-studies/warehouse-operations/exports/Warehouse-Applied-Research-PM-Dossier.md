@@ -107,7 +107,7 @@ Claims map to evidence.json; synthetic results never presented as warehouse KPI 
 
 ## Problem statement
 
-High automation does not eliminate human decision load. **OBSERVED** asymmetry: picking is scanner-guided; stow requires search for feasible storage. **REPORTED** productivity targets (~120 picks/h, ~260 stows/h) may ignore occupancy and exception context.
+High automation does not eliminate human decision load. **OBSERVED** asymmetry: picking is scanner-guided; stow requires search for feasible storage. **REPORTED** productivity targets (exact rates withheld from public derivatives) may ignore occupancy and exception context.
 
 ---
 
@@ -645,7 +645,7 @@ Cross-walk: [`as-is-to-be.md`](as-is-to-be.md) · [`value-stream.md`](value-stre
 | Failed attempt feedback | Implicit (operator learning) | FLA metric + W08 policy tests |
 | Congestion | Felt on floor | congestionScore in rank (synthetic) |
 | Control room picture | Human synthesis | W01 unified snapshot |
-| Productivity dialogue | Raw targets ~120 / ~260 | W06 context-adjusted **process** view |
+| Productivity dialogue | Raw targets (rates withheld publicly) | W06 context-adjusted **process** view |
 | Autonomy | Fully manual commit | L3 gated apply |
 | GenAI | Ad hoc questions | W11 approved SOP retrieval |
 | Systems integration | WMS authoritative external | Event fabric (proposed, Pending) |
@@ -1038,11 +1038,13 @@ Distinguishes layers of readiness (per EVID-WH-010, EVID-WH-011).
 | W05 Picking | Met | Met | Met | Vitest | Pending |
 | W06 Productivity | Met | Met | Met | Vitest | **Blocked** (DPIA) |
 | W07 Exceptions | Met | Met | Met | Vitest | Pending |
-| W08 Simulation | Met | Met | Met | Vitest | Synthetic only |
+| W08 Simulation (paired CRN) | Met (protocol) | Met | Met | Vitest phase81 + E2E | Synthetic only |
 | W09 Forecast | Met | Met | Met | Vitest | Pending calibration |
 | W10 Sensitivity | Met | Met | Met | Vitest | Illustrative only |
 | W11 Knowledge | Met | Met | Met | Vitest | Corpus governance Pending |
-| W12 Governance | Met | Met | Met | Vitest | L4/L5 blocked |
+| W12 Governance (bound L3) | Met | Met | Met | Vitest phase81 + E2E | L4/L5 blocked |
+| Physical fit / compartments | Met | Met | Met | Vitest phase81 | Not full 3D packing |
+| Transactional inventory | Met | Met | Met | Vitest phase81 | Pending multi-writer store |
 | Live WMS integration | Met (proposed) | n/a | n/a | n/a | **Not started** |
 | Measured ROI / pilot outcomes | Met (disclaimer) | n/a | n/a | n/a | **Not verified** |
 

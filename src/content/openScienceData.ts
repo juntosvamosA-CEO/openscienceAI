@@ -220,4 +220,26 @@ export const ADR_RECORDS: ADRRecord[] = [
     },
     complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-009', 'GOV-011'],
   },
+  {
+    id: 'ADR-0010',
+    title: 'Paired CRN experimental design and bound L3 approvals for warehouse laboratory',
+    status: 'Accepted',
+    date: '2026-12-13',
+    context:
+      'Phase 8.0 simulation used arm-contaminated randomness, task-level pseudo-samples, arm-exclusive quality bias, and unbound L3 approvals. Physical fit did not model fragmentation or reserved-product exclusivity.',
+    decision:
+      'Adopt paired common-random-number replications with Fisher–Yates policy shuffle; treat sample size as replications; return null throughput when undefined; use discrete contiguous compartments; bind L3 approvals to immutable operations with consume-once semantics; keep safety non-overridable; use illustrative synthetic productivity bases without publishing exact field target rates.',
+    consequences: {
+      positive: [
+        'Scientifically defensible comparative experiments on synthetic data.',
+        'Stronger transactional and approval integrity.',
+        'Reduced indirect identification risk from exact target rates in code/UI.',
+      ],
+      negative: [
+        'Compartment model is still not full 3D packing.',
+        'Illustrative productivity coefficients remain uncalibrated.',
+      ],
+    },
+    complianceGuidelines: ['GOV-005', 'GOV-006', 'GOV-010', 'GOV-011'],
+  },
 ];

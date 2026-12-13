@@ -11,7 +11,7 @@ Do not duplicate claim prose in other files; reference by ID.
 | ID | Category | Summary |
 |----|----------|---------|
 | EVID-WH-001 | Directly Observed | Stow search vs scanner-guided pick asymmetry |
-| EVID-WH-002 | User-Reported | ~120 picks/h, ~260 stows/h trainer-reported difficulty |
+| EVID-WH-002 | User-Reported | Trainer-reported pick/stow target difficulty (exact rates withheld publicly) |
 | EVID-WH-003 | Inferred | Automation ≠ uniform decision automation |
 | EVID-WH-004 | Tested | Constrained slotting hard-feasibility |
 | EVID-WH-005 | Tested | Simulation arms A–D deterministic compare |

@@ -9,7 +9,7 @@
 | Failed attempt feedback | Implicit (operator learning) | FLA metric + W08 policy tests |
 | Congestion | Felt on floor | congestionScore in rank (synthetic) |
 | Control room picture | Human synthesis | W01 unified snapshot |
-| Productivity dialogue | Raw targets ~120 / ~260 | W06 context-adjusted **process** view |
+| Productivity dialogue | Raw targets (rates withheld publicly) | W06 context-adjusted **process** view |
 | Autonomy | Fully manual commit | L3 gated apply |
 | GenAI | Ad hoc questions | W11 approved SOP retrieval |
 | Systems integration | WMS authoritative external | Event fabric (proposed, Pending) |

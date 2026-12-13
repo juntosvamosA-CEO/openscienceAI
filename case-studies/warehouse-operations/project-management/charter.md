@@ -13,7 +13,7 @@
 
 ## Problem statement
 
-High automation does not eliminate human decision load. **OBSERVED** asymmetry: picking is scanner-guided; stow requires search for feasible storage. **REPORTED** productivity targets (~120 picks/h, ~260 stows/h) may ignore occupancy and exception context.
+High automation does not eliminate human decision load. **OBSERVED** asymmetry: picking is scanner-guided; stow requires search for feasible storage. **REPORTED** productivity targets (exact rates withheld from public derivatives) may ignore occupancy and exception context.
 
 ---
 

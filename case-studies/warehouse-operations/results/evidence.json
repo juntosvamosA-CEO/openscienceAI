@@ -13,12 +13,12 @@
     },
     {
       "id": "EVID-WH-002",
-      "claim": "Trainers reportedly stated that approximate productivity targets near 120 picks/hour and 260 stows/hour are difficult for many operators and that favorable conditions materially affect success.",
+      "claim": "Trainers reportedly stated that required pick and stow productivity targets are difficult for many operators, that favorable conditions materially affect success, and that many operators do not consistently reach them.",
       "category": "User-Reported",
-      "context": "Trainer statements during August 2026 immersion; not a statistical distribution.",
+      "context": "Trainer statements during August 2026 immersion; not a statistical distribution. Exact numeric rates withheld from public derivatives to reduce indirect re-identification risk.",
       "verificationMethod": "Classified as reported; formal shift/zone/tenure distributions Pending.",
       "testedInCi": false,
-      "notes": "Insufficient as proof that targets are invalid; sufficient to investigate context adjustment."
+      "notes": "Insufficient as proof that targets are invalid; sufficient to investigate context adjustment. Numeric rates remain only in private source materials."
     },
     {
       "id": "EVID-WH-003",
@@ -39,13 +39,13 @@
     },
     {
       "id": "EVID-WH-005",
-      "claim": "Reproducible synthetic experiments compare manual search, visibility, ranked recommendations and congestion-aware combined policies under equivalent seeded workloads.",
+      "claim": "Paired CRN synthetic experiments compare manual search, visibility, ranked recommendations and congestion-aware policies on identical seeded initial states; sample size equals replications; throughput is null when undefined.",
       "category": "Tested",
-      "context": "W08 Simulation Laboratory — synthetic only.",
-      "verificationMethod": "Vitest deterministic simulation + fair sample-size assertions.",
-      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "context": "W08 Simulation Laboratory Phase 8.1 protocol — synthetic only.",
+      "verificationMethod": "Vitest phase81-validity + acceptance paired-design assertions.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true,
-      "notes": "Synthetic deltas are not measured warehouse improvements."
+      "notes": "Synthetic deltas are not measured warehouse improvements. Within-replication tasks are not independent observations."
     },
     {
       "id": "EVID-WH-006",
@@ -107,6 +107,34 @@
       "context": "W11 keyword retrieval over local knowledgeDocs.",
       "verificationMethod": "Vitest knowledge assistant tests.",
       "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-013",
+      "claim": "L3 approvals bind an immutable operation descriptor and are consumed once; safety-blocked locations cannot be overridden by approval; viewer roles cannot mutate domain state.",
+      "category": "Tested",
+      "context": "Phase 8.1 governance + command boundaries.",
+      "verificationMethod": "Vitest phase81-validity approval/role suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-WH-014",
+      "claim": "Discrete contiguous-compartment placement rejects spatial fragmentation; reserved locations reject unrelated products; volume alone remains insufficient for fit.",
+      "category": "Tested",
+      "context": "Phase 8.1 geometry model — not full 3D packing.",
+      "verificationMethod": "Vitest phase81 physical-fit suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "testedInCi": true,
+      "notes": "Orientation/rotation/weight/stacking assumptions documented; full 3D packing not claimed."
+    },
+    {
+      "id": "EVID-WH-015",
+      "claim": "Stow/pick commands enforce positive safe-integer quantities, container sufficiency, duplicate-completion rejection, and atomic rollback on failure.",
+      "category": "Tested",
+      "context": "Phase 8.1 transactional inventory corrections.",
+      "verificationMethod": "Vitest phase81 transactional suites.",
+      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true
     }
   ],

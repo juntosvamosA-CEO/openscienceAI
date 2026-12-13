@@ -3,16 +3,23 @@ import type { Product, StorageLocation, StorageRestriction } from './types';
 
 const SAFETY_BLOCKED: ReadonlySet<StorageLocation['status']> = new Set(['blocked', 'maintenance']);
 
-export function restrictionCompatible(
-  product: Product,
-  location: StorageLocation
-): boolean {
+export function restrictionCompatible(product: Product, location: StorageLocation): boolean {
   if (product.restriction === 'none') return true;
   return location.allowedRestrictions.includes(product.restriction);
 }
 
-export function locationAvailable(location: StorageLocation): boolean {
-  return location.status === 'available' || location.status === 'reserved';
+/**
+ * Available for assignment:
+ * - available: open
+ * - reserved: only the reserved product may be assigned (unrelated products rejected)
+ * - blocked/maintenance: not available
+ */
+export function locationAvailableForProduct(location: StorageLocation, productId: string): boolean {
+  if (location.status === 'available') return true;
+  if (location.status === 'reserved') {
+    return location.reservedForProductId === productId;
+  }
+  return false;
 }
 
 export function safetyOk(location: StorageLocation): boolean {
@@ -25,9 +32,8 @@ export interface HardConstraintResult {
 }
 
 /**
- * Hard constraints for slotting (must all pass before ranking):
- * physical compatibility, remaining capacity, storage restrictions,
- * location availability, operational safety.
+ * Hard constraints for slotting (must all pass before ranking).
+ * Safety blocks are absolute — human approval cannot override them.
  */
 export function evaluateHardConstraints(
   location: StorageLocation,
@@ -37,7 +43,13 @@ export function evaluateHardConstraints(
   const reasons: string[] = [];
 
   if (!safetyOk(location)) reasons.push('safety_blocked');
-  if (!locationAvailable(location)) reasons.push('location_unavailable');
+  if (!locationAvailableForProduct(location, product.id)) {
+    if (location.status === 'reserved' && location.reservedForProductId !== product.id) {
+      reasons.push('reserved_for_other_product');
+    } else {
+      reasons.push('location_unavailable');
+    }
+  }
   if (!restrictionCompatible(product, location)) reasons.push('storage_restriction');
 
   const fit = canPhysicallyFit(location, product, units);

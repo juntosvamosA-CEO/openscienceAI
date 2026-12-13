@@ -52,6 +52,20 @@ export function shortestPathDistanceM(
   return d;
 }
 
+/** Returns null when unreachable instead of throwing (for candidate filtering). */
+export function tryShortestPathDistanceM(
+  nodes: readonly GraphNode[],
+  edges: readonly GraphEdge[],
+  fromId: string,
+  toId: string
+): number | null {
+  try {
+    return shortestPathDistanceM(nodes, edges, fromId, toId);
+  } catch {
+    return null;
+  }
+}
+
 /** Nearest-neighbor tour length for pick locations starting at depot (diagnostic, not claimed optimal). */
 export function nearestNeighborTourM(
   nodes: readonly GraphNode[],

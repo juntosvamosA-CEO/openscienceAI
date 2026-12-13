@@ -67,18 +67,18 @@ describe('Deterministic simulation', () => {
     expect(a.results).toEqual(b.results);
   });
 
-  it('keeps experimental arms fair (same sample size)', () => {
-    const exp = runStowExperiment({ seeds: [42], tasksPerSeed: 6, productId: 'PRD-S', units: 1 });
+  it('keeps experimental arms fair (same replication sample size)', () => {
+    const exp = runStowExperiment({ seeds: [42, 43], tasksPerSeed: 6, productId: 'PRD-S', units: 1 });
     const sizes = new Set(exp.results.map((r) => r.sampleSize));
     expect(sizes.size).toBe(1);
-    expect([...sizes][0]).toBe(6);
+    expect([...sizes][0]).toBe(2); // n = replications, not tasks
   });
 });
 
 describe('Invalid data rejection', () => {
   it('rejects non-positive units in recommendSlots', () => {
     const state = createSeedWarehouseState(42);
-    expect(() => recommendSlots(state, 'PRD-S', 0)).toThrow(/positive integer/);
+    expect(() => recommendSlots(state, 'PRD-S', 0)).toThrow(/positive/);
   });
 
   it('rejects unknown product', () => {
@@ -121,9 +121,13 @@ describe('Undefined KPI denominators', () => {
 
   it('productivity analysis remains process-diagnostic', () => {
     const state = createSeedWarehouseState(42);
+    const task = state.tasks.find((t) => t.operatorId === 'OP-ANON-01')!;
+    const loc = recommendSlots(state, task.productId, task.units).find((c) => c.feasible)!.locationId;
+    attemptStow(state, task.id, loc);
     const p = analyzeProductivity(state, 'OP-ANON-01', 180);
     expect(p.disclaimer.toLowerCase()).toContain('employment');
-    expect(p.expectedRatePerHour).toBeGreaterThan(0);
+    expect(p.expectedRatePerHour).not.toBeNull();
+    expect(p.expectedRatePerHour!).toBeGreaterThan(0);
   });
 });
 
@@ -145,10 +149,21 @@ describe('Persistence', () => {
 });
 
 describe('Human approval boundaries', () => {
-  it('blocks L4 and requires approval for L3 execution gate', () => {
+  it('blocks L4 and requires bound L3 approval before execution gate', () => {
     const state = createSeedWarehouseState(42);
     expect(() => requestApproval(state, 'auto_assign', 'x', 'L4')).toThrow(/L4/);
-    const apr = requestApproval(state, 'rebalance', 'synthetic', 'L3');
+    expect(() => requestApproval(state, 'rebalance', 'synthetic', 'L3')).toThrow(/bound operation/);
+    const task = state.tasks.find((t) => t.id === 'TSK-0001')!;
+    const loc = recommendSlots(state, task.productId, task.units).find((c) => c.feasible)!.locationId;
+    const apr = requestApproval(state, 'stow_assign', 'synthetic', 'L3', {
+      taskId: task.id,
+      productId: task.productId,
+      units: task.units,
+      destinationLocationId: loc,
+      actionType: 'stow_assign',
+      requestingRole: state.currentRole,
+      stateVersion: state.meta.stateVersion,
+    });
     expect(apr.status).toBe('pending');
     expect(() => assertHumanApprovalBoundary(state, apr.id)).toThrow(/human approval/);
     setRole(state, 'ops_manager');

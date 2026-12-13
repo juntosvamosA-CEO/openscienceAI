@@ -12,11 +12,13 @@ Distinguishes layers of readiness (per EVID-WH-010, EVID-WH-011).
 | W05 Picking | Met | Met | Met | Vitest | Pending |
 | W06 Productivity | Met | Met | Met | Vitest | **Blocked** (DPIA) |
 | W07 Exceptions | Met | Met | Met | Vitest | Pending |
-| W08 Simulation | Met | Met | Met | Vitest | Synthetic only |
+| W08 Simulation (paired CRN) | Met (protocol) | Met | Met | Vitest phase81 + E2E | Synthetic only |
 | W09 Forecast | Met | Met | Met | Vitest | Pending calibration |
 | W10 Sensitivity | Met | Met | Met | Vitest | Illustrative only |
 | W11 Knowledge | Met | Met | Met | Vitest | Corpus governance Pending |
-| W12 Governance | Met | Met | Met | Vitest | L4/L5 blocked |
+| W12 Governance (bound L3) | Met | Met | Met | Vitest phase81 + E2E | L4/L5 blocked |
+| Physical fit / compartments | Met | Met | Met | Vitest phase81 | Not full 3D packing |
+| Transactional inventory | Met | Met | Met | Vitest phase81 | Pending multi-writer store |
 | Live WMS integration | Met (proposed) | n/a | n/a | n/a | **Not started** |
 | Measured ROI / pilot outcomes | Met (disclaimer) | n/a | n/a | n/a | **Not verified** |
 

@@ -124,8 +124,8 @@ See BPMN: [`../processes/bpmn.md`](../processes/bpmn.md).
 
 | Metric | Reported anchor | Portfolio stance |
 |--------|-----------------|------------------|
-| Pick rate | ~120 picks/h | Use as **communication reference**, not guilt threshold |
-| Stow rate | ~260 stows/h | Same; shift/zone/tenure distributions **Pending** |
+| Pick rate | Trainer-reported (exact rate withheld) | Communication reference only — not a guilt threshold |
+| Stow rate | Trainer-reported (exact rate withheld) | Same; shift/zone/tenure distributions **Pending** |
 
 **(N) Context-adjusted expected productivity (W06):**
 
@@ -490,11 +490,23 @@ erDiagram
 
 ---
 
+## Geometry assumptions (Phase 8.1)
+
+Documented in `GEOMETRY_ASSUMPTIONS` (`src/features/warehouse/domain/geometry.ts`):
+
+- Axis-aligned envelope with sorted dimensions (one canonical orientation).
+- No exhaustive rotation search; **not** full 3D bin packing.
+- Discrete compartments; multi-unit stows need contiguous free slots (fragmentation).
+- Weight / stacking / crush limits are not modeled.
+- Remaining volume is necessary but not sufficient.
+- `reserved` locations accept only `reservedForProductId`.
+- `meta.stateVersion` advances on mutations and binds into L3 approvals.
+
 ## Core aggregates
 
 | Aggregate | Key fields | Notes |
 |-----------|------------|-------|
-| StorageLocation | dimensions max, occupied volume/units, restrictions, congestionScore | Volume ≠ fit |
+| StorageLocation | dimensions max, occupied volume/units, compartments[], reservedForProductId, restrictions, congestionScore | Volume ≠ fit; contiguous compartments; reserved exclusivity |
 | Product | dimensions, restriction, expectedPickFrequency | Synthetic demand |
 | WorkerTask | kind stow/pick, status lifecycle | Drives simulation |
 | OperationalException | state machine, severity, history[] | W07 |
@@ -850,7 +862,7 @@ Separate process friction from residual variance; **not** employment discipline.
 ## Requirements
 - Expected rate function uses occupancy, travel, failures, downtime coefficients (synthetic).
 - Prominent disclaimer: no individual ranking.
-- Compare to ~120 / ~260 anchors as **reported references only**.
+- Compare to trainer-reported target difficulty as **reported references only** (exact rates withheld publicly).
 
 ## Dependencies
 - `application/productivity.ts`

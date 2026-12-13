@@ -5,7 +5,11 @@ import { projectFacilityModel } from '../../application/warehouseModel';
 import { analyzeStorageAvailability } from '../../application/storageIntel';
 import { topFeasibleRecommendations } from '../../application/dynamicSlotting';
 import { comparePickRoutingStrategies, defaultPickSample } from '../../application/pickingAnalysis';
-import { analyzeProductivity, REPORTED_TARGETS } from '../../application/productivity';
+import {
+  analyzeProductivity,
+  DEFAULT_PRODUCTIVITY_PARAMS,
+  FIELD_REPORTED_BENCHMARK_NOTE,
+} from '../../application/productivity';
 import { assignException, resolveException } from '../../application/exceptions';
 import { persistExperimentResults, runStowExperiment } from '../../application/simulation';
 import { forecastCapacity } from '../../application/capacityForecast';
@@ -15,13 +19,14 @@ import {
 } from '../../application/businessIntel';
 import { searchKnowledge } from '../../application/knowledge';
 import {
+  AUTONOMY_LABELS,
   decideApproval,
   requestApproval,
   responsibleAiLimitations,
 } from '../../application/governance';
 import {
   attemptStow,
-  requestSlottingAction,
+  requestBoundStowApproval,
   updateSlottingWeights,
 } from '../../application/commands';
 
@@ -302,9 +307,10 @@ function ProductivityPanel({ state }: { state: WarehouseState }) {
   return (
     <PanelShell title="W06 — Productivity Intelligence">
       <p className="text-xs text-amber-200/80">{analysis.disclaimer}</p>
-      <p className="text-xs text-slate-400">
-        Reported targets (trainer statements): {REPORTED_TARGETS.stowsPerHour} stows/h,{' '}
-        {REPORTED_TARGETS.picksPerHour} picks/h — {REPORTED_TARGETS.note}
+      <p className="text-xs text-slate-400">{FIELD_REPORTED_BENCHMARK_NOTE.note}</p>
+      <p className="text-xs text-slate-500 font-mono">
+        Synthetic bases (configurable): stow {DEFAULT_PRODUCTIVITY_PARAMS.syntheticStowBasePerHour}/h · pick{' '}
+        {DEFAULT_PRODUCTIVITY_PARAMS.syntheticPickBasePerHour}/h — not field-calibrated
       </p>
       <label className="text-xs flex gap-2 items-center">
         Observed rate/h
@@ -317,11 +323,19 @@ function ProductivityPanel({ state }: { state: WarehouseState }) {
         />
       </label>
       <div className="text-xs font-mono space-y-1" data-testid="productivity-result">
-        <div>Expected (context-adjusted): {analysis.expectedRatePerHour}</div>
-        <div>Variance: {analysis.variance}</div>
+        <div>Workload: {analysis.workloadKind}</div>
+        <div>
+          Expected (illustrative):{' '}
+          {analysis.expectedRatePerHour === null ? 'n/a' : analysis.expectedRatePerHour}
+        </div>
+        <div>
+          Residual (diagnostic only):{' '}
+          {analysis.residualDiagnostic === null ? 'n/a' : analysis.residualDiagnostic}
+        </div>
+        {analysis.unavailableReason && <div className="text-amber-300">{analysis.unavailableReason}</div>}
         {analysis.drivers.map((d) => (
           <div key={d.factor}>
-            {d.factor}: −{d.contribution} ({d.note})
+            {d.factor}: {d.contribution} ({d.note})
           </div>
         ))}
       </div>
@@ -381,20 +395,11 @@ function SimulationPanel({
   mutate: Props['mutate'];
 }) {
   const [tasksPerSeed, setTasksPerSeed] = useState(8);
-  const [result, setResult] = useState<ReturnType<typeof runStowExperiment> | null>(
-    state.experimentResults.length
-      ? {
-          results: state.experimentResults,
-          assumptions: [],
-          disclaimer: 'Cached synthetic results',
-          params: { seeds: [42], tasksPerSeed: 8, productId: 'PRD-S', units: 1 },
-        }
-      : null
-  );
+  const [result, setResult] = useState<ReturnType<typeof runStowExperiment> | null>(null);
   return (
     <PanelShell title="W08 — Simulation Laboratory">
       <p className="text-xs text-amber-200/80">
-        Synthetic experiment arms A–D. Not measured warehouse improvements.
+        Paired CRN design · sample size = replications · synthetic only — not measured warehouse improvements.
       </p>
       <div className="flex flex-wrap gap-2 text-xs items-center">
         <label>
@@ -427,13 +432,13 @@ function SimulationPanel({
             <thead>
               <tr className="text-slate-500 text-left">
                 <th>Arm</th>
-                <th>n</th>
+                <th>n_rep</th>
                 <th>Mean search</th>
-                <th>Median</th>
+                <th>CI½</th>
                 <th>Fail</th>
-                <th>Travel</th>
                 <th>Done</th>
-                <th>Qual</th>
+                <th>Incomp</th>
+                <th>Rate</th>
                 <th>Thru/h</th>
               </tr>
             </thead>
@@ -443,18 +448,31 @@ function SimulationPanel({
                   <td>{r.arm}</td>
                   <td>{r.sampleSize}</td>
                   <td>{r.searchDurationSecMean}</td>
-                  <td>{r.searchDurationSecMedian}</td>
+                  <td>{r.searchMeanCi95HalfWidth === null ? 'n/a' : r.searchMeanCi95HalfWidth}</td>
                   <td>{r.failedAttemptsMean}</td>
-                  <td>{r.travelDistanceMMean}</td>
                   <td>{r.completedTasks}</td>
-                  <td>{r.qualityViolations}</td>
-                  <td>{r.simulatedThroughputPerHour}</td>
+                  <td>{r.incompleteTasks}</td>
+                  <td>{r.completionRate}</td>
+                  <td data-testid={`thru-${r.arm}`}>
+                    {r.simulatedThroughputPerHour === null ? 'n/a' : r.simulatedThroughputPerHour}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <div className="mt-2 space-y-1" data-testid="paired-differences">
+            {result.pairedDifferences.map((p) => (
+              <div key={p.treatmentArm}>
+                {p.baselineArm}→{p.treatmentArm}: Δsearch {p.meanSearchDeltaSec}s · Δfail{' '}
+                {p.meanFailedAttemptsDelta} · Δcompletion {p.completionRateDelta}
+              </div>
+            ))}
+          </div>
           <p className="text-slate-500 mt-2">{result.disclaimer}</p>
         </div>
+      )}
+      {!result && state.experimentResults.length > 0 && (
+        <p className="text-xs text-slate-500">Cached arm rows: {state.experimentResults.length} (re-run for paired Δ)</p>
       )}
     </PanelShell>
   );
@@ -569,23 +587,30 @@ function GovernancePanel({
 }) {
   const limits = responsibleAiLimitations();
   const pending = state.approvals.filter((a) => a.status === 'pending');
+  const queuedStow = state.tasks.find((t) => t.kind === 'stow' && t.status === 'queued');
+  const topLoc = state.locations.find((l) => l.status === 'available')?.id;
   return (
     <PanelShell title="W12 — Governance">
       <p className="text-xs text-slate-400">
-        Autonomy cap: {state.meta.autonomyCap} (L4–L5 conceptual only)
+        Cap {state.meta.autonomyCap} ({AUTONOMY_LABELS[state.meta.autonomyCap]}) · L4/L5 conceptual only ·
+        stateVersion {state.meta.stateVersion}
       </p>
       <div className="flex flex-wrap gap-2 text-xs">
         <button
           type="button"
           className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
           data-testid="request-l3"
+          disabled={!queuedStow || !topLoc}
           onClick={() =>
             mutate((s) => {
-              requestSlottingAction(s, 'Propose temporary zone rebalance (synthetic)');
-            }, 'L3 approval requested')
+              const task = s.tasks.find((t) => t.kind === 'stow' && t.status === 'queued');
+              const loc = s.locations.find((l) => l.status === 'available');
+              if (!task || !loc) throw new Error('No stow task/location for L3 bind');
+              requestBoundStowApproval(s, task.id, loc.id);
+            }, 'L3 bound approval requested')
           }
         >
-          Request L3 action
+          Request L3 bound stow
         </button>
         <button
           type="button"
@@ -605,12 +630,36 @@ function GovernancePanel({
             className="px-2 py-1 rounded bg-emerald-900 border border-emerald-700"
             data-testid="approve-l3"
             onClick={() =>
-              mutate((s) => decideApproval(s, pending[0].id, 'approved', 'Leader approved synthetic action'), 'approved')
+              mutate(
+                (s) => decideApproval(s, pending[0]!.id, 'approved', 'Leader approved synthetic action'),
+                'approved'
+              )
             }
           >
             Approve pending
           </button>
         )}
+        {pending.length === 0 &&
+          state.approvals.some((a) => a.status === 'approved' && a.operation) && (
+            <button
+              type="button"
+              className="px-2 py-1 rounded bg-teal-900 border border-teal-600"
+              data-testid="execute-l3-stow"
+              onClick={() =>
+                mutate((s) => {
+                  const apr = s.approvals.find((a) => a.status === 'approved' && a.operation);
+                  if (!apr?.operation) throw new Error('No approved bound operation');
+                  const r = attemptStow(s, apr.operation.taskId, apr.operation.destinationLocationId, {
+                    approvalId: apr.id,
+                    requireL3: true,
+                  });
+                  if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
+                }, 'L3 stow executed')
+              }
+            >
+              Execute approved L3 stow
+            </button>
+          )}
       </div>
       <ul className="text-xs text-slate-400 list-disc pl-4" data-testid="rai-limits">
         {limits.map((l) => (

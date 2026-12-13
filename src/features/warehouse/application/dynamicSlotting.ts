@@ -1,6 +1,7 @@
 import { evaluateHardConstraints } from '../domain/constraints';
 import { occupancyPct } from '../domain/geometry';
-import { shortestPathDistanceM } from '../domain/graph';
+import { tryShortestPathDistanceM } from '../domain/graph';
+import { assertPositiveSafeInt } from '../domain/quantities';
 import type {
   Product,
   SlottingCandidate,
@@ -21,10 +22,30 @@ function zoneOccupancyMean(state: WarehouseState, zoneId: string): number {
   return locs.reduce((s, l) => s + occupancyPct(l), 0) / locs.length;
 }
 
+export function assertFiniteNonNegativeWeights(w: SlottingWeights): void {
+  for (const [k, v] of Object.entries(w)) {
+    if (!Number.isFinite(v) || v < 0) {
+      throw new Error(`Invalid objective weight ${k}: must be finite and >= 0`);
+    }
+  }
+}
+
 /**
- * Transparent constrained slotting.
- * Hard-filters infeasible locations, then ranks with a configurable weighted objective.
- * Does NOT claim global mathematical optimality.
+ * Normalize heterogeneous components to roughly comparable scales before weighting.
+ * Travel (m), risks (unitless proxies) are divided by reference scales — documented, not claimed optimal.
+ */
+function normalizeComponents(raw: SlottingRecommendation['components']): SlottingRecommendation['components'] {
+  return {
+    travelCost: raw.travelCost / 50, // ~50m reference aisle walk
+    failedSearchRisk: raw.failedSearchRisk / 5,
+    congestionCost: raw.congestionCost / 5,
+    futurePickCost: raw.futurePickCost / 5,
+    balancingCost: raw.balancingCost / 5,
+  };
+}
+
+/**
+ * Transparent constrained slotting — heuristic ranking, not a proven mathematical optimum.
  */
 export function recommendSlots(
   state: WarehouseState,
@@ -35,9 +56,11 @@ export function recommendSlots(
 ): SlottingCandidate[] {
   const product = state.products.find((p) => p.id === productId);
   if (!product) throw new Error(`Unknown product ${productId}`);
-  if (!Number.isInteger(units) || units <= 0) throw new Error('units must be a positive integer');
+  assertPositiveSafeInt(units, 'units');
 
   const w: SlottingWeights = { ...state.slottingWeights, ...weights };
+  assertFiniteNonNegativeWeights(w);
+
   const candidates: SlottingCandidate[] = [];
   const feasible: SlottingRecommendation[] = [];
 
@@ -48,31 +71,38 @@ export function recommendSlots(
       continue;
     }
 
-    const travelCost = shortestPathDistanceM(state.nodes, state.edges, fromNodeId, loc.graphNodeId);
+    const travel = tryShortestPathDistanceM(state.nodes, state.edges, fromNodeId, loc.graphNodeId);
+    if (travel === null) {
+      candidates.push({ locationId: loc.id, feasible: false, reasons: ['unreachable'] });
+      continue;
+    }
+    const returnTravel =
+      tryShortestPathDistanceM(state.nodes, state.edges, loc.graphNodeId, 'NODE-DEPOT') ?? travel;
+
     const occ = occupancyPct(loc);
-    const failedSearchRisk = occ / 20 + (loc.maxUnits - loc.occupiedUnits <= 1 ? 2 : 0);
-    const congestionCost = loc.congestionScore / 20;
-    const futurePickCost =
-      (product.expectedPickFrequency / 10) *
-      shortestPathDistanceM(state.nodes, state.edges, loc.graphNodeId, 'NODE-DEPOT') *
-      0.05;
-    const zoneId = aisleZoneId(state, loc.aisleId);
-    const balancingCost = zoneOccupancyMean(state, zoneId) / 25;
+    const raw = {
+      travelCost: travel,
+      failedSearchRisk: occ / 20 + (loc.maxUnits - loc.occupiedUnits <= 1 ? 2 : 0),
+      congestionCost: loc.congestionScore / 20,
+      futurePickCost: (product.expectedPickFrequency / 10) * returnTravel * 0.05,
+      balancingCost: zoneOccupancyMean(state, aisleZoneId(state, loc.aisleId)) / 25,
+    };
+    const norm = normalizeComponents(raw);
 
     const score =
-      w.travel * travelCost +
-      w.failedSearch * failedSearchRisk +
-      w.congestion * congestionCost +
-      w.futurePick * futurePickCost +
-      w.balancing * balancingCost;
+      w.travel * norm.travelCost +
+      w.failedSearch * norm.failedSearchRisk +
+      w.congestion * norm.congestionCost +
+      w.futurePick * norm.futurePickCost +
+      w.balancing * norm.balancingCost;
 
     const explanation = [
-      `Travel ${travelCost.toFixed(1)}m from start`,
-      `occupancy ${occ.toFixed(0)}% → failed-search risk ${failedSearchRisk.toFixed(2)}`,
-      `congestion ${loc.congestionScore}`,
-      `future-pick proxy ${futurePickCost.toFixed(2)}`,
-      `zone-balance ${balancingCost.toFixed(2)}`,
-      `(weighted score ${score.toFixed(2)}; not claimed globally optimal)`,
+      `travel ${raw.travelCost.toFixed(1)}m (norm ${norm.travelCost.toFixed(2)})`,
+      `failed-search risk ${raw.failedSearchRisk.toFixed(2)}`,
+      `congestion ${raw.congestionCost.toFixed(2)}`,
+      `future-pick ${raw.futurePickCost.toFixed(2)}`,
+      `balance ${raw.balancingCost.toFixed(2)}`,
+      `weighted score ${score.toFixed(3)} — heuristic recommendation, not proven global optimum`,
     ].join('; ');
 
     feasible.push({
@@ -81,13 +111,7 @@ export function recommendSlots(
       score,
       rank: 0,
       explanation,
-      components: {
-        travelCost,
-        failedSearchRisk,
-        congestionCost,
-        futurePickCost,
-        balancingCost,
-      },
+      components: raw,
     });
   }
 

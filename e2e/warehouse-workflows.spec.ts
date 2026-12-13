@@ -37,13 +37,13 @@ test.describe('Warehouse workflows', () => {
   });
 
   test('WH04 slotting recommendation completes a stow task', async ({ page }) => {
-    const backlogBefore = await page.getByTestId('wh-stat-stow-backlog').innerText();
+    await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText('Stow backlog: 2');
     await page.getByTestId('module-W04').click();
     await expect(page.getByTestId('slot-recommendations')).toContainText('score=');
+    await expect(page.getByTestId('slot-recommendations')).toContainText('not proven global optimum');
     await page.getByTestId('apply-top-slot').click();
     await expect(page.getByTestId('wh-log')).toContainText(/stow TSK-/);
-    const backlogAfter = await page.getByTestId('wh-stat-stow-backlog').innerText();
-    expect(backlogAfter).not.toEqual(backlogBefore);
+    await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText('Stow backlog: 1');
   });
 
   test('WH07 exception resolve reduces open count and keeps audit path', async ({ page }) => {
@@ -54,13 +54,19 @@ test.describe('Warehouse workflows', () => {
     await expect(page.getByTestId('wh-log')).toContainText('resolve EXC-0001');
   });
 
-  test('WH08 experiment produces four arms with sample sizes', async ({ page }) => {
+  test('WH08 experiment produces four arms with paired differences', async ({ page }) => {
     await page.getByTestId('module-W08').click();
     await page.getByTestId('run-experiment').click();
     const results = page.getByTestId('experiment-results');
     await expect(results).toContainText('A_manual');
     await expect(results).toContainText('D_combined');
     await expect(results).toContainText('Not measured');
+    await expect(page.getByTestId('paired-differences')).toContainText('A_manual→');
+    // Throughput must never render a coerced zero when undefined — either a positive rate or n/a
+    const thru = page.getByTestId('thru-A_manual');
+    await expect(thru).toBeVisible();
+    const text = (await thru.innerText()).trim();
+    expect(text === 'n/a' || Number(text) > 0).toBeTruthy();
   });
 
   test('WH11 knowledge returns attributed approved SOP', async ({ page }) => {
@@ -71,7 +77,7 @@ test.describe('Warehouse workflows', () => {
     await expect(page.getByTestId('knowledge-hits')).not.toContainText('SOP-DRAFT-099');
   });
 
-  test('WH12 blocks L4 and allows L3 approval lifecycle', async ({ page }) => {
+  test('WH12 blocks L4 and binds L3 approval to a stow operation', async ({ page }) => {
     await page.getByTestId('module-W12').click();
     await page.getByTestId('request-l4-blocked').click();
     await expect(page.getByTestId('wh-log')).toContainText(/L4|ERROR/i);
@@ -80,6 +86,11 @@ test.describe('Warehouse workflows', () => {
     await page.getByTestId('wh-role-select').selectOption('ops_manager');
     await page.getByTestId('approve-l3').click();
     await expect(page.getByTestId('approval-list')).toContainText('approved');
+    await page.getByTestId('execute-l3-stow').click();
+    await expect(page.getByTestId('approval-list')).toContainText('consumed');
+    await expect(page.getByTestId('wh-log')).toContainText('L3 stow executed');
+    // Business outcome: stow backlog decreased after approved execution
+    await expect(page.getByTestId('wh-stat-stow-backlog')).toContainText(/Stow backlog: [0-1]/);
   });
 
   test('WH-persist save and reload restores completed pick outcome', async ({ page }) => {

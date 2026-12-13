@@ -21,11 +21,23 @@ erDiagram
 
 ---
 
+## Geometry assumptions (Phase 8.1)
+
+Documented in `GEOMETRY_ASSUMPTIONS` (`src/features/warehouse/domain/geometry.ts`):
+
+- Axis-aligned envelope with sorted dimensions (one canonical orientation).
+- No exhaustive rotation search; **not** full 3D bin packing.
+- Discrete compartments; multi-unit stows need contiguous free slots (fragmentation).
+- Weight / stacking / crush limits are not modeled.
+- Remaining volume is necessary but not sufficient.
+- `reserved` locations accept only `reservedForProductId`.
+- `meta.stateVersion` advances on mutations and binds into L3 approvals.
+
 ## Core aggregates
 
 | Aggregate | Key fields | Notes |
 |-----------|------------|-------|
-| StorageLocation | dimensions max, occupied volume/units, restrictions, congestionScore | Volume ≠ fit |
+| StorageLocation | dimensions max, occupied volume/units, compartments[], reservedForProductId, restrictions, congestionScore | Volume ≠ fit; contiguous compartments; reserved exclusivity |
 | Product | dimensions, restriction, expectedPickFrequency | Synthetic demand |
 | WorkerTask | kind stow/pick, status lifecycle | Drives simulation |
 | OperationalException | state machine, severity, history[] | W07 |

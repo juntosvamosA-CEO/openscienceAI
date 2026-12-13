@@ -135,6 +135,7 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
         });
 
         const tight = locIdx % 7 === 0;
+        const maxUnits = tight ? 4 : 12;
         locations.push({
           id: `LOC-${String(locIdx).padStart(3, '0')}`,
           aisleId: aisle.id,
@@ -144,7 +145,8 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
           capacityVolumeCm3: tight ? 8000 : 25000,
           occupiedVolumeCm3: 0,
           occupiedUnits: 0,
-          maxUnits: tight ? 4 : 12,
+          maxUnits,
+          compartmentOccupied: Array.from({ length: maxUnits }, () => false),
           maxLengthMm: tight ? 250 : 600,
           maxWidthMm: tight ? 200 : 400,
           maxHeightMm: tight ? 150 : 350,
@@ -154,7 +156,8 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
               : locIdx % 13 === 0
                 ? ['none', 'oversized']
                 : ['none', 'fragile', 'high_velocity', 'oversized'],
-          status: locIdx % 19 === 0 ? 'maintenance' : 'available',
+          status: locIdx % 19 === 0 ? 'maintenance' : locIdx % 23 === 0 ? 'reserved' : 'available',
+          reservedForProductId: locIdx % 23 === 0 ? 'PRD-HV' : undefined,
           congestionScore: rng.nextInt(0, 80),
           graphNodeId: nodeId,
         });
@@ -245,6 +248,7 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
     if (dims[0] > lim[0] || dims[1] > lim[1] || dims[2] > lim[2]) continue;
     loc.occupiedUnits = units;
     loc.occupiedVolumeCm3 = vol;
+    loc.compartmentOccupied = Array.from({ length: loc.maxUnits }, (_, i) => i < units);
     occupancy.push({ locationId: loc.id, productId: product.id, units });
   }
 
@@ -316,6 +320,7 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
     const hv = products.find((p) => p.id === 'PRD-HV')!;
     target.occupiedUnits = 2;
     target.occupiedVolumeCm3 = hv.unitVolumeCm3 * 2;
+    target.compartmentOccupied = Array.from({ length: target.maxUnits }, (_, i) => i < 2);
     occupancy.push({ locationId: target.id, productId: 'PRD-HV', units: 2 });
     tasks[2].assignedLocationId = target.id;
   }
@@ -328,6 +333,7 @@ export function createSeedWarehouseState(seed = WAREHOUSE_DEFAULT_SEED): Warehou
       simulationLabel:
         'Synthetic fulfillment lab (SEED-driven). Not a reproduction of any real facility layout. Field research: August 2026 operational immersion (anonymized).',
       autonomyCap: 'L3' as const,
+      stateVersion: 1,
     },
     currentRole: 'control_room' as const,
     floors,

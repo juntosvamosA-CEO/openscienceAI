@@ -16,7 +16,7 @@
 | Insight | Classification |
 |---------|----------------|
 | Stow search vs scanner-guided pick asymmetry | Directly Observed |
-| Trainer-reported ~120 / ~260 anchors | User-Reported |
+| Trainer-reported pick/stow target difficulty (rates withheld) | User-Reported |
 | Control-room coordination centrality | Directly Observed (qualitative) |
 
 ## Limitations (explicit)

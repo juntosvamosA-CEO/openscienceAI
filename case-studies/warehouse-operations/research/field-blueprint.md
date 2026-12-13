@@ -118,8 +118,8 @@ See BPMN: [`../processes/bpmn.md`](../processes/bpmn.md).
 
 | Metric | Reported anchor | Portfolio stance |
 |--------|-----------------|------------------|
-| Pick rate | ~120 picks/h | Use as **communication reference**, not guilt threshold |
-| Stow rate | ~260 stows/h | Same; shift/zone/tenure distributions **Pending** |
+| Pick rate | Trainer-reported (exact rate withheld) | Communication reference only — not a guilt threshold |
+| Stow rate | Trainer-reported (exact rate withheld) | Same; shift/zone/tenure distributions **Pending** |
 
 **(N) Context-adjusted expected productivity (W06):**
 

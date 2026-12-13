@@ -1,9 +1,36 @@
 import { nextWarehouseId } from '../domain/ids';
-import { shortestPathDistanceM } from '../domain/graph';
-import { applyPick, applyStow } from '../domain/inventory';
+import { tryShortestPathDistanceM } from '../domain/graph';
+import {
+  applyPick,
+  applyStow,
+  assertGlobalInventoryConsistent,
+  containerUnitsOnHand,
+} from '../domain/inventory';
 import { evaluateHardConstraints } from '../domain/constraints';
-import type { WarehouseRole, WarehouseState } from '../domain/types';
-import { assertHumanApprovalBoundary, requestApproval } from './governance';
+import { assertPositiveSafeInt } from '../domain/quantities';
+import type { ApprovalOperation, WarehouseRole, WarehouseState } from '../domain/types';
+import {
+  assertRoleCanMutate,
+  consumeApprovalForOperation,
+  requestApproval,
+} from './governance';
+
+function bumpVersion(state: WarehouseState): void {
+  state.meta.stateVersion += 1;
+}
+
+/** Deep-clone helper for atomic rollback of mutating commands. */
+function snapshot(state: WarehouseState): WarehouseState {
+  return structuredClone(state);
+}
+
+function restore(state: WarehouseState, prior: WarehouseState): void {
+  const keys = Object.keys(prior) as Array<keyof WarehouseState>;
+  for (const k of keys) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (state as any)[k] = (prior as any)[k];
+  }
+}
 
 export function setRole(state: WarehouseState, role: WarehouseRole): void {
   state.currentRole = role;
@@ -19,115 +46,232 @@ export function recordFailedAttempt(
   state: WarehouseState,
   taskId: string,
   locationId: string,
-  reason: 'no_capacity' | 'dimension_mismatch' | 'restriction' | 'unavailable' | 'safety'
+  reason:
+    | 'no_capacity'
+    | 'dimension_mismatch'
+    | 'restriction'
+    | 'unavailable'
+    | 'safety'
+    | 'reserved_for_other_product'
+    | 'spatial_fragmentation'
 ): void {
   const task = state.tasks.find((t) => t.id === taskId);
   if (!task) throw new Error(`Unknown task ${taskId}`);
-  const attempt = {
+  state.failedAttempts.push({
     id: nextWarehouseId('FAIL'),
     taskId,
     locationId,
-    reason,
+    reason: reason === 'reserved_for_other_product' || reason === 'spatial_fragmentation' ? 'unavailable' : reason,
     at: new Date().toISOString(),
-  };
-  state.failedAttempts.push(attempt);
+  });
   task.failedAttempts += 1;
 }
 
+export function requestBoundStowApproval(
+  state: WarehouseState,
+  taskId: string,
+  locationId: string
+): ReturnType<typeof requestApproval> {
+  assertRoleCanMutate(state);
+  const task = state.tasks.find((t) => t.id === taskId);
+  if (!task) throw new Error(`Unknown task ${taskId}`);
+  if (task.kind !== 'stow') throw new Error('Task is not a stow task');
+  const operation: ApprovalOperation = {
+    taskId,
+    productId: task.productId,
+    units: task.units,
+    destinationLocationId: locationId,
+    actionType: 'stow_assign',
+    requestingRole: state.currentRole,
+    stateVersion: state.meta.stateVersion,
+  };
+  return requestApproval(
+    state,
+    'stow_assign',
+    `Stow ${taskId} → ${locationId} (${task.units}×${task.productId})`,
+    'L3',
+    operation
+  );
+}
+
 /**
- * Attempt stow at a location. Records failure attempts when hard constraints fail.
- * Optional L3 approval gate for forced assignment.
+ * Attempt stow with transactional integrity.
+ * Safety-blocked locations cannot be overridden by approval.
+ * L3 approval authorizes assignment preference only when hard constraints pass.
  */
 export function attemptStow(
   state: WarehouseState,
   taskId: string,
   locationId: string,
-  opts?: { approvalId?: string; forceWithL3?: boolean }
+  opts?: { approvalId?: string; requireL3?: boolean }
 ): { ok: boolean; reasons?: string[] } {
-  const task = state.tasks.find((t) => t.id === taskId);
-  if (!task) throw new Error(`Unknown task ${taskId}`);
-  if (task.kind !== 'stow') throw new Error('Task is not a stow task');
-  if (task.status === 'completed') throw new Error('Task already completed');
+  assertRoleCanMutate(state);
+  const prior = snapshot(state);
+  try {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) throw new Error(`Unknown task ${taskId}`);
+    if (task.kind !== 'stow') throw new Error('Task is not a stow task');
+    if (task.status === 'completed') throw new Error('Task already completed');
+    if (task.status === 'cancelled') throw new Error('Task cancelled');
+    assertPositiveSafeInt(task.units, 'task.units');
 
-  const product = state.products.find((p) => p.id === task.productId);
-  if (!product) throw new Error(`Unknown product ${task.productId}`);
-  const loc = state.locations.find((l) => l.id === locationId);
-  if (!loc) throw new Error(`Unknown location ${locationId}`);
+    const product = state.products.find((p) => p.id === task.productId);
+    if (!product) throw new Error(`Unknown product ${task.productId}`);
+    const loc = state.locations.find((l) => l.id === locationId);
+    if (!loc) throw new Error(`Unknown location ${locationId}`);
 
-  if (opts?.forceWithL3) {
-    if (!opts.approvalId) throw new Error('L3 force stow requires approvalId');
-    assertHumanApprovalBoundary(state, opts.approvalId);
+    if (task.containerId) {
+      const available = containerUnitsOnHand(state, task.containerId, task.productId);
+      if (available < task.units) {
+        throw new Error('Insufficient inbound container inventory for stow');
+      }
+    }
+
+    const hard = evaluateHardConstraints(loc, product, task.units);
+    if (!hard.feasible) {
+      if (hard.reasons.includes('safety_blocked')) {
+        // Absolute: approval cannot override safety.
+        recordFailedAttempt(state, taskId, locationId, 'safety');
+        task.searchDurationSec += 12;
+        bumpVersion(state);
+        return { ok: false, reasons: hard.reasons };
+      }
+      if (opts?.requireL3 || opts?.approvalId) {
+        // Even with approval, hard constraints (reserved, fit, etc.) still apply.
+        recordFailedAttempt(
+          state,
+          taskId,
+          locationId,
+          (hard.reasons[0] as 'no_capacity') ?? 'no_capacity'
+        );
+        task.searchDurationSec += 12;
+        bumpVersion(state);
+        return { ok: false, reasons: [...hard.reasons, 'approval_cannot_override_hard_constraints'] };
+      }
+      const reasonMap: Record<string, 'no_capacity' | 'dimension_mismatch' | 'restriction' | 'unavailable' | 'safety' | 'reserved_for_other_product' | 'spatial_fragmentation'> = {
+        insufficient_volume: 'no_capacity',
+        insufficient_unit_slots: 'no_capacity',
+        dimension_mismatch: 'dimension_mismatch',
+        storage_restriction: 'restriction',
+        location_unavailable: 'unavailable',
+        safety_blocked: 'safety',
+        reserved_for_other_product: 'reserved_for_other_product',
+        spatial_fragmentation: 'spatial_fragmentation',
+      };
+      recordFailedAttempt(state, taskId, locationId, reasonMap[hard.reasons[0]!] ?? 'no_capacity');
+      task.searchDurationSec += 12;
+      bumpVersion(state);
+      return { ok: false, reasons: hard.reasons };
+    }
+
+    if (opts?.requireL3 || opts?.approvalId) {
+      if (!opts.approvalId) throw new Error('L3 stow requires approvalId');
+      consumeApprovalForOperation(state, opts.approvalId, {
+        taskId,
+        productId: task.productId,
+        units: task.units,
+        destinationLocationId: locationId,
+        actionType: 'stow_assign',
+        requestingRole: state.currentRole,
+        stateVersion: state.meta.stateVersion,
+      });
+    }
+
+    const travel =
+      tryShortestPathDistanceM(state.nodes, state.edges, 'NODE-DEPOT', loc.graphNodeId) ??
+      (() => {
+        throw new Error('Destination location unreachable from depot');
+      })();
+
+    applyStow(state, locationId, product, task.units);
+
+    if (task.containerId) {
+      const container = state.containers.find((c) => c.id === task.containerId)!;
+      const left = (container.unitsByProduct[task.productId] ?? 0) - task.units;
+      if (left < 0) throw new Error('Container inventory underflow');
+      container.unitsByProduct[task.productId] = left;
+    }
+
+    task.assignedLocationId = locationId;
+    task.status = 'completed';
+    task.completedAt = new Date().toISOString();
+    task.travelDistanceM += travel;
+    task.searchDurationSec += Math.round(8 + travel * 0.4 + 9);
+
+    assertGlobalInventoryConsistent(state);
+    bumpVersion(state);
+    state.auditLog.push({
+      at: new Date().toISOString(),
+      actorRole: state.currentRole,
+      action: 'stow_completed',
+      detail: `${taskId} → ${locationId}`,
+    });
+    return { ok: true };
+  } catch (e) {
+    restore(state, prior);
+    throw e;
   }
-
-  const hard = evaluateHardConstraints(loc, product, task.units);
-  if (!hard.feasible) {
-    const reasonMap: Record<string, 'no_capacity' | 'dimension_mismatch' | 'restriction' | 'unavailable' | 'safety'> = {
-      insufficient_volume: 'no_capacity',
-      insufficient_unit_slots: 'no_capacity',
-      dimension_mismatch: 'dimension_mismatch',
-      storage_restriction: 'restriction',
-      location_unavailable: 'unavailable',
-      safety_blocked: 'safety',
-    };
-    recordFailedAttempt(state, taskId, locationId, reasonMap[hard.reasons[0]] ?? 'no_capacity');
-    task.searchDurationSec += 12;
-    return { ok: false, reasons: hard.reasons };
-  }
-
-  const from = 'NODE-DEPOT';
-  const travel = shortestPathDistanceM(state.nodes, state.edges, from, loc.graphNodeId);
-  applyStow(state, locationId, product, task.units);
-  task.assignedLocationId = locationId;
-  task.status = 'completed';
-  task.completedAt = new Date().toISOString();
-  task.travelDistanceM += travel;
-  task.searchDurationSec += Math.round(8 + travel * 0.4);
-
-  const container = task.containerId ? state.containers.find((c) => c.id === task.containerId) : undefined;
-  if (container) {
-    const left = (container.unitsByProduct[task.productId] ?? 0) - task.units;
-    container.unitsByProduct[task.productId] = Math.max(0, left);
-  }
-
-  state.auditLog.push({
-    at: new Date().toISOString(),
-    actorRole: state.currentRole,
-    action: 'stow_completed',
-    detail: `${taskId} → ${locationId}`,
-  });
-  return { ok: true };
 }
 
 export function completePick(state: WarehouseState, taskId: string): void {
-  const task = state.tasks.find((t) => t.id === taskId);
-  if (!task) throw new Error(`Unknown task ${taskId}`);
-  if (task.kind !== 'pick') throw new Error('Task is not a pick task');
-  if (!task.assignedLocationId) throw new Error('Pick task missing location');
-  applyPick(state, task.assignedLocationId, task.productId, task.units);
-  const loc = state.locations.find((l) => l.id === task.assignedLocationId)!;
-  task.travelDistanceM = shortestPathDistanceM(state.nodes, state.edges, 'NODE-DEPOT', loc.graphNodeId);
-  task.status = 'completed';
-  task.completedAt = new Date().toISOString();
-  state.auditLog.push({
-    at: new Date().toISOString(),
-    actorRole: state.currentRole,
-    action: 'pick_completed',
-    detail: taskId,
-  });
+  assertRoleCanMutate(state);
+  const prior = snapshot(state);
+  try {
+    const task = state.tasks.find((t) => t.id === taskId);
+    if (!task) throw new Error(`Unknown task ${taskId}`);
+    if (task.kind !== 'pick') throw new Error('Task is not a pick task');
+    if (task.status === 'completed') throw new Error('Task already completed');
+    if (task.status === 'cancelled') throw new Error('Task cancelled');
+    if (!task.assignedLocationId) throw new Error('Pick task missing location');
+    assertPositiveSafeInt(task.units, 'task.units');
+
+    applyPick(state, task.assignedLocationId, task.productId, task.units);
+    const loc = state.locations.find((l) => l.id === task.assignedLocationId)!;
+    const travel = tryShortestPathDistanceM(state.nodes, state.edges, 'NODE-DEPOT', loc.graphNodeId);
+    if (travel === null) throw new Error('Pick location unreachable from depot');
+    task.travelDistanceM = travel;
+    task.status = 'completed';
+    task.completedAt = new Date().toISOString();
+    assertGlobalInventoryConsistent(state);
+    bumpVersion(state);
+    state.auditLog.push({
+      at: new Date().toISOString(),
+      actorRole: state.currentRole,
+      action: 'pick_completed',
+      detail: taskId,
+    });
+  } catch (e) {
+    restore(state, prior);
+    throw e;
+  }
 }
 
 export function requestSlottingAction(
   state: WarehouseState,
-  summary: string
+  summary: string,
+  operation?: ApprovalOperation
 ): ReturnType<typeof requestApproval> {
-  return requestApproval(state, 'slotting_rebalance', summary, 'L3');
+  assertRoleCanMutate(state);
+  if (!operation) {
+    // Advisory-only path requires explicit bound op for L3.
+    throw new Error('L3 slotting action requires a bound ApprovalOperation');
+  }
+  return requestApproval(state, operation.actionType, summary, 'L3', operation);
 }
 
 export function updateSlottingWeights(
   state: WarehouseState,
   weights: Partial<WarehouseState['slottingWeights']>
 ): void {
-  state.slottingWeights = { ...state.slottingWeights, ...weights };
+  assertRoleCanMutate(state);
+  const next = { ...state.slottingWeights, ...weights };
+  for (const [k, v] of Object.entries(next)) {
+    if (!Number.isFinite(v) || (v as number) < 0) {
+      throw new Error(`Invalid slotting weight ${k}: must be finite and >= 0`);
+    }
+  }
+  state.slottingWeights = next;
+  bumpVersion(state);
   state.auditLog.push({
     at: new Date().toISOString(),
     actorRole: state.currentRole,

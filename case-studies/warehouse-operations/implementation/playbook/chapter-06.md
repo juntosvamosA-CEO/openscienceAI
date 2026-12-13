@@ -8,7 +8,7 @@ Separate process friction from residual variance; **not** employment discipline.
 ## Requirements
 - Expected rate function uses occupancy, travel, failures, downtime coefficients (synthetic).
 - Prominent disclaimer: no individual ranking.
-- Compare to ~120 / ~260 anchors as **reported references only**.
+- Compare to trainer-reported target difficulty as **reported references only** (exact rates withheld publicly).
 
 ## Dependencies
 - `application/productivity.ts`

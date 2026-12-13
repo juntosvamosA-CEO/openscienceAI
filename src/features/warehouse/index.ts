@@ -1,15 +1,36 @@
 export type * from './domain/types';
 export { createSeedWarehouseState, WAREHOUSE_SCHEMA_VERSION, WAREHOUSE_DEFAULT_SEED } from './fixtures/seedState';
-export { canPhysicallyFit, fitsDimensions } from './domain/geometry';
+export {
+  canPhysicallyFit,
+  fitsDimensions,
+  hasSpatialPlacement,
+  GEOMETRY_ASSUMPTIONS,
+  findContiguousFreeCompartments,
+} from './domain/geometry';
 export { evaluateHardConstraints } from './domain/constraints';
-export { shortestPathDistanceM } from './domain/graph';
-export { applyStow, applyPick, totalUnitsOnHand, assertGlobalInventoryConsistent } from './domain/inventory';
+export { shortestPathDistanceM, tryShortestPathDistanceM } from './domain/graph';
+export {
+  applyStow,
+  applyPick,
+  totalUnitsOnHand,
+  assertGlobalInventoryConsistent,
+  containerUnitsOnHand,
+} from './domain/inventory';
 export { buildControlRoomSnapshot } from './application/controlRoom';
 export { projectFacilityModel } from './application/warehouseModel';
 export { analyzeStorageAvailability, zoneAvailabilitySummary } from './application/storageIntel';
 export { recommendSlots, topFeasibleRecommendations } from './application/dynamicSlotting';
-export { comparePickRoutingStrategies, defaultPickSample } from './application/pickingAnalysis';
-export { analyzeProductivity, REPORTED_TARGETS } from './application/productivity';
+export {
+  comparePickRoutingStrategies,
+  defaultPickSample,
+  buildNnCounterexampleOrder,
+} from './application/pickingAnalysis';
+export {
+  analyzeProductivity,
+  REPORTED_TARGETS,
+  DEFAULT_PRODUCTIVITY_PARAMS,
+  FIELD_REPORTED_BENCHMARK_NOTE,
+} from './application/productivity';
 export { openException, assignException, resolveException } from './application/exceptions';
 export { runStowExperiment, persistExperimentResults } from './application/simulation';
 export { forecastCapacity } from './application/capacityForecast';
@@ -23,14 +44,18 @@ export {
   requestApproval,
   decideApproval,
   assertHumanApprovalBoundary,
+  consumeApprovalForOperation,
   responsibleAiLimitations,
   isAutonomyAllowed,
+  AUTONOMY_LABELS,
+  parseAutonomyLevel,
 } from './application/governance';
 export {
   setRole,
   attemptStow,
   completePick,
   requestSlottingAction,
+  requestBoundStowApproval,
   updateSlottingWeights,
   recordFailedAttempt,
 } from './application/commands';

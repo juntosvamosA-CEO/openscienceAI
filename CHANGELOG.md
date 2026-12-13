@@ -6,6 +6,31 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.7.1] — 2026-12-13
+
+### Fixed
+- Phase 8.1 scientific validity: paired CRN experimental design, Fisher–Yates policy shuffle, replication-level sample size, null throughput when undefined, identical safety/quality rules across arms.
+- Physical fit: contiguous compartment fragmentation, reserved-product exclusivity, documented geometry assumptions (not full 3D packing); safety non-overridable by approval.
+- Transactional inventory: positive safe-integer quantities, container sufficiency, duplicate completion rejection, atomic rollback, conservation across container→storage→pick.
+- Optimization: finite non-negative weights, unreachable candidates excluded, normalized score components, heuristic ≠ optimum (routing counterexample support).
+- Governance: L3 approvals bound to immutable operations, consume-once, stale/unrelated rejection, role enforcement at domain commands; autonomy labels aligned to Observe→…→Autonomous orchestration.
+- Productivity: illustrative configurable synthetic bases; field-reported exact rates withheld from executable model/public docs; unavailable when observations missing.
+
+### Added
+- `tests/features/warehouse/phase81-validity.test.ts`; experimental protocol; ADR-0010; EVID-WH-013…015; known-issues backlog.
+- Regenerated sanitized warehouse PDF exports.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-013 |
+| Objective | Make the warehouse laboratory scientifically defensible and transactionally correct without claiming measured facility outcomes. |
+| Methodology | Defect-driven correction; paired experimental design; GOV-005/006/010. |
+| Verification | `npm test`, `npm run test:e2e`, typecheck, build, lint, audit; GitHub Actions on PR #4. |
+| Limitations | See `case-studies/warehouse-operations/results/backlog.md`. |
+
+---
+
 ## [0.7.0] — 2026-12-13
 
 ### Added

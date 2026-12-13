@@ -39,7 +39,7 @@ Translate firsthand floor and control-room observation in a **highly automated E
 | Class | Meaning | Example in this case study |
 |-------|---------|------------------------------|
 | **OBSERVED** | Directly seen during immersion | Pick: scanner points to next bin; stow: operator searches feasible locations |
-| **REPORTED** | Credible third-party statement, not independently measured | ~120 picks/h and ~260 stows/h as difficult targets for many operators |
+| **REPORTED** | Credible third-party statement, not independently measured | trainer-reported pick/stow productivity targets described as difficult for many operators |
 | **TO VALIDATE** | Hypothesis or design requiring authorized data | Production search-time distribution by zone/tenure |
 
 Claims in [`../results/evidence.json`](../results/evidence.json) map to portfolio categories (Directly Observed, User-Reported, Inferred, Proposed, Tested, etc.).
@@ -81,7 +81,7 @@ Claims in [`../results/evidence.json`](../results/evidence.json) map to portfoli
 
 ## 5. Productivity and fairness — REPORTED
 
-Trainers **reported** approximate targets near **120 picks/hour** and **260 stows/hour**, with emphasis that:
+Trainers **reported** approximate pick and stow productivity targets, with emphasis that:
 
 - Many operators struggle to sustain these rates across a full shift.  
 - Favorable conditions (SKU mix, congestion, equipment availability) materially affect outcomes.

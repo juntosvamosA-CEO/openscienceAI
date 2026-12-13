@@ -4,8 +4,8 @@
 
 | Task | Trainer-stated reference |
 |------|--------------------------|
-| Pick | ~120 / hour |
-| Stow | ~260 / hour |
+| Pick | Trainer-reported (exact rate withheld) |
+| Stow | Trainer-reported (exact rate withheld) |
 
 **Portfolio stance**
 

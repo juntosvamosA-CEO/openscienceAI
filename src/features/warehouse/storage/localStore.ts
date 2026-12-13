@@ -2,6 +2,16 @@ import type { WarehouseState } from '../domain/types';
 import { WAREHOUSE_SCHEMA_VERSION, createSeedWarehouseState } from '../fixtures/seedState';
 import { hydrateWarehouseIdSequence } from '../domain/ids';
 import { assertGlobalInventoryConsistent } from '../domain/inventory';
+import { ensureCompartments } from '../domain/geometry';
+
+function migrateState(state: WarehouseState): void {
+  if (typeof state.meta.stateVersion !== 'number') {
+    state.meta.stateVersion = 1;
+  }
+  for (const loc of state.locations) {
+    ensureCompartments(loc);
+  }
+}
 
 const STORAGE_KEY = 'openscienceai.warehouse.snapshot.v1';
 
@@ -41,6 +51,7 @@ export function validateWarehouseState(state: WarehouseState): void {
     }
   }
   if (!state.slottingWeights) throw new Error('slottingWeights required');
+  migrateState(state);
   assertGlobalInventoryConsistent(state);
 }
 

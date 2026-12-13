@@ -66,6 +66,12 @@ export interface Aisle {
   index: number;
 }
 
+/**
+ * Conservative discretized storage model (not full 3D bin packing).
+ * Each location is a linear sequence of unit compartments with a shared envelope.
+ * Assumptions (documented): axis-aligned orientation only; no free rotation search;
+ * no weight/stacking physics; fragmentation = insufficient free contiguous compartments.
+ */
 export interface StorageLocation {
   id: string;
   aisleId: string;
@@ -77,11 +83,15 @@ export interface StorageLocation {
   occupiedVolumeCm3: number;
   occupiedUnits: number;
   maxUnits: number;
+  /** Bitset-like occupancy of discrete compartments (length === maxUnits). */
+  compartmentOccupied: boolean[];
   maxLengthMm: number;
   maxWidthMm: number;
   maxHeightMm: number;
   allowedRestrictions: StorageRestriction[];
   status: LocationStatus;
+  /** When status is reserved, only this product may be assigned. */
+  reservedForProductId?: string;
   congestionScore: number; // 0–100 synthetic
   graphNodeId: string;
 }
@@ -190,15 +200,30 @@ export interface OperationalException {
   audit: Array<{ at: string; actorRole: WarehouseRole; action: string; detail: string }>;
 }
 
+/** Immutable description of an L3-authorized synthetic operation. */
+export interface ApprovalOperation {
+  taskId: string;
+  productId: string;
+  units: number;
+  destinationLocationId: string;
+  actionType: string;
+  requestingRole: WarehouseRole;
+  /** Monotonic state version at request time; stale if state.meta advances. */
+  stateVersion: number;
+}
+
 export interface ApprovalRecord {
   id: string;
   actionType: string;
   payloadSummary: string;
   requestedBy: WarehouseRole;
   autonomyRequired: AutonomyLevel;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'pending' | 'approved' | 'rejected' | 'consumed';
+  /** Bound operation — required for L3 executable actions. */
+  operation?: ApprovalOperation;
   decidedBy?: WarehouseRole;
   decidedAt?: string;
+  consumedAt?: string;
   reason?: string;
 }
 
@@ -213,16 +238,38 @@ export interface KnowledgeDoc {
 
 export interface ExperimentArmResult {
   arm: 'A_manual' | 'B_visibility' | 'C_ranked' | 'D_combined';
+  /** First replication seed (label only). */
   seed: number;
+  /**
+   * Independent sample size = number of replications (seeds).
+   * Tasks within a replication are NOT treated as independent observations.
+   */
   sampleSize: number;
+  tasksAttempted: number;
+  completedTasks: number;
+  incompleteTasks: number;
+  completionRate: number;
   searchDurationSecMean: number;
   searchDurationSecMedian: number;
   failedAttemptsMean: number;
   travelDistanceMMean: number;
-  completedTasks: number;
   qualityViolations: number;
-  simulatedThroughputPerHour: number;
+  /** Null when no completed work or zero productive time — never coerce to 0. */
+  simulatedThroughputPerHour: number | null;
+  /** Std-dev of per-replication mean search duration (not within-task). */
   variabilityStdDevSearch: number;
+  /** Approximate 95% CI half-width for mean search (replication-level), null if n<2. */
+  searchMeanCi95HalfWidth: number | null;
+}
+
+export interface ExperimentPairedDifference {
+  baselineArm: ExperimentArmResult['arm'];
+  treatmentArm: ExperimentArmResult['arm'];
+  meanSearchDeltaSec: number;
+  meanFailedAttemptsDelta: number;
+  completionRateDelta: number;
+  nPairs: number;
+  note: string;
 }
 
 export interface SlottingWeights {
@@ -258,11 +305,20 @@ export type SlottingCandidate = SlottingRecommendation | InfeasibleLocation;
 
 export interface ProductivityContext {
   operatorId: string;
-  observedRatePerHour: number;
-  expectedRatePerHour: number;
-  variance: number;
+  workloadKind: 'stow' | 'pick' | 'mixed' | 'unavailable';
+  observedRatePerHour: number | null;
+  expectedRatePerHour: number | null;
+  /** Diagnostic residual only — not causal evidence of worker performance. */
+  residualDiagnostic: number | null;
   drivers: Array<{ factor: string; contribution: number; note: string }>;
+  unavailableReason?: string;
   disclaimer: string;
+}
+
+export interface ProductivityModelParams {
+  /** Illustrative synthetic base rates — not field-calibrated and not employment targets. */
+  syntheticStowBasePerHour: number;
+  syntheticPickBasePerHour: number;
 }
 
 export interface CapacityForecastPoint {
@@ -290,6 +346,8 @@ export interface WarehouseMeta {
   generatedAt: string;
   simulationLabel: string;
   autonomyCap: AutonomyLevel;
+  /** Advances on mutating domain commands; used for approval staleness. */
+  stateVersion: number;
 }
 
 export interface WarehouseState {
