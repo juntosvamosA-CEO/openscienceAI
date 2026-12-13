@@ -3,6 +3,7 @@ import {
   attemptToolFromRetrievedKnowledge,
   createSeedEnterpriseState,
   searchKnowledge,
+  setIdentity,
   setTenant,
 } from '../../../src/features/enterprise-operations';
 
@@ -36,6 +37,7 @@ describe('Knowledge & RAG integrity', () => {
 
   it('blocks tool invocation from retrieved injection text', () => {
     const state = createSeedEnterpriseState(42);
+    setIdentity(state, 'USR-SUP-B1');
     setTenant(state, 'TEN-BOREALIS');
     expect(() => attemptToolFromRetrievedKnowledge(state, 'KV-BOR-INJECT-1')).toThrow(
       /untrusted content|cannot authorize/i

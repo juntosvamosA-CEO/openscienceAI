@@ -5,6 +5,7 @@
 - Reconstructed July 2026 strategic blueprint (26 sections) with TARGET Google mappings.  
 - Full PM, process, architecture, validation, and presentation documentation.  
 - Functional synthetic reference laboratory (`src/features/enterprise-operations`) with E01–E16, multi-tenant isolation, L1–L4 governed tool gateway, lexical knowledge, eight deterministic agents, KPI registry, evaluation lab, and Playwright coverage.  
+- Phase 9.1 governance acceptance: identity-derived permissions, SHA-256 approval binding, SoD, `delivery_failed` semantics, KPI definition fixes, snapshot hardening (GOV-CHG-016; EVID-EO-019).  
 - Evidence register with **Tested** prototype claims and explicit **Not Verified** boundary on business outcomes (EVID-EO-010).
 
 ## What is not demonstrated

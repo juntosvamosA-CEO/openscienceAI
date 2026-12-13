@@ -18,8 +18,7 @@ import { assessSlaRisk } from '../../application/slaCapacity';
 import { buildRcaReport, validateRca } from '../../application/rca';
 import { buildClientPortalReport } from '../../application/clientPortal';
 import { invokeTool } from '../../application/toolGateway';
-import { decideApproval, revokeApproval } from '../../application/governance';
-import { retryDeadLetter } from '../../application/integrationCenter';
+import { decideApproval, revokeApproval, setIdentity } from '../../application/governance';
 import { buildBiDashboard } from '../../application/dataBi';
 import {
   accessReviewRows,
@@ -419,6 +418,7 @@ function E05({
               data-testid={`eo-resolve-${t.id}`}
               onClick={() =>
                 mutate((s) => {
+                  const requester = s.currentIdentity;
                   const prep = invokeTool(s, {
                     toolName: 'ticket.update_status',
                     tenantId,
@@ -426,16 +426,26 @@ function E05({
                     idempotencyKey: `ui-resolve-prep-${t.id}`,
                     prepareOnly: true,
                   });
-                  if (prep.approvalId) {
-                    decideApproval(s, prep.approvalId, 'approved', 'UI supervisor path');
-                    invokeTool(s, {
-                      toolName: 'ticket.update_status',
-                      tenantId,
-                      args: { tenantId, ticketId: t.id, status: 'resolved' },
-                      idempotencyKey: `ui-resolve-${t.id}`,
-                      approvalId: prep.approvalId,
-                    });
-                  }
+                  if (!prep.approvalId) throw new Error('Expected approval');
+                  // Separation of duties: supervisor approves, requester executes
+                  const approver =
+                    s.agents.find(
+                      (a) =>
+                        a.role === 'supervisor' &&
+                        a.tenantIds.includes(tenantId) &&
+                        a.id !== requester
+                    ) ?? s.agents.find((a) => a.role === 'platform_admin');
+                  if (!approver) throw new Error('No approver identity');
+                  setIdentity(s, approver.id);
+                  decideApproval(s, prep.approvalId, 'approved', 'UI supervisor path');
+                  setIdentity(s, requester);
+                  invokeTool(s, {
+                    toolName: 'ticket.update_status',
+                    tenantId,
+                    args: { tenantId, ticketId: t.id, status: 'resolved' },
+                    idempotencyKey: `ui-resolve-${t.id}`,
+                    approvalId: prep.approvalId,
+                  });
                 }, `resolve ${t.id}`)
               }
             >
@@ -936,6 +946,15 @@ function E12({
                 (a) => a.tenantId === s.currentTenantId && a.status === 'pending'
               );
               if (!pending) throw new Error('No pending approval');
+              const approver =
+                s.agents.find(
+                  (a) =>
+                    a.role === 'supervisor' &&
+                    a.tenantIds.includes(s.currentTenantId) &&
+                    a.id !== pending.requestingIdentity
+                ) ?? s.agents.find((a) => a.role === 'platform_admin');
+              if (!approver) throw new Error('No approver');
+              setIdentity(s, approver.id);
               decideApproval(s, pending.id, 'approved', 'Supervisor approved');
             }, 'approve pending')
           }
@@ -952,6 +971,7 @@ function E12({
                 (a) => a.tenantId === s.currentTenantId && a.status === 'approved' && a.operation
               );
               if (!approved?.operation) throw new Error('No approved bound op');
+              setIdentity(s, approved.requestingIdentity);
               invokeTool(s, {
                 toolName: approved.operation.toolName,
                 tenantId: approved.tenantId,
@@ -1037,23 +1057,71 @@ function E13({
       <button
         type="button"
         className="px-2 py-1 text-xs border border-slate-700 rounded-lg"
-        data-testid="eo-int-retry"
+        data-testid="eo-int-prepare-sync"
         onClick={() =>
           mutate((s) => {
-            const dlq = s.integrationEvents.find(
-              (e) =>
-                e.tenantId === s.currentTenantId &&
-                (e.status === 'dead_letter' || e.status === 'failed')
+            const ticket = s.tickets.find(
+              (t) =>
+                t.tenantId === s.currentTenantId &&
+                (t.syncStatus === 'failed' || t.syncStatus === 'pending')
             );
-            if (!dlq) throw new Error('No failed event');
-            retryDeadLetter(s, s.currentTenantId, dlq.id);
-          }, 'retry DLQ')
+            if (!ticket) throw new Error('No failed/pending ticket');
+            invokeTool(s, {
+              toolName: 'integration.itsm_sync',
+              tenantId: s.currentTenantId,
+              args: { tenantId: s.currentTenantId, ticketId: ticket.id },
+              idempotencyKey: `ui-sync-prep-${ticket.id}-${Date.now()}`,
+              prepareOnly: true,
+            });
+          }, 'prepare ITSM sync')
         }
       >
-        Retry failed/DLQ
+        Prepare ITSM sync (L4)
       </button>
-      <p className="text-[10px] text-slate-500">
-        Failed external sync must not silently mark the authoritative projection as synced.
+      <button
+        type="button"
+        className="px-2 py-1 text-xs border border-slate-700 rounded-lg"
+        data-testid="eo-int-approve-exec"
+        onClick={() =>
+          mutate((s) => {
+            const pending = s.approvals.find(
+              (a) =>
+                a.tenantId === s.currentTenantId &&
+                a.status === 'pending' &&
+                a.actionType === 'integration.itsm_sync'
+            );
+            if (!pending?.operation) throw new Error('No pending ITSM sync approval');
+            const requester = pending.requestingIdentity;
+            const approver =
+              s.agents.find(
+                (a) =>
+                  a.id !== requester &&
+                  (a.role === 'ops_manager' || a.role === 'platform_admin') &&
+                  (a.role === 'platform_admin' || a.tenantIds.includes(s.currentTenantId))
+              ) ?? s.agents.find((a) => a.role === 'platform_admin');
+            if (!approver) throw new Error('No approver');
+            setIdentity(s, approver.id);
+            decideApproval(s, pending.id, 'approved', 'Integration SoD approve');
+            setIdentity(s, requester);
+            const args = {
+              tenantId: pending.tenantId,
+              ticketId: pending.operation.targetId,
+            };
+            invokeTool(s, {
+              toolName: 'integration.itsm_sync',
+              tenantId: pending.tenantId,
+              args,
+              idempotencyKey: `ui-sync-exec-${pending.id}`,
+              approvalId: pending.id,
+            });
+          }, 'approve+execute ITSM sync')
+        }
+      >
+        Approve + execute sync
+      </button>
+      <p className="text-[10px] text-slate-500" data-testid="eo-int-note">
+        Replay/sync requires L4 gateway approval. delivery_failed ≠ external SoR success. localStorage is
+        not a trusted security boundary.
       </p>
     </PanelShell>
   );

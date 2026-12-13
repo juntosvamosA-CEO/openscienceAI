@@ -3,9 +3,10 @@
  * Correlation must never be presented as proven causation.
  */
 import { nextEnterpriseId } from '../domain/ids';
+import { nowIso } from '../domain/clock';
 import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState, RcaReport } from '../domain/types';
-import { assertRoleCanMutate, audit, bumpVersion } from './governance';
+import { assertPermission, audit, bumpVersion } from './governance';
 
 export const CAUSATION_DISCLAIMER =
   'Correlated symptoms and candidate explanations are hypotheses. Correlation is not proven causation. Human validation required before operational decisions.';
@@ -15,7 +16,7 @@ export function buildRcaReport(
   tenantId: string,
   incidentId: string
 ): RcaReport {
-  assertRoleCanMutate(state);
+  assertPermission(state, 'rca.build');
   assertActiveTenant(state, tenantId);
   assertAgentTenantAccess(state, tenantId);
   const incident = state.incidents.find((i) => i.id === incidentId);
@@ -35,7 +36,10 @@ export function buildRcaReport(
     }
   }
   const relatedEvents = state.integrationEvents.filter(
-    (e) => e.tenantId === tenantId && e.relatedTicketId && incident.relatedTicketIds.includes(e.relatedTicketId)
+    (e) =>
+      e.tenantId === tenantId &&
+      e.relatedTicketId &&
+      incident.relatedTicketIds.includes(e.relatedTicketId)
   );
   for (const e of relatedEvents) {
     timeline.push({
@@ -69,7 +73,7 @@ export function buildRcaReport(
     candidateExplanations,
     humanValidated: false,
     causationDisclaimer: CAUSATION_DISCLAIMER,
-    createdAt: new Date().toISOString(),
+    createdAt: nowIso(state),
   };
   state.rcaReports.push(report);
   bumpVersion(state);
@@ -78,7 +82,9 @@ export function buildRcaReport(
 }
 
 export function validateRca(state: EnterpriseState, tenantId: string, reportId: string): RcaReport {
-  assertRoleCanMutate(state);
+  assertPermission(state, 'rca.validate');
+  assertActiveTenant(state, tenantId);
+  assertAgentTenantAccess(state, tenantId);
   const report = state.rcaReports.find((r) => r.id === reportId);
   if (!report || report.tenantId !== tenantId) throw new Error('RCA not in tenant');
   report.humanValidated = true;

@@ -8,10 +8,28 @@ import {
   setTenant,
   revokeApproval,
 } from '../../../src/features/enterprise-operations';
+import { payloadHash as hashFn } from '../../../src/features/enterprise-operations/domain/hash';
+import { createHash } from 'node:crypto';
+
+function approveAsOther(state: ReturnType<typeof createSeedEnterpriseState>, approvalId: string) {
+  const apr = state.approvals.find((a) => a.id === approvalId)!;
+  const requester = apr.requestingIdentity;
+  const approver =
+    state.agents.find(
+      (a) =>
+        a.id !== requester &&
+        (a.role === 'supervisor' || a.role === 'ops_manager' || a.role === 'platform_admin') &&
+        (a.role === 'platform_admin' || a.tenantIds.includes(apr.tenantId))
+    ) ?? state.agents.find((a) => a.role === 'platform_admin')!;
+  setIdentity(state, approver.id);
+  decideApproval(state, approvalId, 'approved', 'ok');
+  setIdentity(state, requester);
+}
 
 describe('Governed tool gateway', () => {
   it('blocks unknown tools on allowlist', () => {
     const state = createSeedEnterpriseState(42);
+    setIdentity(state, 'USR-OPS-01');
     setTenant(state, 'TEN-AURORA');
     const r = invokeTool(state, {
       toolName: 'evil.shell',
@@ -35,7 +53,7 @@ describe('Governed tool gateway', () => {
     });
     expect(prep.receipt.status).toBe('blocked');
     expect(prep.approvalId).toBeTruthy();
-    decideApproval(state, prep.approvalId!, 'approved', 'ok');
+    approveAsOther(state, prep.approvalId!);
     const before = state.tickets.length;
     const exec = invokeTool(state, {
       toolName: 'ticket.create',
@@ -69,7 +87,7 @@ describe('Governed tool gateway', () => {
       idempotencyKey: key,
       prepareOnly: true,
     });
-    decideApproval(state, prep.approvalId!, 'approved', 'ok');
+    approveAsOther(state, prep.approvalId!);
     const first = invokeTool(state, {
       toolName: 'ticket.create',
       tenantId: 'TEN-AURORA',
@@ -88,6 +106,36 @@ describe('Governed tool gateway', () => {
     expect(second.receipt.status).toBe('duplicate');
   });
 
+  it('rejects idempotency key reuse with a different payload', () => {
+    const state = createSeedEnterpriseState(42);
+    setIdentity(state, 'USR-OPS-01');
+    setTenant(state, 'TEN-AURORA');
+    const prep = invokeTool(state, {
+      toolName: 'ticket.create',
+      tenantId: 'TEN-AURORA',
+      args: { tenantId: 'TEN-AURORA', subject: 'A', priority: 'low' },
+      idempotencyKey: 'idem-conflict',
+      prepareOnly: true,
+    });
+    approveAsOther(state, prep.approvalId!);
+    invokeTool(state, {
+      toolName: 'ticket.create',
+      tenantId: 'TEN-AURORA',
+      args: { tenantId: 'TEN-AURORA', subject: 'A', priority: 'low' },
+      idempotencyKey: 'idem-conflict',
+      approvalId: prep.approvalId,
+    });
+    expect(() =>
+      invokeTool(state, {
+        toolName: 'ticket.create',
+        tenantId: 'TEN-AURORA',
+        args: { tenantId: 'TEN-AURORA', subject: 'B', priority: 'high' },
+        idempotencyKey: 'idem-conflict',
+        prepareOnly: true,
+      })
+    ).toThrow(/different payload/i);
+  });
+
   it('rejects expired approvals', () => {
     const state = createSeedEnterpriseState(42);
     setIdentity(state, 'USR-OPS-01');
@@ -99,8 +147,8 @@ describe('Governed tool gateway', () => {
       idempotencyKey: 'exp',
       prepareOnly: true,
     });
+    approveAsOther(state, prep.approvalId!);
     const apr = state.approvals.find((a) => a.id === prep.approvalId)!;
-    apr.status = 'approved';
     apr.expiresAt = '2020-01-01T00:00:00.000Z';
     expect(() =>
       invokeTool(state, {
@@ -124,7 +172,9 @@ describe('Governed tool gateway', () => {
       idempotencyKey: 'rev',
       prepareOnly: true,
     });
+    setIdentity(state, 'USR-SUP-01');
     revokeApproval(state, prep.approvalId!, 'no longer needed');
+    setIdentity(state, 'USR-OPS-01');
     expect(() =>
       invokeTool(state, {
         toolName: 'ticket.create',
@@ -136,10 +186,26 @@ describe('Governed tool gateway', () => {
     ).toThrow(/revoked/i);
   });
 
-  it('viewer cannot mutate via gateway', () => {
+  it('blocks requester self-approval (separation of duties)', () => {
+    const state = createSeedEnterpriseState(42);
+    setIdentity(state, 'USR-OPS-01');
+    setTenant(state, 'TEN-AURORA');
+    const prep = invokeTool(state, {
+      toolName: 'ticket.create',
+      tenantId: 'TEN-AURORA',
+      args: { tenantId: 'TEN-AURORA', subject: 'SoD', priority: 'low' },
+      idempotencyKey: 'sod',
+      prepareOnly: true,
+    });
+    expect(() => decideApproval(state, prep.approvalId!, 'approved', 'self')).toThrow(
+      /separation of duties/i
+    );
+  });
+
+  it('viewer cannot invoke tools via gateway', () => {
     const state = createSeedEnterpriseState(42);
     setTenant(state, 'TEN-AURORA');
-    setRole(state, 'viewer');
+    setIdentity(state, 'USR-VIEW-01');
     expect(() =>
       invokeTool(state, {
         toolName: 'knowledge.search',
@@ -150,7 +216,12 @@ describe('Governed tool gateway', () => {
     ).toThrow(/not authorized/);
   });
 
-  it('validates tool arguments', () => {
+  it('blocks arbitrary role elevation via setRole', () => {
+    const state = createSeedEnterpriseState(42);
+    expect(() => setRole(state, 'platform_admin')).toThrow(/role elevation/i);
+  });
+
+  it('validates tool arguments and rejects unexpected keys', () => {
     const state = createSeedEnterpriseState(42);
     setIdentity(state, 'USR-OPS-01');
     setTenant(state, 'TEN-AURORA');
@@ -162,5 +233,24 @@ describe('Governed tool gateway', () => {
         idempotencyKey: 'bad-args',
       })
     ).toThrow(/Missing required argument/);
+    expect(() =>
+      invokeTool(state, {
+        toolName: 'knowledge.search',
+        tenantId: 'TEN-AURORA',
+        args: { tenantId: 'TEN-AURORA', query: 'x', extra: 'nope' },
+        idempotencyKey: 'extra-args',
+      })
+    ).toThrow(/Unexpected argument/);
+  });
+
+  it('uses SHA-256 digests compatible with Node crypto', () => {
+    const payload = { tool: 'ticket.create', args: { tenantId: 'TEN-AURORA', subject: 'x', priority: 'low' } };
+    const ours = hashFn(payload);
+    const node = `sha256:${createHash('sha256').update(JSON.stringify({
+      args: { priority: 'low', subject: 'x', tenantId: 'TEN-AURORA' },
+      tool: 'ticket.create',
+    })).digest('hex')}`;
+    expect(ours).toBe(node);
+    expect(ours.startsWith('sha256:')).toBe(true);
   });
 });

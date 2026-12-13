@@ -1,6 +1,6 @@
 # Test Plan
 
-**Status:** Phase 9 — specifications for future `tests/features/enterprise`.
+**Status:** Phase 9.1 — implemented Vitest suites under `tests/features/enterprise-operations` plus Playwright `e2e/enterprise-workflows.spec.ts`.
 
 ---
 

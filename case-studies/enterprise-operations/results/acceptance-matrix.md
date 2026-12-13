@@ -20,9 +20,13 @@
 | R16 | PM dossier + Marco 0–7 + pilot parameters as historical proposals | ✓ | n/a | n/a | n/a | Pending |
 | R17 | Three sanitized PDF exports with editable sources | ✓ exports | ✓ script | n/a | n/a | n/a |
 | R18 | CI includes enterprise suites; private PR; no auto-merge; no cloud deploy | ✓ | ✓ workflow | ✓ | ✓ | n/a |
-| R19 | GOV-001…011; evidence SSOT; changelog GOV-CHG-015 | ✓ | ✓ | ✓ | n/a | n/a |
-| R20 | Failed external sync ≠ silent SoR success | ✓ | ✓ | ✓ integration | ✓ | Pending |
+| R19 | GOV-001…011; evidence SSOT; changelog GOV-CHG-015/016 | ✓ | ✓ | ✓ | n/a | n/a |
+| R20 | Failed external sync ≠ silent SoR success (`delivery_failed`) | ✓ | ✓ | ✓ integration | ✓ | Pending |
+| R21 | Identity-derived permissions; no role elevation; SoD on L4 | ✓ | ✓ | ✓ gateway/isolation | ✓ | Pending |
+| R22 | Snapshot import rejects elevated/incoherent simulated state | ✓ | ✓ | ✓ domain | ✓ | n/a |
 
 **Explicit non-claims:** measured AHT/FCR/CSAT improvements, financial savings, corporate strategy approval, live CCAI/ADK/Apigee deployment, production authentication.
 
 **Browser role/tenant simulation is not production authN/authZ.**
+
+Phase 9.1 acceptance: [`phase91-acceptance.md`](phase91-acceptance.md) · defect matrix: [`phase91-defect-to-test-matrix.md`](phase91-defect-to-test-matrix.md).

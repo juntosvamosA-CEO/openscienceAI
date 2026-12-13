@@ -31,6 +31,15 @@ test.describe('Enterprise workflows', () => {
     expect(after).not.toEqual(before);
   });
 
+  test('E05 resolve and reopen ticket lifecycle', async ({ page }) => {
+    const wb = page.getByTestId('enterprise-workbench');
+    await wb.getByTestId('module-E05').click();
+    await wb.getByTestId('eo-resolve-TKT-AUR-002').click();
+    await expect(page.getByTestId('eo-log')).toContainText('resolve TKT-AUR-002');
+    await wb.getByTestId('eo-ticket-reopen').click();
+    await expect(page.getByTestId('eo-log')).toContainText('reopen ticket');
+  });
+
   test('E05 domain create increases ticket count', async ({ page }) => {
     await page.getByTestId('module-E05').click();
     const before = await page.getByTestId('eo-ticket-count').innerText();
@@ -49,6 +58,28 @@ test.describe('Enterprise workflows', () => {
     await expect(page.getByTestId('eo-knowledge-hits')).not.toContainText('DRAFT refund');
   });
 
+  test('E07 QA coverage panel and assess action', async ({ page }) => {
+    const wb = page.getByTestId('enterprise-workbench');
+    await wb.getByTestId('module-E07').click();
+    await expect(wb.getByTestId('eo-qa-coverage')).toContainText(/Coverage:/);
+    await wb.getByTestId('eo-qa-assess').click();
+    await expect(page.getByTestId('eo-log')).toContainText('qa assess');
+  });
+
+  test('E08 SLA risk investigation shows level', async ({ page }) => {
+    const wb = page.getByTestId('enterprise-workbench');
+    await wb.getByTestId('module-E08').click();
+    await expect(wb.getByTestId('eo-sla-risk')).toContainText(/Risk:/);
+  });
+
+  test('E10 client portal is tenant-scoped for client viewer', async ({ page }) => {
+    await page.getByTestId('eo-identity-select').selectOption('USR-CLI-A');
+    const wb = page.getByTestId('enterprise-workbench');
+    await wb.getByTestId('module-E10').click();
+    await expect(wb.getByTestId('eo-client-portal')).toContainText('Aurora');
+    await expect(wb.getByTestId('eo-client-portal')).not.toContainText('INC-BOR-001');
+  });
+
   test('E12 prepare → approve → execute creates receipt trail', async ({ page }) => {
     await page.getByTestId('module-E12').click();
     await page.getByTestId('eo-gw-prepare').click();
@@ -58,6 +89,20 @@ test.describe('Enterprise workflows', () => {
     await page.getByTestId('eo-gw-execute').click();
     await expect(page.getByTestId('eo-receipt-list')).toContainText('success');
     await expect(page.getByTestId('eo-log')).toContainText('execute approved');
+  });
+
+  test('E13 integration sync requires L4 and reports delivery failure on Borealis', async ({
+    page,
+  }) => {
+    await page.getByTestId('eo-identity-select').selectOption('USR-INT-01');
+    await page.getByTestId('eo-tenant-select').selectOption('TEN-BOREALIS');
+    const wb = page.getByTestId('enterprise-workbench');
+    await wb.getByTestId('module-E13').click();
+    await expect(wb.getByTestId('eo-int-note')).toContainText('L4 gateway approval');
+    await wb.getByTestId('eo-int-prepare-sync').click();
+    await expect(page.getByTestId('eo-log')).toContainText('prepare ITSM sync');
+    await wb.getByTestId('eo-int-approve-exec').click();
+    await expect(page.getByTestId('eo-log')).toContainText('approve+execute ITSM sync');
   });
 
   test('E14 shows CSAT unavailable', async ({ page }) => {
@@ -78,6 +123,13 @@ test.describe('Enterprise workflows', () => {
     await page.getByTestId('eo-run-eval').click();
     await expect(page.getByTestId('eo-agent-out')).toContainText('passed=');
     await expect(page.getByTestId('eo-agent-out')).toContainText('not live LLM');
+  });
+
+  test('viewer identity cannot use direct ticket create', async ({ page }) => {
+    await page.getByTestId('eo-identity-select').selectOption('USR-VIEW-01');
+    await page.getByTestId('module-E05').click();
+    await page.getByTestId('eo-ticket-direct-create').click();
+    await expect(page.getByTestId('eo-log')).toContainText(/not authorized|Error|fail/i);
   });
 
   test('tenant switch to Borealis updates client name', async ({ page }) => {

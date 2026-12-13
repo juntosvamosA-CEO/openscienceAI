@@ -2,6 +2,7 @@
  * E03 — Contact Center Operations (synthetic voice/chat; no real telephony)
  */
 import { nextEnterpriseId } from '../domain/ids';
+import { assertNonNegativeFinite, nowIso } from '../domain/clock';
 import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type {
   EnterpriseState,
@@ -9,7 +10,11 @@ import type {
   InteractionChannel,
   InteractionStatus,
 } from '../domain/types';
-import { assertRoleCanMutate, audit, bumpVersion } from './governance';
+import { assertPermission, audit, bumpVersion, restoreState, snapshotState } from './governance';
+
+const COMPLETE_FROM: InteractionStatus[] = ['active', 'assigned', 'transferred'];
+const TRANSFER_FROM: InteractionStatus[] = ['active', 'assigned'];
+const ESCALATE_FROM: InteractionStatus[] = ['active', 'assigned', 'transferred'];
 
 export function enqueueInteraction(
   state: EnterpriseState,
@@ -21,11 +26,14 @@ export function enqueueInteraction(
     language: string;
   }
 ): Interaction {
-  assertRoleCanMutate(state);
+  assertPermission(state, 'interaction.enqueue');
   assertActiveTenant(state, input.tenantId);
   assertAgentTenantAccess(state, input.tenantId);
   const queue = state.queues.find((q) => q.id === input.queueId);
   if (!queue || queue.tenantId !== input.tenantId) throw new Error('Queue not in tenant');
+  if (queue.channel !== input.channel) {
+    throw new Error(`Channel ${input.channel} does not match queue ${queue.id}`);
+  }
 
   const interaction: Interaction = {
     id: nextEnterpriseId('INT'),
@@ -33,7 +41,7 @@ export function enqueueInteraction(
     queueId: input.queueId,
     channel: input.channel,
     status: 'queued',
-    startedAt: new Date().toISOString(),
+    startedAt: nowIso(state),
     abandoned: false,
     transferred: false,
     escalated: false,
@@ -52,7 +60,7 @@ export function assignInteraction(
   interactionId: string,
   agentId: string
 ): Interaction {
-  assertRoleCanMutate(state);
+  assertPermission(state, 'interaction.assign');
   const interaction = requireInteraction(state, tenantId, interactionId);
   const agent = state.agents.find((a) => a.id === agentId);
   if (!agent || !agent.tenantIds.includes(tenantId)) {
@@ -63,7 +71,7 @@ export function assignInteraction(
   }
   interaction.status = 'assigned';
   interaction.assignedAgentId = agentId;
-  interaction.assignedAt = new Date().toISOString();
+  interaction.assignedAt = nowIso(state);
   bumpVersion(state);
   audit(state, 'interaction_assigned', `${interactionId}→${agentId}`, tenantId);
   return interaction;
@@ -74,6 +82,7 @@ export function startInteraction(
   tenantId: string,
   interactionId: string
 ): Interaction {
+  assertPermission(state, 'interaction.mutate');
   const interaction = requireInteraction(state, tenantId, interactionId);
   if (interaction.status !== 'assigned') throw new Error('Must be assigned before active');
   interaction.status = 'active';
@@ -87,20 +96,28 @@ export function completeInteraction(
   interactionId: string,
   opts: { handleTimeSec: number; acwSec: number; firstContactResolved?: boolean }
 ): Interaction {
-  assertRoleCanMutate(state);
-  const interaction = requireInteraction(state, tenantId, interactionId);
-  if (!['active', 'assigned', 'transferred'].includes(interaction.status)) {
-    throw new Error(`Cannot complete from ${interaction.status}`);
+  assertPermission(state, 'interaction.mutate');
+  assertNonNegativeFinite(opts.handleTimeSec, 'handleTimeSec');
+  assertNonNegativeFinite(opts.acwSec, 'acwSec');
+  const prior = snapshotState(state);
+  try {
+    const interaction = requireInteraction(state, tenantId, interactionId);
+    if (!COMPLETE_FROM.includes(interaction.status)) {
+      throw new Error(`Cannot complete from ${interaction.status}`);
+    }
+    interaction.status = 'completed';
+    interaction.endedAt = nowIso(state);
+    interaction.handleTimeSec = opts.handleTimeSec;
+    interaction.acwSec = opts.acwSec;
+    interaction.firstContactResolved = opts.firstContactResolved;
+    interaction.abandoned = false;
+    bumpVersion(state);
+    audit(state, 'interaction_completed', interactionId, tenantId);
+    return interaction;
+  } catch (e) {
+    restoreState(state, prior);
+    throw e;
   }
-  interaction.status = 'completed';
-  interaction.endedAt = new Date().toISOString();
-  interaction.handleTimeSec = opts.handleTimeSec;
-  interaction.acwSec = opts.acwSec;
-  interaction.firstContactResolved = opts.firstContactResolved;
-  interaction.abandoned = false;
-  bumpVersion(state);
-  audit(state, 'interaction_completed', interactionId, tenantId);
-  return interaction;
 }
 
 export function abandonInteraction(
@@ -108,13 +125,14 @@ export function abandonInteraction(
   tenantId: string,
   interactionId: string
 ): Interaction {
+  assertPermission(state, 'interaction.mutate');
   const interaction = requireInteraction(state, tenantId, interactionId);
   if (!['queued', 'assigned'].includes(interaction.status)) {
     throw new Error('Only queued/assigned can abandon');
   }
   interaction.status = 'abandoned';
   interaction.abandoned = true;
-  interaction.endedAt = new Date().toISOString();
+  interaction.endedAt = nowIso(state);
   bumpVersion(state);
   audit(state, 'interaction_abandoned', interactionId, tenantId);
   return interaction;
@@ -126,7 +144,11 @@ export function transferInteraction(
   interactionId: string,
   toAgentId: string
 ): Interaction {
+  assertPermission(state, 'interaction.mutate');
   const interaction = requireInteraction(state, tenantId, interactionId);
+  if (!TRANSFER_FROM.includes(interaction.status)) {
+    throw new Error(`Cannot transfer from ${interaction.status}`);
+  }
   const agent = state.agents.find((a) => a.id === toAgentId);
   if (!agent || !agent.tenantIds.includes(tenantId)) throw new Error('Target agent not in tenant');
   interaction.transferred = true;
@@ -142,7 +164,11 @@ export function escalateInteraction(
   tenantId: string,
   interactionId: string
 ): Interaction {
+  assertPermission(state, 'interaction.mutate');
   const interaction = requireInteraction(state, tenantId, interactionId);
+  if (!ESCALATE_FROM.includes(interaction.status)) {
+    throw new Error(`Cannot escalate from ${interaction.status}`);
+  }
   interaction.escalated = true;
   interaction.status = 'escalated';
   bumpVersion(state);
@@ -164,6 +190,11 @@ function requireInteraction(
 }
 
 export function queueDepth(state: EnterpriseState, tenantId: string, queueId: string): number {
+  assertPermission(state, 'metrics.read');
+  assertActiveTenant(state, tenantId);
+  assertAgentTenantAccess(state, tenantId);
+  const queue = state.queues.find((q) => q.id === queueId);
+  if (!queue || queue.tenantId !== tenantId) throw new Error('Queue not in tenant');
   return state.interactions.filter(
     (i) => i.tenantId === tenantId && i.queueId === queueId && i.status === 'queued'
   ).length;

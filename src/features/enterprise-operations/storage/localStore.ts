@@ -5,7 +5,7 @@ import { hydrateEnterpriseIdSequence } from '../domain/ids';
 const STORAGE_KEY = 'openscienceai.enterprise.snapshot.v1';
 
 export const PERSISTENCE_LIMITATION =
-  'localStorage snapshot persistence is single-writer / same-browser only. Not multi-user durable storage. Browser role/tenant simulation is not production authentication.';
+  'localStorage snapshot persistence is single-writer / same-browser only. Not a trusted security boundary. Browser role/tenant simulation is not production authentication.';
 
 const VALID_ROLES: EnterpriseRole[] = [
   'agent',
@@ -47,6 +47,14 @@ const REQUIRED_ARRAYS: Array<keyof EnterpriseState> = [
   'rcaReports',
 ];
 
+function assertUniqueIds(ids: string[], label: string): void {
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) throw new Error(`Duplicate ${label} id: ${id}`);
+    seen.add(id);
+  }
+}
+
 export function enforceImportSecurity(state: EnterpriseState): void {
   if (!VALID_ROLES.includes(state.currentRole)) {
     throw new Error(`Invalid role in snapshot: ${state.currentRole}`);
@@ -57,18 +65,107 @@ export function enforceImportSecurity(state: EnterpriseState): void {
   }
   if (cap > 4) throw new Error('authorityCap cannot exceed L4');
 
+  if (!Number.isFinite(Date.parse(state.meta.clockIso))) {
+    throw new Error('Invalid meta.clockIso');
+  }
+
+  const identity = state.agents.find((a) => a.id === state.currentIdentity);
+  if (!identity) throw new Error('currentIdentity not found in agents');
+  if (identity.role !== state.currentRole) {
+    throw new Error('Snapshot role does not match identity role — elevation rejected');
+  }
+  if (
+    identity.role !== 'platform_admin' &&
+    !identity.tenantIds.includes(state.currentTenantId)
+  ) {
+    throw new Error('currentTenantId not in identity membership');
+  }
+
+  const tenantIds = new Set(state.tenants.map((t) => t.id));
+  assertUniqueIds(state.tenants.map((t) => t.id), 'tenant');
+  assertUniqueIds(state.tickets.map((t) => t.id), 'ticket');
+  assertUniqueIds(state.interactions.map((i) => i.id), 'interaction');
+  assertUniqueIds(state.approvals.map((a) => a.id), 'approval');
+  assertUniqueIds(state.actionReceipts.map((r) => r.id), 'receipt');
+  assertUniqueIds(state.tools.map((t) => t.id), 'tool');
+
   for (const apr of state.approvals) {
-    if (apr.authorityRequired === 4 && (apr.status === 'approved' || apr.status === 'pending' || apr.status === 'consumed') && !apr.operation) {
+    if (!tenantIds.has(apr.tenantId)) {
+      throw new Error(`Approval references unknown tenant ${apr.tenantId}`);
+    }
+    if (
+      apr.authorityRequired === 4 &&
+      (apr.status === 'approved' || apr.status === 'pending' || apr.status === 'consumed') &&
+      !apr.operation
+    ) {
       throw new Error('Imported L4 approval missing bound operation — rejected');
     }
-    if (apr.tenantId && !state.tenants.some((t) => t.id === apr.tenantId)) {
-      throw new Error(`Approval references unknown tenant ${apr.tenantId}`);
+    if (apr.operation) {
+      if (apr.operation.tenantId !== apr.tenantId) {
+        throw new Error('Approval bound operation tenant mismatch');
+      }
+      if (!apr.operation.payloadHash.startsWith('sha256:')) {
+        throw new Error('Approval payloadHash must be sha256 digest');
+      }
     }
   }
 
   for (const t of state.tickets) {
-    if (!state.tenants.some((x) => x.id === t.tenantId)) {
-      throw new Error(`Ticket ${t.id} has unknown tenant`);
+    if (!tenantIds.has(t.tenantId)) throw new Error(`Ticket ${t.id} has unknown tenant`);
+    const client = state.clients.find((c) => c.id === t.clientId);
+    if (!client || client.tenantId !== t.tenantId) {
+      throw new Error(`Ticket ${t.id} client relationship invalid`);
+    }
+    if (t.interactionId) {
+      const i = state.interactions.find((x) => x.id === t.interactionId);
+      if (!i || i.tenantId !== t.tenantId) {
+        throw new Error(`Ticket ${t.id} interaction reference invalid`);
+      }
+    }
+  }
+
+  for (const i of state.interactions) {
+    if (!tenantIds.has(i.tenantId)) throw new Error(`Interaction ${i.id} unknown tenant`);
+    const q = state.queues.find((x) => x.id === i.queueId);
+    if (!q || q.tenantId !== i.tenantId) {
+      throw new Error(`Interaction ${i.id} queue relationship invalid`);
+    }
+    if (i.handleTimeSec != null && (!Number.isFinite(i.handleTimeSec) || i.handleTimeSec < 0)) {
+      throw new Error(`Interaction ${i.id} invalid handleTimeSec`);
+    }
+    if (i.acwSec != null && (!Number.isFinite(i.acwSec) || i.acwSec < 0)) {
+      throw new Error(`Interaction ${i.id} invalid acwSec`);
+    }
+  }
+
+  for (const v of state.knowledgeVersions) {
+    if (!tenantIds.has(v.tenantId)) throw new Error(`Knowledge version ${v.id} unknown tenant`);
+    const a = state.knowledgeArticles.find((x) => x.id === v.articleId);
+    if (!a || a.tenantId !== v.tenantId) {
+      throw new Error(`Knowledge version ${v.id} article relationship invalid`);
+    }
+  }
+
+  for (const r of state.actionReceipts) {
+    if (!tenantIds.has(r.tenantId)) throw new Error(`Receipt ${r.id} unknown tenant`);
+    if (r.approvalId) {
+      const apr = state.approvals.find((a) => a.id === r.approvalId);
+      if (apr && apr.tenantId !== r.tenantId) {
+        throw new Error(`Receipt ${r.id} approval tenant mismatch`);
+      }
+    }
+  }
+
+  for (const tool of state.tools) {
+    if (![1, 2, 3, 4].includes(tool.requiredAuthority)) {
+      throw new Error(`Tool ${tool.name} invalid requiredAuthority`);
+    }
+    if (tool.rateLimitPerMinute < 1) throw new Error(`Tool ${tool.name} invalid rate limit`);
+  }
+
+  for (const def of state.agentDefinitions) {
+    if (![1, 2, 3, 4].includes(def.autonomyLevel)) {
+      throw new Error(`Agent ${def.code} invalid autonomyLevel`);
     }
   }
 }

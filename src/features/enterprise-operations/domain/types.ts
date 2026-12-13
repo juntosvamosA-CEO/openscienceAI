@@ -290,7 +290,8 @@ export interface ActionReceipt {
   idempotencyKey: string;
   approvalId?: string;
   requestingIdentity: string;
-  status: 'success' | 'blocked' | 'failed' | 'duplicate';
+  /** success = local tool completed; delivery_failed = attempt ran but external SoR sync did not succeed */
+  status: 'success' | 'blocked' | 'failed' | 'duplicate' | 'delivery_failed' | 'accepted';
   at: string;
   detail: string;
   payloadHash: string;

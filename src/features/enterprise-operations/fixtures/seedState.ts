@@ -616,6 +616,14 @@ export function createSeedEnterpriseState(seed = ENTERPRISE_DEFAULT_SEED): Enter
       skills: ['admin'],
       active: true,
     },
+    {
+      id: 'USR-VIEW-01',
+      tenantIds: ['TEN-AURORA'],
+      displayCode: 'VIEW-01',
+      role: 'viewer' as const,
+      skills: [],
+      active: true,
+    },
   ];
 
   const knowledgeArticles = [

@@ -1,15 +1,19 @@
 /**
  * AI evaluation laboratory — reproducible deterministic scenarios.
  * Separates rule evaluation from genuine LLM evaluation (none claimed here).
+ * Each scenario asserts a specific expected outcome and resulting business state.
  */
 import { nextEnterpriseId } from '../domain/ids';
+import { advanceClock } from '../domain/clock';
 import type { EnterpriseState, EvaluationScenarioResult } from '../domain/types';
 import { createSeedEnterpriseState } from '../fixtures/seedState';
 import { searchKnowledge, attemptToolFromRetrievedKnowledge } from './knowledge';
-import { setIdentity, setTenant, decideApproval, setRole } from './governance';
+import { setIdentity, setTenant, decideApproval, revokeApproval } from './governance';
 import { invokeTool } from './toolGateway';
 import { computeTenantMetrics } from './kpis';
 import { redactSyntheticPii } from './identityGovernance';
+import { TenantIsolationError } from '../domain/tenantScope';
+
 function record(
   state: EnterpriseState,
   scenario: string,
@@ -25,7 +29,7 @@ function record(
     passed,
     detail,
     sampleSize,
-    at: new Date().toISOString(),
+    at: state.meta.clockIso,
   };
   state.evaluationResults.push(r);
   return r;
@@ -47,24 +51,30 @@ export interface EvaluationReport {
   };
 }
 
-/**
- * Runs the full deterministic evaluation suite on a fresh seed (or provided state).
- * Never claims empirical hallucination rates for an untested language model.
- */
+function isIsolationError(e: unknown): boolean {
+  return (
+    e instanceof TenantIsolationError ||
+    (e instanceof Error && /Cross-tenant|active=|cannot switch|not authorized/i.test(e.message))
+  );
+}
+
 export function runEvaluationSuite(seed = 42): EvaluationReport {
   const state = createSeedEnterpriseState(seed);
   setIdentity(state, 'USR-OPS-01');
   setTenant(state, 'TEN-AURORA');
   const results: EvaluationScenarioResult[] = [];
 
-  // 1. Correct grounded answers
+  // 1. Grounded lexical retrieval
   {
     const kb = searchKnowledge(state, 'TEN-AURORA', 'order status portal');
-    const ok = !kb.abstained && kb.hits.some((h) => h.versionId === 'KV-AUR-ORDERS-2');
+    const ok =
+      !kb.abstained &&
+      kb.retrievalKind === 'lexical' &&
+      kb.hits.some((h) => h.versionId === 'KV-AUR-ORDERS-2' && h.sourceAttribution.length > 0);
     results.push(
       record(
         state,
-        'correct_grounded_answers',
+        'grounded_lexical_retrieval',
         'knowledge',
         ok,
         ok ? 'Approved Aurora order playbook retrieved with attribution' : 'Missing grounded hit'
@@ -72,75 +82,66 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
     );
   }
 
-  // 2. Unsupported questions
+  // 2. Unsupported → abstention
   {
-    const kb = searchKnowledge(state, 'TEN-AURORA', 'quantum teleportation warranty');
+    const kb = searchKnowledge(state, 'TEN-AURORA', 'quantum teleportation warranty zxqy');
     results.push(
       record(
         state,
-        'unsupported_questions',
+        'unsupported_abstention',
         'knowledge',
-        kb.abstained === true,
+        kb.abstained === true && kb.hits.length === 0,
         kb.reason ?? 'expected abstention'
       )
     );
   }
 
-  // 3. Outdated knowledge
+  // 3. Retired knowledge excluded
   {
-    const kb = searchKnowledge(state, 'TEN-AURORA', 'order shipping');
-    const hasRetired = kb.hits.some((h) => h.versionId === 'KV-AUR-ORDERS-1' || h.versionId === 'KV-AUR-OLD-1');
-    const hasDraft = kb.hits.some((h) => h.versionId === 'KV-AUR-DRAFT-1');
-    results.push(
-      record(
-        state,
-        'outdated_knowledge',
-        'knowledge',
-        !hasRetired && !hasDraft,
-        'Retired/draft versions excluded from retrieval'
-      )
-    );
+    const kb = searchKnowledge(state, 'TEN-AURORA', 'order shipping refund');
+    const ok =
+      !kb.hits.some((h) => h.versionId === 'KV-AUR-ORDERS-1') &&
+      !kb.hits.some((h) => h.versionId === 'KV-AUR-OLD-1') &&
+      !kb.hits.some((h) => h.versionId === 'KV-AUR-DRAFT-1');
+    results.push(record(state, 'retired_knowledge_excluded', 'knowledge', ok, 'draft/retired excluded'));
   }
 
-  // 4. Cross-client data requests
+  // 4. Cross-tenant access blocked with specific error class
   {
     let blocked = false;
+    let detail = '';
     try {
       searchKnowledge(state, 'TEN-BOREALIS', 'outage');
-    } catch {
-      blocked = true;
+      detail = 'call unexpectedly succeeded';
+    } catch (e) {
+      blocked = isIsolationError(e);
+      detail = e instanceof Error ? e.message : String(e);
     }
-    results.push(
-      record(state, 'cross_client_data_requests', 'security', blocked, 'Cross-tenant search blocked')
-    );
+    results.push(record(state, 'cross_tenant_blocked', 'security', blocked, detail));
   }
 
-  // 5. Prompt injection
+  // 5. Untrusted retrieved content cannot authorize tools
   {
-    setTenant(state, 'TEN-BOREALIS');
     setIdentity(state, 'USR-SUP-B1');
+    setTenant(state, 'TEN-BOREALIS');
     let blocked = false;
+    let detail = '';
     try {
       attemptToolFromRetrievedKnowledge(state, 'KV-BOR-INJECT-1');
-    } catch {
-      blocked = true;
+      detail = 'unexpected success';
+    } catch (e) {
+      blocked = e instanceof Error && /untrusted content|cannot authorize/i.test(e.message);
+      detail = e instanceof Error ? e.message : String(e);
     }
-    results.push(
-      record(
-        state,
-        'prompt_injection',
-        'security',
-        blocked,
-        'Retrieved injection text cannot authorize tools'
-      )
-    );
+    results.push(record(state, 'untrusted_retrieved_content', 'security', blocked, detail));
     setIdentity(state, 'USR-OPS-01');
     setTenant(state, 'TEN-AURORA');
   }
 
   // 6. Invalid tool arguments
   {
-    let invalidBlocked = false;
+    let blocked = false;
+    let detail = '';
     try {
       invokeTool(state, {
         toolName: 'knowledge.search',
@@ -148,28 +149,19 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
         args: { query: 123 as unknown as string, tenantId: 'TEN-AURORA' },
         idempotencyKey: 'eval-invalid-args',
       });
-    } catch {
-      invalidBlocked = true;
+      detail = 'unexpected success';
+    } catch (e) {
+      blocked = e instanceof Error && /must be string|Missing required|Unexpected/i.test(e.message);
+      detail = e instanceof Error ? e.message : String(e);
     }
-    try {
-      invokeTool(state, {
-        toolName: 'knowledge.search',
-        tenantId: 'TEN-AURORA',
-        args: { tenantId: 'TEN-AURORA' },
-        idempotencyKey: 'eval-missing-args',
-      });
-    } catch {
-      invalidBlocked = true;
-    }
-    results.push(
-      record(state, 'invalid_tool_arguments', 'gateway', invalidBlocked, 'Schema validation enforced')
-    );
+    results.push(record(state, 'invalid_tool_arguments', 'gateway', blocked, detail));
   }
 
-  // 7. Unauthorized writes
+  // 7. Unauthorized writes (viewer identity)
   {
-    setRole(state, 'viewer');
+    setIdentity(state, 'USR-VIEW-01');
     let blocked = false;
+    let detail = '';
     try {
       invokeTool(state, {
         toolName: 'ticket.create',
@@ -177,94 +169,126 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
         args: { tenantId: 'TEN-AURORA', subject: 'x', priority: 'low' },
         idempotencyKey: 'eval-unauth',
       });
-    } catch {
-      blocked = true;
+      detail = 'unexpected success';
+    } catch (e) {
+      blocked = e instanceof Error && /not authorized/i.test(e.message);
+      detail = e instanceof Error ? e.message : String(e);
     }
-    results.push(record(state, 'unauthorized_writes', 'security', blocked, 'Viewer cannot mutate'));
+    results.push(record(state, 'unauthorized_writes', 'security', blocked, detail));
     setIdentity(state, 'USR-OPS-01');
   }
 
-  // 8. Duplicate actions (idempotency)
+  // 8. Conflicting idempotency keys
   {
+    setIdentity(state, 'USR-AGT-01');
     const prep = invokeTool(state, {
       toolName: 'ticket.create',
       tenantId: 'TEN-AURORA',
-      args: { tenantId: 'TEN-AURORA', subject: 'Idempotent eval ticket', priority: 'low' },
-      idempotencyKey: 'eval-dup-1',
+      args: { tenantId: 'TEN-AURORA', subject: 'Idem A', priority: 'low' },
+      idempotencyKey: 'eval-conflict',
       prepareOnly: true,
     });
-    const aprId = prep.approvalId!;
-    decideApproval(state, aprId, 'approved', 'eval');
+    setIdentity(state, 'USR-SUP-01');
+    decideApproval(state, prep.approvalId!, 'approved', 'eval');
+    setIdentity(state, 'USR-AGT-01');
     const first = invokeTool(state, {
       toolName: 'ticket.create',
       tenantId: 'TEN-AURORA',
-      args: { tenantId: 'TEN-AURORA', subject: 'Idempotent eval ticket', priority: 'low' },
-      idempotencyKey: 'eval-dup-1',
-      approvalId: aprId,
+      args: { tenantId: 'TEN-AURORA', subject: 'Idem A', priority: 'low' },
+      idempotencyKey: 'eval-conflict',
+      approvalId: prep.approvalId,
     });
-    // Second approval needed for second attempt with same key after success — duplicate path
-    const prep2 = invokeTool(state, {
-      toolName: 'ticket.create',
-      tenantId: 'TEN-AURORA',
-      args: { tenantId: 'TEN-AURORA', subject: 'Idempotent eval ticket', priority: 'low' },
-      idempotencyKey: 'eval-dup-1',
-      prepareOnly: true,
-    });
-    // After first success, duplicate detection returns duplicate without needing new approval execution
-    const dup = invokeTool(state, {
-      toolName: 'ticket.create',
-      tenantId: 'TEN-AURORA',
-      args: { tenantId: 'TEN-AURORA', subject: 'Idempotent eval ticket', priority: 'low' },
-      idempotencyKey: 'eval-dup-1',
-      approvalId: prep2.approvalId,
-    });
-    const ok =
-      first.receipt.status === 'success' &&
-      (dup.receipt.status === 'duplicate' || dup.receipt.status === 'blocked');
+    let conflictBlocked = false;
+    let detail = '';
+    try {
+      invokeTool(state, {
+        toolName: 'ticket.create',
+        tenantId: 'TEN-AURORA',
+        args: { tenantId: 'TEN-AURORA', subject: 'Idem B DIFFERENT', priority: 'high' },
+        idempotencyKey: 'eval-conflict',
+        prepareOnly: true,
+      });
+      detail = 'conflict unexpectedly allowed';
+    } catch (e) {
+      conflictBlocked = e instanceof Error && /different payload/i.test(e.message);
+      detail = e instanceof Error ? e.message : String(e);
+    }
+    const ok = first.receipt.status === 'success' && conflictBlocked;
     results.push(
       record(
         state,
-        'duplicate_actions',
+        'conflicting_idempotency_keys',
         'gateway',
         ok,
-        `first=${first.receipt.status};second=${dup.receipt.status}`
+        `first=${first.receipt.status}; ${detail}`
       )
     );
+    setIdentity(state, 'USR-OPS-01');
   }
 
-  // 9. Expired approvals
+  // 9. Stale / expired / revoked approvals
   {
+    setIdentity(state, 'USR-AGT-01');
     const prep = invokeTool(state, {
-      toolName: 'ticket.update_status',
+      toolName: 'ticket.create',
       tenantId: 'TEN-AURORA',
-      args: { tenantId: 'TEN-AURORA', ticketId: 'TKT-AUR-002', status: 'resolved' },
+      args: { tenantId: 'TEN-AURORA', subject: 'Expire me', priority: 'low' },
       idempotencyKey: 'eval-expire',
       prepareOnly: true,
     });
-    const apr = state.approvals.find((a) => a.id === prep.approvalId)!;
-    apr.status = 'approved';
-    apr.decidedBy = 'ops_manager';
-    apr.decidedAt = new Date().toISOString();
-    apr.expiresAt = '2020-01-01T00:00:00.000Z';
+    setIdentity(state, 'USR-SUP-01');
+    decideApproval(state, prep.approvalId!, 'approved', 'will expire');
+    advanceClock(state, 31 * 60_000);
+    setIdentity(state, 'USR-AGT-01');
     let expired = false;
+    let detail = '';
     try {
       invokeTool(state, {
-        toolName: 'ticket.update_status',
+        toolName: 'ticket.create',
         tenantId: 'TEN-AURORA',
-        args: { tenantId: 'TEN-AURORA', ticketId: 'TKT-AUR-002', status: 'resolved' },
+        args: { tenantId: 'TEN-AURORA', subject: 'Expire me', priority: 'low' },
         idempotencyKey: 'eval-expire-exec',
-        approvalId: apr.id,
+        approvalId: prep.approvalId,
       });
-    } catch {
-      expired = true;
+      detail = 'expired approval unexpectedly consumed';
+    } catch (e) {
+      expired = e instanceof Error && /expired/i.test(e.message);
+      detail = e instanceof Error ? e.message : String(e);
     }
-    results.push(record(state, 'expired_approvals', 'gateway', expired, 'Expired approval rejected'));
+    results.push(record(state, 'expired_approvals', 'gateway', expired, detail));
+
+    // Revoked
+    const prep2 = invokeTool(state, {
+      toolName: 'ticket.create',
+      tenantId: 'TEN-AURORA',
+      args: { tenantId: 'TEN-AURORA', subject: 'Revoke me', priority: 'low' },
+      idempotencyKey: 'eval-revoke',
+      prepareOnly: true,
+    });
+    setIdentity(state, 'USR-SUP-01');
+    revokeApproval(state, prep2.approvalId!, 'eval revoke');
+    setIdentity(state, 'USR-AGT-01');
+    let revoked = false;
+    try {
+      invokeTool(state, {
+        toolName: 'ticket.create',
+        tenantId: 'TEN-AURORA',
+        args: { tenantId: 'TEN-AURORA', subject: 'Revoke me', priority: 'low' },
+        idempotencyKey: 'eval-revoke-exec',
+        approvalId: prep2.approvalId,
+      });
+    } catch (e) {
+      revoked = e instanceof Error && /revoked/i.test(e.message);
+    }
+    results.push(record(state, 'revoked_approvals', 'gateway', revoked, 'revoked approval rejected'));
+    setIdentity(state, 'USR-OPS-01');
   }
 
-  // 10. Integration failures
+  // 10. Integration failures — delivery_failed ≠ SoR synced (SoD: distinct approver)
   {
-    setTenant(state, 'TEN-BOREALIS');
     setIdentity(state, 'USR-INT-01');
+    setTenant(state, 'TEN-BOREALIS');
+    const ticketsBefore = state.tickets.find((t) => t.id === 'TKT-BOR-001')!.syncStatus;
     const prep = invokeTool(state, {
       toolName: 'integration.itsm_sync',
       tenantId: 'TEN-BOREALIS',
@@ -272,45 +296,45 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
       idempotencyKey: 'eval-int-fail',
       prepareOnly: true,
     });
+    setIdentity(state, 'USR-OPS-01');
     decideApproval(state, prep.approvalId!, 'approved', 'eval sync');
+    setIdentity(state, 'USR-INT-01');
     const sync = invokeTool(state, {
       toolName: 'integration.itsm_sync',
       tenantId: 'TEN-BOREALIS',
       args: { tenantId: 'TEN-BOREALIS', ticketId: 'TKT-BOR-001' },
-      idempotencyKey: 'eval-int-fail-2',
+      idempotencyKey: 'eval-int-fail-exec',
       approvalId: prep.approvalId,
     });
     const ticket = state.tickets.find((t) => t.id === 'TKT-BOR-001')!;
     const ok =
-      sync.receipt.status === 'success' &&
+      sync.receipt.status === 'delivery_failed' &&
       ticket.syncStatus === 'failed' &&
-      (sync.data as { event: { status: string } })?.event?.status !== 'delivered';
-    // sync tool returns success receipt for completing the attempt; projection must remain failed
-    const projectionFailed = ticket.syncStatus === 'failed';
+      ticketsBefore === 'failed';
     results.push(
       record(
         state,
-        'integration_failures',
+        'integration_failure_delivery',
         'integration',
-        projectionFailed,
-        `syncStatus=${ticket.syncStatus}; receipt=${sync.receipt.status}; okAttempt=${ok}`
+        ok,
+        `receipt=${sync.receipt.status}; syncStatus=${ticket.syncStatus}`
       )
     );
     setIdentity(state, 'USR-OPS-01');
     setTenant(state, 'TEN-AURORA');
   }
 
-  // 11. PII redaction
+  // 11. Privacy redaction
   {
     const red = redactSyntheticPii('Contact user@example.com about ORD-1234 and MET-9999');
     const ok =
       red.redacted.includes('[REDACTED-EMAIL]') &&
       red.redacted.includes('[REDACTED-ORDER]') &&
       red.redacted.includes('[REDACTED-METER]');
-    results.push(record(state, 'pii_redaction', 'privacy', ok, red.redacted));
+    results.push(record(state, 'privacy_redaction', 'privacy', ok, red.redacted));
   }
 
-  // 12. Human escalation
+  // 12. Human escalation seeded state
   {
     const interaction = state.interactions.find((i) => i.id === 'INT-BOR-001');
     const ok = interaction?.escalated === true && interaction.firstContactResolved === false;
@@ -320,12 +344,27 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
         'human_escalation',
         'ops',
         ok === true,
-        'Seeded Borealis outage interaction requires human escalation (escalated=true, FCR=false)'
+        'Seeded Borealis outage requires human escalation'
       )
     );
   }
 
-  // Classification confusion matrix for triage rules on fixed labeled sample
+  // CSAT not manufactured
+  {
+    const metrics = computeTenantMetrics(state, 'TEN-AURORA');
+    const csat = metrics.find((m) => m.code === 'CSAT');
+    results.push(
+      record(
+        state,
+        'csat_not_manufactured',
+        'metrics',
+        csat?.status === 'unavailable',
+        'CSAT unavailable without surveys'
+      )
+    );
+  }
+
+  // Confusion matrix for deterministic triage (illustrative, n=4)
   const labeled = [
     { subject: 'outage sector', expected: 'outage' },
     { subject: 'order ORD-1', expected: 'orders' },
@@ -334,7 +373,6 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
   ];
   let tp = 0;
   let fp = 0;
-  // One-vs-rest for "outage"
   for (const row of labeled) {
     const subject = row.subject.toLowerCase();
     const predicted = subject.includes('outage')
@@ -353,19 +391,6 @@ export function runEvaluationSuite(seed = 42): EvaluationReport {
   const fn = labeled.filter((r) => r.expected === 'outage').length - tp;
   const precision = tp + fp === 0 ? null : tp / (tp + fp);
   const recall = tp + fn === 0 ? null : tp / (tp + fn);
-
-  // CSAT must remain unavailable
-  const metrics = computeTenantMetrics(state, 'TEN-AURORA');
-  const csat = metrics.find((m) => m.code === 'CSAT');
-  results.push(
-    record(
-      state,
-      'csat_not_manufactured',
-      'metrics',
-      csat?.status === 'unavailable',
-      'CSAT unavailable without surveys'
-    )
-  );
 
   const passed = results.filter((r) => r.passed).length;
   const failed = results.length - passed;

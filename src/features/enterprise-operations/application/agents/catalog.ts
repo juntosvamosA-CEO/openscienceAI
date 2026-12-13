@@ -10,8 +10,6 @@ import { assessSlaRisk } from '../slaCapacity';
 import { computeTenantMetrics } from '../kpis';
 import { buildRcaReport } from '../rca';
 import { redactSyntheticPii } from '../identityGovernance';
-import { attemptItsmSync } from '../integrationCenter';
-
 export function runKnowledgeAgent(state: EnterpriseState, tenantId: string, query: string) {
   const def = state.agentDefinitions.find((a) => a.code === 'knowledge_agent')!;
   const result = searchKnowledge(state, tenantId, query);
@@ -139,11 +137,3 @@ export function runIntegrationAgent(state: EnterpriseState, tenantId: string, ti
   };
 }
 
-/** Optional helper used by evaluation when approval already consumed via gateway */
-export function executePreparedItsmSync(
-  state: EnterpriseState,
-  tenantId: string,
-  ticketId: string
-) {
-  return attemptItsmSync(state, tenantId, ticketId);
-}

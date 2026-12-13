@@ -1,16 +1,11 @@
 /**
  * E10 — Client Portal (tenant-scoped transparency)
  */
+import { nowIso } from '../domain/clock';
 import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
-import type { EnterpriseRole, EnterpriseState } from '../domain/types';
+import type { EnterpriseState } from '../domain/types';
+import { assertPermission } from './permissions';
 import { computeTenantMetrics } from './kpis';
-
-const PORTAL_ROLES: EnterpriseRole[] = [
-  'client_viewer',
-  'ops_manager',
-  'platform_admin',
-  'supervisor',
-];
 
 export interface ClientPortalReport {
   tenantId: string;
@@ -25,16 +20,16 @@ export interface ClientPortalReport {
 }
 
 export function buildClientPortalReport(state: EnterpriseState, tenantId: string): ClientPortalReport {
+  assertPermission(state, 'report.export');
   assertActiveTenant(state, tenantId);
   assertAgentTenantAccess(state, tenantId);
-  if (!PORTAL_ROLES.includes(state.currentRole)) {
-    throw new Error(`Role ${state.currentRole} cannot export client portal report`);
-  }
 
   const client = state.clients.find((c) => c.tenantId === tenantId);
   const contract = state.contracts.find((c) => c.tenantId === tenantId);
   if (!client || !contract) throw new Error('Client/contract missing');
-
+  if (contract.clientId !== client.id) {
+    throw new Error('Contract/client relationship violates tenant integrity');
+  }
   const assessments = state.qaAssessments.filter((a) => a.tenantId === tenantId);
   const meanScore =
     assessments.length === 0
@@ -63,6 +58,6 @@ export function buildClientPortalReport(state: EnterpriseState, tenantId: string
     incidents,
     evidenceNote:
       'Tenant-scoped synthetic report. Browser role simulation is not production authentication.',
-    generatedAt: new Date().toISOString(),
+    generatedAt: nowIso(state),
   };
 }

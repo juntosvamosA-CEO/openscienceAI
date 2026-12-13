@@ -23,12 +23,28 @@ describe('Canonical KPI registry', () => {
     expect(csat?.status).toBe('unavailable');
   });
 
-  it('reports reopen rate using reopenCount', () => {
+  it('reports reopen rate using previously resolved denominator', () => {
     const state = createSeedEnterpriseState(42);
     setTenant(state, 'TEN-AURORA');
     const reopen = computeTenantMetrics(state, 'TEN-AURORA').find((m) => m.code === 'REOPEN');
     expect(reopen?.status).toBe('ok');
-    if (reopen?.status === 'ok') expect(reopen.value).toBeGreaterThan(0);
+    if (reopen?.status === 'ok') {
+      expect(reopen.value).toBeGreaterThan(0);
+      expect(reopen.n).toBeGreaterThan(0);
+    }
+  });
+
+  it('QA coverage counts distinct assessed interactions not assessment rows', () => {
+    const state = createSeedEnterpriseState(42);
+    setTenant(state, 'TEN-AURORA');
+    const qa = computeTenantMetrics(state, 'TEN-AURORA').find((m) => m.code === 'QA_COV');
+    expect(qa?.status).toBe('ok');
+    if (qa?.status === 'ok') {
+      expect(qa.note).toMatch(/Distinct completed/i);
+      expect(qa.value).toBeLessThanOrEqual(1);
+    }
+    const aht = computeTenantMetrics(state, 'TEN-AURORA').find((m) => m.code === 'AHT');
+    if (aht?.status === 'ok') expect(aht.note).toMatch(/excludes ACW/i);
   });
 
   it('Borealis shows abandonment unavailable or computed and integration failure signal', () => {

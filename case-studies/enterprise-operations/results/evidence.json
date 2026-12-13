@@ -71,10 +71,10 @@
     },
     {
       "id": "EVID-EO-009",
-      "claim": "MCP-inspired tool gateway enforces allowlist, tenant/role checks, input validation, rate limits, L4 bound approvals (consume-once, expiry, revocation), idempotency and audit receipts; MCP is not treated as a security boundary; no live MCP transport.",
+      "claim": "MCP-inspired tool gateway enforces allowlist, tenant/role checks, input validation (including unexpected args), rate limits, L4 bound approvals with SHA-256 canonical payload digests (consume-once, expiry, revocation, separation of duties), identity+tenant scoped idempotency, atomic rollback, and audit receipts; MCP is not treated as a security boundary; no live MCP transport.",
       "category": "Tested",
-      "context": "application/toolGateway.ts",
-      "verificationMethod": "Vitest gateway and approval binding tests.",
+      "context": "application/toolGateway.ts; domain/hash.ts",
+      "verificationMethod": "Vitest gateway and approval binding tests; Node crypto digest parity.",
       "artifactRef": "tests/features/enterprise-operations/gateway.test.ts",
       "testedInCi": true
     },
@@ -106,7 +106,7 @@
     },
     {
       "id": "EVID-EO-013",
-      "claim": "Canonical KPI registry computes AHT, ACW, FCR (explicit flag; resolved≠FCR), reopen, transfer/escalation, SLA, abandonment, backlog age, QA coverage/score, CPC, integration failure/freshness; returns unavailable for CSAT without surveys.",
+      "claim": "Canonical KPI registry computes AHT (excludes ACW), ACW, FCR (explicit flag; resolved≠FCR), reopen (previously-resolved denominator), transfer/escalation, SLA vs SLA_RISK, abandonment, backlog age, QA coverage as distinct assessed interactions, QA score, CPC, integration failure/freshness; returns unavailable for CSAT without surveys.",
       "category": "Tested",
       "context": "application/kpis.ts",
       "verificationMethod": "Vitest KPI assertions.",
@@ -115,9 +115,9 @@
     },
     {
       "id": "EVID-EO-014",
-      "claim": "Failed synthetic ITSM synchronization leaves external projection failed and does not silently mark local operational success as authoritative SoR sync.",
+      "claim": "Failed synthetic ITSM synchronization leaves external projection failed; gateway receipt status delivery_failed is distinct from successful external SoR sync; replay/sync remains subject to L4 gateway approval.",
       "category": "Tested",
-      "context": "application/integrationCenter.ts",
+      "context": "application/integrationCenter.ts; toolGateway delivery_failed mapping",
       "verificationMethod": "Vitest integration failure tests.",
       "artifactRef": "tests/features/enterprise-operations/integration.test.ts",
       "testedInCi": true
@@ -153,8 +153,17 @@
       "id": "EVID-EO-018",
       "claim": "Browser role and tenant simulation is not production authentication or authorization; production would enforce isolation via identity federation, IAM, VPC-SC, IAP and API policy independently of the UI.",
       "category": "Implemented in Prototype",
-      "context": "storage/localStore PERSISTENCE_LIMITATION; identityGovernance productionIsolationNote.",
+      "context": "storage/localStore PERSISTENCE_LIMITATION; AUTH_SIMULATION_DISCLAIMER; identityGovernance productionIsolationNote.",
       "verificationMethod": "UI copy + unit string assertions.",
+      "testedInCi": true
+    },
+    {
+      "id": "EVID-EO-019",
+      "claim": "Phase 9.1 corrects simulated authorization to identity-derived operation permissions (no arbitrary role elevation), expands negative tenant-isolation domain tests, validates imported snapshots for identity/role/relationship/hash integrity, and documents defect-to-test acceptance for governance defects without claiming production-grade security.",
+      "category": "Tested",
+      "context": "application/permissions.ts; governance.setRole blocked; storage/localStore enforceImportSecurity; results/phase91-acceptance.md",
+      "verificationMethod": "Vitest isolation/domain/gateway suites + Playwright unauthorized viewer path.",
+      "artifactRef": "tests/features/enterprise-operations/isolation.test.ts",
       "testedInCi": true
     }
   ],

@@ -1,8 +1,9 @@
 /**
  * E01 — Enterprise Operations Command Center snapshot
  */
-import { filterByActiveTenant } from '../domain/tenantScope';
+import { filterByActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState } from '../domain/types';
+import { assertPermission } from './permissions';
 import { computeTenantMetrics } from './kpis';
 import { assessSlaRisk } from './slaCapacity';
 
@@ -19,7 +20,9 @@ export interface CommandCenterSnapshot {
 }
 
 export function buildCommandCenterSnapshot(state: EnterpriseState): CommandCenterSnapshot {
+  assertPermission(state, 'metrics.read');
   const tenantId = state.currentTenantId;
+  assertAgentTenantAccess(state, tenantId);
   const interactions = filterByActiveTenant(state, state.interactions);
   const tickets = filterByActiveTenant(state, state.tickets);
   const incidents = filterByActiveTenant(state, state.incidents);

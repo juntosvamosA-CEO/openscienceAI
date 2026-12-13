@@ -1,8 +1,10 @@
 /**
  * E08 — SLA Risk & Capacity Planning (explicit assumptions)
  */
-import { assertActiveTenant } from '../domain/tenantScope';
+import { nowMs } from '../domain/clock';
+import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState } from '../domain/types';
+import { assertPermission } from './permissions';
 
 export interface SlaRiskAssessment {
   tenantId: string;
@@ -22,7 +24,9 @@ export interface SlaRiskAssessment {
 }
 
 export function assessSlaRisk(state: EnterpriseState, tenantId: string): SlaRiskAssessment {
+  assertPermission(state, 'metrics.read');
   assertActiveTenant(state, tenantId);
+  assertAgentTenantAccess(state, tenantId);
   const assumptions = [
     'Average handle time assumed 10 minutes when historical AHT unavailable for a queue.',
     'Arrival rate assumed equal to current queued depth over next 60 minutes (naive).',
@@ -33,7 +37,7 @@ export function assessSlaRisk(state: EnterpriseState, tenantId: string): SlaRisk
   const tickets = state.tickets.filter(
     (t) => t.tenantId === tenantId && !['resolved', 'closed'].includes(t.status)
   );
-  const clock = Date.parse(state.meta.clockIso);
+  const clock = nowMs(state);
   const ages = tickets.map((t) => (clock - Date.parse(t.createdAt)) / 3_600_000);
   const meanBacklogAgeHours =
     ages.length === 0 ? null : ages.reduce((a, b) => a + b, 0) / ages.length;

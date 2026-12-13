@@ -16,10 +16,10 @@ import {
   Wallet,
   Waypoints,
 } from 'lucide-react';
-import type { EnterpriseRole, EnterpriseState } from '../domain/types';
+import type { EnterpriseState } from '../domain/types';
 import { createSeedEnterpriseState } from '../fixtures/seedState';
 import { hydrateEnterpriseIdSequence } from '../domain/ids';
-import { setIdentity, setRole, setTenant } from '../application/governance';
+import { AUTH_SIMULATION_DISCLAIMER, setIdentity, setTenant } from '../application/governance';
 import {
   exportSnapshot,
   importSnapshot,
@@ -47,17 +47,6 @@ const MODULES: Array<{ id: ModuleId; label: string; icon: typeof ClipboardList }
   { id: 'E14', label: 'Data / BI', icon: Sparkles },
   { id: 'E15', label: 'Security', icon: Shield },
   { id: 'E16', label: 'FinOps', icon: Wallet },
-];
-
-const ROLES: EnterpriseRole[] = [
-  'agent',
-  'supervisor',
-  'qa_analyst',
-  'ops_manager',
-  'client_viewer',
-  'integration_admin',
-  'platform_admin',
-  'viewer',
 ];
 
 export const EnterpriseWorkbench: React.FC = () => {
@@ -118,6 +107,9 @@ export const EnterpriseWorkbench: React.FC = () => {
             strategy, live CCAI deployment, or measured production outcome. Client systems of record
             remain authoritative.
           </p>
+          <p className="text-[11px] text-amber-200/70 mt-1" data-testid="eo-auth-disclaimer">
+            {AUTH_SIMULATION_DISCLAIMER}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-mono">
           <label className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
@@ -154,23 +146,12 @@ export const EnterpriseWorkbench: React.FC = () => {
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-            Role
-            <select
-              className="bg-transparent text-indigo-300"
-              value={state.currentRole}
-              data-testid="eo-role-select"
-              onChange={(e) =>
-                mutate((s) => setRole(s, e.target.value as EnterpriseRole), `Role → ${e.target.value}`)
-              }
-            >
-              {ROLES.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div
+            className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-300"
+            data-testid="eo-role-derived"
+          >
+            Role (derived): <span className="text-indigo-300">{state.currentRole}</span>
+          </div>
           <button
             type="button"
             className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200"

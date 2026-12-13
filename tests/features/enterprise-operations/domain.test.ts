@@ -101,4 +101,33 @@ describe('Enterprise domain lifecycle', () => {
     const json = exportSnapshot(state);
     expect(() => importSnapshot(json)).toThrow(/bound operation/);
   });
+
+  it('rejects negative handle time and does not leave partial completion', () => {
+    const state = createSeedEnterpriseState(42);
+    setIdentity(state, 'USR-SUP-01');
+    setTenant(state, 'TEN-AURORA');
+    const interaction = enqueueInteraction(state, {
+      tenantId: 'TEN-AURORA',
+      queueId: 'Q-AUR-CHAT',
+      channel: 'chat',
+      subject: 'Bad duration',
+      language: 'en',
+    });
+    assignInteraction(state, 'TEN-AURORA', interaction.id, 'USR-AGT-01');
+    expect(() =>
+      completeInteraction(state, 'TEN-AURORA', interaction.id, {
+        handleTimeSec: -1,
+        acwSec: 10,
+      })
+    ).toThrow(/finite non-negative/);
+    expect(interaction.status).toBe('assigned');
+  });
+
+  it('rejects snapshot with elevated role vs identity', () => {
+    const state = createSeedEnterpriseState(42);
+    state.currentRole = 'platform_admin';
+    state.currentIdentity = 'USR-AGT-01';
+    const json = exportSnapshot(state);
+    expect(() => importSnapshot(json)).toThrow(/elevation|role/i);
+  });
 });

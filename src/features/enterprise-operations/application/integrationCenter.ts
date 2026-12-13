@@ -1,20 +1,32 @@
 /**
  * E13 — Integration Center
- * Synthetic CRM/ITSM adapters with outbox, retries, DLQ, reconciliation.
- * Failed external sync must NOT silently mark local action as completed in the SoR projection.
+ * Distinguishes: accepted request → execution attempt → external delivery / retryable failure /
+ * permanent failure / dead-letter. Local gateway success ≠ external SoR success.
  */
 import { nextEnterpriseId } from '../domain/ids';
+import { nowIso } from '../domain/clock';
 import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState, ExternalSystemProjection, IntegrationEvent } from '../domain/types';
-import { assertRoleCanMutate, audit, bumpVersion } from './governance';
+import { assertPermission, audit, bumpVersion } from './governance';
 import { requireTicket } from './ticketing';
+
+export const MAX_SYNC_ATTEMPTS = 3;
+
+export interface SyncAttemptResult {
+  /** Request was accepted into the outbox path */
+  accepted: true;
+  event: IntegrationEvent;
+  projection: ExternalSystemProjection;
+  /** External delivery outcome — independent of gateway acceptance */
+  externalDelivery: 'delivered' | 'failed' | 'dead_letter' | 'retrying';
+}
 
 export function attemptItsmSync(
   state: EnterpriseState,
   tenantId: string,
   ticketId: string
-): { event: IntegrationEvent; projection: ExternalSystemProjection } {
-  assertRoleCanMutate(state);
+): SyncAttemptResult {
+  assertPermission(state, 'integration.sync');
   assertActiveTenant(state, tenantId);
   assertAgentTenantAccess(state, tenantId);
   const ticket = requireTicket(state, tenantId, ticketId);
@@ -23,7 +35,7 @@ export function attemptItsmSync(
   );
   if (!adapter) throw new Error('No ITSM adapter for tenant');
 
-  const now = new Date().toISOString();
+  const now = nowIso(state);
   let projection = state.externalProjections.find(
     (p) => p.tenantId === tenantId && p.localTicketId === ticketId && p.systemKind === 'itsm'
   );
@@ -39,40 +51,50 @@ export function attemptItsmSync(
     state.externalProjections.push(projection);
   }
 
+  const priorAttempts = state.integrationEvents.filter(
+    (e) =>
+      e.relatedTicketId === ticketId &&
+      e.tenantId === tenantId &&
+      e.direction === 'outbound' &&
+      e.kind === 'ticket.upsert'
+  ).length;
+
   const event: IntegrationEvent = {
     id: nextEnterpriseId('IEV'),
     tenantId,
     adapterId: adapter.id,
     direction: 'outbound',
     kind: 'ticket.upsert',
-    payloadSummary: `${ticketId} upsert`,
+    payloadSummary: `${ticketId} upsert attempt`,
     status: 'pending',
-    attempts: 1,
+    attempts: priorAttempts + 1,
     createdAt: now,
     lastAttemptAt: now,
     relatedTicketId: ticketId,
   };
 
   if (!adapter.healthy) {
+    if (event.attempts >= MAX_SYNC_ATTEMPTS) {
+      event.status = 'dead_letter';
+      event.deadLetterReason = `Max retries (${MAX_SYNC_ATTEMPTS}) exceeded — adapter unhealthy`;
+      projection.status = 'failed';
+      projection.lastError = event.deadLetterReason;
+      ticket.syncStatus = 'failed';
+      state.integrationEvents.push(event);
+      bumpVersion(state);
+      audit(state, 'itsm_sync_dead_letter', `${ticketId}:${event.id}`, tenantId);
+      return { accepted: true, event, projection, externalDelivery: 'dead_letter' };
+    }
     event.status = 'failed';
-    event.deadLetterReason = 'Adapter unhealthy';
+    event.deadLetterReason = 'Adapter unhealthy — retryable';
     projection.status = 'failed';
     projection.lastError = 'Adapter unhealthy — local ticket NOT marked externally synced';
     projection.updatedAt = now;
     ticket.syncStatus = 'failed';
-    // Escalate to DLQ after 3 attempts on existing failed chain
-    const priorFails = state.integrationEvents.filter(
-      (e) => e.relatedTicketId === ticketId && (e.status === 'failed' || e.status === 'dead_letter')
-    ).length;
-    if (priorFails >= 2) {
-      event.status = 'dead_letter';
-      event.attempts = priorFails + 1;
-      event.deadLetterReason = 'Max retries exceeded';
-    }
     state.integrationEvents.push(event);
     bumpVersion(state);
     audit(state, 'itsm_sync_failed', `${ticketId}:${event.status}`, tenantId);
-    return { event, projection };
+    return { accepted: true, event, projection, externalDelivery: 'failed' };
   }
 
   event.status = 'delivered';
@@ -86,27 +108,38 @@ export function attemptItsmSync(
   state.integrationEvents.push(event);
   bumpVersion(state);
   audit(state, 'itsm_sync_ok', ticketId, tenantId);
-  return { event, projection };
+  return { accepted: true, event, projection, externalDelivery: 'delivered' };
 }
 
-export function retryDeadLetter(state: EnterpriseState, tenantId: string, eventId: string): IntegrationEvent {
-  assertRoleCanMutate(state);
+/**
+ * Controlled replay of failed/DLQ events. Does NOT bypass L4 approval —
+ * callers must go through the tool gateway for integration.itsm_sync.
+ * This helper only validates eligibility and delegates to attemptItsmSync.
+ */
+export function retryDeadLetter(
+  state: EnterpriseState,
+  tenantId: string,
+  eventId: string
+): SyncAttemptResult {
+  assertPermission(state, 'integration.retry');
   assertActiveTenant(state, tenantId);
+  assertAgentTenantAccess(state, tenantId);
   const event = state.integrationEvents.find((e) => e.id === eventId);
   if (!event || event.tenantId !== tenantId) throw new Error('Event not in tenant');
   if (event.status !== 'dead_letter' && event.status !== 'failed') {
     throw new Error('Only failed/dead_letter events can retry');
   }
   if (!event.relatedTicketId) throw new Error('No related ticket');
-  const { event: next } = attemptItsmSync(state, tenantId, event.relatedTicketId);
+  // Mark original as replayed after a new attempt is created
+  const result = attemptItsmSync(state, tenantId, event.relatedTicketId);
   event.status = 'replayed';
-  return next;
+  return result;
 }
 
 export function controlledReplay(
   state: EnterpriseState,
   tenantId: string,
   eventId: string
-): IntegrationEvent {
+): SyncAttemptResult {
   return retryDeadLetter(state, tenantId, eventId);
 }

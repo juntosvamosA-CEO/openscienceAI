@@ -1,8 +1,9 @@
 /**
  * E16 — FinOps & Commercial Intelligence (illustrative; not audited TCO)
  */
-import { assertActiveTenant } from '../domain/tenantScope';
+import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState } from '../domain/types';
+import { assertPermission } from './permissions';
 
 export interface FinOpsModel {
   tenantId: string;
@@ -23,7 +24,9 @@ export function buildFinOpsModel(
   tenantId: string,
   period = '2026-07'
 ): FinOpsModel {
+  assertPermission(state, 'metrics.read');
   assertActiveTenant(state, tenantId);
+  assertAgentTenantAccess(state, tenantId);
   const records = state.costRecords.filter((c) => c.tenantId === tenantId && c.period === period);
   const contract = state.contracts.find((c) => c.tenantId === tenantId);
   const byCategory: Record<string, number> = {};

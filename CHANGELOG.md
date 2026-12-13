@@ -6,6 +6,28 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.8.1] — 2026-12-13
+
+### Fixed
+- Phase 9.1 enterprise governance/security acceptance: identity-derived permissions (setRole elevation blocked), operation-specific authZ, tenant membership on queries/commands, SHA-256 approval/idempotency digests, SoD on L4, delivery_failed ≠ SoR sync, KPI definitions (QA coverage distinct interactions, reopen denominator, AHT excludes ACW, SLA vs SLA_RISK), snapshot import validation, atomic gateway rollback for execution errors.
+- Integration UI retry no longer bypasses L4 gateway approval.
+- Advisory integration agent no longer offers a direct sync helper that skipped the gateway.
+
+### Added
+- Expanded Vitest isolation/gateway/evaluation coverage; Playwright resolve/reopen, QA, SLA, client portal, integration L4, viewer rejection paths.
+- ADR-0012; EVID-EO-019; defect-to-test matrix and Phase 9.1 acceptance report.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-016 |
+| Objective | Close independent-review defects so the enterprise laboratory demonstrates coherent simulated governance without overstating production security or AI capability. |
+| Methodology | Defect-driven correction; GOV-001…011; ADR-0012. |
+| Verification | Full Vitest (all case studies), Playwright, typecheck, build, lint, npm audit; GitHub Actions on PR #5. |
+| Limitations | Browser simulation ≠ production auth; lexical/deterministic agents only; no live MCP; no cloud deploy; commercial outcomes unverified. |
+
+---
+
 ## [0.8.0] — 2026-12-13
 
 ### Added

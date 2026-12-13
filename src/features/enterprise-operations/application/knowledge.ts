@@ -4,9 +4,11 @@
  * Retrieved documents are untrusted content, not execution instructions.
  */
 import { nextEnterpriseId } from '../domain/ids';
+import { nowIso } from '../domain/clock';
 import { assertActiveTenant, assertAgentTenantAccess } from '../domain/tenantScope';
 import type { EnterpriseState, KnowledgeFeedback, KnowledgeVersion } from '../domain/types';
 import { audit } from './governance';
+import { assertPermission } from './permissions';
 import { rejectToolInvocationFromRetrievedText } from './retrievalSafety';
 
 export interface KnowledgeHit {
@@ -51,6 +53,7 @@ export function searchKnowledge(
   tenantId: string,
   query: string
 ): KnowledgeSearchResult {
+  assertPermission(state, 'knowledge.search');
   assertActiveTenant(state, tenantId);
   assertAgentTenantAccess(state, tenantId);
 
@@ -135,10 +138,19 @@ export function addKnowledgeFeedback(
     comment: string;
   }
 ): KnowledgeFeedback {
+  assertPermission(state, 'knowledge.feedback');
   assertActiveTenant(state, input.tenantId);
+  assertAgentTenantAccess(state, input.tenantId);
+  if (![1, 2, 3, 4, 5].includes(input.rating)) {
+    throw new Error('rating must be 1–5');
+  }
   const article = state.knowledgeArticles.find((a) => a.id === input.articleId);
   if (!article || article.tenantId !== input.tenantId) {
     throw new Error('Article not in active tenant');
+  }
+  const version = state.knowledgeVersions.find((v) => v.id === input.versionId);
+  if (!version || version.tenantId !== input.tenantId || version.articleId !== article.id) {
+    throw new Error('Knowledge feedback version does not belong to the article/tenant');
   }
   const fb: KnowledgeFeedback = {
     id: nextEnterpriseId('KFB'),
@@ -147,7 +159,7 @@ export function addKnowledgeFeedback(
     versionId: input.versionId,
     rating: input.rating,
     comment: input.comment,
-    at: new Date().toISOString(),
+    at: nowIso(state),
     agentId: state.currentIdentity,
   };
   state.knowledgeFeedback.push(fb);
