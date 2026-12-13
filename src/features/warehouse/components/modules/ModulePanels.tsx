@@ -1,0 +1,634 @@
+import React, { useMemo, useState } from 'react';
+import type { WarehouseState } from '../../domain/types';
+import { buildControlRoomSnapshot } from '../../application/controlRoom';
+import { projectFacilityModel } from '../../application/warehouseModel';
+import { analyzeStorageAvailability } from '../../application/storageIntel';
+import { topFeasibleRecommendations } from '../../application/dynamicSlotting';
+import { comparePickRoutingStrategies, defaultPickSample } from '../../application/pickingAnalysis';
+import { analyzeProductivity, REPORTED_TARGETS } from '../../application/productivity';
+import { assignException, resolveException } from '../../application/exceptions';
+import { persistExperimentResults, runStowExperiment } from '../../application/simulation';
+import { forecastCapacity } from '../../application/capacityForecast';
+import {
+  computeOperationalIndicators,
+  defaultSensitivityScenarios,
+} from '../../application/businessIntel';
+import { searchKnowledge } from '../../application/knowledge';
+import {
+  decideApproval,
+  requestApproval,
+  responsibleAiLimitations,
+} from '../../application/governance';
+import {
+  attemptStow,
+  requestSlottingAction,
+  updateSlottingWeights,
+} from '../../application/commands';
+
+export type ModuleId =
+  | 'W01'
+  | 'W02'
+  | 'W03'
+  | 'W04'
+  | 'W05'
+  | 'W06'
+  | 'W07'
+  | 'W08'
+  | 'W09'
+  | 'W10'
+  | 'W11'
+  | 'W12';
+
+interface Props {
+  moduleId: ModuleId;
+  state: WarehouseState;
+  mutate: (fn: (s: WarehouseState) => void, label: string) => void;
+}
+
+export const ModulePanel: React.FC<Props> = ({ moduleId, state, mutate }) => {
+  switch (moduleId) {
+    case 'W01':
+      return <ControlRoomPanel state={state} />;
+    case 'W02':
+      return <ModelPanel state={state} />;
+    case 'W03':
+      return <StorageIntelPanel state={state} />;
+    case 'W04':
+      return <SlottingPanel state={state} mutate={mutate} />;
+    case 'W05':
+      return <PickingPanel state={state} />;
+    case 'W06':
+      return <ProductivityPanel state={state} />;
+    case 'W07':
+      return <ExceptionPanel state={state} mutate={mutate} />;
+    case 'W08':
+      return <SimulationPanel state={state} mutate={mutate} />;
+    case 'W09':
+      return <ForecastPanel state={state} />;
+    case 'W10':
+      return <BiPanel state={state} />;
+    case 'W11':
+      return <KnowledgePanel state={state} />;
+    case 'W12':
+      return <GovernancePanel state={state} mutate={mutate} />;
+    default:
+      return null;
+  }
+};
+
+function PanelShell({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-3" data-testid="module-panel">
+      <h3 className="text-sm font-semibold text-cyan-200">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+function ControlRoomPanel({ state }: { state: WarehouseState }) {
+  const snap = useMemo(() => buildControlRoomSnapshot(state), [state]);
+  return (
+    <PanelShell title="W01 — Control Room">
+      <p className="text-xs text-slate-400">{snap.disclaimer}</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-mono" data-testid="control-room-kpis">
+        <Kpi label="Stow backlog" value={String(snap.backlog.stowQueued)} />
+        <Kpi label="Pick backlog" value={String(snap.backlog.pickQueued)} />
+        <Kpi label="Occupancy %" value={snap.occupancyPct === null ? 'n/a' : String(snap.occupancyPct)} />
+        <Kpi label="Open exceptions" value={String(snap.exceptionsOpen)} />
+        <Kpi
+          label="Sim stow/h"
+          value={snap.throughput.simulatedStowPerHour === null ? 'n/a' : String(snap.throughput.simulatedStowPerHour)}
+        />
+        <Kpi label="Congestion events" value={String(snap.congestionActive)} />
+      </div>
+      <ul className="text-xs text-slate-300 space-y-1">
+        {snap.actionableNavigation.map((a) => (
+          <li key={a.module}>
+            → {a.module}: {a.reason}
+          </li>
+        ))}
+      </ul>
+    </PanelShell>
+  );
+}
+
+function ModelPanel({ state }: { state: WarehouseState }) {
+  const model = useMemo(() => projectFacilityModel(state), [state]);
+  return (
+    <PanelShell title="W02 — Warehouse Model">
+      <p className="text-xs text-slate-400">{model.disclaimer}</p>
+      <p className="text-xs font-mono text-slate-400">
+        Graph nodes={model.graph.nodeCount} edges={model.graph.edgeCount}
+      </p>
+      <div className="space-y-3" data-testid="facility-model">
+        {model.floors.map((f) => (
+          <div key={f.id} className="border border-slate-800 rounded-xl p-3">
+            <div className="text-sm text-white font-medium">{f.name}</div>
+            <div className="mt-2 grid gap-2 md:grid-cols-2">
+              {f.zones.map((z) => (
+                <div key={z.id} className="bg-slate-950/60 rounded-lg p-2 text-xs">
+                  <div className="text-cyan-300 font-mono">
+                    {z.code} — {z.name}
+                  </div>
+                  <div className="text-slate-400">
+                    locs={z.locationCount} meanOcc={z.meanOccupancyPct}% blocked={z.blockedCount}
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {z.locations.slice(0, 12).map((l) => (
+                      <span
+                        key={l.id}
+                        title={`${l.code} ${l.occupancyPct}%`}
+                        className={`inline-block w-3 h-3 rounded-sm ${
+                          l.status !== 'available'
+                            ? 'bg-rose-700'
+                            : l.occupancyPct > 80
+                              ? 'bg-amber-500'
+                              : l.occupancyPct > 40
+                                ? 'bg-cyan-700'
+                                : 'bg-emerald-700'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </PanelShell>
+  );
+}
+
+function StorageIntelPanel({ state }: { state: WarehouseState }) {
+  const [productId, setProductId] = useState('PRD-LONG');
+  const rows = useMemo(() => analyzeStorageAvailability(state, productId, 1), [state, productId]);
+  const feasible = rows.filter((r) => r.feasibleForProduct);
+  const infeasible = rows.filter((r) => r.feasibleForProduct === false);
+  return (
+    <PanelShell title="W03 — Storage Intelligence">
+      <label className="text-xs flex gap-2 items-center">
+        Product
+        <select
+          className="bg-slate-950 border border-slate-700 rounded px-2 py-1"
+          data-testid="storage-product"
+          value={productId}
+          onChange={(e) => setProductId(e.target.value)}
+        >
+          {state.products.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.sku}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="text-xs text-slate-400" data-testid="storage-summary">
+        Feasible {feasible.length} / Infeasible {infeasible.length} (volume alone ≠ fit)
+      </p>
+      <div className="max-h-56 overflow-auto text-xs font-mono">
+        <table className="w-full">
+          <thead>
+            <tr className="text-slate-500 text-left">
+              <th>Loc</th>
+              <th>Occ%</th>
+              <th>Friction</th>
+              <th>Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, 40).map((r) => (
+              <tr key={r.locationId} className="border-t border-slate-800">
+                <td>{r.code}</td>
+                <td>{r.occupancyPct}</td>
+                <td>{r.searchFrictionRisk}</td>
+                <td>{r.feasibleForProduct ? 'yes' : (r.infeasibleReasons ?? []).join(',')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </PanelShell>
+  );
+}
+
+function SlottingPanel({
+  state,
+  mutate,
+}: {
+  state: WarehouseState;
+  mutate: Props['mutate'];
+}) {
+  const [productId, setProductId] = useState('PRD-S');
+  const recs = useMemo(() => topFeasibleRecommendations(state, productId, 1, 5), [state, productId]);
+  const task = state.tasks.find((t) => t.kind === 'stow' && t.status === 'queued');
+  return (
+    <PanelShell title="W04 — Dynamic Slotting">
+      <div className="flex flex-wrap gap-2 text-xs">
+        <select
+          className="bg-slate-950 border border-slate-700 rounded px-2 py-1"
+          data-testid="slot-product"
+          value={productId}
+          onChange={(e) => setProductId(e.target.value)}
+        >
+          {state.products.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.sku}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
+          data-testid="weight-travel"
+          onClick={() => mutate((s) => updateSlottingWeights(s, { travel: s.slottingWeights.travel + 0.2 }), 'weights+travel')}
+        >
+          +travel weight
+        </button>
+        {task && recs[0] && (
+          <button
+            type="button"
+            className="px-2 py-1 rounded bg-cyan-900 border border-cyan-600"
+            data-testid="apply-top-slot"
+            onClick={() =>
+              mutate((s) => {
+                const r = attemptStow(s, task.id, recs[0].locationId);
+                if (!r.ok) throw new Error(r.reasons?.join(',') ?? 'stow failed');
+              }, `stow ${task.id} → ${recs[0].locationId}`)
+            }
+          >
+            Stow task via top recommendation
+          </button>
+        )}
+      </div>
+      <ul className="text-xs space-y-2" data-testid="slot-recommendations">
+        {recs.map((r) => (
+          <li key={r.locationId} className="border border-slate-800 rounded-lg p-2">
+            <div className="font-mono text-cyan-300">
+              #{r.rank} {r.locationId} score={r.score.toFixed(2)}
+            </div>
+            <div className="text-slate-400">{r.explanation}</div>
+          </li>
+        ))}
+      </ul>
+    </PanelShell>
+  );
+}
+
+function PickingPanel({ state }: { state: WarehouseState }) {
+  const sample = defaultPickSample(state, 6);
+  const cmp = useMemo(() => comparePickRoutingStrategies(state, sample), [state, sample]);
+  const pickTask = state.tasks.find((t) => t.kind === 'pick' && t.status === 'queued');
+  return (
+    <PanelShell title="W05 — Picking Analysis">
+      <p className="text-xs text-slate-400">{cmp.interpretation}</p>
+      <ul className="text-xs font-mono space-y-1" data-testid="pick-strategies">
+        {cmp.strategies.map((s) => (
+          <li key={s.id}>
+            {s.id}: {s.tourDistanceM}m — {s.note}
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs">Δ sequential−NN = {cmp.deltaM}m</p>
+      {pickTask && (
+        <p className="text-xs text-slate-500">Queued pick {pickTask.id} @ {pickTask.assignedLocationId}</p>
+      )}
+    </PanelShell>
+  );
+}
+
+function ProductivityPanel({ state }: { state: WarehouseState }) {
+  const [observed, setObserved] = useState(180);
+  const analysis = useMemo(() => analyzeProductivity(state, 'OP-ANON-01', observed), [state, observed]);
+  return (
+    <PanelShell title="W06 — Productivity Intelligence">
+      <p className="text-xs text-amber-200/80">{analysis.disclaimer}</p>
+      <p className="text-xs text-slate-400">
+        Reported targets (trainer statements): {REPORTED_TARGETS.stowsPerHour} stows/h,{' '}
+        {REPORTED_TARGETS.picksPerHour} picks/h — {REPORTED_TARGETS.note}
+      </p>
+      <label className="text-xs flex gap-2 items-center">
+        Observed rate/h
+        <input
+          type="number"
+          className="bg-slate-950 border border-slate-700 rounded px-2 py-1 w-24"
+          data-testid="observed-rate"
+          value={observed}
+          onChange={(e) => setObserved(Number(e.target.value))}
+        />
+      </label>
+      <div className="text-xs font-mono space-y-1" data-testid="productivity-result">
+        <div>Expected (context-adjusted): {analysis.expectedRatePerHour}</div>
+        <div>Variance: {analysis.variance}</div>
+        {analysis.drivers.map((d) => (
+          <div key={d.factor}>
+            {d.factor}: −{d.contribution} ({d.note})
+          </div>
+        ))}
+      </div>
+    </PanelShell>
+  );
+}
+
+function ExceptionPanel({
+  state,
+  mutate,
+}: {
+  state: WarehouseState;
+  mutate: Props['mutate'];
+}) {
+  const open = state.exceptions.filter((e) => !['resolved', 'closed'].includes(e.state));
+  return (
+    <PanelShell title="W07 — Exception Management">
+      <ul className="text-xs space-y-2" data-testid="exception-list">
+        {open.map((e) => (
+          <li key={e.id} className="border border-slate-800 rounded-lg p-2">
+            <div className="font-mono text-rose-300">
+              {e.id} [{e.severity}] {e.title} — {e.state}
+            </div>
+            <div className="text-slate-500">Owner: {e.ownerRole} · Audit events: {e.audit.length}</div>
+            <div className="flex gap-2 mt-1">
+              <button
+                type="button"
+                className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
+                data-testid={`assign-${e.id}`}
+                onClick={() => mutate((s) => assignException(s, e.id, 'OP-ANON-PS-01'), `assign ${e.id}`)}
+              >
+                Assign
+              </button>
+              <button
+                type="button"
+                className="px-2 py-1 rounded bg-emerald-900 border border-emerald-700"
+                data-testid={`resolve-${e.id}`}
+                onClick={() =>
+                  mutate((s) => resolveException(s, e.id, 'Synthetic resolution — location guidance applied'), `resolve ${e.id}`)
+                }
+              >
+                Resolve
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </PanelShell>
+  );
+}
+
+function SimulationPanel({
+  state,
+  mutate,
+}: {
+  state: WarehouseState;
+  mutate: Props['mutate'];
+}) {
+  const [tasksPerSeed, setTasksPerSeed] = useState(8);
+  const [result, setResult] = useState<ReturnType<typeof runStowExperiment> | null>(
+    state.experimentResults.length
+      ? {
+          results: state.experimentResults,
+          assumptions: [],
+          disclaimer: 'Cached synthetic results',
+          params: { seeds: [42], tasksPerSeed: 8, productId: 'PRD-S', units: 1 },
+        }
+      : null
+  );
+  return (
+    <PanelShell title="W08 — Simulation Laboratory">
+      <p className="text-xs text-amber-200/80">
+        Synthetic experiment arms A–D. Not measured warehouse improvements.
+      </p>
+      <div className="flex flex-wrap gap-2 text-xs items-center">
+        <label>
+          Tasks/seed
+          <input
+            type="number"
+            min={1}
+            className="ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 w-16"
+            data-testid="sim-tasks"
+            value={tasksPerSeed}
+            onChange={(e) => setTasksPerSeed(Number(e.target.value))}
+          />
+        </label>
+        <button
+          type="button"
+          className="px-2 py-1 rounded bg-cyan-900 border border-cyan-600"
+          data-testid="run-experiment"
+          onClick={() => {
+            const exp = runStowExperiment({ seeds: [42, 43, 44], tasksPerSeed, productId: 'PRD-S', units: 1 });
+            setResult(exp);
+            mutate((s) => persistExperimentResults(s, exp.results), 'experiment persisted');
+          }}
+        >
+          Run A–D experiment
+        </button>
+      </div>
+      {result && (
+        <div className="overflow-auto text-xs font-mono" data-testid="experiment-results">
+          <table className="w-full">
+            <thead>
+              <tr className="text-slate-500 text-left">
+                <th>Arm</th>
+                <th>n</th>
+                <th>Mean search</th>
+                <th>Median</th>
+                <th>Fail</th>
+                <th>Travel</th>
+                <th>Done</th>
+                <th>Qual</th>
+                <th>Thru/h</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.results.map((r) => (
+                <tr key={r.arm} className="border-t border-slate-800">
+                  <td>{r.arm}</td>
+                  <td>{r.sampleSize}</td>
+                  <td>{r.searchDurationSecMean}</td>
+                  <td>{r.searchDurationSecMedian}</td>
+                  <td>{r.failedAttemptsMean}</td>
+                  <td>{r.travelDistanceMMean}</td>
+                  <td>{r.completedTasks}</td>
+                  <td>{r.qualityViolations}</td>
+                  <td>{r.simulatedThroughputPerHour}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-slate-500 mt-2">{result.disclaimer}</p>
+        </div>
+      )}
+    </PanelShell>
+  );
+}
+
+function ForecastPanel({ state }: { state: WarehouseState }) {
+  const [inbound, setInbound] = useState(40);
+  const [outbound, setOutbound] = useState(35);
+  const forecast = useMemo(
+    () => forecastCapacity(state, { inboundUnitsPerHour: inbound, outboundUnitsPerHour: outbound }),
+    [state, inbound, outbound]
+  );
+  return (
+    <PanelShell title="W09 — Capacity Forecasting">
+      <div className="flex gap-3 text-xs">
+        <label>
+          Inbound/h
+          <input
+            type="number"
+            className="ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 w-16"
+            data-testid="forecast-inbound"
+            value={inbound}
+            onChange={(e) => setInbound(Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Outbound/h
+          <input
+            type="number"
+            className="ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 w-16"
+            data-testid="forecast-outbound"
+            value={outbound}
+            onChange={(e) => setOutbound(Number(e.target.value))}
+          />
+        </label>
+      </div>
+      <ul className="text-xs font-mono space-y-1" data-testid="forecast-points">
+        {forecast.points.map((p) => (
+          <li key={p.horizonHours}>
+            +{p.horizonHours}h → occ {p.projectedOccupancyPct}% · backlog {p.projectedBacklogTasks}
+          </li>
+        ))}
+      </ul>
+    </PanelShell>
+  );
+}
+
+function BiPanel({ state }: { state: WarehouseState }) {
+  const indicators = useMemo(() => computeOperationalIndicators(state), [state]);
+  const sensitivity = useMemo(() => defaultSensitivityScenarios(), []);
+  return (
+    <PanelShell title="W10 — Business Intelligence">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs font-mono" data-testid="bi-indicators">
+        <Kpi label="Completed" value={String(indicators.completedTasks)} />
+        <Kpi label="Failed attempts" value={String(indicators.failedStorageAttempts)} />
+        <Kpi label="Open exc" value={String(indicators.openExceptions)} />
+        <Kpi label="Occupancy" value={indicators.occupancyPct === null ? 'n/a' : String(indicators.occupancyPct)} />
+        <Kpi
+          label="Mean search s"
+          value={indicators.meanSearchDurationSec === null ? 'n/a' : String(indicators.meanSearchDurationSec)}
+        />
+        <Kpi
+          label="Tasks/exc"
+          value={indicators.tasksPerActiveException === null ? 'n/a' : String(indicators.tasksPerActiveException)}
+        />
+      </div>
+      <div className="text-xs space-y-1" data-testid="sensitivity-table">
+        {sensitivity.map((s) => (
+          <div key={s.id} className="border border-slate-800 rounded p-2">
+            {s.label}: net {s.estimatedNetBenefitMinor}¢ — {s.notes}
+          </div>
+        ))}
+      </div>
+    </PanelShell>
+  );
+}
+
+function KnowledgePanel({ state }: { state: WarehouseState }) {
+  const [q, setQ] = useState('stow exception');
+  const hits = useMemo(() => searchKnowledge(state, q), [state, q]);
+  return (
+    <PanelShell title="W11 — Knowledge Assistant">
+      <input
+        className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs"
+        data-testid="knowledge-query"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search approved SOPs"
+      />
+      <ul className="text-xs space-y-2" data-testid="knowledge-hits">
+        {hits.map((h) => (
+          <li key={h.doc.id} className="border border-slate-800 rounded p-2">
+            <div className="text-cyan-300 font-mono">
+              {h.doc.id} · score {h.score}
+            </div>
+            <div className="font-medium">{h.doc.title}</div>
+            <div className="text-slate-400">{h.doc.body}</div>
+            <div className="text-slate-500 mt-1">Source: {h.sourceAttribution}</div>
+          </li>
+        ))}
+      </ul>
+    </PanelShell>
+  );
+}
+
+function GovernancePanel({
+  state,
+  mutate,
+}: {
+  state: WarehouseState;
+  mutate: Props['mutate'];
+}) {
+  const limits = responsibleAiLimitations();
+  const pending = state.approvals.filter((a) => a.status === 'pending');
+  return (
+    <PanelShell title="W12 — Governance">
+      <p className="text-xs text-slate-400">
+        Autonomy cap: {state.meta.autonomyCap} (L4–L5 conceptual only)
+      </p>
+      <div className="flex flex-wrap gap-2 text-xs">
+        <button
+          type="button"
+          className="px-2 py-1 rounded bg-slate-800 border border-slate-600"
+          data-testid="request-l3"
+          onClick={() =>
+            mutate((s) => {
+              requestSlottingAction(s, 'Propose temporary zone rebalance (synthetic)');
+            }, 'L3 approval requested')
+          }
+        >
+          Request L3 action
+        </button>
+        <button
+          type="button"
+          className="px-2 py-1 rounded bg-rose-900 border border-rose-700"
+          data-testid="request-l4-blocked"
+          onClick={() =>
+            mutate((s) => {
+              requestApproval(s, 'closed_loop_assign', 'Should fail', 'L4');
+            }, 'L4 blocked')
+          }
+        >
+          Attempt L4 (expect block)
+        </button>
+        {pending[0] && (
+          <button
+            type="button"
+            className="px-2 py-1 rounded bg-emerald-900 border border-emerald-700"
+            data-testid="approve-l3"
+            onClick={() =>
+              mutate((s) => decideApproval(s, pending[0].id, 'approved', 'Leader approved synthetic action'), 'approved')
+            }
+          >
+            Approve pending
+          </button>
+        )}
+      </div>
+      <ul className="text-xs text-slate-400 list-disc pl-4" data-testid="rai-limits">
+        {limits.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+      <div className="text-xs font-mono text-slate-500" data-testid="approval-list">
+        Approvals: {state.approvals.map((a) => `${a.id}:${a.status}`).join(' | ') || 'none'}
+      </div>
+    </PanelShell>
+  );
+}
+
+function Kpi({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="bg-slate-950 border border-slate-800 rounded-xl p-2">
+      <div className="text-slate-500">{label}</div>
+      <div className="text-white text-sm">{value}</div>
+    </div>
+  );
+}

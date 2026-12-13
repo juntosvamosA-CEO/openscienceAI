@@ -6,6 +6,31 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.7.0] — 2026-12-13
+
+### Added
+- Phase 8: AI-Augmented Warehouse Operations independent case study (`case-studies/warehouse-operations/`) with sanitized field blueprint reconstruction, PM/methodology dossier, W01–W12 playbook, and three PDF export artifacts (`npm run export:warehouse-pdfs`).
+- Executable synthetic warehouse laboratory (`src/features/warehouse/`): facility model, constrained slotting, storage intelligence, picking analysis, context-adjusted productivity, exceptions, simulation arms A–D, capacity forecast, BI sensitivity, knowledge assistant, governance (L0–L3 cap).
+- Vitest invariant/acceptance suites and Playwright warehouse E2E workflows; ADR-0009; evidence register EVID-WH-001…012.
+
+### Changed
+- Portfolio registration: warehouse case study card, `#warehouse` workbench, navbar links; evidence catalog includes warehouse register.
+- CI E2E job covers FoodOps and Warehouse suites.
+
+### Preserved
+- FoodOps 365 reference platform and hospitality demos unchanged in behavior.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-012 |
+| Objective | Deliver second flagship applied-engineering case study as a reproducible warehouse operational-intelligence laboratory grounded in anonymized August 2026 field immersion. |
+| Methodology | Operational immersion → evidence classification → OR constrained slotting → DMAIC/Lean dossier → synthetic experimental design; GOV-001…011. |
+| Verification | `npm test` (FoodOps + warehouse), `npm run test:e2e`, typecheck, build, lint, audit, PDF export. |
+| Limitations | Synthetic results ≠ measured facility improvements; live WMS/WES/WCS, DPIA, and pilot outcomes remain Pending / Not Verified. |
+
+---
+
 ## [0.6.3] — 2026-12-13
 
 ### Changed

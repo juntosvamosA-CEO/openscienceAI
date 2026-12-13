@@ -35,7 +35,11 @@ export interface CaseStudy {
   id: string; // e.g. "hospitality-operations"
   title: string;
   publicAlternativeTitle: string;
-  category: 'Hospitality Tech & Data Integration' | 'AI SaaS & Systems Orchestration' | 'Digital Transformation & SME Cloud';
+  category:
+    | 'Hospitality Tech & Data Integration'
+    | 'AI SaaS & Systems Orchestration'
+    | 'Digital Transformation & SME Cloud'
+    | 'Warehouse Ops & Industrial Engineering';
   maturity: MaturityStatus;
   executiveSummary: string;
   problemStatement: string;

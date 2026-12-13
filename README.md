@@ -26,7 +26,8 @@ OpenscienceAI is an independent engineering and applied-research portfolio. It d
 | Case Study | Maturity | Demo | Documentation |
 |---|---|---|---|
 | **Hospitality Operations Intelligence** | Early implementation + synthetic prototype | Interactive workbench (`#prototype`) | [`case-studies/hospitality-operations/`](case-studies/hospitality-operations/) |
-| **FoodOps 365** (flagship F&B subprogram) | Local synthetic reference (v0.6.0) | Workbench (`#foodops`) | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) |
+| **FoodOps 365** (flagship F&B subprogram) | Local synthetic reference (v0.6.3) | Workbench (`#foodops`) | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) |
+| **AI-Augmented Warehouse Operations** (flagship warehouse) | Independent reference prototype (v0.7.0) | Workbench (`#warehouse`) | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) |
 | **Digital Business Operations Hub** | Solution design & consulting | Docs only | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) |
 | **Reusable project template** | Scaffold | — | [`case-studies/_project-template/`](case-studies/_project-template/) |
 
