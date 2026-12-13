@@ -158,12 +158,24 @@ The independent browser-based prototype implements five deterministic modules us
 
 ## 9b. FoodOps Document Library (Phase 9.2)
 
-Flagship F&B program landing page and professional deliverables (executive summary through methodology register):
+Flagship F&B program with a full professional document library (14 deliverables):
 
-- Landing: [`foodops/README.md`](foodops/README.md)  
-- Library index: [`foodops/documents/README.md`](foodops/documents/README.md)  
-- Sanitized PDFs: [`foodops/exports/`](foodops/exports/)  
-- Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](../../docs/audits/phase92-documentation-gap-matrix.md)
+**Landing page:** [`foodops/README.md`](foodops/README.md)  
+**Library index:** [`foodops/documents/README.md`](foodops/documents/README.md)
+
+| # | Deliverable | Path |
+|---|-------------|------|
+| 01 | Executive Summary | [`foodops/documents/01-executive-summary.md`](foodops/documents/01-executive-summary.md) |
+| 03 | Operational Research Report | [`foodops/documents/03-operational-research-report.md`](foodops/documents/03-operational-research-report.md) |
+| 06 | Feasibility Study (Tech/Economic/Operational) | [`foodops/documents/06-feasibility-study.md`](foodops/documents/06-feasibility-study.md) |
+| 09 | Project Management Plan | [`foodops/documents/09-project-management-plan.md`](foodops/documents/09-project-management-plan.md) |
+| 10 | Process Engineering Dossier (SIPOC/BPMN/FSM) | [`foodops/documents/10-process-engineering-dossier.md`](foodops/documents/10-process-engineering-dossier.md) |
+| 11 | Risk, Security & Compliance Assessment | [`foodops/documents/11-risk-security-compliance-assessment.md`](foodops/documents/11-risk-security-compliance-assessment.md) |
+| 13 | Validation & Experimental Results | [`foodops/documents/13-validation-experimental-results.md`](foodops/documents/13-validation-experimental-results.md) |
+| 14 | References & Methodology Register | [`foodops/documents/14-references-methodology-register.md`](foodops/documents/14-references-methodology-register.md) |
+
+Additional: [Architecture](foodops/architecture/) · [Playbook (17 ch.)](foodops/implementation/playbook/) · [PM Dossier](foodops/project-management/) · [Presentation (12 slides)](foodops/presentation/) · [Evidence JSON](foodops/results/evidence.json) · [Sanitized PDFs](foodops/exports/)  
+Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](../../docs/audits/phase92-documentation-gap-matrix.md)
 
 ---
 
