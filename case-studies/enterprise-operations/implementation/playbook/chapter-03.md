@@ -1,8 +1,8 @@
-# Playbook Chapter 03 — E03 Queue & Workforce Model
+# Playbook Chapter 03 — E03 Contact Center Operations
 
 ## Purpose
 
-Synthetic queue definitions (`AUR-RET-CHAT-EN`, `BOR-FLD-VOICE-EN`); staffing inputs for E09; channel and language metadata.
+Contact-center queue and workforce model: routing inputs, agent availability, and interaction volume fixtures.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Synthetic queue definitions (`AUR-RET-CHAT-EN`, `BOR-FLD-VOICE-EN`); staffing in
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

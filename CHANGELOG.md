@@ -18,6 +18,7 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Root `README.md` redesigned as a professional portfolio index (research/docs first; install/stack secondary).
 - Transparent financial sensitivity models expanded for FoodOps, Warehouse (aligned to `businessIntel.ts`), and Enterprise (explicit zero unverified AHT benefit).
 - FoodOps research/architecture/charter/business-case stubs expanded for independent readability.
+- Enterprise playbook/blueprint module taxonomy aligned to `data/module-manifest.json` (SSOT); stale “Pending” laboratory language corrected to Implemented/Tested where Phase 9.1 applies; ADR-0008 markdown stub restored under `docs/decisions/`.
 
 ### Change Record
 | Field | Value |

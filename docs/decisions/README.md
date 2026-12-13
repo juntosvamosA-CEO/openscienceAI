@@ -14,7 +14,7 @@ This directory is the documentation entry point so contributors can find decisio
 | `ADR-0004` | Typed i18n dictionary (EN primary, PT ready) | Accepted |
 | `ADR-0006` | Lightweight Automation via Governed Workspace APIs | Accepted |
 | `ADR-0007` | Feature-module information architecture (Phase 6) | Accepted |
-| `ADR-0008` | FoodOps 365 local synthetic reference + Microsoft mapping | Accepted |
+| `ADR-0008` | FoodOps 365 local synthetic reference + Microsoft mapping | Accepted — [`ADR-0008-foodops-reference.md`](ADR-0008-foodops-reference.md) |
 | `ADR-0009` | Warehouse operations laboratory boundaries | Accepted |
 | `ADR-0010` | Warehouse scientific validity (paired CRN, transactional inventory) | Accepted |
 | `ADR-0011` | Enterprise operations third flagship (L1–L4, SoR separation) | Accepted |

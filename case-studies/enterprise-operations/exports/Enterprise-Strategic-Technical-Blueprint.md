@@ -563,25 +563,27 @@ Top themes: cross-tenant data leakage, unsupervised generative customer content,
 ---
 
 ## 25. Portfolio modules E01–E16
+**SSOT:** Module IDs/names follow [`../data/module-manifest.json`](../data/module-manifest.json) (Phase 9.2 alignment).
+
 
 | ID | Module | Blueprint role |
 |----|--------|----------------|
-| E01 | Ops Command Center | Service delivery loop control tower |
-| E02 | Tenant & Client Boundary | Aurora/Borealis isolation UX |
-| E03 | Queue & Workforce Model | Routing and capacity inputs |
-| E04 | Real-Time Agent Assist | L1–L2 surfaces |
-| E05 | Knowledge & Policy | Corpus governance |
-| E06 | Work-Item Routing | Case lifecycle |
-| E07 | Exceptions & Escalations | Timeline + handoff |
-| E08 | Quality & Compliance | Sampling and rubrics |
-| E09 | Capacity & Forecast | Staffing scenarios |
-| E10 | Executive Analytics | Looker-style views (synthetic) |
-| E11 | Integration Fabric | Apigee/App Integration stubs |
-| E12 | Governed Tool Gateway | L3–L4 path |
-| E13 | Agent Evaluation Lab | Replay and metrics |
-| E14 | Autonomy & Approvals | Incident/approval lifecycle |
-| E15 | FinOps Telemetry | Usage dimensions |
-| E16 | Governance Console | Policies, audit, Marco gates |
+| E01 | Enterprise Operations Command Center | Service delivery loop control tower |
+| E02 | Client & Contract Management | Aurora/Borealis isolation UX |
+| E03 | Contact Center Operations | Queue and workforce inputs |
+| E04 | Agent Workspace & Copilot | L1–L2 assist surfaces |
+| E05 | Ticketing & Incident Lifecycle | Case/incident lifecycle |
+| E06 | Knowledge Management | Corpus governance |
+| E07 | QA Intelligence | Sampling and rubrics |
+| E08 | SLA Risk & Capacity Planning | Staffing and SLA risk |
+| E09 | Root Cause Analysis | Structured RCA |
+| E10 | Client Portal | Tenant stakeholder views |
+| E11 | AI Agent Registry & Evaluation | Registry + evaluation lab |
+| E12 | Governed Tool Gateway | L1–L4 tool authority |
+| E13 | Integration Center | Simulated SoR connectors |
+| E14 | Data & Business Intelligence | Indicators with honest denominators |
+| E15 | Identity, Security & Governance | AuthZ simulation + audit |
+| E16 | FinOps & Commercial Intelligence | Cost framing (no invented ROI) |
 
 Playbook: [`../implementation/playbook/README.md`](../implementation/playbook/README.md).
 
@@ -604,7 +606,7 @@ OpenscienceAI captures that argument as **reproducible research documentation** 
 
 | Dimension | July 2026 historical blueprint | OpenscienceAI Phase 9 portfolio |
 |-----------|--------------------------------|----------------------------------|
-| Authority | Personal strategic proposal; not corporate approval | Documentation + synthetic reference (code Pending) |
+| Authority | Personal strategic proposal; not corporate approval | Documentation + synthetic reference (Implemented / Tested in Phase 9 / 9.1; live connectors Pending) |
 | Tenants | Abstract multi-client BPO pattern | `TEN-AURORA`, `TEN-BOREALIS` synthetic fixtures only |
 | Google Cloud | **Target** mapping (CCAI, Gemini, ADK, Apigee, etc.) | No live GCP project; diagrams labeled TARGET |
 | Client systems | CRM / ITSM / ERP remain client-owned | Simulated event stubs in future `fixtures/` |
@@ -660,7 +662,7 @@ OpenscienceAI captures that argument as **reproducible research documentation** 
 
 # Architecture Overview — Enterprise Operations Intelligence
 
-**System:** Independent reference prototype (documentation Phase 9; code Pending) on **synthetic** multi-tenant operations data.  
+**System:** Independent reference prototype (Phase 9 / 9.1 — **Implemented / Tested**) on **synthetic** multi-tenant operations data. Live CRM/ITSM connectors remain Pending.  
 **Not:** Live CCAI tenant, client CRM, or production Apigee organization.
 
 ---
@@ -696,7 +698,7 @@ flowchart TB
   D --> B
   E --> D
   F --> D
-  UI[Enterprise Workbench React Pending] --> F
+  UI[Enterprise Workbench React Implemented] --> F
   UI --> D
 ```
 
@@ -1041,11 +1043,11 @@ Escalation: E07 routes to coach with immutable timeline.
 
 ---
 
-# Playbook Chapter 01 — E01 Ops Command Center
+# Playbook Chapter 01 — E01 Enterprise Operations Command Center
 
 ## Purpose
 
-Leadership and coach control tower: queue depth, escalation backlog, integration error budget, Marco cap indicator. Links to E07/E14. Future code: `application/commandCenter.ts`.
+Command-center control tower for queue depth, escalation backlog, integration error budget, and autonomy-cap indicators across synthetic tenants.
 
 ## Inputs
 
@@ -1054,7 +1056,7 @@ Leadership and coach control tower: queue depth, escalation backlog, integration
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1086,11 +1088,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 02 — E02 Tenant & Client Boundary
+# Playbook Chapter 02 — E02 Client & Contract Management
 
 ## Purpose
 
-Tenant switcher with hard session reset; Aurora vs Borealis policy packs; lint for shared credentials in manifests.
+Client/contract registry for Aurora/Borealis-style tenants: membership, contract scope, and SoR ownership boundaries.
 
 ## Inputs
 
@@ -1099,7 +1101,7 @@ Tenant switcher with hard session reset; Aurora vs Borealis policy packs; lint f
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1131,11 +1133,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 03 — E03 Queue & Workforce Model
+# Playbook Chapter 03 — E03 Contact Center Operations
 
 ## Purpose
 
-Synthetic queue definitions (`AUR-RET-CHAT-EN`, `BOR-FLD-VOICE-EN`); staffing inputs for E09; channel and language metadata.
+Contact-center queue and workforce model: routing inputs, agent availability, and interaction volume fixtures.
 
 ## Inputs
 
@@ -1144,7 +1146,7 @@ Synthetic queue definitions (`AUR-RET-CHAT-EN`, `BOR-FLD-VOICE-EN`); staffing in
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1176,11 +1178,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 04 — E04 Real-Time Agent Assist
+# Playbook Chapter 04 — E04 Agent Workspace & Copilot
 
 ## Purpose
 
-L1–L2 suggestion stream with grounding_status; maps to TARGET CCAI Agent Assist; no auto-send.
+Agent workspace with governed assist surfaces (L1–L2): context card, draft suggestions, and human-in-the-loop controls.
 
 ## Inputs
 
@@ -1189,7 +1191,7 @@ L1–L2 suggestion stream with grounding_status; maps to TARGET CCAI Agent Assis
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1221,11 +1223,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 05 — E05 Knowledge & Policy Corpus
+# Playbook Chapter 05 — E05 Ticketing & Incident Lifecycle
 
 ## Purpose
 
-Versioned articles per tenant; effective dates; retrieval fail-closed; local keyword index for public demo.
+Ticketing and incident lifecycle: create/update/resolve work items with auditability and tenant isolation.
 
 ## Inputs
 
@@ -1234,7 +1236,7 @@ Versioned articles per tenant; effective dates; retrieval fail-closed; local key
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1266,11 +1268,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 06 — E06 Work-Item Routing
+# Playbook Chapter 06 — E06 Knowledge Management
 
 ## Purpose
 
-Work item lifecycle states; correlation ids for events; synthetic case generator seeded.
+Knowledge management: versioned corpus partitions, retrieval fail-closed behavior, and prompt-injection defenses.
 
 ## Inputs
 
@@ -1279,7 +1281,7 @@ Work item lifecycle states; correlation ids for events; synthetic case generator
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1311,11 +1313,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 07 — E07 Exceptions & Escalations
+# Playbook Chapter 07 — E07 QA Intelligence
 
 ## Purpose
 
-Timeline synthesis from normalized events; coach takeover flag; links E01 alerts.
+QA intelligence: sampling, rubric scoring, and coverage metrics distinct from raw interaction counts.
 
 ## Inputs
 
@@ -1324,7 +1326,7 @@ Timeline synthesis from normalized events; coach takeover flag; links E01 alerts
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1356,11 +1358,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 08 — E08 Quality & Compliance
+# Playbook Chapter 08 — E08 SLA Risk & Capacity Planning
 
 ## Purpose
 
-Rubric sampling tied to assist version; aggregate reporting only in UI copy.
+SLA risk and capacity planning: threshold monitoring, staffing scenarios, and risk vs breach distinctions.
 
 ## Inputs
 
@@ -1369,7 +1371,7 @@ Rubric sampling tied to assist version; aggregate reporting only in UI copy.
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1401,11 +1403,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 09 — E09 Capacity & Forecast
+# Playbook Chapter 09 — E09 Root Cause Analysis
 
 ## Purpose
 
-Demand curves per queue; what-if staffing scenarios—illustrative not contractual SLA proof.
+Root-cause analysis workspace: structured timelines, contributing factors, and linked corrective actions.
 
 ## Inputs
 
@@ -1414,7 +1416,7 @@ Demand curves per queue; what-if staffing scenarios—illustrative not contractu
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1446,11 +1448,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 10 — E10 Executive Analytics
+# Playbook Chapter 10 — E10 Client Portal
 
 ## Purpose
 
-Looker-style synthetic explores: assist adoption, integration latency, approval throughput.
+Client portal views for authorized tenant stakeholders (read-scoped synthetic dashboards and case status).
 
 ## Inputs
 
@@ -1459,7 +1461,7 @@ Looker-style synthetic explores: assist adoption, integration latency, approval 
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1491,11 +1493,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 11 — E11 Integration Fabric
+# Playbook Chapter 11 — E11 AI Agent Registry & Evaluation
 
 ## Purpose
 
-Mock Apigee products: `read_account_context`, `prepare_case_update`, `execute_case_update`; Application Integration retry semantics documented.
+AI agent registry and evaluation lab: registered assistants, capability declarations, and promotion gates.
 
 ## Inputs
 
@@ -1504,7 +1506,7 @@ Mock Apigee products: `read_account_context`, `prepare_case_update`, `execute_ca
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1540,7 +1542,7 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ## Purpose
 
-MCP-inspired manifests, risk tiers, schema validation, correlation id propagation to SoR ack.
+Governed tool gateway (L1–L4): authority checks, SoD on L4, SHA-256 approval/idempotency digests.
 
 ## Inputs
 
@@ -1549,7 +1551,7 @@ MCP-inspired manifests, risk tiers, schema validation, correlation id propagatio
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1581,11 +1583,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 13 — E13 Agent Evaluation Lab
+# Playbook Chapter 13 — E13 Integration Center
 
 ## Purpose
 
-Golden transcript replay with SEED=42; leaderboard; shadow-mode checklist for external pilots.
+Integration center: simulated CRM/ITSM connectors, outbox/inbox, delivery_failed ≠ SoR sync.
 
 ## Inputs
 
@@ -1594,7 +1596,7 @@ Golden transcript replay with SEED=42; leaderboard; shadow-mode checklist for ex
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1626,11 +1628,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 14 — E14 Autonomy & Approvals
+# Playbook Chapter 14 — E14 Data & Business Intelligence
 
 ## Purpose
 
-State machine L3→L4; single-use approval tokens; incident lifecycle per architecture/autonomy-model.md.
+Data and BI: operational indicators with honest null/`n/a` denominators; no invented AHT/CSAT deltas.
 
 ## Inputs
 
@@ -1639,7 +1641,7 @@ State machine L3→L4; single-use approval tokens; incident lifecycle per archit
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1671,11 +1673,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 15 — E15 FinOps Telemetry
+# Playbook Chapter 15 — E15 Identity, Security & Governance
 
 ## Purpose
 
-Synthetic meters: agent-minutes, tokens, BQ bytes, Run requests; tagged by tenant_id and marco_version.
+Identity, security, and governance simulation: identity-derived permissions, tenant membership, audit trail.
 
 ## Inputs
 
@@ -1684,7 +1686,7 @@ Synthetic meters: agent-minutes, tokens, BQ bytes, Run requests; tagged by tenan
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
@@ -1716,11 +1718,11 @@ Coaches validate UX in UAT-EO scenarios before any external pilot (see [`../../v
 
 ---
 
-# Playbook Chapter 16 — E16 Governance Console
+# Playbook Chapter 16 — E16 FinOps & Commercial Intelligence
 
 ## Purpose
 
-Max autonomy per environment; corpus freeze; audit export; responsible-AI disclaimer surfaces.
+FinOps and commercial intelligence framing: cost drivers and illustrative metering — not measured ROI (EVID-EO-010).
 
 ## Inputs
 
@@ -1729,7 +1731,7 @@ Max autonomy per environment; corpus freeze; audit export; responsible-AI discla
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

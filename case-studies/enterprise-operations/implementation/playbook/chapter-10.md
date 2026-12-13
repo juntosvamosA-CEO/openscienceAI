@@ -1,8 +1,8 @@
-# Playbook Chapter 10 — E10 Executive Analytics
+# Playbook Chapter 10 — E10 Client Portal
 
 ## Purpose
 
-Looker-style synthetic explores: assist adoption, integration latency, approval throughput.
+Client portal views for authorized tenant stakeholders (read-scoped synthetic dashboards and case status).
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Looker-style synthetic explores: assist adoption, integration latency, approval 
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

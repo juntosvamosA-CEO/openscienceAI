@@ -1,8 +1,8 @@
-# Playbook Chapter 14 — E14 Autonomy & Approvals
+# Playbook Chapter 14 — E14 Data & Business Intelligence
 
 ## Purpose
 
-State machine L3→L4; single-use approval tokens; incident lifecycle per architecture/autonomy-model.md.
+Data and BI: operational indicators with honest null/`n/a` denominators; no invented AHT/CSAT deltas.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ State machine L3→L4; single-use approval tokens; incident lifecycle per archit
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

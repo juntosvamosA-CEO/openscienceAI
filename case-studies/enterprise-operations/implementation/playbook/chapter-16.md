@@ -1,8 +1,8 @@
-# Playbook Chapter 16 — E16 Governance Console
+# Playbook Chapter 16 — E16 FinOps & Commercial Intelligence
 
 ## Purpose
 
-Max autonomy per environment; corpus freeze; audit export; responsible-AI disclaimer surfaces.
+FinOps and commercial intelligence framing: cost drivers and illustrative metering — not measured ROI (EVID-EO-010).
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Max autonomy per environment; corpus freeze; audit export; responsible-AI discla
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

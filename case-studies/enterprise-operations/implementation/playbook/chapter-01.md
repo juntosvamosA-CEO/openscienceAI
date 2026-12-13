@@ -1,8 +1,8 @@
-# Playbook Chapter 01 — E01 Ops Command Center
+# Playbook Chapter 01 — E01 Enterprise Operations Command Center
 
 ## Purpose
 
-Leadership and coach control tower: queue depth, escalation backlog, integration error budget, Marco cap indicator. Links to E07/E14. Future code: `application/commandCenter.ts`.
+Command-center control tower for queue depth, escalation backlog, integration error budget, and autonomy-cap indicators across synthetic tenants.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Leadership and coach control tower: queue depth, escalation backlog, integration
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

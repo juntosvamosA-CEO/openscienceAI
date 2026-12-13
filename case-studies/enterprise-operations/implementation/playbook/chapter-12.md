@@ -2,7 +2,7 @@
 
 ## Purpose
 
-MCP-inspired manifests, risk tiers, schema validation, correlation id propagation to SoR ack.
+Governed tool gateway (L1–L4): authority checks, SoD on L4, SHA-256 approval/idempotency digests.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ MCP-inspired manifests, risk tiers, schema validation, correlation id propagatio
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

@@ -4,7 +4,7 @@
 
 | Dimension | July 2026 historical blueprint | OpenscienceAI Phase 9 portfolio |
 |-----------|--------------------------------|----------------------------------|
-| Authority | Personal strategic proposal; not corporate approval | Documentation + synthetic reference (code Pending) |
+| Authority | Personal strategic proposal; not corporate approval | Documentation + synthetic reference (Implemented / Tested in Phase 9 / 9.1; live connectors Pending) |
 | Tenants | Abstract multi-client BPO pattern | `TEN-AURORA`, `TEN-BOREALIS` synthetic fixtures only |
 | Google Cloud | **Target** mapping (CCAI, Gemini, ADK, Apigee, etc.) | No live GCP project; diagrams labeled TARGET |
 | Client systems | CRM / ITSM / ERP remain client-owned | Simulated event stubs in future `fixtures/` |

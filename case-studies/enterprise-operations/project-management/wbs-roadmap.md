@@ -13,7 +13,7 @@
 | 5.0 | Playbook E01–E16 | implementation/playbook/* |
 | 6.0 | Validation package | test-plan, pilot-gates |
 | 7.0 | Evidence & results | evidence.json, matrices |
-| 8.0 | Reference code (Pending) | src/features/enterprise |
+| 8.0 | Reference laboratory (Implemented / Tested) | src/features/enterprise-operations |
 | 9.0 | Portfolio UI section (Pending) | #enterprise workbench |
 
 ---

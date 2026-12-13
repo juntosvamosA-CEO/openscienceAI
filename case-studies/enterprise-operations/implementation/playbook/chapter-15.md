@@ -1,8 +1,8 @@
-# Playbook Chapter 15 — E15 FinOps Telemetry
+# Playbook Chapter 15 — E15 Identity, Security & Governance
 
 ## Purpose
 
-Synthetic meters: agent-minutes, tokens, BQ bytes, Run requests; tagged by tenant_id and marco_version.
+Identity, security, and governance simulation: identity-derived permissions, tenant membership, audit trail.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Synthetic meters: agent-minutes, tokens, BQ bytes, Run requests; tagged by tenan
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

@@ -1,8 +1,8 @@
-# Playbook Chapter 13 — E13 Agent Evaluation Lab
+# Playbook Chapter 13 — E13 Integration Center
 
 ## Purpose
 
-Golden transcript replay with SEED=42; leaderboard; shadow-mode checklist for external pilots.
+Integration center: simulated CRM/ITSM connectors, outbox/inbox, delivery_failed ≠ SoR sync.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Golden transcript replay with SEED=42; leaderboard; shadow-mode checklist for ex
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

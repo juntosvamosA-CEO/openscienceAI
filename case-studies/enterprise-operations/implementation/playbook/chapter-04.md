@@ -1,8 +1,8 @@
-# Playbook Chapter 04 — E04 Real-Time Agent Assist
+# Playbook Chapter 04 — E04 Agent Workspace & Copilot
 
 ## Purpose
 
-L1–L2 suggestion stream with grounding_status; maps to TARGET CCAI Agent Assist; no auto-send.
+Agent workspace with governed assist surfaces (L1–L2): context card, draft suggestions, and human-in-the-loop controls.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ L1–L2 suggestion stream with grounding_status; maps to TARGET CCAI Agent Assis
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

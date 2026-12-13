@@ -1,8 +1,8 @@
-# Playbook Chapter 11 — E11 Integration Fabric
+# Playbook Chapter 11 — E11 AI Agent Registry & Evaluation
 
 ## Purpose
 
-Mock Apigee products: `read_account_context`, `prepare_case_update`, `execute_case_update`; Application Integration retry semantics documented.
+AI agent registry and evaluation lab: registered assistants, capability declarations, and promotion gates.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Mock Apigee products: `read_account_context`, `prepare_case_update`, `execute_ca
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules
