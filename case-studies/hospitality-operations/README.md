@@ -152,7 +152,18 @@ The independent browser-based prototype implements five deterministic modules us
 |---|---|---|---|
 | **Hospitality Intelligence Architecture** | Solution Design | 6-layer specification, STRIDE threat model, and GDPR Art. 25 analysis completed | Integration adapter contract refinement |
 | **FoodOps Operational Stream** | Early Implementation | Conceived from operational pain point; positive management interest (Oct 2026); early implementation phase | Single-property pilot measurement (`Pending`) |
-| **Public Reference Prototype** | Tested Demonstrator | Fully functional local React/TypeScript SPA on synthetic data (37/37 Vitest tests passing) | Ongoing open-science maintenance |
+| **Public Reference Prototype** | Tested Demonstrator | Fully functional local React/TypeScript SPA on synthetic data (run `npm test` for current totals) | Ongoing open-science maintenance |
+
+---
+
+## 9b. FoodOps Document Library (Phase 9.2)
+
+Flagship F&B program landing page and professional deliverables (executive summary through methodology register):
+
+- Landing: [`foodops/README.md`](foodops/README.md)  
+- Library index: [`foodops/documents/README.md`](foodops/documents/README.md)  
+- Sanitized PDFs: [`foodops/exports/`](foodops/exports/)  
+- Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](../../docs/audits/phase92-documentation-gap-matrix.md)
 
 ---
 

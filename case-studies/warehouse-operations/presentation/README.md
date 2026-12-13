@@ -18,3 +18,8 @@
 | 12 | slide-12.md | Conclusions & next steps |
 
 Reproduce demo: `npm run dev` → `#warehouse`.
+
+## Slide-layout PDF (Phase 9.2)
+
+Landscape one-slide-per-page export: `../exports/Warehouse-Executive-Presentation-Slides.pdf` via `npm run export:presentation-slides`.
+Markdown slide files remain the editable source.

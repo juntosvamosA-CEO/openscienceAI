@@ -1,115 +1,51 @@
 /**
  * Sanitized PDF export for FoodOps documentation (reference artifacts).
  * Uses Playwright Chromium print-to-PDF. No confidential source materials.
+ * Phase 9.2: cover page, document ID, limitations banner; Markdown remains canonical.
  */
-import { chromium } from 'playwright';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  concatMarkdown,
+  firstParagraph,
+  mdBodyToHtml,
+  printPdf,
+  wrapDocumentHtml,
+} from './lib/pdf-export-common.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const foodops = path.join(root, 'case-studies/hospitality-operations/foodops');
 const outDir = path.join(foodops, 'exports');
+const docsDir = path.join(foodops, 'documents');
 
-function escapeHtml(s) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
+const BANNER =
+  '<strong>OpenscienceAI / FoodOps 365</strong> — Sanitized reference documentation. Synthetic data only. Not a live Microsoft tenant deployment. No client identity.';
 
-/** Minimal markdown → HTML (headings, lists, code fences, paragraphs). */
-function mdToHtml(md, title) {
-  const lines = md.split(/\r?\n/);
-  const html = [];
-  let inCode = false;
-  let inList = false;
-  const closeList = () => {
-    if (inList) {
-      html.push('</ul>');
-      inList = false;
-    }
-  };
-  for (const line of lines) {
-    if (line.startsWith('```')) {
-      closeList();
-      if (!inCode) {
-        html.push('<pre><code>');
-        inCode = true;
-      } else {
-        html.push('</code></pre>');
-        inCode = false;
-      }
-      continue;
-    }
-    if (inCode) {
-      html.push(`${escapeHtml(line)}\n`);
-      continue;
-    }
-    if (/^#\s+/.test(line)) {
-      closeList();
-      html.push(`<h1>${escapeHtml(line.replace(/^#\s+/, ''))}</h1>`);
-    } else if (/^##\s+/.test(line)) {
-      closeList();
-      html.push(`<h2>${escapeHtml(line.replace(/^##\s+/, ''))}</h2>`);
-    } else if (/^###\s+/.test(line)) {
-      closeList();
-      html.push(`<h3>${escapeHtml(line.replace(/^###\s+/, ''))}</h3>`);
-    } else if (/^[-*]\s+/.test(line)) {
-      if (!inList) {
-        html.push('<ul>');
-        inList = true;
-      }
-      html.push(`<li>${escapeHtml(line.replace(/^[-*]\s+/, ''))}</li>`);
-    } else if (/^\d+\.\s+/.test(line)) {
-      closeList();
-      html.push(`<p>${escapeHtml(line)}</p>`);
-    } else if (line.trim() === '') {
-      closeList();
-    } else if (line.startsWith('|')) {
-      closeList();
-      html.push(`<pre>${escapeHtml(line)}</pre>`);
-    } else {
-      closeList();
-      html.push(`<p>${escapeHtml(line)}</p>`);
-    }
+async function exists(p) {
+  try {
+    await access(p);
+    return true;
+  } catch {
+    return false;
   }
-  closeList();
-  return `<!doctype html><html><head><meta charset="utf-8"/><title>${escapeHtml(title)}</title>
-  <style>
-    body{font-family:Georgia,serif;font-size:11pt;line-height:1.45;color:#111;margin:24px;}
-    h1{font-size:18pt;border-bottom:1px solid #999;padding-bottom:4px;}
-    h2{font-size:14pt;margin-top:1.2em;}
-    h3{font-size:12pt;}
-    pre{background:#f4f4f4;padding:8px;font-size:9pt;white-space:pre-wrap;}
-    .banner{background:#fff3cd;border:1px solid #856404;padding:8px;margin-bottom:16px;font-size:10pt;}
-    .page-break{page-break-before:always;}
-  </style></head><body>
-  <div class="banner"><strong>OpenscienceAI / FoodOps 365</strong> — Sanitized reference documentation. Synthetic data only. Not a live Microsoft tenant deployment. No client identity.</div>
-  ${html.join('\n')}
-  </body></html>`;
 }
 
-async function concatMarkdown(files, heading) {
-  const parts = [`# ${heading}\n`];
-  for (const f of files) {
-    const text = await readFile(f, 'utf8');
-    parts.push(`\n\n---\n\n${text}`);
-  }
-  return parts.join('\n');
-}
-
-async function printPdf(html, pdfPath) {
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.setContent(html, { waitUntil: 'load' });
-  await page.pdf({
-    path: pdfPath,
-    format: 'A4',
-    printBackground: true,
-    margin: { top: '16mm', bottom: '16mm', left: '14mm', right: '14mm' },
+async function exportOne({ title, documentId, files, pdfName, mdName }) {
+  const md = await concatMarkdown(files, title);
+  const html = wrapDocumentHtml({
+    title,
+    documentId,
+    version: '1.0',
+    revisionDate: '2026-12-13',
+    caseLabel: 'FoodOps 365',
+    bannerHtml: BANNER,
+    bannerClass: 'banner',
+    executiveSummary: firstParagraph(md),
+    bodyHtml: mdBodyToHtml(md),
   });
-  await browser.close();
+  if (mdName) await writeFile(path.join(outDir, mdName), md);
+  await printPdf(html, path.join(outDir, pdfName));
 }
 
 async function main() {
@@ -120,31 +56,32 @@ async function main() {
     .filter((f) => /^chapter-\d+\.md$/.test(f))
     .sort()
     .map((f) => path.join(playbookDir, f));
-  const playbookMd = await concatMarkdown(chapters, 'FoodOps Technical Implementation Playbook');
-  await writeFile(path.join(outDir, 'FoodOps-Technical-Implementation-Playbook.md'), playbookMd);
-  await printPdf(
-    mdToHtml(playbookMd, 'FoodOps Technical Implementation Playbook'),
-    path.join(outDir, 'FoodOps-Technical-Implementation-Playbook.pdf')
-  );
+  await exportOne({
+    title: 'FoodOps Technical Implementation Playbook',
+    documentId: 'FOPS-PDF-PLAYBOOK',
+    files: chapters,
+    pdfName: 'FoodOps-Technical-Implementation-Playbook.pdf',
+    mdName: 'FoodOps-Technical-Implementation-Playbook.md',
+  });
 
   const slideDir = path.join(foodops, 'presentation');
   const slides = (await readdir(slideDir))
     .filter((f) => /^slide-\d+\.md$/.test(f))
     .sort()
     .map((f) => path.join(slideDir, f));
-  const slidesMd = await concatMarkdown(slides, 'FoodOps Executive Presentation');
-  await writeFile(path.join(outDir, 'FoodOps-Executive-Presentation.md'), slidesMd);
-  await printPdf(
-    mdToHtml(slidesMd, 'FoodOps Executive Presentation'),
-    path.join(outDir, 'FoodOps-Executive-Presentation.pdf')
-  );
+  await exportOne({
+    title: 'FoodOps Executive Presentation',
+    documentId: 'FOPS-PDF-EXEC-PRES',
+    files: slides,
+    pdfName: 'FoodOps-Executive-Presentation.pdf',
+    mdName: 'FoodOps-Executive-Presentation.md',
+  });
 
   const pmDir = path.join(foodops, 'project-management');
   const pmFiles = (await readdir(pmDir))
     .filter((f) => f.endsWith('.md'))
     .sort()
     .map((f) => path.join(pmDir, f));
-  // Include key process/research companions in the PM dossier PDF
   const extras = [
     path.join(foodops, 'processes/sipoc.md'),
     path.join(foodops, 'processes/as-is-to-be.md'),
@@ -153,30 +90,58 @@ async function main() {
     path.join(foodops, 'validation/pilot-gates.md'),
     path.join(foodops, 'validation/uat-acceptance.md'),
   ];
-  const dossierMd = await concatMarkdown([...pmFiles, ...extras], 'FoodOps Project Management Dossier');
-  await writeFile(path.join(outDir, 'FoodOps-Project-Management-Dossier.md'), dossierMd);
-  await printPdf(
-    mdToHtml(dossierMd, 'FoodOps Project Management Dossier'),
-    path.join(outDir, 'FoodOps-Project-Management-Dossier.pdf')
-  );
+  await exportOne({
+    title: 'FoodOps Project Management Dossier',
+    documentId: 'FOPS-PDF-PM-DOSSIER',
+    files: [...pmFiles, ...extras],
+    pdfName: 'FoodOps-Project-Management-Dossier.pdf',
+    mdName: 'FoodOps-Project-Management-Dossier.md',
+  });
+
+  // Phase 9.2 professional library PDFs (when documents exist)
+  const librarySpecs = [
+    ['01-executive-summary.md', 'FoodOps-Executive-Summary.pdf', 'FOPS-PDF-001'],
+    ['03-operational-research-report.md', 'FoodOps-Operational-Research-Report.pdf', 'FOPS-PDF-003'],
+    ['06-feasibility-study.md', 'FoodOps-Feasibility-Study.pdf', 'FOPS-PDF-006'],
+    ['09-project-management-plan.md', 'FoodOps-Project-Management-Plan.pdf', 'FOPS-PDF-009'],
+    ['11-risk-security-compliance-assessment.md', 'FoodOps-Risk-Security-Compliance.pdf', 'FOPS-PDF-011'],
+    ['13-validation-experimental-results.md', 'FoodOps-Validation-Experimental-Results.pdf', 'FOPS-PDF-013'],
+  ];
+  for (const [src, pdfName, documentId] of librarySpecs) {
+    const full = path.join(docsDir, src);
+    if (await exists(full)) {
+      await exportOne({
+        title: src.replace(/\.md$/, '').replace(/^\d+-/, '').replace(/-/g, ' '),
+        documentId,
+        files: [full],
+        pdfName,
+      });
+    }
+  }
 
   await writeFile(
     path.join(outDir, 'README.md'),
     `# FoodOps sanitized PDF exports
 
-Generated by \`npm run export:foodops-pdfs\` using Playwright print-to-PDF.
+Generated by \`npm run export:foodops-pdfs\` using Playwright print-to-PDF (Phase 9.2 cover metadata).
 
 | Artifact | PDF | Editable source |
 |----------|-----|-----------------|
-| Executive Presentation | FoodOps-Executive-Presentation.pdf | presentation/slide-*.md + concatenated .md |
+| Executive Presentation | FoodOps-Executive-Presentation.pdf | presentation/slide-*.md |
 | Technical Playbook | FoodOps-Technical-Implementation-Playbook.pdf | implementation/playbook/chapter-*.md |
-| Project Management Dossier | FoodOps-Project-Management-Dossier.pdf | project-management/*.md (+ process companions) |
+| Project Management Dossier | FoodOps-Project-Management-Dossier.pdf | project-management/*.md (+ companions) |
+| Executive Summary | FoodOps-Executive-Summary.pdf | documents/01-executive-summary.md |
+| Operational Research | FoodOps-Operational-Research-Report.pdf | documents/03-*.md |
+| Feasibility Study | FoodOps-Feasibility-Study.pdf | documents/06-*.md |
+| Project Management Plan | FoodOps-Project-Management-Plan.pdf | documents/09-*.md |
+| Risk / Security / Compliance | FoodOps-Risk-Security-Compliance.pdf | documents/11-*.md |
+| Validation Results | FoodOps-Validation-Experimental-Results.pdf | documents/13-*.md |
 
-**Classification:** Sanitized reference documentation. No client identity. Not production deployment evidence.
+**Classification:** Sanitized reference documentation. No client identity. Not production deployment evidence. Markdown remains canonical.
 `
   );
 
-  console.log('Wrote PDFs to', outDir);
+  console.log('Wrote FoodOps PDFs to', outDir);
 }
 
 main().catch((err) => {

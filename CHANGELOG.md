@@ -6,6 +6,30 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.8.2] — 2026-12-13
+
+### Added
+- Phase 9.2 GitHub-first portfolio documentation: professional `documents/` libraries (deliverables 01–14) for FoodOps, Warehouse, and Enterprise Operations.
+- Standalone feasibility studies, consolidated validation reports, case-level methodology/provenance registers, and role-based case-study landing READMEs.
+- Documentation audits: `docs/audits/phase92-documentation-gap-matrix.md`, `docs/audits/phase92-source-provenance-audit.md`.
+- Shared PDF export helpers (`scripts/lib/pdf-export-common.mjs`) with cover metadata; expanded export scripts; landscape slide-layout PDF exporter (`npm run export:presentation-slides`, `npm run export:all-pdfs`).
+
+### Changed
+- Root `README.md` redesigned as a professional portfolio index (research/docs first; install/stack secondary).
+- Transparent financial sensitivity models expanded for FoodOps, Warehouse (aligned to `businessIntel.ts`), and Enterprise (explicit zero unverified AHT benefit).
+- FoodOps research/architecture/charter/business-case stubs expanded for independent readability.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-017 |
+| Objective | Make every flagship project evaluable on GitHub without running software or visiting an external site; stop prioritizing frontend features. |
+| Methodology | Documentation audit → gap matrix → reuse/expand artifacts → publication PDFs; GOV-001…011; evidence SSOT preserved. |
+| Verification | `npm test`, `npm run build`, documentation link checks, PDF export regeneration; PR opened (not auto-merged). Depends on unmerged PR #5 for Enterprise baseline. |
+| Limitations | Empirical gaps (field time studies, live connectors, measured ROI, signed charters) remain Pending — documentation completeness ≠ empirical closure. No open-source license change. Repository stays private. |
+
+---
+
 ## [0.8.1] — 2026-12-13
 
 ### Fixed

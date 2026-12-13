@@ -4,59 +4,70 @@
 
 ---
 
-# AI-Native Enterprise Operations — Case Study Documentation
+# AI-Native Enterprise Operations — Document Landing Page
 
-> **Classification:** Independent conceptual strategic proposal (July 2026) within the OpenscienceAI portfolio, plus a **reference prototype** on synthetic data. **Not** an approved corporate strategy, production deployment, or measured savings claim.  
-> **Boundary:** The **provider** owns the operational intelligence layer; each **client** retains CRM, ITSM, ERP, and related systems of record.  
-> **Evidence SSOT:** [`results/evidence.json`](results/evidence.json) — edit claim text only there.
+> **Classification:** Independent conceptual strategic proposal (July 2026) + reference prototype on synthetic data.  
+> **Not** an approved corporate strategy, production deployment, or measured savings claim.  
+> **Boundary:** Provider owns the operational intelligence layer; clients retain CRM/ITSM/ERP systems of record.  
+> **Evidence SSOT:** [`results/evidence.json`](results/evidence.json)  
+> **Document library:** [`documents/`](documents/)  
+> **Canonical module map:** [`data/module-manifest.json`](data/module-manifest.json) (E01–E16 below)
+
+Understand this project on GitHub without running software.
+
+---
 
 ## Anonymization notice
 
-Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN-BOREALIS`) illustrate multi-tenant boundaries. This repository **does not** name employers, real BPO clients, vendor tenants, or proprietary integration endpoints. Google Cloud product names appear as **target architecture mappings** only—not as deployed or contracted components in this portfolio.
+Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN-BOREALIS`) only. Google Cloud product names are **TARGET architecture mappings** — not deployed or contracted components in this portfolio.
+
+---
+
+## Role-based reading paths
+
+### Executives
+1. [`documents/01-executive-summary.md`](documents/01-executive-summary.md)  
+2. [`presentation/`](presentation/) · [`exports/`](exports/)  
+3. [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md)  
+4. [`project-management/business-case.md`](project-management/business-case.md)  
+5. [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md)
+
+### Engineers
+1. [`research/strategic-blueprint.md`](research/strategic-blueprint.md)  
+2. [`architecture/`](architecture/) · [`architecture/google-reference.md`](architecture/google-reference.md) (TARGET)  
+3. [`implementation/playbook/`](implementation/playbook/)  
+4. [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md)  
+5. Code: `src/features/enterprise-operations/`
+
+### Researchers
+1. [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md)  
+2. [`research/historical-design-choices.md`](research/historical-design-choices.md)  
+3. [`documents/14-references-methodology-register.md`](documents/14-references-methodology-register.md)  
+4. [`results/evidence-register.md`](results/evidence-register.md)
+
+### Project managers
+1. [`project-management/charter.md`](project-management/charter.md)  
+2. [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md)  
+3. [`documents/10-process-engineering-dossier.md`](documents/10-process-engineering-dossier.md)  
+4. [`documents/11-risk-security-compliance-assessment.md`](documents/11-risk-security-compliance-assessment.md)
+
+Full index: [`documents/README.md`](documents/README.md).
+
+---
 
 ## Status
 
-| Layer | Status | Notes |
-|-------|--------|-------|
-| Strategic blueprint (July 2026 reconstruction) | Documented | Sections 1–26 in [`research/strategic-blueprint.md`](research/strategic-blueprint.md) |
-| Historical vs portfolio separation | Documented | [`research/historical-design-choices.md`](research/historical-design-choices.md) |
-| Target Google reference architecture | Documented | [`architecture/google-reference.md`](architecture/google-reference.md) — **not deployed** |
-| Domain engines / workbench E01–E16 | **Implemented in Prototype / Tested** | `src/features/enterprise-operations` + Vitest + Playwright |
-| Live CRM/ITSM connectors, AHT/CSAT deltas, ROI | **Pending** | EVID-EO-010; no invented outcomes |
-| Autonomy above L4 unsupervised execute | **Blocked** | L4 requires explicit human approval in blueprint and gateway |
+| Layer | Status |
+|-------|--------|
+| Strategic blueprint (July 2026 reconstruction) | Documented |
+| Historical vs portfolio separation | Documented |
+| Domain engines / workbench E01–E16 | **Implemented / Tested** (Phase 9 / 9.1) |
+| Live CRM/ITSM connectors, AHT/CSAT, ROI | **Pending** (EVID-EO-010) |
+| Autonomy above L4 unsupervised execute | **Blocked** |
 
-## Navigate
+---
 
-| Area | Path |
-|------|------|
-| Strategic blueprint (26 sections) | [`research/strategic-blueprint.md`](research/strategic-blueprint.md) |
-| Historical design choices | [`research/historical-design-choices.md`](research/historical-design-choices.md) |
-| Hypotheses | [`research/hypotheses.md`](research/hypotheses.md) |
-| Project management dossier | [`project-management/`](project-management/) |
-| Processes (as-is/to-be, SIPOC, BPMN) | [`processes/`](processes/) |
-| Architecture | [`architecture/`](architecture/) |
-| Implementation playbook (E01–E16) | [`implementation/playbook/`](implementation/playbook/) |
-| Data contracts | [`data/`](data/) |
-| Validation & pilots | [`validation/`](validation/) |
-| Results & evidence register | [`results/`](results/) |
-| Executive presentation | [`presentation/`](presentation/) |
-| Responsible AI | [`governance/responsible-ai.md`](governance/responsible-ai.md) |
-| Consolidated exports | [`exports/`](exports/) |
-
-## Reproduce
-
-```bash
-npm ci
-npm test -- tests/features/enterprise-operations
-npm run build
-npm run test:e2e -- e2e/enterprise-workflows.spec.ts
-npm run export:enterprise-pdfs
-npm run dev        # portfolio section #enterprise — E01–E16
-```
-
-Synthetic seed and snapshot export are available from the workbench toolbar (`enterprise-snapshot.json`).
-
-## Module map (code ↔ docs)
+## Module map (canonical)
 
 | Module | Workbench | Playbook |
 |--------|-----------|----------|
@@ -77,9 +88,18 @@ Synthetic seed and snapshot export are available from the workbench toolbar (`en
 | E15 | Security & Governance | chapter-15 |
 | E16 | FinOps | chapter-16 |
 
-Manifest: [`data/module-manifest.json`](data/module-manifest.json).
+---
 
-Application code: `src/features/enterprise-operations/`.
+## Optional laboratory reproduction
+
+```bash
+npm ci
+npm test -- tests/features/enterprise-operations
+npm run build
+npm run export:enterprise-pdfs
+npm run export:presentation-slides
+npm run dev   # optional — #enterprise
+```
 
 
 

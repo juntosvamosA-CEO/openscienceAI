@@ -1,7 +1,7 @@
 {
   "name": "openscienceai",
   "private": true,
-  "version": "0.8.1",
+  "version": "0.8.2",
   "type": "module",
   "engines": {
     "node": ">=20 <25",
@@ -16,6 +16,8 @@
     "export:foodops-pdfs": "node scripts/export-foodops-pdfs.mjs",
     "export:warehouse-pdfs": "node scripts/export-warehouse-pdfs.mjs",
     "export:enterprise-pdfs": "node scripts/export-enterprise-pdfs.mjs",
+    "export:presentation-slides": "node scripts/export-presentation-slides.mjs",
+    "export:all-pdfs": "npm run export:foodops-pdfs && npm run export:warehouse-pdfs && npm run export:enterprise-pdfs && npm run export:presentation-slides",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false"
   },

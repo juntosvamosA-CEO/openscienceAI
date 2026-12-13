@@ -6,23 +6,75 @@
 
 # Business Case — FoodOps 365 (Illustrative)
 
-**Document class:** Prospective / sensitivity model. **Not verified financial results.**
+> **Document ID:** FOPS-DOC-005-SRC · **Version:** 1.1 · **Date:** 2026-12-13  
+> **Document class:** Prospective / sensitivity-linked. **Not verified financial results.**
 
-## Value hypotheses (unverified)
-- Faster exception closure through ownership and due dates.
-- Reduced silent stock drift via atomic receipts and paired transfers.
-- Better breakfast prep alignment via cover aggregates + standards.
+---
 
-## Cost categories (illustrative TCO inputs)
-| Category | Reference note |
-|----------|----------------|
-| Licenses (Power Platform / Dataverse) | Production-only; not incurred by local reference |
-| Integration build (PMS/POS) | Pending supplier/IT validation |
-| Change management / training | Required for any pilot |
-| Local reference maintenance | Covered by portfolio engineering |
+## 1. Decision ask (portfolio vs production)
 
-## ROI sensitivity
-ROI is **not claimed**. Any pilot must measure before/after with agreed denominators. See `tco-roi-sensitivity.md`.
+| Ask | Authority in this repo |
+|-----|------------------------|
+| Publish anonymized FoodOps case + synthetic reference | Portfolio owner — **yes** |
+| Fund Microsoft tenant + connectors for a live property | Organizational sponsor — **Pending / not claimed** |
+
+---
+
+## 2. Problem and strategic fit
+
+Observed F&B recording fragmentation creates exception lag, static breakfast planning friction, and weak ownership loops (see [`../documents/03-operational-research-report.md`](../documents/03-operational-research-report.md)). FoodOps proposes a perform→record→detect→assign→resolve→learn control plane that **preserves** PMS/POS/accounting systems of record.
+
+---
+
+## 3. Options (summary)
+
+Aligned with [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md): status quo · spreadsheet hardening · custom greenfield · Microsoft TARGET · synthetic reference. Preferred production path: **Microsoft TARGET** after gates; preferred research path: **synthetic reference** (delivered).
+
+---
+
+## 4. Value hypotheses (unverified)
+
+| Hypothesis | Mechanism | Evidence class |
+|------------|-----------|----------------|
+| Faster exception closure | Ownership, due dates, evidence attachments (F11) | Proposed / partially Tested in lab |
+| Reduced silent stock drift | Atomic receipts + paired transfers | Tested (invariants) in lab |
+| Better breakfast prep alignment | Cover aggregates + standards (F10) | Tested synthetically; field waste % Pending |
+
+---
+
+## 5. Cost structure
+
+| Category | Nature | Notes |
+|----------|--------|-------|
+| Licenses (Power Platform / Dataverse) | OPEX | Production-only; not incurred by local reference |
+| Integration build (PMS/POS/OCR) | CAPEX-like | Pending supplier/IT validation |
+| Change management / training | CAPEX-like | Required for any pilot |
+| ALM / support | OPEX | Production |
+| Local reference maintenance | Portfolio engineering | Exclude from hotel TCO unless funded |
+
+Transparent math: [`tco-roi-sensitivity.md`](tco-roi-sensitivity.md).
+
+---
+
+## 6. Benefits logic (non-claiming)
+
+Benefits are modeled as \(B_{yr} = H_{exc} \cdot W \cdot R + E_{err}\). Both \(H_{exc}\) and \(E_{err}\) are **unknown** until measured. Under synthetic placeholders, conservative/base annual nets are negative; optimistic is marginally positive — a sensitivity result, not a forecast.
+
+---
+
+## 7. Risks to value
+
+- Dual-entry during transition erodes adoption.  
+- Connector delays inflate \(C_{int}\).  
+- Confusing lab KPIs with hotel KPIs violates GOV-006.
+
+---
+
+## 8. Recommendation
+
+1. Keep publishing the anonymized laboratory and professional document library.  
+2. Do **not** present synthetic ROI as hotel results.  
+3. Any production pilot must close measurement gates before capital language.
 
 
 
@@ -30,32 +82,60 @@ ROI is **not claimed**. Any pilot must measure before/after with agreed denomina
 
 # Project Charter — FoodOps 365
 
-**Document class:** Prospective plan + retrospective reconstruction of October 2026 initiative framing.  
-**Approvals:** Pending — no forged signatures.  
-**Classification:** Prospective unless noted as Directly Observed.
+> **Document ID:** FOPS-DOC-004-SRC · **Version:** 1.1 · **Date:** 2026-12-13  
+> **Document class:** Prospective plan + retrospective reconstruction of October 2026 initiative framing  
+> **Approvals:** Pending — no forged signatures  
+> **PM plan:** [`../documents/09-project-management-plan.md`](../documents/09-project-management-plan.md)
 
-## Problem statement
-F&B operational work depends on fragmented recording across PMS aggregates, POS sales, supplier documents and stock movements, creating manual handoffs and exception lag.
+---
 
-## Business objective
+## 1. Problem statement
+
+F&B operational work depends on fragmented recording across PMS aggregates, POS sales, supplier documents, and stock movements, creating manual handoffs and exception lag.
+
+## 2. Business objective
+
 Perform → record correctly → detect deviation → assign → resolve → learn, while preserving PMS/POS/accounting authority.
 
-## Scope (In)
-F&B master data, procurement, receiving, inventory ledger, waste, counts, POS theoretical consumption, breakfast replenishment suggestions, supplier invoice matching (simulated), exceptions, analytics, governance simulation.
+## 3. Scope
 
-## Scope (Out)
+### In
+F&B master data, procurement, receiving, inventory ledger, waste, counts, POS theoretical consumption, breakfast replenishment suggestions, supplier invoice matching (simulated), exceptions, analytics, governance simulation (F01–F14).
+
+### Out
 Guest invoice requests, parking, housekeeping, live bank payment, live Microsoft tenant deployment, real commercial integrations.
 
-## Constraints & assumptions
-- Synthetic data only in public/private portfolio repo.
-- Microsoft stack is proposed target mapping (Pending production).
-- Reference app uses React + localStorage snapshot persistence (single-writer limitation).
+## 4. Deliverables
 
-## Success criteria (reference acceptance)
-All F01–F14 modules operable via forms; scenarios A–F reproducible; T01–T12 + invariants green; claims correctly classified; production gates explicitly Pending.
+| Deliverable | Location |
+|-------------|----------|
+| Professional document library (01–14) | [`../documents/`](../documents/) |
+| Implementation playbook | [`../implementation/playbook/`](../implementation/playbook/) |
+| Synthetic reference workbench | `src/features/hospitality/` |
+| Evidence register | [`../results/evidence.json`](../results/evidence.json) |
 
-## Authority
-Portfolio owner authorizes reference implementation. Hotel tenant deployment requires separate organizational authority (not claimed here).
+## 5. Constraints & assumptions
+
+- Synthetic data only in this repository.  
+- Microsoft stack is proposed TARGET mapping (Pending production).  
+- Reference app uses React + localStorage snapshot persistence (single-writer limitation).  
+- No measured hotel ROI is claimed.
+
+## 6. Success criteria
+
+### Reference acceptance (lab)
+All F01–F14 modules operable via forms; scenarios A–F reproducible; acceptance tests + invariants green; claims correctly classified.
+
+### Production acceptance
+Gate 3–6 items in [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md) — **Pending**.
+
+## 7. Authority
+
+Portfolio owner authorizes the reference implementation and publication. Hotel tenant deployment requires separate organizational authority (**not claimed here**).
+
+## 8. Stakeholders / RACI
+
+See [`stakeholders-raci.md`](stakeholders-raci.md).
 
 
 
@@ -164,22 +244,139 @@ A=Accountable R=Responsible C=Consulted I=Informed
 
 ---
 
-# TCO & ROI Sensitivity Model
+# TCO & ROI Sensitivity Model — FoodOps 365
 
-**Illustrative only — no claimed savings.**
+> **Document ID:** FOPS-DOC-012-SRC · **Version:** 1.1 · **Date:** 2026-12-13  
+> **Classification:** ⚠ SYNTHETIC / ILLUSTRATIVE — not measured hotel performance  
+> **Linked deliverable:** [`../documents/12-financial-analysis.md`](../documents/12-financial-analysis.md)
 
-## Variables
-- License seats (Power Platform)
-- Integration build days (PMS/POS/OCR)
-- Exception hours saved per week (unknown)
-- Error cost per mismatch (unknown)
+**Hard rule:** No figure in this document is an achieved savings claim. Sponsor measurement (Gate 5–6) is required before investment decisions. See evidence non-claims in [`../results/evidence.json`](../results/evidence.json).
 
-## Sensitivity
-If exception hours saved = 0, ROI ≤ 0 regardless of license discounts.  
-If integrations slip, TCO rises linearly with vendor days.
+---
 
-## Decision rule
-Do not approve scale-out without Gate 5–6 measurements. This repository does not contain those measurements.
+## 1. Purpose
+
+Provide a transparent cost–benefit **sensitivity frame** so reviewers can see:
+
+1. Which cost drivers dominate TCO  
+2. Which benefit levers would have to be true for payback  
+3. How conservative / base / optimistic bands behave under identical formulas  
+
+The local reference prototype incurs **no** Power Platform license cost. Production TCO is a separate decision.
+
+---
+
+## 2. Notation (integer euros for readability; cents in code where money engines apply)
+
+| Symbol | Meaning | Unit |
+|--------|---------|------|
+| \(C_{lic}\) | Annual platform / license seats (Power Platform / Dataverse TARGET) | € / year |
+| \(C_{int}\) | Integration build (PMS/POS/OCR adapters) — one-time CAPEX-like | € |
+| \(C_{chg}\) | Change management / training — one-time | € |
+| \(C_{ops}\) | Annual support / ALM / monitoring OPEX beyond licenses | € / year |
+| \(H_{exc}\) | Exception-handling labor hours saved per week (assumption) | hours / week |
+| \(W\) | Operating weeks per year | weeks (default 50) |
+| \(R\) | Fully loaded hourly rate for F&B / duty staff (assumption) | € / hour |
+| \(E_{err}\) | Avoided error / waste / mismatch cost per year (assumption) | € / year |
+
+---
+
+## 3. Formulas
+
+**Year-0 CAPEX (illustrative):**
+
+\[
+CAPEX_0 = C_{int} + C_{chg}
+\]
+
+**Annual OPEX (illustrative):**
+
+\[
+OPEX_{yr} = C_{lic} + C_{ops}
+\]
+
+**3-year TCO:**
+
+\[
+TCO_3 = CAPEX_0 + 3 \cdot OPEX_{yr}
+\]
+
+**Annual gross benefit (illustrative):**
+
+\[
+B_{yr} = H_{exc} \cdot W \cdot R + E_{err}
+\]
+
+**Annual net benefit:**
+
+\[
+N_{yr} = B_{yr} - OPEX_{yr}
+\]
+
+**Simple payback (years), only if \(N_{yr} > 0\):**
+
+\[
+Payback = \frac{CAPEX_0}{N_{yr}}
+\]
+
+**3-year ROI (illustrative):**
+
+\[
+ROI_3 = \frac{3 \cdot N_{yr} - CAPEX_0}{TCO_3}
+\]
+
+If \(H_{exc} = 0\) and \(E_{err} = 0\), then \(B_{yr} = 0\) and ROI ≤ 0 regardless of license discounts.
+
+---
+
+## 4. Synthetic scenario table (labeled assumptions)
+
+All inputs below are **workshop placeholders**. They are **not** hotel telemetry.
+
+| Input | Conservative | Base | Optimistic | Provenance |
+|-------|-------------:|-----:|-----------:|------------|
+| \(C_{int}\) (€) | 45 000 | 35 000 | 28 000 | Assumption — vendor days TBD |
+| \(C_{chg}\) (€) | 12 000 | 8 000 | 6 000 | Assumption — training scope TBD |
+| \(C_{lic}\) (€/yr) | 18 000 | 14 000 | 11 000 | Assumption — seat mix TBD |
+| \(C_{ops}\) (€/yr) | 6 000 | 4 500 | 3 500 | Assumption |
+| \(H_{exc}\) (h/wk) | 2 | 5 | 8 | **Unknown** — must be measured |
+| \(R\) (€/h) | 28 | 32 | 36 | Assumption — loaded rate |
+| \(W\) | 50 | 50 | 50 | Calendar convention |
+| \(E_{err}\) (€/yr) | 2 000 | 6 000 | 12 000 | **Unknown** — must be measured |
+
+### Derived outputs (same formulas)
+
+| Metric | Conservative | Base | Optimistic |
+|--------|-------------:|-----:|-----------:|
+| \(CAPEX_0\) | 57 000 | 43 000 | 34 000 |
+| \(OPEX_{yr}\) | 24 000 | 18 500 | 14 500 |
+| \(B_{yr}\) | 4 800 | 14 000 | 26 400 |
+| \(N_{yr}\) | −19 200 | −4 500 | 11 900 |
+| \(TCO_3\) | 129 000 | 98 500 | 77 500 |
+| Payback (yr) | n/a (net negative) | n/a (net negative) | ≈ 2.9 |
+| \(ROI_3\) | negative | negative | ≈ 0.07 |
+
+**Interpretation:** Under these synthetic rates, only the optimistic band shows positive annual net benefit — and even then payback is multi-year. This is a **sensitivity lesson**, not a forecast. Closing Gate 5–6 with measured \(H_{exc}\) and \(E_{err}\) can move the case either direction.
+
+---
+
+## 5. Decision rule
+
+1. Do **not** approve production scale-out on this model alone.  
+2. Require before/after measurement of exception hours and mismatch cost with agreed denominators.  
+3. Re-run the formulas with sponsor-supplied inputs; preserve integer-cent discipline in any implemented calculator.  
+4. Local reference maintenance cost is portfolio engineering — exclude from hotel TCO unless a tenant ops team is funded.
+
+---
+
+## 6. Limitations
+
+- No live license quote, SOW, or time study is attached.  
+- Microsoft TARGET mapping may change packaging and price.  
+- Benefits omit guest satisfaction and brand effects (unmeasured).  
+- Prototype analytics returning `n/a` for missing denominators is intentional honesty, not a KPI failure.
+
+**Related:** [`business-case.md`](business-case.md) · [`../validation/pilot-gates.md`](../validation/pilot-gates.md) · [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md)
 
 
 
@@ -283,17 +480,37 @@ stateDiagram-v2
 
 ---
 
-# DMAIC Roadmap — FoodOps
+# DMAIC Plan — FoodOps 365
 
-| Phase | Activities | Artifacts |
-|-------|------------|-----------|
-| Define | Charter, scope, SIPOC | charter, sipoc |
-| Measure | Fixtures, scenarios, metrics defs | seed, analytics |
-| Analyze | Exceptions, variance, FMEA | fmea, risk register |
-| Improve | Domain invariants, UI modules | commands, workbench |
-| Control | Tests, evidence, control plan | Vitest, E2E, evidence.json |
+> **Document ID:** FOPS-DOC-RES-003 · **Version:** 1.1 · **Date:** 2026-12-13  
+> **Execution mode:** Methodology-aligned practice (retrospective structure over immersion) + Formally Executed lab controls
 
-Prospective methodology application for the reference program; not a claim of completed Six Sigma certification.
+---
+
+## Define
+
+Problem: F&B recording fragmentation and exception lag. Scope: F01–F14 reference modules. Out of scope: live tenant, guest invoicing, parking, housekeeping.
+
+## Measure
+
+| Measure | Lab | Field |
+|---------|-----|-------|
+| Invariant violations | Vitest counts | Pending |
+| E2E PO→receive→exception path | Playwright | Pending on property |
+| Exception aging | Synthetic queues | Pending |
+| Breakfast suggestion vs covers | Synthetic | Pending waste study |
+
+## Analyze
+
+Root themes: missing atomicity, weak ownership, stale planning inputs, integration lag. Tools: SIPOC, as-is/to-be, exception state machine ([`../processes/`](../processes/)).
+
+## Improve
+
+Reference implementation of governed recording loops; Microsoft TARGET mapping for production path ([`../implementation/microsoft-mapping.md`](../implementation/microsoft-mapping.md)).
+
+## Control
+
+Pilot gates ([`../validation/pilot-gates.md`](../validation/pilot-gates.md)), UAT pack, evidence classification discipline (GOV-006). Production control plan remains Pending.
 
 
 

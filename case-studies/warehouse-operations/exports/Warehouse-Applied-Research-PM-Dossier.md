@@ -397,54 +397,97 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 
 # TCO / ROI Sensitivity (Illustrative Only)
 
-**Disclaimer:** All numeric scenarios are **synthetic** for sensitivity analysis. They do **not** represent measured facility performance, approved budgets, or realized ROI (EVID-WH-010). Implemented in W10 BI / Sensitivity module.
+> **WH-DOC-012-SRC** · Version 1.1 · 2026-12-13  
+> **⚠ SYNTHETIC** — does **not** represent measured facility performance, approved budgets, or realized ROI (EVID-WH-010)  
+> **Implementation:** W10 module · `src/features/warehouse/application/businessIntel.ts`
 
 ---
 
-## Parameters (workspace sliders)
+## 1. Purpose
 
-| Parameter | Role in model | Source |
-|-----------|---------------|--------|
-| `shiftsPerDay` | Capacity scaling | User input (illustrative) |
-| `stowsPerShift` | Volume driver | Synthetic default |
-| `secondsSavedPerStow` | Benefit lever | **Assumption** — not measured |
-| `implementationCost` | TCO numerator | **Assumption** |
-| `annualOpex` | Maintenance | **Assumption** |
+Document the **exact** sensitivity math used in the reference laboratory so reviewers can audit economics without running the UI — and so spreadsheet recreations match the code.
 
 ---
 
-## Scenario table (example structure)
+## 2. Code-aligned formulas (integer minor units / cents)
 
-| Scenario | secondsSavedPerStow | implementationCost | Narrative |
-|----------|---------------------|--------------------|-----------|
-| Conservative | 2 | High | Barely covers training |
-| Base | 5 | Medium | Illustrative break-even discussion |
-| Aggressive | 12 | Medium | **Not predicted** — shows upside sensitivity |
+From `runEconomicSensitivity`:
 
-The workbench computes payback **only** as `f(inputs)` with banners marking illustrative mode.
+\[
+laborGain = \frac{searchTimeReductionPct}{100} \times 160 \times laborHourValueMinor
+\]
+
+\[
+failGain = \frac{failedAttemptReductionPct}{100} \times qualityCostAvoidedMinor
+\]
+
+\[
+estimatedNetBenefitMinor = \mathrm{round}(laborGain + failGain - implementationCostMinor)
+\]
+
+| Symbol | Meaning | Notes |
+|--------|---------|-------|
+| `searchTimeReductionPct` | Assumed % reduction in search-related labor | **Assumption** — not measured |
+| `160` | Synthetic hours/month proxy | Hard-coded laboratory constant |
+| `laborHourValueMinor` | Loaded labor value in minor currency units | **Assumption** |
+| `failedAttemptReductionPct` | Assumed % reduction in failed stow attempts | **Assumption** |
+| `qualityCostAvoidedMinor` | Assumed quality/rework cost pool avoided | **Assumption** |
+| `implementationCostMinor` | One-time implementation cost | **Assumption** (CAPEX-like) |
+
+**OPEX:** Not separately parameterized in the lab function; treat ongoing monitoring/training as qualitative TCO checklist below. Any production model must add annual OPEX explicitly.
+
+**Payback (derived, not in code):** if monthly net \(> 0\),
+
+\[
+Payback_{months} \approx \frac{implementationCostMinor}{laborGain + failGain}
+\]
+
+(Only valid when the denominator uses the same period as the 160-hour monthly proxy.)
 
 ---
 
-## TCO components checklist (production estimating)
+## 3. Default synthetic scenarios (`defaultSensitivityScenarios`)
 
-| Line item | Included in prototype? |
-|-----------|-------------------------|
-| Software engineering | No dollar estimate |
-| WMS change requests | Pending discovery |
-| Handheld UX changes | Pending |
-| Training hours | Qualitative W11 |
-| Governance / legal | GAP-WH-003 |
-| Ongoing model monitoring | Proposed |
+| Scenario | searchTimeReductionPct | failedAttemptReductionPct | laborHourValueMinor | qualityCostAvoidedMinor | implementationCostMinor |
+|----------|-----------------------:|--------------------------:|--------------------:|------------------------:|------------------------:|
+| Conservative | 5 | 10 | 3 500 | 50 000 | 250 000 |
+| Base | 15 | 25 | 3 500 | 80 000 | 250 000 |
+| Optimistic | 25 | 40 | 3 500 | 120 000 | 250 000 |
+
+### Worked net benefits (same formulas)
+
+| Scenario | laborGain | failGain | net (estimatedNetBenefitMinor) |
+|----------|----------:|---------:|-------------------------------:|
+| Conservative | 28 000 | 5 000 | **−217 000** |
+| Base | 84 000 | 20 000 | **−146 000** |
+| Optimistic | 140 000 | 48 000 | **−62 000** |
+
+Under default synthetic inputs, **all three nets are negative** relative to a 250 000 implementation cost in a single monthly-equivalent window. That is intentional: the lab shows that large CAPEX needs either (a) sustained multi-month benefits, (b) lower implementation cost, or (c) measured levers larger than these placeholders — none of which are claimed as facility truth.
 
 ---
 
-## Decision use
+## 4. TCO checklist (production estimating)
 
-Use sensitivity to **rank which levers matter** (e.g., seconds per stow vs stow volume), not to approve capital.
+| Line item | In prototype? | Notes |
+|-----------|---------------|-------|
+| Software engineering | No € quote | Lab only |
+| WMS change requests | Pending discovery | Often dominant |
+| Handheld UX changes | Pending | Vendor CR |
+| Training hours | Qualitative W11 | |
+| Governance / legal / DPIA | GAP-WH-003 | |
+| Ongoing model monitoring | Proposed | Add to OPEX |
 
-**Tag:** (N) analytical · (M) standard business case hygiene.
+**CAPEX sketch (illustrative categories only):** implementation engineering + WMS CR + training design.  
+**OPEX sketch:** licenses (if any), monitoring, periodic recalibration, support.
 
-Related: [`business-case.md`](business-case.md).
+---
+
+## 5. Decision use
+
+Use sensitivity to **rank levers** (search-time % vs failed-attempt % vs implementation cost), not to approve capital. Replace every assumption with authorized measurements before sponsor ROI language.
+
+**Related:** [`business-case.md`](business-case.md) · [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md) · W10 playbook chapter.
+
 
 
 ---
