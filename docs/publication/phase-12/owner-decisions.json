@@ -296,6 +296,31 @@
       "remainingDependencies": [
         "Visibility change authorization (separate)"
       ]
+    },
+    {
+      "decisionId": "ODR-013",
+      "title": "Final public release authorization for openscienceAI v1.0.0",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "The owner authorizes publication of the existing repository juntosvamosA-CEO/openscienceAI at version 1.0.0: standard merge of the release branch, fast-forward of publication/main, visibility change from private to public, annotated tag v1.0.0, and a GitHub Release, after confidentiality, inventory, licensing, and CI gates pass. CITATION.cff date-released is 2026-12-14. This satisfies ODR-009's requirement for an explicit authorization and ODR-012's condition that date-released stay unset only until that authorization.",
+      "restrictions": [
+        "Stop before visibility change if confidential or proprietary material remains exposed, rights are unresolved, inventory reconciliation fails, required CI fails, or licensing is inconsistent",
+        "Do not rewrite Git history or force-push",
+        "Do not create another repository",
+        "Do not publish to npm or deploy external infrastructure",
+        "Do not invent ORCID, DOI, affiliations, or institutional endorsements",
+        "Does not waive confidentiality or third-party privacy requirements",
+        "Does not license EXCLUDED or THIRD_PARTY materials",
+        "Does not certify production deployment or measured operational outcomes"
+      ],
+      "applicableArtifacts": ["ALL"],
+      "relatedPublicationRisk": ["P0-REL-001"],
+      "acceptanceCriteria": [
+        "Repository visibility is public",
+        "Tag v1.0.0 and the GitHub Release point at the verified main commit",
+        "publication/main matches that commit",
+        "verify:publication passes with publicReleaseAuthorized true"
+      ],
+      "remainingDependencies": []
     }
   ]
 }

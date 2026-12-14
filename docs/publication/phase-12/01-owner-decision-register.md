@@ -26,5 +26,8 @@
 | ODR-010 | Independent development confirmation (four projects) | **AUTHORIZED** |
 | ODR-011 | Accept current namespace & author history | **AUTHORIZED** |
 | ODR-012 | Confirmed citation authorship | **AUTHORIZED** |
+| ODR-013 | Final public release authorization for v1.0.0 | **AUTHORIZED** |
+
+ODR-009 remains the historical boundary: release required a later explicit authorization. ODR-013 is that authorization. It does not relicense excluded or third-party material and does not certify production results.
 
 Full exact authorization scope, restrictions, applicable artifacts, risks, acceptance criteria, and dependencies: see [`owner-decisions.json`](owner-decisions.json).

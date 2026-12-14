@@ -63,6 +63,14 @@ npm test
 
 ---
 
+## Intellectual property provenance
+
+<!-- Required. Unknown eligibility is acceptable; silent clearance is not. -->
+
+- Origin of this material (independent / third-party / employment-derived / consulting-derived):
+- License eligibility (Apache-2.0 software / CC-BY-4.0 documentation / CC0-1.0 synthetic data / unknown):
+- DCO sign-off is requested (`Signed-off-by`) and is not a CI gate. See `docs/publication/phase-12/prepared/DCO.txt`.
+
 ## Anonymization and Scope (GOV-009 / AGENTS.md §2.2)
 
 - [ ] No real hotel names, corporate entities, staff names, or internal endpoints introduced.

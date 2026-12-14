@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.1.0",
   "documentId": "PUB-INV-001",
-  "generatedAt": "2026-12-14T21:19:29.092Z",
+  "generatedAt": "2026-12-14T21:44:56.148Z",
   "changeId": "GOV-CHG-024",
   "policy": "fail-closed",
   "hosting": "EXISTING_GITHUB_REPOSITORY",
   "repository": "juntosvamosA-CEO/openscienceAI",
-  "publicReleaseAuthorized": false,
+  "publicReleaseAuthorized": true,
   "clearedArtifactCount": 21,
-  "fileCount": 685,
+  "fileCount": 686,
   "excludedPrefixes": [
     "docs/audit/phase-11/restricted/",
     "node_modules/",
@@ -118,7 +118,7 @@
     },
     "ART-DOC-AUDITS": {
       "pathPattern": "docs/audits/",
-      "fileCount": 4,
+      "fileCount": 5,
       "license": "CC-BY-4.0"
     }
   },
@@ -288,7 +288,7 @@
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
       "artifactId": "ART-SW-BUILD",
       "license": "Apache-2.0",
-      "sha256": "aa6cb6cccd93c4330a971a30d27e6c5e23789191f12a2cdfd635d7713be4b19e"
+      "sha256": "a7264305b7436c9751d3dfbdcc0370a1e1daa9d4899dbeb3c9dc3422028af2c7"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -804,7 +804,7 @@
       "path": "case-studies/digital-business-hub/presentation/README.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "5eb71b709d0546f6a527fa34daa40938cf834f81b63d720612834b42c3eb241f"
+      "sha256": "f158b21d161d0c3ca86ccf1f9d2de537289d850fd47c1bc9387a7df5a10bae18"
     },
     {
       "path": "case-studies/digital-business-hub/presentation/slide-01.md",
@@ -990,7 +990,7 @@
       "path": "case-studies/digital-business-hub/README.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "e9f9f3f58dbf2dc07016c78e80e3f4a7776c36687e46b1bed0371f861fbe2ae1"
+      "sha256": "3b4710a025384148689c90cb3510beb90b422e38ae51c2a13fb045d5c58a5fca"
     },
     {
       "path": "case-studies/digital-business-hub/research/eight-capabilities.md",
@@ -2184,7 +2184,7 @@
       "path": "case-studies/hospitality-operations/foodops/README.md",
       "artifactId": "ART-CASE-HOSP",
       "license": "CC-BY-4.0",
-      "sha256": "17ba21661373fd9a0d1d3ee9f3f80dad0910f6ab2d32ba320ea0de7911c5b766"
+      "sha256": "cbae67941640ac0b004c80584c5ca6446fac05f5cc66cf0c2d02976229799409"
     },
     {
       "path": "case-studies/hospitality-operations/foodops/research/dmaic-plan.md",
@@ -2274,7 +2274,7 @@
       "path": "case-studies/hospitality-operations/README.md",
       "artifactId": "ART-CASE-HOSP",
       "license": "CC-BY-4.0",
-      "sha256": "2642a992b11de389dcbde5cf122976db070c538296ada2b3465bb28451aa139b"
+      "sha256": "99e49e3446446f9a08fdc3ec66cd036d158b093f6af9545cf051625171a3f12e"
     },
     {
       "path": "case-studies/hospitality-operations/research/problem-formulation.md",
@@ -2784,7 +2784,7 @@
       "path": "case-studies/warehouse-operations/README.md",
       "artifactId": "ART-CASE-WH",
       "license": "CC-BY-4.0",
-      "sha256": "268bce1f918ecb83a3889ce67640f246fac2ed1fb2d738dcd93a92ec222599da"
+      "sha256": "475adf209f7c019aca38587d6ef7ff7dd6b44d5cd2cdcb1ee3894b7fa06b0786"
     },
     {
       "path": "case-studies/warehouse-operations/research/dmaic-plan.md",
@@ -2880,13 +2880,13 @@
       "path": "CHANGELOG.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "e536547ea041279f4dfcf7ff7fd88ef2d151a960d6daad32faf341ab3f2d6d28"
+      "sha256": "98b3c7321a5a0f8e4b3597ece2479d43f6cdf1b30c7234d2610e028bf57e2905"
     },
     {
       "path": "CITATION.cff",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "ef850389f95d53eedef722803d6b9d77bb7be44a4c539168b9bbc73bc40d2aad"
+      "sha256": "6fd811a088b464901d270e0544a4ad6859eb867113805eb8b3fb859484a6395a"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -2898,7 +2898,7 @@
       "path": "CONTRIBUTING.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "a6217c25160b953999cdf1ec9d694b5a283da6617549596f3968519ba1f7b01b"
+      "sha256": "ebf7bd3dce0776d05c34e257e1f32afa86fa30a7475e82661c1a186773b72b9c"
     },
     {
       "path": "docs/audit/phase-11/01-portfolio-integrity-audit.md",
@@ -3027,6 +3027,12 @@
       "sha256": "05d6e5bb5aa829272d4b7345ddb11071e763eaa86a65ab3f366715135a32b02d"
     },
     {
+      "path": "docs/audits/README.md",
+      "artifactId": "ART-DOC-AUDITS",
+      "license": "CC-BY-4.0",
+      "sha256": "425ab8ce216660d5642eaa825c88471d9c66575b329eeb4ea841e302c0b241fb"
+    },
+    {
       "path": "docs/decisions/ADR-0008-foodops-reference.md",
       "artifactId": "ART-DOC-ADR",
       "license": "CC-BY-4.0",
@@ -3054,7 +3060,7 @@
       "path": "docs/governance/decision-log.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "1dbdaedb42e6d205ad6a24b4befc608d5b9fd8690885b7e084d00c51ca0fd489"
+      "sha256": "c60233b0cd00d7433c61348bc780480d80c9cc25bc3d2453d9c0fbc5751914a1"
     },
     {
       "path": "docs/governance/evidence-register.md",
@@ -3072,7 +3078,7 @@
       "path": "docs/governance/methodology-register.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "f3de146687d5848767d45298393802f7054462ae135bc6403137202669b54967"
+      "sha256": "380fd9af6bc21e774eb6c8061a027f2029031e17a61c33e35e63013fcf1bd977"
     },
     {
       "path": "docs/governance/portfolio-evidence.json",
@@ -3084,7 +3090,7 @@
       "path": "docs/governance/versioning-policy.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "8b5f72de7a442b8472432d429de3fa947b06198aa60e32b7a507d69992faf5eb"
+      "sha256": "306b33c0f001b00cbad583afb1b517d6ca9f2f4ab40cf2e68d1a0c50206e263c"
     },
     {
       "path": "docs/methodology/nasa-open-science-framework.md",
@@ -3108,7 +3114,7 @@
       "path": "docs/publication/phase-12/01-owner-decision-register.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "d048e436f0a0b9fea32d311d4f80609f449ed09bd90a493f1f944584bc410abe"
+      "sha256": "4c910e568909f17e9d912a10569fe6ad28a24bee76b1ebab0fc4df282287a532"
     },
     {
       "path": "docs/publication/phase-12/02-publication-rights-register.md",
@@ -3144,7 +3150,7 @@
       "path": "docs/publication/phase-12/07-contribution-policy.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "84938d5e6cfe2f7ea4f4a5d5747a70d58bb70d2f72cc043e6f453532302567ad"
+      "sha256": "a2dae0a2ae864c76b24df4ac8e12659b51d439b3c4f91e40658617bcda74866f"
     },
     {
       "path": "docs/publication/phase-12/08-publication-candidate-manifest.md",
@@ -3156,13 +3162,13 @@
       "path": "docs/publication/phase-12/09-publication-risk-register.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "2dc29c7dfafa193cd06a91c8d51626af851f0ec2a0cbac3f493a344ec48bfd2d"
+      "sha256": "97035a5999d588d50e67270502b9e38e9f65e49a38b7950bde72352d7688b266"
     },
     {
       "path": "docs/publication/phase-12/10-release-readiness-report.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "afbba3798178ce73d93af8b4b1dec84032f54c6ea36741a8f5f05e2449739140"
+      "sha256": "f48a2c522a6ee5544ac72f3e21106de31af283b8c58f8b5e649c9f36212ea69e"
     },
     {
       "path": "docs/publication/phase-12/11-phase-12.1-owner-clearance.md",
@@ -3174,7 +3180,7 @@
       "path": "docs/publication/phase-12/12-final-confidentiality-report.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "3bb15ae336faa2a52af019fb9cec03806af10cea38d82dc39171e3d77871584e"
+      "sha256": "acdd3827f3688f2e59529dcdc78a1668ccae63afa890c7d9a7125b62eabf70b7"
     },
     {
       "path": "docs/publication/phase-12/13-pr-integration-preparation.md",
@@ -3216,7 +3222,7 @@
       "path": "docs/publication/phase-12/owner-decisions.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "5841f6fbbeed11a43287c2862887b28bb04f2d77537120d47b77ba695c31a235"
+      "sha256": "a2815b98a4a71d55e41175c1084bab37bba27fc4dccd5b122fe6e2bee4a6d8e0"
     },
     {
       "path": "docs/publication/phase-12/prepared/DCO.txt",
@@ -3264,7 +3270,7 @@
       "path": "docs/publication/phase-12/publication-candidate-manifest.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "d3f634f765517398d61652e7be016af38d1799d5d63bc75d296c541730d91363"
+      "sha256": "e492c9bcde85ce0f35e3297b07cdf57bcc65041e24dfa8c2b47c6cc78dc14bd4"
     },
     {
       "path": "docs/publication/phase-12/publication-rights-register.json",
@@ -3276,13 +3282,13 @@
       "path": "docs/publication/phase-12/README.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "343e6e688384fc8551f163f5eae6b342220d36771fb99f59f929be62657bef11"
+      "sha256": "d84de8e32dc85d74d2f3dd1ba004ed12346bea4881c20c77b6d86051783d76da"
     },
     {
       "path": "docs/publication/phase-12/remaining-restricted-artifacts.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "36c536c428de70e79cc45fc63279e44ef4f57372698ccd12042414708399e3ed"
+      "sha256": "45b7f201dbbd5e45c92a30033a2f1ed3d2340d571a7563a41ecd937b0648ed96"
     },
     {
       "path": "docs/publication/phase-12/staging/README.md",
@@ -3354,13 +3360,13 @@
       "path": "LICENSING.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "621139db0f35410e0d8fd76d62fee803f553de3ecb06f35b1a319b91308daf76"
+      "sha256": "6513f19cda6851736e36450676a12cfc9bbd08ee46602fdefa609b0766baeba0"
     },
     {
       "path": "NOTICE",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "6a9bc7d7f7d7e19d95ad6ce476cde1a6247a8b00c1809c70795e000d83d8e3ce"
+      "sha256": "5ce61fda0f906260e84662cb7dd605f89d1d395bdc7de31e59aab296c630600f"
     },
     {
       "path": "package-lock.json",
@@ -3390,13 +3396,13 @@
       "path": "README.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "510401f82e52637ae085598ae4bd1f1970e405c56c854be7adbdb2b2b41b440c"
+      "sha256": "9f4357f43db15b4f6b95c28a0baf8a968f4b580e3c627fde5d3b3c712d4610c0"
     },
     {
       "path": "scripts/apply-phase121-registers.mjs",
       "artifactId": "ART-SW-SCRIPTS",
       "license": "Apache-2.0",
-      "sha256": "388d7be12419905116b7639667c0fe8f9631dba2aebe714389e98e64b057e2da"
+      "sha256": "0e81fb369d5ddbb63cd420373ca0dcd800dd77a1e7f49eedb48c9fe2005b8d64"
     },
     {
       "path": "scripts/export-enterprise-pdfs.mjs",
@@ -3432,7 +3438,7 @@
       "path": "scripts/generate-publication-inventory.mjs",
       "artifactId": "ART-SW-SCRIPTS",
       "license": "Apache-2.0",
-      "sha256": "cdf47079e66197f29908f764486ff8d776a9ab6e287f0e85f99d72cdd2eded9b"
+      "sha256": "025ab3a17c5622f6b3251fb01346a8003b840b2ffcad3b5fbc0684f0016e8e51"
     },
     {
       "path": "scripts/lib/pdf-export-common.mjs",
@@ -3444,13 +3450,13 @@
       "path": "scripts/lib/phase121-registers.mjs",
       "artifactId": "ART-SW-SCRIPTS",
       "license": "Apache-2.0",
-      "sha256": "0113479381f86efb112786a16e892a3234ec841cf81a7bc77acadb2728cf2ac4"
+      "sha256": "7f0f62e38a950381b32a6dd142c3802488a5260f72c1cc0fcacc487541a5a8a8"
     },
     {
       "path": "scripts/lib/publication-validation.mjs",
       "artifactId": "ART-SW-SCRIPTS",
       "license": "Apache-2.0",
-      "sha256": "fbf00fe36e61f16ca435cd6e86e6b530e3ab4e2ec64aaa3715bdad7c68d74f3f"
+      "sha256": "e3e4ec8da32d98e47b69f643876c81d6dc10a915d34fa11e88fb2a5ca94420ef"
     },
     {
       "path": "scripts/verify-financial-models.mjs",
@@ -4326,7 +4332,7 @@
       "path": "tests/publication/publication-package.test.ts",
       "artifactId": "ART-SW-TESTS",
       "license": "Apache-2.0",
-      "sha256": "f6e216171448748369e57d78d3d31cbf8e0847993d6c7a50d14c3dde5a8d566f"
+      "sha256": "ee710dac43eae8d6ed752dbbae2700cf36941998c7d3c5d670e4c0385bd20c2f"
     },
     {
       "path": "tests/security/privacy-audit.test.ts",

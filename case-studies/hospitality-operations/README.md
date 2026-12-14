@@ -163,16 +163,22 @@ Flagship F&B program with a full professional document library (14 deliverables)
 **Landing page:** [`foodops/README.md`](foodops/README.md)  
 **Library index:** [`foodops/documents/README.md`](foodops/documents/README.md)
 
-| # | Deliverable | Path |
-|---|-------------|------|
-| 01 | Executive Summary | [`foodops/documents/01-executive-summary.md`](foodops/documents/01-executive-summary.md) |
-| 03 | Operational Research Report | [`foodops/documents/03-operational-research-report.md`](foodops/documents/03-operational-research-report.md) |
-| 06 | Feasibility Study (Tech/Economic/Operational) | [`foodops/documents/06-feasibility-study.md`](foodops/documents/06-feasibility-study.md) |
-| 09 | Project Management Plan | [`foodops/documents/09-project-management-plan.md`](foodops/documents/09-project-management-plan.md) |
-| 10 | Process Engineering Dossier (SIPOC/BPMN/FSM) | [`foodops/documents/10-process-engineering-dossier.md`](foodops/documents/10-process-engineering-dossier.md) |
-| 11 | Risk, Security & Compliance Assessment | [`foodops/documents/11-risk-security-compliance-assessment.md`](foodops/documents/11-risk-security-compliance-assessment.md) |
-| 13 | Validation & Experimental Results | [`foodops/documents/13-validation-experimental-results.md`](foodops/documents/13-validation-experimental-results.md) |
-| 14 | References & Methodology Register | [`foodops/documents/14-references-methodology-register.md`](foodops/documents/14-references-methodology-register.md) |
+| # | Deliverable | Read online | PDF |
+|---|-------------|-----------------|-----|
+| 01 | Executive Summary | [Markdown](foodops/documents/01-executive-summary.md) | [PDF](foodops/exports/FoodOps-Executive-Summary.pdf) |
+| 02 | Executive Presentation | [Markdown](foodops/documents/02-executive-presentation.md) | [Slides](foodops/exports/FoodOps-Executive-Presentation-Slides.pdf) |
+| 03 | Operational Research Report | [Markdown](foodops/documents/03-operational-research-report.md) | [PDF](foodops/exports/FoodOps-Operational-Research-Report.pdf) |
+| 04 | Project Charter | [Markdown](foodops/documents/04-project-charter.md) | [Dossier](foodops/exports/FoodOps-Project-Management-Dossier.pdf) |
+| 05 | Business Case | [Markdown](foodops/documents/05-business-case.md) | [PDF](foodops/exports/FoodOps-Business-Case.pdf) |
+| 06 | Feasibility Study | [Markdown](foodops/documents/06-feasibility-study.md) | [PDF](foodops/exports/FoodOps-Feasibility-Study.pdf) |
+| 07 | Architecture Blueprint | [Markdown](foodops/documents/07-architecture-blueprint.md) | No separate PDF |
+| 08 | Implementation Playbook | [Markdown](foodops/documents/08-implementation-playbook.md) | [PDF](foodops/exports/FoodOps-Technical-Implementation-Playbook.pdf) |
+| 09 | Project Management Plan | [Markdown](foodops/documents/09-project-management-plan.md) | [PDF](foodops/exports/FoodOps-Project-Management-Plan.pdf) |
+| 10 | Process Engineering Dossier | [Markdown](foodops/documents/10-process-engineering-dossier.md) | No separate PDF |
+| 11 | Risk, Security & Compliance | [Markdown](foodops/documents/11-risk-security-compliance-assessment.md) | [PDF](foodops/exports/FoodOps-Risk-Security-Compliance.pdf) |
+| 12 | Financial Analysis | [Markdown](foodops/documents/12-financial-analysis.md) | [PDF](foodops/exports/FoodOps-Financial-Analysis.pdf) |
+| 13 | Validation & Experimental Results | [Markdown](foodops/documents/13-validation-experimental-results.md) | [PDF](foodops/exports/FoodOps-Validation-Experimental-Results.pdf) |
+| 14 | References & Methodology Register | [Markdown](foodops/documents/14-references-methodology-register.md) | No separate PDF |
 
 Additional: [Architecture](foodops/architecture/) · [Playbook (17 ch.)](foodops/implementation/playbook/) · [PM Dossier](foodops/project-management/) · [Presentation (12 slides)](foodops/presentation/) · [Evidence JSON](foodops/results/evidence.json) · [Sanitized PDFs](foodops/exports/)  
 Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](../../docs/audits/phase92-documentation-gap-matrix.md)

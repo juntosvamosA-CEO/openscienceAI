@@ -22,4 +22,6 @@ Owner acceptance of namespace/author history does **not** waive confidentiality 
 
 ## Gate
 
-**PASS** for v1.0.0 package readiness while repository remains private.
+**PASS** for v1.0.0 package readiness on the surfaces above.
+
+ODR-013 authorizes the visibility change only if this surface stays clean: no secrets in the tracked tree, restricted companions untracked, and no new third-party personal data. Author-history acceptance (ODR-011) still does not waive third-party privacy.

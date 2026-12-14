@@ -169,7 +169,21 @@ This log records portfolio-level decisions that are not covered by individual Ar
 |-------|-------|
 | **Date** | 2026-12-14 |
 | **Decision** | Finalize citation authorship as Luiz Paulo Estevez Todeschini; finalize public display name F&B Operations Intelligence with accepted residual naming risk; declare v1.0.0 package READY while keeping the repository private until explicit final publication authorization. |
-| **Status** | Active |
+| **Status** | Active — package readiness. Visibility authorization is DEC-013. |
 | **Change Reference** | GOV-CHG-025 |
 | **Owner Decision IDs** | ODR-006, ODR-012, ODR-009 |
+
+---
+
+### DEC-013 — Public release of openscienceAI v1.0.0
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Authorize public release of the existing repository at v1.0.0 after confidentiality, inventory, licensing, and CI gates pass. Standard merge, fast-forward `publication/main`, change visibility to public, tag `v1.0.0`, and publish the GitHub Release. Stop if any mandatory gate fails. |
+| **Context** | ODR-009 required an explicit authorization before visibility could change. This record is that authorization (ODR-013). |
+| **Rationale** | The four flagship libraries, path-scoped licenses, and publication inventory are in place. Release uses the existing history rather than a new repository. |
+| **Status** | Authorized — execution is conditional on the gates in ODR-013 |
+| **Change Reference** | GOV-CHG-025 |
+| **Owner Decision IDs** | ODR-013 |
 

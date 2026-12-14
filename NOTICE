@@ -15,5 +15,5 @@ Materials marked EXCLUDED or THIRD_PARTY in
 docs/publication/phase-12/publication-rights-register.json are outside these
 portfolio license grants.
 
-Repository visibility remains private until explicit final publication
-authorization. License files do not by themselves change GitHub visibility.
+v1.0.0 public release of this repository is authorized by ODR-013.
+License files do not relicense EXCLUDED or THIRD_PARTY materials.

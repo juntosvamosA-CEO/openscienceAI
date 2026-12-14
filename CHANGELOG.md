@@ -4,14 +4,24 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release milestones
+
+| Version | Date | What this version is |
+|---------|------|----------------------|
+| 1.0.0 | 2026-12-14 | First public release. Entries below keep their original headings, including pre-release “Unreleased” phase records, so earlier work is not rewritten as if it had shipped under its own version. |
+
+Change identifiers from GOV-CHG-001 onward stay in those entries.
+
 ---
 
 ## [1.0.0] — 2026-12-14
 
 ### Added
-- Release readiness **READY** for v1.0.0 publication package (repo remains private until explicit visibility authorization).
-- Confirmed CITATION.cff authorship (Luiz Paulo Estevez Todeschini / ODR-012).
-- Tracked-file ↔ inventory reconciliation gate in `verify:publication`.
+- Release readiness **READY** for the v1.0.0 publication package.
+- Confirmed CITATION.cff authorship (Luiz Paulo Estevez Todeschini / ODR-012) and `date-released` 2026-12-14.
+- Tracked-file ↔ inventory reconciliation gate in `verify:publication`, including a failure when `git ls-files` cannot run.
+- Final public-release authorization **ODR-013** / DEC-013 for this existing repository.
+- GitHub-first portfolio entrance and historical audit index at `docs/audits/README.md`.
 
 ### Changed
 - Version bump to **1.0.0**.
@@ -19,15 +29,17 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Brand shell: openscienceAI / Applied Engineering & Open Research.
 - Inventory coverage extended to `public/`, `.env.example`, and `.github/`.
 - Third-party notices verified against installed package licenses.
+- `publicReleaseAuthorized` is true only when ODR-013 is `AUTHORIZED`.
+- Phase 12.1 register writer `scripts/apply-phase121-registers.mjs` retired so it cannot overwrite current registers.
 
 ### Change Record
 | Field | Value |
 |---|---|
 | Change ID | GOV-CHG-025 |
-| Objective | Final release preparation for openscienceAI v1.0.0 without new features; pass all publication safety gates while keeping the repository private. |
-| Methodology | Inventory reconciliation; third-party license verification; confidentiality review of history/PRs/Actions; authorship and naming finalization; fast-forward sync of `publication/main` to `origin/main`; full CI. |
-| Verification | `npm run generate:publication-inventory`, `npm run verify:publication`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, `npm run test:e2e` as feasible. |
-| Limitations | Visibility change and GitHub Release publish require explicit final publication authorization; no formal trademark counsel opinion; no ORCID/DOI. |
+| Objective | Publish openscienceAI v1.0.0 from the existing repository: organize the public entrance, keep the four flagship libraries, reconcile the inventory, and release only after safety gates pass. |
+| Methodology | Inventory reconciliation; third-party license verification; confidentiality review of history, pull requests, and Actions; authorship and naming finalization; retirement of the obsolete register writer; standard merge (no history rewrite). |
+| Verification | `npm run generate:publication-inventory`, `npm run verify:publication`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, `npm run test:e2e`, then pull-request and post-merge CI. |
+| Limitations | No formal trademark opinion; no ORCID or DOI; synthetic results are not production measurements; visibility, tag, and GitHub Release are applied only after those gates pass. |
 
 ---
 

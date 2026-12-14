@@ -8,7 +8,7 @@
   "packageType": "existing-repository-preparation",
   "hosting": "EXISTING_GITHUB_REPOSITORY",
   "repository": "juntosvamosA-CEO/openscienceAI",
-  "publicReleaseAuthorized": false,
+  "publicReleaseAuthorized": true,
   "policy": "fail-closed",
   "baseline": "v1.0.0",
   "rules": [

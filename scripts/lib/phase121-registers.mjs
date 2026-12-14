@@ -1,5 +1,7 @@
 /**
- * Phase 12.1 register definitions — source for rights/licensing/candidate updates.
+ * Historical Phase 12.1 register snapshot. Do not apply.
+ * scripts/apply-phase121-registers.mjs is retired and will not write these values.
+ * Authoritative records: docs/publication/phase-12/*.json
  */
 export const CHANGE_ID = 'GOV-CHG-024';
 export const DATE = '2026-12-14';

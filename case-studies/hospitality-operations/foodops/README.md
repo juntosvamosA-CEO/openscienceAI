@@ -1,10 +1,11 @@
-# FoodOps 365 — F&B Operations Program
+# F&B Operations Intelligence
 
+> **Public name:** F&B Operations Intelligence.  
+> **Technical identifiers:** FoodOps, `foodops` paths, and `EVID-FOPS-*` (unchanged).  
 > **Classification:** Independent local synthetic reference prototype within Hospitality Operations Intelligence.  
-> **Maturity:** Domain + UI implemented in reference; Vitest + Playwright verified. **Not** a live Microsoft 365 / Power Platform tenant deployment.  
-> **Working name:** FoodOps 365 (publication naming approval pending).  
+> **Maturity:** Domain logic and workbench implemented in the reference laboratory; Vitest and Playwright cover the synthetic workflows. **Not** a live Microsoft 365 or Power Platform tenant deployment.  
 > **Provenance:** Reconstructed from recovered planning sources `SRC-FOPS-001` … `SRC-FOPS-004` (sanitized derivatives only).  
-> **Backlog:** [`results/backlog.md`](results/backlog.md) — deferred items + production-only Pending work.
+> **Backlog:** [`results/backlog.md`](results/backlog.md) — deferred items and production-only Pending work.
 
 ---
 
@@ -24,18 +25,22 @@
 
 Fourteen professional deliverables. Markdown is canonical; PDFs are sanitized publication derivatives ([`exports/`](exports/)).
 
-| Priority deliverable | Markdown | PDF |
-|----------------------|----------|-----|
-| Executive presentation | [`presentation/`](presentation/) | [Slides](exports/FoodOps-Executive-Presentation-Slides.pdf) · [Bound](exports/FoodOps-Executive-Presentation.pdf) |
-| Executive summary | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) | [PDF](exports/FoodOps-Executive-Summary.pdf) |
-| Operational research | [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md) | [PDF](exports/FoodOps-Operational-Research-Report.pdf) |
-| Business case | [`project-management/business-case.md`](project-management/business-case.md) | [PDF](exports/FoodOps-Business-Case.pdf) |
-| Feasibility study | [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md) | [PDF](exports/FoodOps-Feasibility-Study.pdf) |
-| Architecture blueprint | [`architecture/`](architecture/) | (see playbook / dossier exports) |
-| Implementation playbook | [`implementation/playbook/`](implementation/playbook/) | [PDF](exports/FoodOps-Technical-Implementation-Playbook.pdf) |
-| Project management plan | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) | [PDF](exports/FoodOps-Project-Management-Plan.pdf) |
-| Financial analysis | [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) | [PDF](exports/FoodOps-Financial-Analysis.pdf) |
-| Validation report | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) | [PDF](exports/FoodOps-Validation-Experimental-Results.pdf) |
+| # | Deliverable | Read online | PDF |
+|---|-------------|-----------------|-----|
+| 01 | Executive summary | [Markdown](documents/01-executive-summary.md) | [PDF](exports/FoodOps-Executive-Summary.pdf) |
+| 02 | Executive presentation | [Markdown](documents/02-executive-presentation.md) | [Slides](exports/FoodOps-Executive-Presentation-Slides.pdf) · [Bound](exports/FoodOps-Executive-Presentation.pdf) |
+| 03 | Operational research | [Markdown](documents/03-operational-research-report.md) | [PDF](exports/FoodOps-Operational-Research-Report.pdf) |
+| 04 | Project charter | [Markdown](documents/04-project-charter.md) | In the [PM dossier](exports/FoodOps-Project-Management-Dossier.pdf) |
+| 05 | Business case | [Markdown](documents/05-business-case.md) | [PDF](exports/FoodOps-Business-Case.pdf) |
+| 06 | Feasibility study | [Markdown](documents/06-feasibility-study.md) | [PDF](exports/FoodOps-Feasibility-Study.pdf) |
+| 07 | Architecture blueprint | [Markdown](documents/07-architecture-blueprint.md) | No separate PDF |
+| 08 | Implementation playbook | [Markdown](documents/08-implementation-playbook.md) | [PDF](exports/FoodOps-Technical-Implementation-Playbook.pdf) |
+| 09 | Project management plan | [Markdown](documents/09-project-management-plan.md) | [PDF](exports/FoodOps-Project-Management-Plan.pdf) |
+| 10 | Process engineering dossier | [Markdown](documents/10-process-engineering-dossier.md) | No separate PDF |
+| 11 | Risk, security and compliance | [Markdown](documents/11-risk-security-compliance-assessment.md) | [PDF](exports/FoodOps-Risk-Security-Compliance.pdf) |
+| 12 | Financial analysis | [Markdown](documents/12-financial-analysis.md) | [PDF](exports/FoodOps-Financial-Analysis.pdf) |
+| 13 | Validation report | [Markdown](documents/13-validation-experimental-results.md) | [PDF](exports/FoodOps-Validation-Experimental-Results.pdf) |
+| 14 | References and methodology | [Markdown](documents/14-references-methodology-register.md) | No separate PDF |
 
 Full 01–14 index: [`documents/README.md`](documents/README.md) · Export index: [`exports/README.md`](exports/README.md)
 

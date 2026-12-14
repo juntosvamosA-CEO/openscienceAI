@@ -19,7 +19,7 @@ Twelve slides for leadership narrative. Sources: individual `slide-*.md` files.
 | 11 | [slide-11.md](slide-11.md) | Risks and limits |
 | 12 | [slide-12.md](slide-12.md) | Next steps |
 
-Consolidated export target: [`../exports/`](../exports/) (Pending generation).
+Consolidated exports: [bound PDF](../exports/Hub-Executive-Presentation.pdf) and [slide PDF](../exports/Hub-Executive-Presentation-Slides.pdf).
 
 Pointer document: [`../documents/02-executive-presentation.md`](../documents/02-executive-presentation.md) (DBH-DOC-002).
 

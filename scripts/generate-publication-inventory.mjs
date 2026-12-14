@@ -71,6 +71,9 @@ function isExcludedPath(file) {
 
 function main() {
   const rights = loadJson('docs/publication/phase-12/publication-rights-register.json');
+  const decisions = loadJson('docs/publication/phase-12/owner-decisions.json');
+  const odr013 = (decisions.decisions || []).find((d) => d.decisionId === 'ODR-013');
+  const publicReleaseAuthorized = odr013?.status === 'AUTHORIZED';
   const cleared = (rights.artifacts || []).filter((a) => a.status === 'CLEARED');
   const tracked = gitLsFiles();
 
@@ -130,7 +133,7 @@ function main() {
     policy: 'fail-closed',
     hosting: 'EXISTING_GITHUB_REPOSITORY',
     repository: 'juntosvamosA-CEO/openscienceAI',
-    publicReleaseAuthorized: false,
+    publicReleaseAuthorized,
     clearedArtifactCount: cleared.length,
     fileCount: unique.length,
     excludedPrefixes: EXCLUDE_PREFIXES,

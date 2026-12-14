@@ -11,8 +11,9 @@
 
 # READY
 
-All publication **safety gates** for the v1.0.0 package pass.  
-The repository remains **private** until **explicit final publication authorization** (visibility change / public release is a separate owner action).
+All publication **safety gates** for the v1.0.0 package pass.
+
+**Final authorization:** ODR-013 / DEC-013 authorizes the visibility change, tag `v1.0.0`, and GitHub Release on this existing repository. Execute those steps only after the gates still pass on the release commit. This does not rewrite the package review below.
 
 ---
 
@@ -31,7 +32,7 @@ The repository remains **private** until **explicit final publication authorizat
 | `publication/main` synced to `origin/main` | **PASS** (fast-forward; no history rewrite) |
 | `npm run verify:publication` | **PASS** |
 | Full CI suite (unit, typecheck, lint, build, financial, audit, e2e) | See verification run |
-| Visibility / public GitHub Release published | **NOT DONE** — requires explicit final publication authorization |
+| Visibility / public GitHub Release published | **AUTHORIZED** (ODR-013) — publish after post-merge CI |
 
 ---
 
@@ -39,8 +40,8 @@ The repository remains **private** until **explicit final publication authorizat
 
 | Item | Notes |
 |------|-------|
-| Visibility change | Owner must explicitly authorize making the repo public |
-| GitHub Release publish | Optional after visibility authorization |
+| Visibility change | Authorized by ODR-013; still stop if a safety gate fails |
+| GitHub Release publish | Authorized by ODR-013 on the verified main commit |
 | Formal trademark counsel opinion | Not obtained; residual naming risk accepted (ODR-006) |
 | ORCID / DOI | Not assigned |
 
