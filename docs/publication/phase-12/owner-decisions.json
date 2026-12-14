@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "documentId": "PUB-ODR-001",
-  "title": "openscienceAI Owner Decision Register — Phase 12",
-  "version": "1.0.0",
+  "title": "openscienceAI Owner Decision Register — Phase 12 / 12.1",
+  "version": "1.1.0",
   "date": "2026-12-14",
   "baseline": "v0.9.1",
   "auditHead": "1014823055051856646d54ee346aff88ab1aeb87",
   "relatedAuditPr": 8,
-  "changeId": "GOV-CHG-023",
-  "disclaimer": "Records owner authorization scope for portfolio governance. Not a legal opinion. Policy approval is not confirmation of copyright ownership.",
+  "relatedPublicationPr": 9,
+  "changeId": "GOV-CHG-024",
+  "disclaimer": "Records owner authorization scope for portfolio governance. Not a legal opinion. Independent-development confirmation (ODR-010) supports clearance of eligible artifacts; it is not authorization of immediate public release.",
   "decisions": [
     {
       "decisionId": "ODR-001",
@@ -27,8 +28,8 @@
         "Validation gate rejects uncleared artifacts from approved export set"
       ],
       "remainingDependencies": [
-        "Per-artifact rights clearance decisions",
-        "Hosting strategy (deferred ODR-008)"
+        "Explicit public-release / visibility authorization",
+        "F&B naming residual-risk acceptance (ODR-006)"
       ]
     },
     {
@@ -45,21 +46,20 @@
       "relatedPublicationRisk": ["P0-IP-001"],
       "acceptanceCriteria": [
         "Machine-readable register present and validated",
-        "EMP/CON classes remain PENDING or REWRITE_REQUIRED unless owner records clearance"
+        "CLEARED only with documented owner attestation; EXCLUDED/THIRD_PARTY never auto-cleared"
       ],
       "remainingDependencies": [
-        "Owner written go/no-go per EMP/CON narrative class",
-        "Counsel review as owner deems necessary"
+        "Counsel review as owner deems necessary for residual risk"
       ]
     },
     {
       "decisionId": "ODR-003",
       "title": "Apache-2.0 for eligible reference software",
-      "status": "AUTHORIZED_ARCHITECTURE",
+      "status": "APPLIED_TO_CLEARED",
       "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible reference software, the approved outbound license is Apache-2.0.",
       "restrictions": [
-        "Do not apply Apache-2.0 to uncleared, EMP, CON, EXCLUDED, or THIRD_PARTY materials",
-        "Do not apply a blanket root LICENSE that covers uncleared paths",
+        "Do not apply Apache-2.0 to EXCLUDED or THIRD_PARTY materials",
+        "Do not apply a blanket root LICENSE that covers excluded paths",
         "Keep unresolved licensing actions pending"
       ],
       "applicableArtifacts": [
@@ -71,47 +71,45 @@
       ],
       "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
       "acceptanceCriteria": [
-        "Authentic Apache-2.0 text staged",
-        "Licensing manifest maps only CLEARED software paths to Apache-2.0 when applied",
-        "appliedLicense remains null until rights clearance documented"
+        "LICENSE-APACHE-2.0 present",
+        "Licensing manifest appliedSpdx=Apache-2.0 only for CLEARED software",
+        "Validator enforces consistency"
       ],
-      "remainingDependencies": [
-        "Documented rights-holder confirmation for independently authored software",
-        "NOTICE / attribution content owner approval"
-      ]
+      "remainingDependencies": []
     },
     {
       "decisionId": "ODR-004",
       "title": "CC-BY-4.0 for eligible documentation",
-      "status": "AUTHORIZED_ARCHITECTURE",
+      "status": "APPLIED_TO_CLEARED",
       "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible documentation, the approved outbound license is CC-BY-4.0.",
       "restrictions": [
-        "Do not license EMP/CON narratives or restricted audit companions under CC-BY-4.0 without clearance",
+        "Do not license restricted audit companions under CC-BY-4.0",
         "Do not relicense third-party documentation"
       ],
       "applicableArtifacts": [
         "ART-DOC-GOV",
         "ART-DOC-METHOD",
         "ART-DOC-ADR",
-        "ART-DOC-CASE-CLEARED"
+        "ART-CASE-HOSP",
+        "ART-CASE-WH",
+        "ART-CASE-EO",
+        "ART-CASE-HUB"
       ],
       "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
       "acceptanceCriteria": [
-        "Authentic CC-BY-4.0 text staged",
-        "Manifest excludes restricted and uncleared documentation from applied CC-BY-4.0"
+        "LICENSE-DOCUMENTATION present",
+        "Manifest excludes EXCLUDED documentation from applied CC-BY-4.0"
       ],
-      "remainingDependencies": [
-        "Per-document or class clearance for case-study prose"
-      ]
+      "remainingDependencies": []
     },
     {
       "decisionId": "ODR-005",
       "title": "CC0-1.0 for eligible synthetic datasets",
-      "status": "AUTHORIZED_ARCHITECTURE",
+      "status": "APPLIED_TO_CLEARED",
       "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible synthetic dataset/fixture, the approved outbound dedication is CC0-1.0.",
       "restrictions": [
         "Exclude any non-synthetic residue",
-        "Do not assume synthetic generation alone clears contractual restrictions on derived structures"
+        "Do not dedicate EXCLUDED materials"
       ],
       "applicableArtifacts": [
         "ART-DATA-SYNTH-HUB",
@@ -119,13 +117,10 @@
       ],
       "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
       "acceptanceCriteria": [
-        "Authentic CC0-1.0 text staged",
-        "Explicit allowlist of synthetic files before dedication is applied"
+        "LICENSE-DATA present",
+        "Inventory lists synthetic files under CC0-1.0"
       ],
-      "remainingDependencies": [
-        "File-level synthetic allowlist confirmation",
-        "Rights clearance for fixture generators if employment-derived schemas suspected"
-      ]
+      "remainingDependencies": []
     },
     {
       "decisionId": "ODR-006",
@@ -184,41 +179,108 @@
     {
       "decisionId": "ODR-008",
       "title": "Public hosting and repository strategy",
-      "status": "DEFERRED",
-      "exactAuthorizationScope": "No hosting decision is authorized in Phase 12. Neutral public-repo strategy remains a design proposal only.",
+      "status": "AUTHORIZED_EXISTING_REPOSITORY",
+      "exactAuthorizationScope": "The existing GitHub repository juntosvamosA-CEO/openscienceAI is the definitive publication location. Preserve Git history, branches, commits, pull requests, and engineering records. A new repository is not required.",
       "restrictions": [
-        "Do not create a public repository",
-        "Do not change repository visibility",
-        "Do not publish a release",
-        "Do not export an approved public package as if hosting were decided"
+        "Do not rewrite Git history",
+        "Do not create a replacement public repository for this portfolio",
+        "Do not change repository visibility without separate release authorization",
+        "Do not publish a GitHub Release without separate authorization",
+        "Accepting namespace/author history does not waive confidentiality or third-party privacy requirements"
       ],
       "applicableArtifacts": ["ALL"],
       "relatedPublicationRisk": ["P0-CONF-001"],
       "acceptanceCriteria": [
-        "Hosting remains explicitly undecided in risk and readiness reports"
+        "Hosting decision recorded as existing repository",
+        "Final confidentiality review of intended public exposure surface completed",
+        "History preservation confirmed"
       ],
       "remainingDependencies": [
-        "Future owner go/no-go on hosting after rights and licensing clearance"
+        "Explicit visibility / public-release authorization (ODR-009)"
       ]
     },
     {
       "decisionId": "ODR-009",
-      "title": "Non-authorization boundary for Phase 12",
+      "title": "Non-authorization boundary for public release",
       "status": "BINDING_RESTRICTION",
-      "exactAuthorizationScope": "Record that the owner has NOT authorized public release, repository visibility changes, creation of a public repository, or licensing of materials with uncertain rights.",
+      "exactAuthorizationScope": "Owner confirmations in Phase 12.1 do NOT authorize immediate public release, repository visibility changes, or Phase 13. Licensing of EXCLUDED/uncertain materials remains unauthorized.",
       "restrictions": [
-        "Phase 12 must not initiate Phase 13",
-        "Release readiness must remain NOT READY while unresolved P0 blockers persist"
+        "Do not initiate Phase 13 without explicit authorization",
+        "Release readiness must remain NOT READY while public-release authorization is absent",
+        "Keep repository PRIVATE until explicit visibility change"
       ],
       "applicableArtifacts": ["ALL"],
-      "relatedPublicationRisk": ["P0-IP-001", "P0-IP-002", "P0-CONF-001", "P0-PKG-001"],
+      "relatedPublicationRisk": ["P0-REL-001"],
       "acceptanceCriteria": [
+        "Repository remains private",
+        "No GitHub Release published",
         "No visibility change",
-        "No public remote creation",
-        "No applied license on PENDING/REWRITE_REQUIRED/EXCLUDED artifacts",
-        "Readiness verdict NOT READY"
+        "Readiness verdict NOT READY until public-release authorization"
+      ],
+      "remainingDependencies": [
+        "Explicit public-release authorization"
+      ]
+    },
+    {
+      "decisionId": "ODR-010",
+      "title": "Independent development confirmation for four projects",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "The portfolio owner confirms that the four projects' software, architectures, presentations, and documentation were independently developed by the owner with AI assistance, without incorporating proprietary source code or internal corporate documents supplied by the organizations.",
+      "restrictions": [
+        "Does not automatically clear third-party content",
+        "Does not clear materials subject to unresolved contractual restrictions beyond this attestation scope",
+        "Does not waive confidentiality or third-party privacy requirements",
+        "Does not authorize immediate public release",
+        "Does not certify corporate approval, production implementation, or measured operational outcomes"
+      ],
+      "applicableArtifacts": [
+        "ART-SW-SRC",
+        "ART-SW-TESTS",
+        "ART-SW-E2E",
+        "ART-SW-SCRIPTS",
+        "ART-SW-BUILD",
+        "ART-CASE-HOSP",
+        "ART-CASE-WH",
+        "ART-CASE-EO",
+        "ART-CASE-HUB",
+        "ART-DATA-SYNTH-HUB",
+        "ART-DATA-FIXTURES",
+        "ART-EVID-JSON",
+        "ART-DOC-GOV",
+        "ART-DOC-METHOD",
+        "ART-DOC-ADR",
+        "ART-DOC-SECURITY",
+        "ART-DOC-ROOT",
+        "ART-DOC-PHASE11-SANITIZED",
+        "ART-DOC-PHASE12"
+      ],
+      "relatedPublicationRisk": ["P0-IP-001", "P0-IP-002"],
+      "acceptanceCriteria": [
+        "Eligible artifacts reviewed against development history and marked CLEARED where sufficient",
+        "EXCLUDED and THIRD_PARTY preserved",
+        "Decision history records ODR-010 as supporting authorization"
       ],
       "remainingDependencies": []
+    },
+    {
+      "decisionId": "ODR-011",
+      "title": "Acceptance of current namespace and author history",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "Owner accepts retaining the current GitHub namespace and author history as part of the selected existing-repository publication location.",
+      "restrictions": [
+        "Does not waive confidentiality or third-party privacy requirements",
+        "Does not authorize visibility change by itself",
+        "Do not rewrite Git history"
+      ],
+      "applicableArtifacts": ["ART-EXCL-GIT-METADATA"],
+      "relatedPublicationRisk": ["P0-CONF-001"],
+      "acceptanceCriteria": [
+        "Confidentiality report documents author/namespace exposure",
+        "No history rewrite performed"
+      ],
+      "remainingDependencies": [
+        "Visibility change authorization (separate)"
+      ]
     }
   ]
 }

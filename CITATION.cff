@@ -1,23 +1,23 @@
-# Citation metadata for openscienceAI (Phase 12 preparation).
-# DO NOT treat placeholders as verified authorship, affiliation, DOI, or release date.
-# Owner must authorize all authorship fields before public release.
-# Publication-dependent metadata intentionally omitted or pending (ODR-009).
+# Citation metadata for openscienceAI (Phase 12.1).
+# Personal author names, ORCID, DOI, and public release dates remain pending
+# until the owner confirms them explicitly. Do not invent these fields.
 cff-version: 1.2.0
 message: >-
-  If you use openscienceAI materials after the owner finalizes authorship and
-  identifiers, please cite using this file. Until then, treat authorship and
-  publication identifiers as pending.
+  Prefer LICENSING.md for path-scoped licenses. Cite openscienceAI after the
+  owner confirms authorship fields. Until then, treat personal authorship as
+  pending. Public release is not authorized by the presence of this file.
 title: openscienceAI
 version: 0.9.1
 type: software
-license: "NOASSERTION"
+license: "Apache-2.0"
+license-url: "https://www.apache.org/licenses/LICENSE-2.0.txt"
 repository-code: "https://github.com/juntosvamosA-CEO/openscienceAI"
 abstract: >-
   Independent portfolio of applied engineering, operational research, enterprise
   architecture, project management and digital transformation — anonymized case
-  studies with synthetic reference laboratories (hospitality / FoodOps working
-  title with proposed public label F&B Operations Intelligence pending naming
-  clearance, warehouse operations, enterprise operations, digital business hub).
+  studies with synthetic reference laboratories. Documentation uses CC-BY-4.0 and
+  eligible synthetic datasets use CC0-1.0 per LICENSING.md. FoodOps working title
+  remains pending proposed public label F&B Operations Intelligence (rename withheld).
 authors:
   - family-names: "PENDING_OWNER_AUTHORIZATION"
     given-names: "PENDING_OWNER_AUTHORIZATION"

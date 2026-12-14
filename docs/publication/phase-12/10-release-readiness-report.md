@@ -1,11 +1,9 @@
-# Release Readiness Report — Phase 12
+# Release Readiness Report — Phase 12.1
 
 **Product:** openscienceAI v0.9.1  
-**Baseline:** Phase 11 audit head `1014823055051856646d54ee346aff88ab1aeb87`  
-**Branch:** `publication/phase-12-identity-licensing`  
-**Coordinates with:** PR #8 (Phase 11 audit) — **do not merge automatically**  
 **Date:** 2026-12-14  
-**Change ID:** GOV-CHG-023
+**Change ID:** GOV-CHG-024  
+**Coordinates:** PR #8 (audit), PR #9 / Phase 12.1 (publication governance)
 
 ---
 
@@ -13,9 +11,10 @@
 
 # NOT READY
 
-Unresolved **P0 = 4** (rights clearance, license application, hosting deferred, empty fail-closed package).  
-Phase 12 completed editorial / IP / governance / distribution-*preparation* only.  
-Repository remains **PRIVATE**. No release published. No public remote created. No visibility change. No Phase 13.
+Public release and repository visibility change remain **NOT AUTHORIZED** (ODR-009).
+
+Phase 12.1 closed prior P0 items for **rights clearance of eligible independently developed materials**, **license application to CLEARED paths**, **hosting decision (existing repository)**, and **fail-closed package validation**.  
+A new **P0-REL-001** (explicit public-release authorization) keeps the verdict **NOT READY**.
 
 ---
 
@@ -23,43 +22,39 @@ Repository remains **PRIVATE**. No release published. No public remote created. 
 
 | Gate | Result |
 |------|--------|
-| Owner decision register recorded | PASS (ODR-001…009) |
-| Artifact-level rights register (machine-readable) | PASS (0 CLEARED by design) |
-| Licensing architecture prepared (official texts) | PASS |
-| Licenses applied only to CLEARED artifacts | PASS (none applied; none CLEARED) |
-| Blanket root LICENSE withheld | PASS |
-| Naming verification (preliminary) | PASS with residual risk; rename withheld |
-| Professional identity guidelines | PASS |
-| CITATION.cff without invented authors/DOI/dates | PASS |
-| Contribution / DCO package prepared | PASS (DCO not CI-enforced) |
-| Publication candidate fail-closed | PASS (`publicationEligible: []`) |
-| Rights ↔ licensing ↔ candidate consistency validation | See verification run |
-| Evidence integrity / regression suites | See verification run |
-| Financial models | See verification run |
-| Dependency security (`npm audit --audit-level=high`) | See verification run |
-| PDF confidentiality / metadata | Carry-forward P3; no new PDF regen required for Phase 12 editorial scope |
-| Public hosting decision | **FAIL / DEFERRED** |
-| Public release authorization | **FAIL / NOT AUTHORIZED** |
+| ODR-010 independent development confirmation recorded | PASS |
+| Eligible artifacts CLEARED with evidence + licenses | PASS (21 CLEARED) |
+| EXCLUDED / THIRD_PARTY preserved | PASS |
+| Existing-repo hosting (ODR-008/011); no history rewrite | PASS |
+| Final confidentiality review | PASS with residual risk accepted (not waived) |
+| Split licenses applied (Apache / CC-BY / CC0) | PASS |
+| No blanket root LICENSE | PASS |
+| Publication inventory paths + sha256 | PASS |
+| Restricted paths absent from inventory | PASS |
+| `npm run verify:publication` + CI enforcement | PASS / required in CI |
+| F&B naming residual risk | OPEN (rename withheld) |
+| CITATION.cff personal authorship | PENDING (not invented) |
+| Public visibility / release authorization | **FAIL / NOT AUTHORIZED** |
 
 ---
 
-## What “ready” would still require
+## P0 status after Phase 12.1
 
-1. Written CLEARED decisions for publishable artifact classes (especially EMP/CON rewrite or withhold).  
-2. Confirmed copyright attribution + applied SPDX for CLEARED paths only.  
-3. Naming residual-risk acceptance or counsel clearance, then authorized display migration.  
-4. Completed CITATION.cff authorship fields without invention.  
-5. Owner hosting go/no-go (ODR-008) and execution of neutral export if chosen.  
-6. Non-empty approved package that still passes fail-closed validation.  
-7. Explicit public-release authorization (absent in Phase 12).
+| ID | Status |
+|----|--------|
+| P0-IP-001 | **RESOLVED** for eligible independently developed project materials (ODR-010); exclusions remain |
+| P0-IP-002 | **RESOLVED** for CLEARED paths (licenses applied) |
+| P0-CONF-001 | **RESOLVED** as accepted existing-repo exposure (ODR-008/011); privacy not waived |
+| P0-PKG-001 | **RESOLVED** (inventory + validator); package remains pre-release |
+| **P0-REL-001** | **OPEN** — explicit public-release / visibility authorization required |
 
 ---
 
 ## Confirmations
 
-- Repo still **private**.  
-- **No** force-push / history rewrite.  
-- **No** release.  
-- **No** new public repository.  
+- Repository remains **PRIVATE**.  
+- **No** release published.  
+- **No** visibility change.  
+- **No** history rewrite.  
 - **No** Phase 13.  
-- PR coordination with #8 without automatic merge.  
+- PR merges await **explicit** owner authorization.  

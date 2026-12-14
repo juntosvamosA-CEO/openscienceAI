@@ -1,0 +1,35 @@
+# Third-Party Notices — openscienceAI
+
+Direct npm dependencies (from package.json / installed package metadata).
+These packages retain their original licenses and are **not** relicensed by
+openscienceAI portfolio grants.
+
+| Package | Version | License |
+|---------|---------|---------|
+| @playwright/test | 1.66.0 | Apache-2.0 |
+| @tailwindcss/vite | 4.3.3 | MIT |
+| @types/node | 24.19.2 | MIT |
+| @types/react | 19.3.0 | MIT |
+| @types/react-dom | 19.3.0 | MIT |
+| @vitejs/plugin-react | 6.1.2 | MIT |
+| autoprefixer | 10.6.1 | MIT |
+| lucide-react | 1.61.0 | ISC |
+| oxlint | 1.89.0 | MIT |
+| postcss | 8.5.31 | MIT |
+| react | 19.3.1 | MIT |
+| react-dom | 19.3.1 | MIT |
+| tailwindcss | 4.3.3 | MIT |
+| typescript | 6.0.3 | Apache-2.0 |
+| vite | 8.3.5 | MIT |
+| vitest | 5.0.5 | MIT |
+
+Transitive dependencies are declared in `package-lock.json` and retain their
+upstream licenses.
+
+Vendor TARGET architecture citations (e.g. Microsoft, Google, WooCommerce, Meta)
+appearing in case-study documentation are third-party materials: **cite only**,
+do not relicense.
+
+Official Apache License 2.0 and Creative Commons legal texts under
+`docs/publication/phase-12/licenses/` are redistributed under their own terms
+for preparation and application to cleared portfolio materials.

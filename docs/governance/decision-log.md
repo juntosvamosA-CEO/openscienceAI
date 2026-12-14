@@ -144,6 +144,20 @@ This log records portfolio-level decisions that are not covered by individual Ar
 | **Decision** | Defer public hosting and repository strategy; do not create a public repository or change visibility (ODR-008, ODR-009). |
 | **Context** | P0-CONF-001 remains open; Phase 11.1 drafted neutral-repo strategy only. |
 | **Rationale** | Hosting is independent of rights/licensing preparation and remains an owner go/no-go. |
-| **Status** | Deferred |
+| **Status** | **Superseded by DEC-011** |
 | **Change Reference** | GOV-CHG-023 |
+
+---
+
+### DEC-011 — Existing Repository Hosting + Independent Development Clearance (Phase 12.1)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Select the existing GitHub repository as the definitive publication location (preserve history; no new repo). Confirm independent development of the four projects’ software, architectures, presentations, and documentation without incorporating proprietary source/internal corporate documents. Apply path-scoped Apache-2.0 / CC-BY-4.0 / CC0-1.0 to CLEARED artifacts only. Do **not** authorize immediate public release or visibility change. |
+| **Context** | Phase 12 prepared registers with zero CLEARED artifacts; owner provided Phase 12.1 confirmations. |
+| **Rationale** | Aligns publication location with retained engineering record; enables rights/licensing closure for eligible materials while keeping release authorization separate. |
+| **Status** | Active — clearance/licensing applied; release still blocked |
+| **Change Reference** | GOV-CHG-024 |
+| **Owner Decision IDs** | ODR-008, ODR-009, ODR-010, ODR-011 |
 

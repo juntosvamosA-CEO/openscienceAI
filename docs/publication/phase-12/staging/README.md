@@ -1,9 +1,9 @@
 # Publication staging (fail-closed)
 
-This directory is the local/private staging root for a future approved export tree.
+Phase 12.1 uses the **existing GitHub repository** as the publication location
+(ODR-008). The authoritative CLEARED file inventory with content hashes is:
 
-**Phase 12 state:** no CLEARED artifacts → **approved export tree is empty**.
+`docs/publication/phase-12/publication-package-inventory.json`
 
-Do not place PENDING, REWRITE_REQUIRED, EXCLUDED, or uncleared materials here as if they were approved.
-
-Hosting: UNDECIDED. No public remote. No release.
+This staging directory does not duplicate that tree. Restricted paths must never
+appear in the inventory. Public release / visibility change remain unauthorized.

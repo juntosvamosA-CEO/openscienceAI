@@ -6,7 +6,7 @@ An independent portfolio of applied engineering, operational research, enterpris
 
 This GitHub repository is the **primary portfolio experience**. Interactive workbenches and executable prototypes are **supporting evidence** only. A recruiter, CTO, project manager, researcher, or client evaluator should be able to understand every flagship project by reading GitHub — without running software or visiting an external website.
 
-**Boundary:** openscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes otherwise. No open-source license is applied to uncleared materials; Phase 12 preparation: [`docs/publication/phase-12/`](docs/publication/phase-12/).
+**Boundary:** openscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes a visibility change. Path-scoped licenses apply to CLEARED materials only ([`LICENSING.md`](LICENSING.md)); Phase 12/12.1 package: [`docs/publication/phase-12/`](docs/publication/phase-12/) — verdict **NOT READY** for public release.
 
 ---
 

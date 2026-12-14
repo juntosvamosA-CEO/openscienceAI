@@ -1,0 +1,4308 @@
+{
+  "schemaVersion": "1.1.0",
+  "documentId": "PUB-INV-001",
+  "generatedAt": "2026-12-14T19:49:01.513Z",
+  "changeId": "GOV-CHG-024",
+  "policy": "fail-closed",
+  "hosting": "EXISTING_GITHUB_REPOSITORY",
+  "repository": "juntosvamosA-CEO/openscienceAI",
+  "publicReleaseAuthorized": false,
+  "clearedArtifactCount": 21,
+  "fileCount": 674,
+  "excludedPrefixes": [
+    "docs/audit/phase-11/restricted/",
+    "node_modules/",
+    "dist/",
+    ".git/"
+  ],
+  "byArtifact": {
+    "ART-DATA-FIXTURES": {
+      "pathPattern": "src/features/hospitality/fixtures/|src/features/hospitality/foodops/fixtures/|src/features/warehouse/fixtures/|src/features/enterprise-operations/fixtures/|src/features/digital-business-hub/fixtures/",
+      "fileCount": 5,
+      "license": "CC0-1.0"
+    },
+    "ART-EVID-JSON": {
+      "pathPattern": "case-studies/hospitality-operations/results/evidence.json|case-studies/hospitality-operations/foodops/results/evidence.json|case-studies/warehouse-operations/results/evidence.json|case-studies/enterprise-operations/results/evidence.json|case-studies/digital-business-hub/results/evidence.json|docs/governance/portfolio-evidence.json",
+      "fileCount": 6,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DATA-SYNTH-HUB": {
+      "pathPattern": "case-studies/digital-business-hub/data/synthetic/",
+      "fileCount": 16,
+      "license": "CC0-1.0"
+    },
+    "ART-SW-BUILD": {
+      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json",
+      "fileCount": 10,
+      "license": "Apache-2.0"
+    },
+    "ART-DOC-ROOT": {
+      "pathPattern": "README.md|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|CHANGELOG.md|AGENTS.md|CITATION.cff|LICENSING.md|LICENSE-APACHE-2.0|LICENSE-DOCUMENTATION|LICENSE-DATA|NOTICE|THIRD-PARTY-NOTICES|.gitignore",
+      "fileCount": 14,
+      "license": "CC-BY-4.0"
+    },
+    "ART-SW-SCRIPTS": {
+      "pathPattern": "scripts/",
+      "fileCount": 8,
+      "license": "Apache-2.0"
+    },
+    "ART-SW-TESTS": {
+      "pathPattern": "tests/",
+      "fileCount": 26,
+      "license": "Apache-2.0"
+    },
+    "ART-CASE-HOSP": {
+      "pathPattern": "case-studies/hospitality-operations/",
+      "fileCount": 106,
+      "license": "CC-BY-4.0"
+    },
+    "ART-CASE-EO": {
+      "pathPattern": "case-studies/enterprise-operations/",
+      "fileCount": 103,
+      "license": "CC-BY-4.0"
+    },
+    "ART-SW-SRC": {
+      "pathPattern": "src/",
+      "fileCount": 118,
+      "license": "Apache-2.0"
+    },
+    "ART-SW-E2E": {
+      "pathPattern": "e2e/",
+      "fileCount": 4,
+      "license": "Apache-2.0"
+    },
+    "ART-CASE-WH": {
+      "pathPattern": "case-studies/warehouse-operations/",
+      "fileCount": 95,
+      "license": "CC-BY-4.0"
+    },
+    "ART-CASE-HUB": {
+      "pathPattern": "case-studies/digital-business-hub/",
+      "fileCount": 122,
+      "license": "CC-BY-4.0"
+    },
+    "ART-CASE-TEMPLATE": {
+      "pathPattern": "case-studies/_project-template/",
+      "fileCount": 1,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-PHASE12": {
+      "pathPattern": "docs/publication/phase-12/",
+      "fileCount": 31,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-PHASE11-SANITIZED": {
+      "pathPattern": "docs/audit/phase-11/",
+      "fileCount": 17,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-METHOD": {
+      "pathPattern": "docs/methodology/",
+      "fileCount": 3,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-GOV": {
+      "pathPattern": "docs/governance/",
+      "fileCount": 7,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-ADR": {
+      "pathPattern": "docs/decisions/",
+      "fileCount": 3,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-SECURITY": {
+      "pathPattern": "docs/security/",
+      "fileCount": 2,
+      "license": "CC-BY-4.0"
+    },
+    "ART-DOC-AUDITS": {
+      "pathPattern": "docs/audits/",
+      "fileCount": 4,
+      "license": "CC-BY-4.0"
+    }
+  },
+  "overlaps": [
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-CASE-HOSP"
+    },
+    {
+      "path": "case-studies/hospitality-operations/results/evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-CASE-HOSP"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-CASE-EO"
+    },
+    {
+      "path": "src/features/digital-business-hub/fixtures/loadSynthetic.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "src/features/enterprise-operations/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "src/features/hospitality/fixtures/syntheticData.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "src/features/hospitality/foodops/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "src/features/warehouse/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-CASE-WH"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/advertising_spend.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/campaign_performance.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/consent_records.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/contacts.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/fulfillment.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/import_logs.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/kpi_definitions.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/leads.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/opportunities.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/order_items.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/orders.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/organizations.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/product_costs.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/production_status.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/reconciliation_exceptions.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/tasks.csv",
+      "keptArtifactId": "ART-DATA-SYNTH-HUB",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "case-studies/digital-business-hub/results/evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-CASE-HUB"
+    },
+    {
+      "path": "docs/governance/portfolio-evidence.json",
+      "keptArtifactId": "ART-EVID-JSON",
+      "alsoMatched": "ART-DOC-GOV"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "b484a12822d93e74f8fa925ca61c2ac3f60b433c9e1bae01f53b1bae6cec24ea"
+    },
+    {
+      "path": ".oxlintrc.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+    },
+    {
+      "path": "AGENTS.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "8f6e7dc8766fa04c743ea0ca41f0dc384124254122cc5a80ce9e6f47b8d0e513"
+    },
+    {
+      "path": "case-studies/_project-template/README.md",
+      "artifactId": "ART-CASE-TEMPLATE",
+      "license": "CC-BY-4.0",
+      "sha256": "7c837493ee6931c4b8d27d743f2efb632d84ce16c8343dc8b1c0e9b2f2cdbfb8"
+    },
+    {
+      "path": "case-studies/digital-business-hub/adr/ADR-HUB-001-workspace-first-baseline.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "d7ccc70e134450f41859b7bed796c773279d2929197aea1165ff39803c67cfb8"
+    },
+    {
+      "path": "case-studies/digital-business-hub/adr/ADR-HUB-002-systems-of-record.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "c749a02b0ff9a6d5fea30e1aaa0986c9e55ee54fa811fa8920e6cfb407706b4b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/adr/ADR-HUB-003-meta-csv-fallback.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "c36944341633929a824a6b0f7122f4f70e77378090b993800500f904944648e9"
+    },
+    {
+      "path": "case-studies/digital-business-hub/adr/ADR-HUB-004-sheets-bi-baseline.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "a6e3230ee522b55360e8d4f1d1849b4c4881f32e80fce75cd4db1708a1e62a66"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/c4-context.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "1ba69902275bc6c5d0b8a27783c36d1c7ec92d9ba479fc364147660fbcd828a9"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/data-model.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "fae6fb29fc5d57cd46f8f95a6e69723cea6094799b52f280229e398884361827"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/integrations.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "d6344ffc900595734b5c7cbd2273440902b5119be6a2f79c80948ffc81f049b4"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/kpi-formulas.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "6eb2687781baa6db40ff01b07a1a8adfa82f2125a94190b2358fda2f20a6e831"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/overview.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "505a5a737e050ce13f8a9b087e6f181c69d97c87e84f6cf3eb27a9f402710e98"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/sites-and-appsheet.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "938ccce16bfb37bf5b2a6b66c3e2b99c8c3c523367b08ecadd631d334d440181"
+    },
+    {
+      "path": "case-studies/digital-business-hub/architecture/workflows.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "a895afcf634dbf81ee61d5a68c767e9adcaad3660514eaa46a5e09ed5d555b3d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/data-dictionary.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "12ce47c145378b47a8f7fe0eaf33d05b913e73e3479460b3e5c42cc78e543810"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "00f44ef9a932e609d71bddc0ebf81f3cf7628e7c5f7782038fe202e6d28269c7"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/schemas/config.schema.json",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "181abf1daa17cb1cb28425288eebec6dea2da1fff01c71f3a2f49ee653871746"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/schemas/sheet-tables.json",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "d11017e7d5f4e321cc14f0d22a9a6368488ca98d84b8e846b888567951898fc0"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/advertising_spend.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "c1dfa28e9502ba95e2a197db6bf78dfc9ce1e1bcfd769bc9fcf5a5aa25a1b65d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/campaign_performance.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "05e877979afbc2dcbd9a4c3719fd06004d2f9e0fb903e3f2b6bedba00bcb235a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/consent_records.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "3d013831a0d088296cac2a46321653f34bc71344f95d4dc6c3105755a1f6d2b2"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/contacts.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "224d0b6c0549030aa0b335985ee9a0f815175a6fda3c75e7529691c62eded91a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/fulfillment.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "6e22bba44d7849fe6fba02d2378a5960ee7756ca65c8d58b7143dcaf63eb7e8e"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/import_logs.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "279eb499aa72ea6b08cb15d0963987f387cca5a62c007e3145118b5e863d508b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/kpi_definitions.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "57a778d2c7a4481c01f72f1a54ea5e25828c254a59a805d1ab63436026d44b16"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/leads.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "375710f9215b2c1445ed3bbb770185c92c13ea217190e4996c33b516da9e233b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/opportunities.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "db96e296513924d312938663fab4a9bc379c3494ba1dba2da82674aef4ddc5c6"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/order_items.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "5058fc1043ed694e95da31ee3ed6c155f7df28c820876d788f345c97fe485f56"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/orders.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "9996ccdf2a12985a1b229059fe07a4d14df1aefcc023e0cd869af93c63b7ecae"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/organizations.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "9de6688225aa3d182406d49e5598db25ff68ab30c04ab3fcff63fdf0fcb5b442"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/product_costs.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "4ae79fcd54c4324ad3ff5bbd2fb4be770e8f49b979300387c43ac5b5a0894925"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/production_status.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "2186db7317f2e66146583b8d1617a65119b9d3dedc20ba0b2c4a98459f850f61"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/reconciliation_exceptions.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "74237085f1dfdceed3275fe1d7f601b700badecdd7a6471279c89fb28522b1d8"
+    },
+    {
+      "path": "case-studies/digital-business-hub/data/synthetic/tasks.csv",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "license": "CC0-1.0",
+      "sha256": "75207b84122b82ce3a53769c4a50893f49bc4b85ff1fa5a063775d07f1da4b3a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/01-executive-summary.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "ea0e33eae45342b04df060fa47dea85ad211b8964effb0b39fe4928c4cb4d4c5"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/02-executive-presentation.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9c778125e180bf57117bd49b4400d7eba7fcf52766ea45626c358e4a50b89130"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/03-operational-research-report.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "908fac7b3cf0d798b533135730fef599b24dfcb7dd4571a4de1bb1149967c8d1"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/04-project-charter.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "a547191a04f330ec17be5d915b8726e4e744b9e65b3e4e25a8ab01f98c378722"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/05-business-case.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "31d4ab647f0f7920d9ec8101a50ce56e7666e2d5ce8ac3e30de47d267bda03a5"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/06-feasibility-study.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "0eb8bc3044a93f050d1d7fe9a36dd35bb32dbc1b356171e79ac7abdabd2965f6"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/07-architecture-blueprint.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "f74859df1b82883bc70d2d68f8b84bf23cfa95b24d1b83a41ad3a55e526676cf"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/08-implementation-playbook.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "73a309d41465a9687d90ba6d565400da6a1992b8cdc08c18e5285eda05c93435"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/09-project-management-plan.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "1f174013deeee83bfda74f93bb2820118a31ab644a12ae33a4e7652b7ab39bf3"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/10-process-engineering-dossier.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "22544e75d801a3b0205aa84c6d3cc1c950623c8dfcb997f96aabc56603b9c676"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/11-risk-security-compliance-assessment.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "dc5afebeeb13647be1efc9a574dcc1a032529fd43ed2cf94c4bbfc6ff6989fb9"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/12-financial-analysis.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "c4cba849db0dbe82b227814f582f816e6ed347eeb670c21862fc9fd93643f272"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/13-validation-experimental-results.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "8bf0e667906de7631917a04608f1bea2b86d5662a5ec6fa3a7a137ed27ee40c2"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/14-references-methodology-register.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "be5fd5774d641a76912d817baca4ee38a22b60a561f17efa93eb4b5007b06ba7"
+    },
+    {
+      "path": "case-studies/digital-business-hub/documents/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "43250c92d44f76e8a89dbb351ec9374b9540ff3ad07241ba711082b785583904"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Applied-Research-PM-Dossier.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "7e9e9120ccb3abae9b9784e5a8c6837c9aeb1dece83288a5712bedaa9c24613c"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Applied-Research-PM-Dossier.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "c8b1efc3376435baf495cbd2a4bc888440800f3c0e5fcfc0c8aa355f983cf7e2"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Business-Case.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "ebb6aa701462d910baa5003a079fda302d0bfc42517766a34281f868f1a4d8db"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Executive-Presentation-Slides.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9ea10e2baa0050ac7139a7869c00b3122e016116867a87aefd43d4c40f4a0da5"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Executive-Presentation.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "1811e62a9b784e39b13ee5c27de6ed5642b26f282b278a79ba68d4a56abc5604"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Executive-Presentation.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "163f3f3fdf4beccb3da06bc384e89a113ffe8236a2d67fc8c68110d4ae84aabe"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Executive-Summary.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "22484266a095b319261da1ac53b52233bd0a996762ca1903c76758f4c0f95f5a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Feasibility-Study.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "88a1c3fa9d1e79a77c7999c029a3d4b7080796dd21ccc03592d179e52e7e501f"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Financial-Analysis.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "5d77955c20a949dd5245d3339f400ae029a6eebd72542f0746c4cbb040e3037e"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Operational-Research-Report.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "93e2fddf40317d0e8043cd117d0f596de14387c221e7b553bf5490b552f23868"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Project-Management-Plan.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "91d481a2b68cf3bfdf9ea03413f3e3aebd25cf60b45925724dd8117ae91b43ab"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Risk-Security-Compliance.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "4898e3de60e6ec7dd00958f1d441e80f083ceb1472c4ede321bd63af4b56d27c"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Technical-Blueprint.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "2a02007e321d16636d35d651db15c210e858c80f75d79e09531e54d3c1937a3c"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Technical-Blueprint.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "4cd5f57bea57c31b7f783c2696e60f194a23f765bf2bbd1c274bcb58e5bdc51a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/Hub-Validation-Experimental-Results.pdf",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "6ad4e3a5dad987fe0d463be5ce65799aceac6bf03bdc6973e3c537e2650df3e7"
+    },
+    {
+      "path": "case-studies/digital-business-hub/exports/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "34fb04b58fd0fb528971e578185d494c6b6f4da4bba3a9855bf5dc2fc53e6a7e"
+    },
+    {
+      "path": "case-studies/digital-business-hub/governance/gdpr-dpia-screening.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "23b2428870d972a8943c0d95463c03ac822a1e02d6e9919b248061e6cd5349fa"
+    },
+    {
+      "path": "case-studies/digital-business-hub/governance/responsible-ai.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "fdf229dfa36fc792c3089de29797cc1336e76825742d875811acd7cb06ee65a4"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/apps-script/importLog.gs.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "f0eacc6db5bb4d055021b2143e839a9a4410772f825eb50f85343c09991e3f2d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/apps-script/leadIntake.gs.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "cd456bbc8bceaebddf714e7a4f608940764f583a80938949648ed9a452dd083f"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/apps-script/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9fddf173a9132bf6698e925561dbaa44676f8be4fa8318d04e41fa8fed4dac90"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/apps-script/weeklySnapshot.gs.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "731c47623078c8212bbf90b1f41d9eafcec0a01042d3d24f98b2384523f22851"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/appsheet/security-filters.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "930548bbe5800cdbec15c83fd594764c4f85cf2303f751929a2e19831a007b57"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-01.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "56fff685a97f3d92d09275dcb7da8a6ad493ce71e84ca3813742c240d9f2dde7"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-02.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "e4a4b51dcf50c4951107062196dbd54eb98df7fc543895c9067b39fe87c62200"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-03.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "8b5a4d11b481a1a98fa0f2b2f5cb36854e74d74ead4c6c8a656ff0cbcb7f1efd"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-04.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "2f6c89e095e0b569ee49daefea0dd593d854fcde4f6582734114293bf20b833e"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-05.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "27563600e6d066682a8f04da23993c8a708a0a8a1530d83c42c445b8d1ebf536"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-06.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "8cf4dd611e5f8d665300ca0c255a90d469ba6b4693b3eeee547e1637be1c9d22"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-07.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "8dd594684bd54ed63b48c241847a1aa6b1438afb403500aecbf4596fcf50c1f0"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/chapter-08.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "540312546d756034e16d5de1a480d2719d513f76b9a90cea7f150e338482b718"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/playbook/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9d3ce436eb83d85a0f99aaf71ec0372fa1144abab11498d807d89f1b60cfdfc6"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/sheets-templates/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9823145224a88cafc2668b17c6e5e2a4099e005a9998e6ec76e0985b1cd6e9c8"
+    },
+    {
+      "path": "case-studies/digital-business-hub/implementation/sites/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "75355a629541263318bf273c7cd1125e2dc14667e53f52339b79052c2c7742ae"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "5eb71b709d0546f6a527fa34daa40938cf834f81b63d720612834b42c3eb241f"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-01.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "894d89acd09dd910cdc4d30f47ef784ea8f8ac4800e1572668d6aa0a8a5f31cc"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-02.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "7590a9d9536ba74991ea6a4708af2fd2f305ee654314ed7df237a36c4f9749fb"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-03.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "cdffc345056740cf4effd1eb196192e6c138b138c527a4c94801aaa99568efca"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-04.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "ce1f3097102d0fd4564580f659a4db6c181e81f8d19d5bd0d67fd8af541beb40"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-05.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "724e77497019737382b6b20907b6b7f6b019b444ab0a8477072c09f1e599d0a8"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-06.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "0ceda018f2516e029798d4e823e6e6223550af8c490f56d4a555769ea53ba8c0"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-07.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "b9efa3b4fafd7fd4af5bf42dfe9ed82d32196c3168dae85841080e7ea41c6539"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-08.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "4ec2ba0def4c3eb499e6dc604baae4e5eac2aaec0c39a34ab03ae873769003e7"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-09.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "e41935e0125f99dfdfab6380477890a9f0cf6490deca1e92e1b016ef97ab1150"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-10.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "e1ccddaf31c418f034c8d56556879d503b714dfd8b93c1a098f9885f07e9b82d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-11.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "073d19e83abeaedc95bf25be18ee65f3062139af882ac971665c3a78762079bb"
+    },
+    {
+      "path": "case-studies/digital-business-hub/presentation/slide-12.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "2f448580e7bc332b586e6c5c3751d7f36f7395ed712f21367cb372a8cd4f2e8b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/processes/as-is-to-be.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "4f66e7e03223107ba8c573c8b732b288913b0ef849c88523994f6edce172acfe"
+    },
+    {
+      "path": "case-studies/digital-business-hub/processes/bpmn.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "87e9f6a55a593e5d8b30f283fe97ecb526dab5a16eabdd1149252d414bd8c97d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/processes/sipoc.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "0d20678fa0416221894230b57e9fb0f6302b81b8d97a51a7da192300449e34db"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/business-case.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "b1c99c504c43d539ee3be88ab52b8398c1ffe918ff9eaf33b976e8862a6c3a7a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/change-adoption.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "6e7457a53085dd79f7ba08aa3aeaacfb61c395692324c31751bec3aa3d5382bd"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/charter.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "36f51d4718dea7703c15432a5ba12bf2a4950cd249fbbe916d549f9d4296aa03"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/control-plan.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "a668186b97ded5554b7496b000a1365c72561fb384ee23ef05b3062019728ce2"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/financial-scenarios.json",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "2d618e3b995b6c962d26eccc7d4533b1f2abfebd8c96f8a5538e3fc126579027"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/fmea.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "33164576f5fe4d6c017a8fca55804a8bc13b90314c1fbef24797fc91152f3beb"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/handover.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "df4b122fde6affa40db65457fa246f8e4a2d7ffd4de218d61a3295b8f2f68a84"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/requirements-traceability.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "91b9fa2fef0b211b7c098009159dce5402ef26147feec1b562683a7edbe45e7a"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/risk-register.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "31e61cde0f1228ab23691861e54893b60786e688998212d6e7e78378886467dd"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/scope-baseline.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "dfd32ea51ad0e6f4ca0f560ca4cecc239724f0936a43fb21906fa5616dc8a21d"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/security-privacy.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "ea95b66b37b594236c9f5113524d2cdef5cea0db19d9c76c38f6226339fbf7fd"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/stakeholders-raci.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "6222b8004c098278aeadec8477a0f35a68da485e2dd718f7cc7ffa424aea4e1b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/tco-roi-sensitivity.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "079262eec10eabbd06c666a1f86b4c774984b65a5f334c9993a153ffa7b6b0fe"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/uat-plan.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "b386008bbd33e6cedda669c21c17fdf93e522a16077bb77f03e4ffdf255f3b08"
+    },
+    {
+      "path": "case-studies/digital-business-hub/project-management/wbs-roadmap.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "dd577ecccfe7926da64c70578a691e18a5a3e58a281f4b55ab2b4953f91b3cdc"
+    },
+    {
+      "path": "case-studies/digital-business-hub/README.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "e9f9f3f58dbf2dc07016c78e80e3f4a7776c36687e46b1bed0371f861fbe2ae1"
+    },
+    {
+      "path": "case-studies/digital-business-hub/research/eight-capabilities.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "72eeae235b1c8a84b5a12c9f5148c614e0e5176e63e74d6ecc89a6def1b0ebb4"
+    },
+    {
+      "path": "case-studies/digital-business-hub/research/historical-design-choices.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "d4b698bcc1dcf92877fd4f5c3cc5c0693e0cef3d89c49cb1ba5bbd09f62e5f8f"
+    },
+    {
+      "path": "case-studies/digital-business-hub/research/hypotheses.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "0277e840fa53e86e3a78a62096cc0e7590cbef8f18736d094216d089f98419fd"
+    },
+    {
+      "path": "case-studies/digital-business-hub/research/source-provenance.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "3f8fc1ae33a92d612fbd1f7185608dd7ccf7e1445d53d7f8b392cdcf77519a80"
+    },
+    {
+      "path": "case-studies/digital-business-hub/results/acceptance-matrix.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "f81cae340e81481b7622c6f07cbe1a39a68c8765ea511a25efd8a96c6a83f753"
+    },
+    {
+      "path": "case-studies/digital-business-hub/results/evidence-register.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "c1c9070f2d655a4ac2c390980a7fde907957b6f2a4e0891c2b91a8be3278d5e3"
+    },
+    {
+      "path": "case-studies/digital-business-hub/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "abba930d5ab7d55d70af9fbcfb233cf090b9dd0d44eb4bc16b5ad893f8b8516b"
+    },
+    {
+      "path": "case-studies/digital-business-hub/results/results-and-limitations.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "5babca984b547ab6ca86f089c636843287b9c29dd1b5462550082042ccac88ec"
+    },
+    {
+      "path": "case-studies/digital-business-hub/validation/experimental-protocol.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "d9bc5821cf9abec417e1b1cfae9dc57f3d113b48c25df1802f567947b59c3a01"
+    },
+    {
+      "path": "case-studies/digital-business-hub/validation/test-plan.md",
+      "artifactId": "ART-CASE-HUB",
+      "license": "CC-BY-4.0",
+      "sha256": "9f5c81d91073fc8bde012a02ac81bd0ca56fe6a98ffe8e586e3fd1153204a8fb"
+    },
+    {
+      "path": "case-studies/enterprise-operations/architecture/autonomy-model.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8787ebe0c3672c473eb87184c8d8bc49750891075646f1d33189c23a382f687d"
+    },
+    {
+      "path": "case-studies/enterprise-operations/architecture/data-model.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "251ca47621a4493077b755c7d4478e36a6d3504196215c0b1cde212df18c16c7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/architecture/google-reference.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "773cb209d14b7832b2706a4a5428822652c83adc4768d1d696743cc47e05cf43"
+    },
+    {
+      "path": "case-studies/enterprise-operations/architecture/overview.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a1a871034d827ac3b86883d63307103d3abd62b95cbafeef466a1fd7013e87f2"
+    },
+    {
+      "path": "case-studies/enterprise-operations/architecture/tenant-isolation.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "13ba3b17fb1a6f2990f9d0761fba345edcd6be0208fea8238f7484864a3aef71"
+    },
+    {
+      "path": "case-studies/enterprise-operations/data/data-dictionary.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a1b8c666383a6a940c2d8a6944e20e0da36288b3f9c34e1aeb5d94794e54e5f7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/data/module-manifest.json",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "0a0747bb93603d288f6152049715d14e1a4f8aff797f4aae4ad6a4a8729d1423"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/01-executive-summary.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "4243ad6edbfc26c5c03ebaf8890391270a2e43a42f09f69db8b1db896483cefe"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/02-executive-presentation.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f1b094b1972d8c6d1549eb9c93b25808baef3e3d01b98abbe1eb2fde861e1d02"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/03-operational-research-report.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "b8a3a4ebaae15f218092bed8215ae394538bf04621d3f911c4f4d3133152c3ba"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/04-project-charter.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "34f2ac43623519aea31ce05d51cbb6368f171d12b4fab02056069f5749505dee"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/05-business-case.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "3821e95ff7ea7785a3465915dcdf1f2400bfed4c15d264f3b892c4be7bacb8f8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/06-feasibility-study.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "c2d44a0d183c49c7f221c39ea29f8d48e9c1c49afb3f50b69166326a345241e4"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/07-architecture-blueprint.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "fa57394c87c3ae136dc2a597b3b306df9c3adf05f6d06dcce9aa1368e2ab9d28"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/08-implementation-playbook.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "ab765d3fd55910d7b8c5eb9a87755e0006fe61a25eead2a5e8c62eb389aa47a8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/09-project-management-plan.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "fde1ea8eaf7326c49f271563fa39c02abed581453094f19966cc2b7e54e80128"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/10-process-engineering-dossier.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "718027018e6b0b7233501bf99b4b8ab6842ffa7b8645f705fd360b1edef8e66d"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/11-risk-security-compliance-assessment.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "ff1a51fb752f2c3586d2ab899ae1a79df7da78a1617fdad3439e4968d339b488"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/12-financial-analysis.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "6ad9c972c4644d81679da94f5d949b17de3321d5fcd9298c84e0e153e81cb9ae"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/13-validation-experimental-results.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "db25e840aa36b503a5c818c0ae951d565bf0d4620cc8944f1950ed8ddec0f068"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/14-references-methodology-register.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "2101fa1c91e1ea622cb00216804b58b53813cc3130b095b3503154428c4fa36d"
+    },
+    {
+      "path": "case-studies/enterprise-operations/documents/README.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8aecd0910e6644e9aa3bdcc933a96e35449b7454de0342518513c83426f03cab"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/AI-Native-Enterprise-Operations-Applied-Research-PM-Dossier.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a85fe53cdc78912fb6fe3d08d673f56a548ea81e8705d36b8c031346e9f77993"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/AI-Native-Enterprise-Operations-Executive-Presentation.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "ac076eec4be387588aecd0f2cc3b067086b1491093c2e473ff2252b36f9ce7a7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/AI-Native-Enterprise-Operations-Strategic-Technical-Blueprint.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "dbed73672311e27687d6361b0ae9b965f73dbeaca6fde58388822f369ac55992"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Applied-Research-PM-Dossier.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "1ac559bff27a58268523881610dd252a3505ee0e0f2bb1367f9ca351d1ca923e"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Business-Case.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "83e5a010a399a32c230d4f710bee550c28fc29503980dbcc87a6f0c0001b7ed8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Executive-Presentation-Slides.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "111b1eff9909603de66e716f2600ddb6f435a9f1cd68539be009465905ef822b"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Executive-Presentation.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "1f22b8246f2ae2a8e9f0d2ab424a6ef9b6fc658ce34022182bf197f109060a07"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Executive-Summary.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "9aa0f1f57725409fe52d16372cab75f9d331517c1aedd05d58b867aa5e85b0bf"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Feasibility-Study.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "12ad155dc2c1bd1597abb9287ce8bf0af95c1ef35abb081d2328fb59929f9f5d"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Financial-Analysis.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "08e8d4c46d0127e1319a9773664c1d52aae7a867d2de7fba7466240fe2afd666"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Operational-Research-Report.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "6f940b70989e22e44c1dc9fa4d458faa434c40d6c8ddd3da1d55abd1b9c87fb6"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Project-Management-Plan.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "dd0a900eac1ee9dc386341aab7940721e4d833c8401776fa7b6d425962c34d57"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Risk-Security-Compliance.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "158263fbc10b1e672058bde58b877f8bb09c9c615f18c4c6310c1dadac9202a9"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Strategic-Technical-Blueprint.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "e34ea1f0bef418e30cb7258e71211edb9dd4f98b3cc080f729ba2706e35369fb"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/Enterprise-Validation-Experimental-Results.pdf",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "53aff881c104199ea23ef26b0a2a75103ecb24891c795b6683ae9e5949c81b01"
+    },
+    {
+      "path": "case-studies/enterprise-operations/exports/README.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "61fa78cbdb14aa8a549bfd40b80a26f1c768256604ac02b85cf7cadc1b93db6e"
+    },
+    {
+      "path": "case-studies/enterprise-operations/governance/responsible-ai.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "50e229fd1113da5a10c541c502e63775dfe40009cd1eefefeddd29a2feb04fc7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-01.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "374aecf1dc9635a6406eb70f8ef9325907d9c0fd018bb9aefec4ba4e04e9dc03"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-02.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "e0d3fe8b3dd57a71ea595ae6620939caebc5baf7765b1f62b2a14121d63295e4"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-03.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "79efa47f4bf403fd5421c923bda8e0992648f23a41eed81efc00981a1c0b6292"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-04.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "799506edd5d4fbdb40612cb1b3a42e84ec61ce40abfaea02d0ec00feed7c0605"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-05.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "6f4f16d9218d702439a7a9432bd4db01aacd7cf38d5676a26b9669eec82ed670"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-06.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "c6e787914bc54bb8ad4ba075c472219ab924e070b40be72676f137d0ab613ee0"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-07.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "2bf21cf01343eca223ae0c4d78a9b4115f7c59cefabd1a5fddb34d4b27d011e8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-08.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "00cf24d94f24af5e98ccb1a8f1c773dea6547d991f30176ccf42d9842fb4dc02"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-09.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "29a5ddac8845ea129703e4f8ed48489a3f751720f738169281565d10c59d81a9"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-10.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "b37c712bf1ec485ef111e9b6a24e4452ff85a85e5b47a3ef7df4e4d13e40f4d1"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-11.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8904e11981bffdf21fd5039fed794ff3ba4de1060e94bca06b1595795e30f5c3"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-12.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8a26fbbc0bcbe8d453af41391a82274d5c6362d734152e748e147f9a782bde0c"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-13.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "095a74798bee871cc76e296d819cc997e4832ef09fe9259c941967da36097872"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-14.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f7c5aca56c0f86680563bd52b1442b18b9a0a1cba5c9390b7d62233ee4873eb4"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-15.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "b704abc540de4c3f478cb57b21ebb3cd62b0bce5f9f1afad3f92259b9d8f8be0"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/chapter-16.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "e4a7ade9b8f35af9786927c0624e912ca6c3f0e7fab74e9790b83034ac25c5c7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/implementation/playbook/README.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "3fd5fb232ec2633072d56879bff2c01835ce0055145895f3bb71036353b440de"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/README.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "067a1030f70a00608fb856e6cff4419bf5e3e84e138a0fafe8c52cf2f28d8982"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-01.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "b4f2d97612cb3ea9a4eb070bd35acfa11455799feebb7120c55f8900ee9483a6"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-02.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "ad8edfe4ae8d9147596abe7b8f533baded7e3d3464c2fef0a3afa5265d97f8e5"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-03.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "550c4a38d2fc4d54afb031ce7cacecd0a8ba30ac87430263836b4638a9a0e4f6"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-04.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "7756655900b47158e7f2731318739a4223051562a90f56de1b9e565c5ba5d779"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-05.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8878256f1ee29e2fb1b40fb537fa281727c05c8982d719452a97376b66366feb"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-06.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f8b0976eaa2d1c8279be201da8f8a34cab154309590e7b60c85cb7c7dec5144b"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-07.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "904add8fc97c799ec5bb14d599a8a7a908b188895b088fc6207574e4f586ffd9"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-08.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "e853e9d996b2d16df7b80d25bc80e5d362bf34625ddb72dd13401f69d0bbcf1e"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-09.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "73740528b858552de61f6071907d1db70e3f33d45c87fb4b43a850f199d4f54e"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-10.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "20afe0e6cb220b775c1906cdeab7d3b80b33d3e4d66ae2f4737b41ad5d413e11"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-11.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "2e7f49e4c19ab454b1bb2d2db17639b40e2e1e02e572222ee219297afc1370cd"
+    },
+    {
+      "path": "case-studies/enterprise-operations/presentation/slide-12.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "506ae1c81eb217eade93414c21afdc188e434c5ff36765dd12a5041af590bcfd"
+    },
+    {
+      "path": "case-studies/enterprise-operations/processes/as-is-to-be.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "66b91636795c06a65e2dfd549dc297bebf6624e84b1059e4a087bf7becc89ed1"
+    },
+    {
+      "path": "case-studies/enterprise-operations/processes/bpmn.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "6b478bff59495cc73b4de2e81423fa9404bc3238e99f909dd0ad43bd2b537bf8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/processes/sipoc.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "7c773161104114f66334fb16bd275a0155dc2d39b213f4e5eaca3e63639c30c2"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/ai-intake.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "88dc4ad5c6f7caf37b56590f956e8d74b61a5463fe7eb0e8c5b4a0f0b54356b5"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/business-case.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "273ef52f388111c5dea233263eb16db172faf1f7eebe33636293fe517fec77a4"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/change-adoption.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "4f6cb40cf0418e114a4d77cdadb655f44d8435aa6a35a8d67c8197def92468aa"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/charter.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "61f48c31e37383439c987724e053107c901cc3ffeaaeada2c34fe39f0561244a"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/control-plan.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f3211585f5e54d88730579e64bce2e1f8ea0369739ddcec987b382f30ac03a64"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/evaluation-plan.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "3c602fc30885e75f07919c1c6c4de916c3b38f0c9f9f32337f0dc835570d7dbf"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/finops-model.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "9ed9f3c03ff2c54ff16c6502450192e9cc1ea2817d0b16dd946d37fb765abf1a"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/fmea.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "c8ed5085a4a473a57d029ba282f3918c5f5cad1696bb6b709caca1acf4c94373"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/pilot-design.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "b6b1cab5922e478f276e162686c6dc83c43f5bf55d3ebd8699c6338a23442f9f"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/requirements-traceability.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "8e3f7754da133790d21c69951d4bfb905bea7c31616c340aa7a14bd2a803c485"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/risk-register.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f844f1862a0069b5939dd4f0af84ef539b7d3ac18098a2a9556769c82984d4b5"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/security-privacy.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "db5bde8836bd587533ebb8dcc86da95e2c8787ef407532b3ac5e589105eda96d"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/stakeholders-raci.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f6a0477da06c387bf98a5b1777c800c33fb5204d511cb70b3045e72ad9d063ae"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/tco-roi-sensitivity.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "c03b76b2030a3e34b3c5b34a479c787eb065ecdd6f225f39eaeeaa23a5c81eb6"
+    },
+    {
+      "path": "case-studies/enterprise-operations/project-management/wbs-roadmap.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a6c0f57e24f1bce167e012f797aab8df360c062d016784519eafce85a90851bb"
+    },
+    {
+      "path": "case-studies/enterprise-operations/README.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "37649aa9471320f2f2a60eadebd419c54ff095efa78bd8a1201a705458c473a8"
+    },
+    {
+      "path": "case-studies/enterprise-operations/research/historical-design-choices.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "1240fdd35dc12dbb0f1c75a34c1ebce1b9f67176846abe1ddcb83ae7f969e96a"
+    },
+    {
+      "path": "case-studies/enterprise-operations/research/hypotheses.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a116507f8673a07c8a4e56f03cfea04a6fa2f02bbe097444b186c175fdc02f2a"
+    },
+    {
+      "path": "case-studies/enterprise-operations/research/strategic-blueprint.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "fec93a9cdd1511885c5bdcc581e238144a2b05bed84b72ab70cfa374ed408ce5"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/acceptance-matrix.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "560b2be9663172b61dd89eb02d36a0ad10a5d3e83d5cd5f0bfaedcc546120b84"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/backlog.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "dadbd9b370afeed791da8bcb117b398c402c11e131c4495806e9df419c7026b7"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/evidence-register.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "2297137fc1222b999ab26e58160633a9c135f3aa241af7a4617f2c5bb92e7a38"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "cda12629e552267e145895367bb6fbdb9914228570c96486ea9d6ee687885198"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/implementation-matrix.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "e0b9272dd68dd4a53caef6408ab206bccba88ea84d37e66f67c99dd2ff2d6178"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/phase91-acceptance.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "a30facf256853d221cad9294378a477e5369aa4621d98bc58e1512d04b5b472a"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/phase91-defect-to-test-matrix.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "7dce8d94e465951309c471f772af93871c98f5c46cf2596cc4c3d3804e98e4f9"
+    },
+    {
+      "path": "case-studies/enterprise-operations/results/results-and-limitations.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "7c6d854a0fef48874d1ce1eb0f739fe4b68bccb9c22897c31b40e36f3659c0ec"
+    },
+    {
+      "path": "case-studies/enterprise-operations/validation/experimental-protocol.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "cce55c020c72b49d58d3066ef6aad4d2bc7622c8aa28ca14f0c56c2dc77c3c79"
+    },
+    {
+      "path": "case-studies/enterprise-operations/validation/pilot-gates.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "1b30548df066204510d20d49d1478e0c1bccef7fad6df1458885491e1be21202"
+    },
+    {
+      "path": "case-studies/enterprise-operations/validation/test-plan.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "51df4f96891bace11782f44f1a11afb4cf2fb1a328da914ff928381d4c39d9ad"
+    },
+    {
+      "path": "case-studies/enterprise-operations/validation/uat-acceptance.md",
+      "artifactId": "ART-CASE-EO",
+      "license": "CC-BY-4.0",
+      "sha256": "f3d1700464171fce3025a7705bf1cb82a64e386f90963494da49389e19ce8572"
+    },
+    {
+      "path": "case-studies/hospitality-operations/architecture/reference-architecture.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2260b878ade858a5f970d1884640f77c37307c0b5b96e64beb6322e73312d2c2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/data/synthetic-data-dictionary.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "842596fec2b794b3c76874782e8b456aad0785b642171b81d06bd98f913e6f04"
+    },
+    {
+      "path": "case-studies/hospitality-operations/demo/prototype-guide.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "5466cbf4726694734c4ef8168738e9d1d4698b16a46b29af8c078fb93d1aed08"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/architecture/c4-context.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "e8774b6ef1b014f78839490bb455f997cc8a7934b85a383d0ef3f5bcf3306883"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/architecture/data-model.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "bb40ff159868db43b9b80a159e07261f07e1628bfc92a3e95226793e7a27d457"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/architecture/overview.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "d673dd608db2aa0779cdf9f826705449973029d8faca0b052ff1bd5724af75e4"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/data/data-dictionary.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "8378840d936f1c5916ac27c6584b01d056e37be69d2bfe197048cc8fff90e916"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/data/module-manifest.json",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "380844ceb572b7742d2dc2eafbcd6b2527846f5ceadafe090a26f750f0937947"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/01-executive-summary.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "147c874bf83b2b4c0b962dc810bf2cddedaa967890517979ac4c5f51d606c9d7"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/02-executive-presentation.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "832270318b5b487bf681935c2b580e27c085f0fb01a7c803a3ded401cb6cd55c"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/03-operational-research-report.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "80289645a1b3f7e88678534309b14cd916a1eb5fffe6efae7aaea7d1257abba4"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/04-project-charter.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "0aa07ccb2ed95802734c721cdc95cfbcea41e8845b412b9985e9bc89b53ea2c2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/05-business-case.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "fe14bd0516ae5df48fa3ca9b28b81052769f695076185519dff9e71c79a4009d"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/06-feasibility-study.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "429dd6c2139f7df2ded61d3c7d9535efc0d8206937eb9dcc1f1b5d0a9417c25e"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/07-architecture-blueprint.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "a67311749d0e56d8b7dadf7104f837be85a65d9bd233aeb7c42c6786a56979ec"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/08-implementation-playbook.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "11cc4b129047768e5b39cace658426e59e9d2fb99ebca1c52eb7adebbac46312"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/09-project-management-plan.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "3f66fbc31a0f3c3df883f06f0ec93c23c8ddc0e564d14c08c1e49bfe97cdcc94"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/10-process-engineering-dossier.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "91215cb139ef5f143c22d93865f6263e9b8d1022bc02077937b9c9a9d3805c8b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/11-risk-security-compliance-assessment.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "ee08397cf5a1c6268e0e9ba6bb2a1a3b49d8ea3871817a74efedb816d59e2f52"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/12-financial-analysis.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "50b6017b441db535d080add6d2a61cf584f21f9ea3e59470c31c8bc8d7513550"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/13-validation-experimental-results.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "c662c96048c1e783fab167f55a5c79246a6288f98d455974d9e12904580f2938"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/14-references-methodology-register.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "04b9acd188be16b0f01177642ba823118ed0f8d79a7dac3cd26383964b4dee03"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/documents/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "dc4e8a505c2bf77fc0aa29fd3cc0074dc927b02d2faa099f5339e02cbadb2771"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Business-Case.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "e966350fefbdd0c7edcea998b2bc036d16b3af90d3c12836f342cf3f518e53b3"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Executive-Presentation-Slides.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "9c06f1e7c60a4267a9cc81bda60e11840c7e12aa5639f097ce701bbd74076c83"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Executive-Presentation.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "9616526865b5e110415161cffd830573778ad4bda5dca970860132b2807637c6"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Executive-Presentation.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "3fe0697f55fe0cc10f91d27c27383cf2c926f1d81f1e8f12b6358ff0fbaa9f53"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Executive-Summary.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "5fc38beabcaa1b25daefd20fb232adbe3983f7f3258e326aa7c4303f400e4cb4"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Feasibility-Study.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2adc90baf8befa6b3afbf4fb983b3df96ca0e8e594e66ba4329f62ec02a98208"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Financial-Analysis.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "76b076c786d7251c547ac40343ddcb28c24b4cec3f210722b44d4b966496d2ed"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Operational-Research-Report.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "44992a8066f012c8c7b9992a44b015180816baa3474473c19af06ad9219f4e49"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Project-Management-Dossier.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "13ac56eaa34ef8eb8f6e17eb5deb330b62c26bd4265a43ab17e0861d798efe7d"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Project-Management-Dossier.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "89fb47c6b8b828002f9d68a1bb6b0b5c401b7ae22d79e555e7f4662d11783f51"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Project-Management-Plan.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "4f28d4784b99ecc20979a101663e2e3c438bccd3af30fb103cc8042f997f6839"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Risk-Security-Compliance.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "0725e19d190b06535dfbe4229fa395671ce2bcaa14c0e0d607c131d887285600"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Technical-Implementation-Playbook.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "c92b91a4bd99afcf5fd1bd02cdf5a6982f243cedeae0cc48e238e5c41a10e416"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Technical-Implementation-Playbook.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "d192f135f5ca7071b0f3f36c6d677107d0fec4ffbd9db13d585a680acd2fcd6b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/FoodOps-Validation-Experimental-Results.pdf",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2f96f36eeef069172dc0ca63313ac21b3a31e419c0ab630a66bfe7e36354dbeb"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/exports/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "bb14e9007ae650de708626e7b7b95e819efd3e5f0778b0879c5312fb5ebb9dd1"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/microsoft-mapping.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "e3f5ea2a14b78e7fd791d0d0724a79359fc726748fe2c89dbcc6d98e03c05183"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-01.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "4f5bf6068c153988caf477f59b18d5a56a812278b4e9f06c978cb4ca81f57eac"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-02.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "7565407cd6499ede6aa6c089f6d4d59046b5dd66dcfc3b76f1172060f4c5e949"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-03.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "b84abc7aaead9aa290c0dfebbf69d3bd46da43c8cc286d11f647990b09e070a0"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-04.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "c0b986c1799ad50ad2e3dba0c61be5155e16a0ec6043574d7e01f7714b7a919b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-05.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "b26399412c9b1dfa5834f0318f0f17631d22dc538576b0abb926bd90708335ac"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-06.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "01a1de1fff90ae7efabd4a5c24e7107330a232be5825a75e29c79278965f942f"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-07.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "0a6e1ce2254b058f6ab513a0a6c9de9dc56eccad0645989ce39e3dd3894e29be"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-08.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "430cb51d37e25921caf3b98181c03631fb81bce6d402a42590f174bb112c77c0"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-09.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2e570e23083705ef05232d8d493ba9d01b31d02442c4c0d29d908b540e2909e8"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-10.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "1dc079b1d1b97bdfb29f6f9b827ae254236136b908f076bd58cc5576b68145ce"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-11.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "8fb5ce4afd7940799cca2cf6eac41e84b3911b06d1f8b77bb784166126e48ee0"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-12.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "a9303606f1d88df71c8dfc7dac2b691418371ec2eadfcf60ccc1f514d7ae324d"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-13.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "6002bd89c9b9e93a7d4c0627deca570e9e5b1883971f3fa5726d62b387e199fd"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-14.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "1026cefd8a217f38a08a1a6c50269b25b71db076879ca610da4c6e5e99e00060"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-15.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "3874960bf64356fe50807e2b4e5394e6fb5e12837f92644f4395513c2107dbd4"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-16.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "10d6be46842a636ce389b79d70b4398e277727eeaa70cc1c7033e2e3985ade87"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/chapter-17.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "a85935dc7fffbc5921ca16452e6faa7ecf40164303c24d450ceee19e5818dca8"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/implementation/playbook/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "c6a77170826ddc2f4b3bc5229341e9b08559232202aa2a29f6ac8dc0dc6bb994"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "f5f609a48cb8e168b34c18fe79fe72d9f3eead700b51e10e9da7d87579717658"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-01.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "b371aba9369a677344b4c8e9405351d0208751a6b0e2a2a0a750747057b7b58d"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-02.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "44f75e7eb5469dfae0a9944d5d31f0af361e59823f8cced3c8d05189f1d3f1a0"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-03.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "846528e97261fa1c9a5c99212ec58d12bc831952055b8114c3e3c7535ea1f15f"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-04.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "faf8e1e2a7ab7b4d8a7aca0ac96a6b8d7d5b056f3fb29d3d4f9065fc51ab1432"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-05.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "3cf0b1c2a7e612f7faabffaf728024a3fa2b663d7011c241003e01fcad28ca8b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-06.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "0f2627e394a1fa9a5d3633d93826ea7bae65e808c9903a355de7f26f4ef3d7cb"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-07.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "30b584b6484fc9d1e7a1cfd37a35e5813f2c4104b46ede4af27a12cd83e36eb2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-08.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "41b63ec14a5bd7954e4a975c89b1a6869de9fc1216746e1676c3563ef12b3123"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-09.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "4550b2c5edd8808fd1bae043e8970731f01489aa2c595a736da12ddb5f963db7"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-10.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "824712bf3f2a1fe0e0ae4fb96b3d651ea558727d3fc753c04f53ba527d0ba9d0"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-11.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "d146ae4992a718238d4bb06a6ac413ab4697398dc03b1b836d9a80ec6a6dde99"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/presentation/slide-12.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "727eb5f28753386c315734801e8de8048cb139deb86b665b2065f0a8f1c3b7d6"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/processes/as-is-to-be.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "b421a6c0270547f797df1992ad27af9eb5882921668086fb8a7290b5fd9e33bf"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/processes/bpmn.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "f6b6d94cb312f26bdebd028a1e978e59e8169fd7b052da504c16e620ddf8613f"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/processes/exception-state-machine.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "5648813d82dcaa460d14bae9fbe5171d177ef95a623d0c7bca0c8c358c0da512"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/processes/sipoc.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "d12741fd08f1b1c205c3bc3f3673531b52a773fb8fd2069ab86f9766b77344d2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/business-case.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "55fe3132b3adbc64e6c99bb539f6da3eb88b54f41a23d332948b3a6ea78fd98e"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/charter.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "6d1a3b0b8a33a09b1aae42d29985bdd826e6fd33138e60d16fcf2edb86d4521e"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/control-plan.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "842c37a216d8819700b996443eb7c8d685d007b8561c9a8d1e5d5f9ed973dfbc"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/fmea.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "306a2093ce5e7ba60dd4ca48e4692ab69ea307097a9b5c0a3ed5773fb1987508"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/lessons-learned.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "e29a1ec900738895d6eff1180f725689b283e665e40b6bd3f77501bae909bba1"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/requirements-traceability.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "b172ad3d3d03d8c17d1954e21754b27b13e3cae6070bf6d52d0b7c4a4cee35fc"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/risk-register.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "ff7a807e8c446aac25ba91da11e3778f2aac209d6263cc7b3f672474156f0aa7"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/stakeholders-raci.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "61769225ae7ace61966de4033233702c4215beda9f50f253c27192972ceabbcb"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/tco-roi-sensitivity.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "22162807ac0c75841d200c9b1b068cd53a74dda1c366d87dd118b76b1490da7e"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/project-management/wbs-roadmap.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "cfe7b638101b3e6d50d5064948e036586f1c582f4b592b3d35edc21b9ab7b0b2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "17ba21661373fd9a0d1d3ee9f3f80dad0910f6ab2d32ba320ea0de7911c5b766"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/research/dmaic-plan.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "6b497fb6dfa1d25ad36666e3243d333a37c06db47932c0f27bc40b600abdc4a5"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/research/hypotheses.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "6778fe512cd6398d890320733e914d5e338223959af79ca708e52482e5edfd4a"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/research/operational-discovery.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "e3e324a01964d29f8eaccd1d1d5872e906c059c62da780681be45b2e60421c45"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/backlog.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "33c6731cc5708f4a8ceb4858ebcf41bcd639ee7e2df23fa35127a51482f37183"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/evidence-register.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "fb6744205bd034c5e2e9f2e12b5014ea52fedfcedaeb69584cec2225d99ed7d2"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "a72421d4e0314c710b9076f3b8a9de586c569bfd0bd24b2c8a7208134ad8e5a7"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/implementation-matrix.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "f428d7ee0ba09fac54bb11e4c010be4b3cd14cf89a52b4f6800b98b5154ac5a5"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/phase71-gap-analysis.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2029a92cc156aa6c2ec7344679c087628534f3a8ea859c45e9c9d4203735cfc5"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/results/results-and-limitations.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "7f649f9098d9e1bd87a25e9ffdab56d73a72c43b01bacdc0a808645ea4af39a1"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/validation/e2e-results.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "c9292d0fadd570c9c1449de079617ba4ef7671c5a147e6baadbb983e9305505e"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/validation/pilot-gates.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "62b905b53f0bd8982d27a5b830a5c285d3de907e4008745b85037efca882274d"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/validation/test-plan.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "a9939c5a83e12a3b4bd32b6379e701bf07ffeedc77ddf64c82076760f5432387"
+    },
+    {
+      "path": "case-studies/hospitality-operations/foodops/validation/uat-acceptance.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "80ad584582e7e3144cccf375433eb86d2e95ed5252a02a6d667e9b7d91f88ecc"
+    },
+    {
+      "path": "case-studies/hospitality-operations/governance/gdpr-and-compliance.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "5d0a36e648e741f506fb78b53558715881f7d876bbef54c4c82d940f99e4df2b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/README.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "2642a992b11de389dcbde5cf122976db070c538296ada2b3465bb28451aa139b"
+    },
+    {
+      "path": "case-studies/hospitality-operations/research/problem-formulation.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "fcd75c65ca84f7741cb9401a10686aa6c422511bc5cd4f75a08b72577d057e05"
+    },
+    {
+      "path": "case-studies/hospitality-operations/results/evidence-register.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "a95de2da700c7ed8210b8e2f2669bb988c6305ce339fcfe458ebbc1c7b54c660"
+    },
+    {
+      "path": "case-studies/hospitality-operations/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "8b13ccad44008e15f2a38c5bac91761fe6656c9d3e06d938fe15f78e5af40524"
+    },
+    {
+      "path": "case-studies/hospitality-operations/tests/testing-strategy.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "729c50fdd3e2c014c1ca8ae6d1a348bc18cecfe5fde71853dd9ba41d1085932c"
+    },
+    {
+      "path": "case-studies/hospitality-operations/workflows/daily-closing-workflow.md",
+      "artifactId": "ART-CASE-HOSP",
+      "license": "CC-BY-4.0",
+      "sha256": "184376db08eae9f9428b628f0178120db273350902781674163a68d41bb847e1"
+    },
+    {
+      "path": "case-studies/warehouse-operations/architecture/autonomy-model.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "86ee14ef066c2936468e676e74f119fea87f8677d320d6589e139e5508087221"
+    },
+    {
+      "path": "case-studies/warehouse-operations/architecture/c4-context.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "b87802018d8ad2d00d10844e0d69c7f21065462c15dcca2476d5be2d32975584"
+    },
+    {
+      "path": "case-studies/warehouse-operations/architecture/data-model.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "4a7ef539b61a121364a1daf4ae00d8946ef1a15ebb70a1a9e4d5b9f357210f25"
+    },
+    {
+      "path": "case-studies/warehouse-operations/architecture/overview.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "c4e7ba65366a9a9f83609f12133fda01a7dce5260b9f255f2ef3e600f0561229"
+    },
+    {
+      "path": "case-studies/warehouse-operations/data/data-dictionary.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "536671ef03a844e61476471c9fc4bd5f88b7c7f4d1f8ae5b0077e121dd776b6c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/data/module-manifest.json",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "69f892688cd3e6b2db8b3a3c1b6b859ecb877f9f86eb7bf2c11db6ebd6b04b31"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/01-executive-summary.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "511c82a4b738fd0ee6645e4c1ce4e90dafcf144d67e00dcc2afbe3ca31d69bbb"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/02-stakeholder-presentation.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "31e01238a8900d38640a1849e6da69b81ac715b74dba72436da267af75adadd0"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/03-operational-research-report.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "0f8d11c7008648a19567d373d117e4e7640d63c153d1b2f83923bbc17eb3e2ba"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/04-project-charter.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "bd6aa5a2029732cf4b368688dcc9e9b8f83ae250452ddeb36a26613fb03c8d69"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/05-business-case.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "6a7a36cec173fa80740e64c20202ff78c5a841efdc458b7f2a3df1f49c9a3dfd"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/06-feasibility-study.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "27cc2378a38e2545d88254ac6324313c5ad0d299cb6a67800ad3b82283a4a5a6"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/07-architecture-blueprint.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "4e24a39b5bc40e2ae9b2a2e3f69ea07e573fd97c487964ed8404c5b7e98f5984"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/08-implementation-playbook.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "8e28ca7b8e272b70d0a3d346741eb5cea8a896071b002e2ba8d12517a94e720c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/09-project-management-plan.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "0f03e782e50e4df7ae98c09a0a96a1c75180ec41d78c677eeb7c5aa14cf3b8b4"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/10-process-engineering-dossier.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "1c4bf4cde7c0656f8acc6ff1b55e61be48eeacd86484ea3653069a44c947622f"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/11-risk-security-compliance-assessment.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "92cdd03f19258304e54cedcade0c890957dd035780a7b9ff5c78b6d38947e52c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/12-tco-roi-sensitivity.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "e094ee3eb0979e1650e3928ebd0459e066b3332ac89b92b94e1f95e8cb616b17"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/13-validation-experimental-results.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "6b528bd90e7ef3f9572b609d4e7374fcfc491f252c267197d725783d3f6239e9"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/14-references-methodology-register.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "60472eb61a1b0cb2495dd93a552c661c3a85a64d00d6e76d56b56c74d60e35ba"
+    },
+    {
+      "path": "case-studies/warehouse-operations/documents/README.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "61cc0a7fab65e76985c10ba26f62a8a79d78c4b794952d08b8cfa99821c87c95"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/README.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "86d9475821a02bc0f855204bf6cb9fff46ed2845ae693a28379018f6cd65c474"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Applied-Research-PM-Dossier.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "3ac4408fc506718381516844fadf36f34ae02a73cebc816bb0e89cea0be2316b"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Applied-Research-PM-Dossier.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "fe9d76da2b1d03e98b585b18c2cb138fe57ab4386f76ef3f459acbe43d1b4979"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Business-Case.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2554d7c80600d0ac10f10fbd97c7313ed3e9f3dcd9dbec5bd9a73edc9e762b39"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Executive-Presentation-Slides.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "dab8dbf485ba81608c1de5e249b4f7a6cd7909980991dfe32b7857d1f44546a7"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Executive-Presentation.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "4a8d98281bd4bc28d1e9be8392bad9bf240e279108df718b5e226a58dec7165c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Executive-Presentation.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "543393a3c92fd52dc643c9e69df94c15d3edafdbde89b263471cee153ce5d00a"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Executive-Summary.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "16a24138dd4fe20a1349bcd4e892f64bc42e86795b302558ab09a0c4cc2cece6"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Feasibility-Study.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "30f8a73b7ef350fe222e6a7e7c446689f268da5282905acb1482b4a2e2d9a257"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Financial-Analysis.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "462bcff5de31b0aff8a9a291554836df422eae5933edffb3ee639d2b49d8d782"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Operational-Research-Report.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "169e542204349302da9235af03b96da8451715a681448744f1bec697c9666d09"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Project-Management-Plan.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "1505f1edd4b19ae8a5f80020ce1a1b5e6ddd63a5e545b32ef548520f841c43c5"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Risk-Security-Compliance.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "acea1c84cddcc7a5022de16e65aa45e5d06df0f78ac847b9be1d35c017446701"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Technical-Blueprint.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "f70a1932100b44a9ab35489ed6b233a9a039e65eddf69976c0c1830902a78f54"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Technical-Blueprint.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "d02519b672eddcd8a4f92797c197017ed81d74a6d6fd99e47d9c8abfd95f1da7"
+    },
+    {
+      "path": "case-studies/warehouse-operations/exports/Warehouse-Validation-Experimental-Results.pdf",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "a3ea60fe262db6e0f5ad18f19bcbca122a9b1874fad94c135d107d41c3c9f18d"
+    },
+    {
+      "path": "case-studies/warehouse-operations/governance/responsible-ai.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "1b066a8f99436fafe1760ffca82a8b93b11b7ca58b33d3b95f90a3ddcc3edd9c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-01.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "25c7165f879b93597cc6357c747e809a7384c5965767b4625c472956851c1acb"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-02.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "e7b08d107e468a728af88397278b23e6cb6d98e9ce8e407109533dfe913240f8"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-03.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2537dcbe380c43d16b141387bf7d05f7743663621fa793fabc172180d97305c6"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-04.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "24639eb86668fa72dcb6ae7be623a6f2e9de68f0a4818a6f79e4645418f4a373"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-05.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "f9c7389c8a80c500f91668409bd234256a1cbab93cdd71d408f74c412c22b941"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-06.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "34baea1a721e24105cb22d601d2f9adc489c7dd34b072a33095f68c62f090d33"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-07.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "eb69db1489d9785532a70cb13474050c90779ea24dfb51b026d4355c5809653a"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-08.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "5cdf4b2299a32e1aabeae55b1397694e67ea87bfe4c7ba766487a34528cc25e4"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-09.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "d351bfc1dcecf269b08f75b9f47d5df3d0cc49def284f168fbad3963f1069492"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-10.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "d38a516b858756f735a8775abec9e7056facc9168f965bc646434872bbcdeec5"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-11.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "3300323321ded578f0af357bc43a5c7facb8774fbe0e719ed2ad59ffd5e09132"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/chapter-12.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "9c8418ff0eef1ff5a2f421654ab207a58df4bc65d6ba5617a4964ed752797639"
+    },
+    {
+      "path": "case-studies/warehouse-operations/implementation/playbook/README.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2d2c5417780fcb65f320b23e72b23a025e58f9ad487d3f8922bf5dd4c548c465"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/README.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "fe4815abc43bffa0725152a6f6e04f27ff161e6b58739820af038065b0b561ca"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-01.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "f2635cef42da2e6f31684cc5e5cb901a85a9856490d915a653a69914c78fc49e"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-02.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "e647607275865818c24cac1e33e24d155401ebd038e5e03e7b5218cea018b464"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-03.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "b86ceac4c9b2c46ef7481e97efeeb462ecaf29b76f41db9d93b63a63c7bd4953"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-04.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "973c1af259f630acefbdbd704668c7bcc7a7c53cf672eb52c94a49332c0d2dea"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-05.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "c0475467ed8df2d8638dd6a0fda9fa5ea0c22c787023775098e0c5d03876a22d"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-06.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "4bf9dc8be6af1ead5357b7df13b0b3c59fc4a50d73df38f8c51929cadcb53714"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-07.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "b13a8d0528e2e4844fe1c9190b4ef5bca1909aa5b98ea582907b232262b840c2"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-08.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "5e074ae95a9e2e6661b44dd1ba886f8e1d5abb06f0304ac086fb16f46e2aa79b"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-09.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "72b480e332522334c72ad7bb9ae76e57d20c453241b46d85d9a5e4aa5276932d"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-10.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "4cf36ca64f5f59e0dd2bafaaeee1cbf10e6079a3ffb0305ccc6e34f67da34c7b"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-11.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "6a3915103a2b6d537f5b5d17a3fd7bdd2ff861bc0f8f6b58a7845802bf5e6fdb"
+    },
+    {
+      "path": "case-studies/warehouse-operations/presentation/slide-12.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "7db9557bfa844f1bc6d318a6264c63bd5dd2f50857ba0f6495d945df8968c98d"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/as-is-to-be.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "108f5be9e5c6bc7b6e4adfa441a554c19ac87153dfdb9fbfc87334bd1bf26b1b"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/bpmn.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "5b01a94ef748f2b9fcafe466919e92a41ecf8b9a9fe132883d05c08e0755699b"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/root-cause.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "1ea9c2698dcedea8a337e21d64f68e082a6f35cd2aaa9fceaf88f7e514ef737f"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/sipoc.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "31dd9620ed0cce807d821fd025845d531a004f7025e0fb9b9cc11b88ce5ed3d0"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/toc-analysis.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "ad15e3a448e2f20b82e4be8bf8d2fbdd12e89507c6ae0c3263ac0ac8cc1599ac"
+    },
+    {
+      "path": "case-studies/warehouse-operations/processes/value-stream.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2868f9b3408944b1211ca4d4ec0760b63129e912f7151a70d5916bc63cd4f9ac"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/business-case.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2358030e88606e61b81bfca28f58ad41bffb7ad9a69f5714ddc28e92151aeea3"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/charter.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "e14db64afd2f23b37df1f8a14904bd59f587c1a9d44e7a853c17e74912535a03"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/control-plan.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "0b74a70b46d84ec0bd6ac0ae3459469ffbda0025b55e035780075a4a2361df3c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/fmea.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "035df1f0cb5df789175a0049e409bcdc5d42678af77ec8723a5f4dbd621f8868"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/requirements-traceability.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "9ba2aa1eaad336755d9037884b4179cc63331fa778a7ccc150011decae93261f"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/risk-register.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "0591ab7e7b54dce98fcf027294152c6ce06c76e0a096c9005da6f3ea28e86782"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/stakeholders-raci.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "ca731f389dd3b6b6f9b1d280bc65f11bdf1d587f8a658c661992f3b7f4a4ddc0"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/tco-roi-sensitivity.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "9ac5b22aae2213c103cf5c865b84d886136ee39cd645badaca65da0d8d273dd4"
+    },
+    {
+      "path": "case-studies/warehouse-operations/project-management/wbs-roadmap.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "032b5bf20e8e73bccc7db0f757a659b400266649ca42bdc141274f8a6e2e16c7"
+    },
+    {
+      "path": "case-studies/warehouse-operations/README.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "268bce1f918ecb83a3889ce67640f246fac2ed1fb2d738dcd93a92ec222599da"
+    },
+    {
+      "path": "case-studies/warehouse-operations/research/dmaic-plan.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "555fa039c544f6ae45c18e10f2647db6405c52607fb026f9a91e6daf180d1764"
+    },
+    {
+      "path": "case-studies/warehouse-operations/research/field-blueprint.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "fe0f06a1447a32f6fd88016243fbe9b38d3821c98113773122789947dc293a50"
+    },
+    {
+      "path": "case-studies/warehouse-operations/research/hypotheses.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "967b2bb5b948f45ba1a33659d2e6150cff0f6ffe1d7d88491fbf571e27c89bf9"
+    },
+    {
+      "path": "case-studies/warehouse-operations/research/observation-agenda.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "6153c4eec148613861d7f7f37f3cdd40a893da174a7d11b7990e9ef3f8574420"
+    },
+    {
+      "path": "case-studies/warehouse-operations/research/operational-discovery.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "67b10c41b7abd10a2ec10e55e5a7d7289668fe247b7f6aef644b01e56cd5fd58"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/acceptance-matrix.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "31c854206705720eb7e699d8f0ad1d51f0c5ee3e427834b41af4c2f65a29081c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/backlog.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "70126e2246267af6d8299cfd1bf05e1f5c7fda565d875e0b3fcfa681a083280c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/evidence-register.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "3b4e9cb24bcd7922914c0648e0ebe7db0bee3ad8f6b564fb81f392fb5bff0fb6"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "873f8c236d469feb5ab8272b41a5903322d2e774fcd1cd59799d4583279c506c"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/implementation-matrix.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "5311cd16addb3bfa8c4061365ca2c176a37af9d4acf854e065ab0f3749f02cbe"
+    },
+    {
+      "path": "case-studies/warehouse-operations/results/results-and-limitations.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "fd7983ef0461b5519ebc1eb363673483c5586516a7f2d05bdb3799818d6b9c22"
+    },
+    {
+      "path": "case-studies/warehouse-operations/validation/experimental-protocol.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "a8b2bdc5eeac8657ab664c4220554eb59b43fc3231022efd009c04acad20f674"
+    },
+    {
+      "path": "case-studies/warehouse-operations/validation/pilot-gates.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "b2029c54e932a662a1752ab70ac90e3543c901da527696c247616fac56cd0065"
+    },
+    {
+      "path": "case-studies/warehouse-operations/validation/test-plan.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "2f6344d283bc561603195496e90a81d37e7318e530a3ce4c2f2cc2b0c319480e"
+    },
+    {
+      "path": "case-studies/warehouse-operations/validation/uat-acceptance.md",
+      "artifactId": "ART-CASE-WH",
+      "license": "CC-BY-4.0",
+      "sha256": "25326fbc28ca981e63414e8154b314761d7516733a46615f10cbc76c74de4342"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "bc71fa47cfad1fa137da3886adc19ddfa8496b121a42eeba76600499885102f2"
+    },
+    {
+      "path": "CITATION.cff",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "5ab65d987f66c658b04cb488a1b2f54b90126f4cdaf19716873f1a086bba0c49"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "6a1cd4f7df153668b7b812be16e7bea95ab9b140e035463d3510ee6212b6c852"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "a6217c25160b953999cdf1ec9d694b5a283da6617549596f3968519ba1f7b01b"
+    },
+    {
+      "path": "docs/audit/phase-11/01-portfolio-integrity-audit.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "d9ee95d8704d6d582cc0bb02fdeaad8d6bdc0e55f4293502d61ead64c5e1fdd0"
+    },
+    {
+      "path": "docs/audit/phase-11/02-historical-confidentiality-audit.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "44e3f5264ae382ff17c5da25eae51d5ec99628fab239c1aed3bc9742799eb2db"
+    },
+    {
+      "path": "docs/audit/phase-11/03-intellectual-property-publication-rights.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "306344b08f3b4e8082bc699aa192e7fbf60406a104022014bbf2b74455664365"
+    },
+    {
+      "path": "docs/audit/phase-11/04-scientific-evidence-audit.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "0c909ef01665cb2685d6f94fe9502e93137a5b4a5b6431aca120ce7b69b8dbad"
+    },
+    {
+      "path": "docs/audit/phase-11/05-documentation-quality-matrix.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "1a0d4dff10ac7efe3f45cb15bfeab59675f4f4b072d9c8c4eb5b22a3c9aefe01"
+    },
+    {
+      "path": "docs/audit/phase-11/06-reproducibility-report.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "834ce2eccdcba3be6c40bbe6eac437ab0c9a509f7f8fa80bf1e09626db72cfa9"
+    },
+    {
+      "path": "docs/audit/phase-11/07-fair-assessment.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "cc359802201963456b98e51aeb103aaaabffe54b8d6c0453ae9c8b183e8f4b45"
+    },
+    {
+      "path": "docs/audit/phase-11/08-licensing-options-assessment.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "46eb469594afc5657d89d5dd08805cc8b9f978a11be9aa4ea994ec51f882ac19"
+    },
+    {
+      "path": "docs/audit/phase-11/09-publication-risk-register.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "b49a0356a231daa837a28f1b94be73533cdc17a0fdebf317411981742e164a87"
+    },
+    {
+      "path": "docs/audit/phase-11/10-release-readiness-report.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "9c38b0f13e03686eb8d457f57e9e8957f0a3065e53a5c0c9311e88ebef16194c"
+    },
+    {
+      "path": "docs/audit/phase-11/11-evidence-reclassification-log.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "8d977e9a90bc021a04c3325343cf58d16fa72493cf0615554554fad9a843a3d7"
+    },
+    {
+      "path": "docs/audit/phase-11/12-historical-fidelity-review.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "5fc0e1de92965810b06d15988c2c0e0a6351734f77758d5548a344201313dc06"
+    },
+    {
+      "path": "docs/audit/phase-11/13-foodops-naming-proposal.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "4ba3cf2caa09075a7b2f6432be4550024cb383814a77eb52d2de056cc85042df"
+    },
+    {
+      "path": "docs/audit/phase-11/14-material-rights-register.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "fe135900e11fe0470f127eaeca46d1e46ea450af4336bcc362a5a21dd667b2e3"
+    },
+    {
+      "path": "docs/audit/phase-11/15-proposed-licensing-architecture.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "0e4a54429ab0a3f7222f970e10ea28860b805e42a46e05a9e2cfeb92e6cdbb5c"
+    },
+    {
+      "path": "docs/audit/phase-11/16-public-repository-strategy.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "39959771e0899e88dc6d1e1ff27fdff03127ddaccfdd7288e8a902c55a705c0c"
+    },
+    {
+      "path": "docs/audit/phase-11/README.md",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "license": "CC-BY-4.0",
+      "sha256": "7dfc206085fd357286b961d8e60fc683996504be94190342ca412dcd8fbf4ddc"
+    },
+    {
+      "path": "docs/audits/phase10-ovr-004-006-resolution.md",
+      "artifactId": "ART-DOC-AUDITS",
+      "license": "CC-BY-4.0",
+      "sha256": "f2c291fc58d02fb184246741051eabd56b1f0c6a5a8873e182bae3e1523709a8"
+    },
+    {
+      "path": "docs/audits/phase5-scientific-integrity.md",
+      "artifactId": "ART-DOC-AUDITS",
+      "license": "CC-BY-4.0",
+      "sha256": "f4611af71e1739510894f5ec2ff0e247b55442c20c73375ed08640c2c221ed78"
+    },
+    {
+      "path": "docs/audits/phase92-documentation-gap-matrix.md",
+      "artifactId": "ART-DOC-AUDITS",
+      "license": "CC-BY-4.0",
+      "sha256": "cf9a61f22a92859e5595e7a3832a37ca7f114abec91436973496f909ce835d50"
+    },
+    {
+      "path": "docs/audits/phase92-source-provenance-audit.md",
+      "artifactId": "ART-DOC-AUDITS",
+      "license": "CC-BY-4.0",
+      "sha256": "05d6e5bb5aa829272d4b7345ddb11071e763eaa86a65ab3f366715135a32b02d"
+    },
+    {
+      "path": "docs/decisions/ADR-0008-foodops-reference.md",
+      "artifactId": "ART-DOC-ADR",
+      "license": "CC-BY-4.0",
+      "sha256": "914c9b25f7b25d921c807ca7802691fd3a877e2625c9e93de5df23c8a783b6a0"
+    },
+    {
+      "path": "docs/decisions/ADR-HUB-001.md",
+      "artifactId": "ART-DOC-ADR",
+      "license": "CC-BY-4.0",
+      "sha256": "e7573525e40f6c76099934a6ed3b6c7288cb59944bbb17c9b86a42726e25847d"
+    },
+    {
+      "path": "docs/decisions/README.md",
+      "artifactId": "ART-DOC-ADR",
+      "license": "CC-BY-4.0",
+      "sha256": "748ac82825e6d0506fa0bfc89d5a5c0527690b271e0b9ed36079a1b7f11f21b5"
+    },
+    {
+      "path": "docs/governance/change-management-policy.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "386d8b685c425d0acd6b4ffe77933366bce539f7dc12b322d768bd9c22e310ac"
+    },
+    {
+      "path": "docs/governance/decision-log.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "24150f894a99fc276d21089f5723458ccaecae03ed28e892ab6c192335f570dc"
+    },
+    {
+      "path": "docs/governance/evidence-register.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "3395857b068e32d804ae2926270aaa592c108ce478a8955a0b74358893d4e450"
+    },
+    {
+      "path": "docs/governance/governance-framework.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "5484fde6f2b5cc39cadf796c60a5e97c7a0786cf733bca594768c77ede85aa8f"
+    },
+    {
+      "path": "docs/governance/methodology-register.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "f3de146687d5848767d45298393802f7054462ae135bc6403137202669b54967"
+    },
+    {
+      "path": "docs/governance/portfolio-evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "license": "CC-BY-4.0",
+      "sha256": "f592d7be695ca6e9ae0c94b9b7fd307466ed692a9e7970fdc6c6c20f77e0125a"
+    },
+    {
+      "path": "docs/governance/versioning-policy.md",
+      "artifactId": "ART-DOC-GOV",
+      "license": "CC-BY-4.0",
+      "sha256": "8b5f72de7a442b8472432d429de3fa947b06198aa60e32b7a507d69992faf5eb"
+    },
+    {
+      "path": "docs/methodology/nasa-open-science-framework.md",
+      "artifactId": "ART-DOC-METHOD",
+      "license": "CC-BY-4.0",
+      "sha256": "46a15a1cf00f01c9710cbbb74de23b17fd06e1ecdd5453f7d63242bc2bf09355"
+    },
+    {
+      "path": "docs/methodology/operational-discovery.md",
+      "artifactId": "ART-DOC-METHOD",
+      "license": "CC-BY-4.0",
+      "sha256": "8ee2fb846c13a55c4de8aa338fb704a7817fc8793ac94f432eb33a9305f629d7"
+    },
+    {
+      "path": "docs/methodology/validation-framework.md",
+      "artifactId": "ART-DOC-METHOD",
+      "license": "CC-BY-4.0",
+      "sha256": "045e7e682cee3bdd47b96f7b16fa3a000c86b5ae424b76fa1ff599ec6e92e2e3"
+    },
+    {
+      "path": "docs/publication/phase-12/01-owner-decision-register.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "ccf021e7f7db2774e5228eb01d31b679a8719dd1e5f45bb38bfdce784b72f08e"
+    },
+    {
+      "path": "docs/publication/phase-12/02-publication-rights-register.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "9c4119cae65ec90c9f76f3caefc4a275b7842c352aea582df8a064ae0b92e7d7"
+    },
+    {
+      "path": "docs/publication/phase-12/03-licensing-manifest.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "cdbd9bedb495f0dd237d88e1aed91f33f825527914bdec6064c6da69c356309d"
+    },
+    {
+      "path": "docs/publication/phase-12/04-naming-verification-report.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "4f19e6aba8e7cee6b138baf24534b314daf9734e990924ccc519ca76deeed6be"
+    },
+    {
+      "path": "docs/publication/phase-12/05-professional-identity-guidelines.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "f01c5937a56a087f5bdee6b7c9e13cd8c10efd480b7533701bc333ed834c7977"
+    },
+    {
+      "path": "docs/publication/phase-12/06-citation-authorship-guidance.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "7ed3f042eade5d40eba4fd51ec907ace8e156604dc886a3f2d9a3da30f4d2e2a"
+    },
+    {
+      "path": "docs/publication/phase-12/07-contribution-policy.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "84938d5e6cfe2f7ea4f4a5d5747a70d58bb70d2f72cc043e6f453532302567ad"
+    },
+    {
+      "path": "docs/publication/phase-12/08-publication-candidate-manifest.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "456975724773c8ef1b854416139d962370cdf191c14cb073e336a0119cfab5f4"
+    },
+    {
+      "path": "docs/publication/phase-12/09-publication-risk-register.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "f14ae600698fae4cfd0d2c228b77eafdfdb8605259eb531111926ba8264672e0"
+    },
+    {
+      "path": "docs/publication/phase-12/10-release-readiness-report.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "979679e7ef2b1603ada46d091edabccbb6c7e0fb58753b80ce8b62cc368c068a"
+    },
+    {
+      "path": "docs/publication/phase-12/11-phase-12.1-owner-clearance.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "492147c141040dff4233d74e0db8f0d3ed6d8192c4e42249d40b6227196c99ea"
+    },
+    {
+      "path": "docs/publication/phase-12/12-final-confidentiality-report.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "755452ecc547a364f238071bdccd6b750871065f1ac650925858c8ad73f3c9a7"
+    },
+    {
+      "path": "docs/publication/phase-12/13-pr-integration-preparation.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "305b55fd9821e5efc3f4b7efec3f386ad355f40a5b25e33c037c4660ff182982"
+    },
+    {
+      "path": "docs/publication/phase-12/cleared-artifact-inventory.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "9f072221d0b7f6afbb0afafedc2065985f07e6b40ddb4e6da1db643dd7f8a172"
+    },
+    {
+      "path": "docs/publication/phase-12/licenses/Apache-2.0.txt",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "docs/publication/phase-12/licenses/CC-BY-4.0.txt",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "docs/publication/phase-12/licenses/CC0-1.0.txt",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "docs/publication/phase-12/licensing-manifest.json",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "67508f375a3a30242f0bc18c35a2b84b5ed437cae930d020d890a2eab4909c33"
+    },
+    {
+      "path": "docs/publication/phase-12/owner-decisions.json",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "6920eb29e48f79139c8fa8948bf7af3e366725e03e5242d4befe747d24cb82f0"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/DCO.txt",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "f7ac75b443f4ca16b503241344b41aeff9503b0c30bedc2b119551d83cb0fa90"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/LICENSE-APACHE-2.0.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "e0e18b5afc5b57906839f0311791327f20759aeedf207ec3d3ef37dfb1d85c5c"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/LICENSE-DATA-CC0-1.0.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "e9321a36b5e159175b24f93932d6bddba7c3000547af2535279033deabe90c3e"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/LICENSE-DOC-CC-BY-4.0.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "aaaf965cc7fd53fb649f8ff27dd809e8f76dfe08db6c08d31300fd7585bf039d"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/LICENSING.md.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "93ec34407c253802531f796f1e22b7cbaf3441105b1a49004eab68d3932e48ac"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/NOTICE.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "858c39b0710b2ffdaeecde33d6def9734a8605d1ed8afa70f43299690b138d78"
+    },
+    {
+      "path": "docs/publication/phase-12/prepared/THIRD-PARTY-NOTICES.template",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "af1f91977cc67c571f3ca286fe83f820a270afbc1d0768e81bff02232a14f167"
+    },
+    {
+      "path": "docs/publication/phase-12/publication-candidate-manifest.json",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "53c41275796209ad6e85248398d6027c89d73a46326c2c9b997c6ec0aa7271ce"
+    },
+    {
+      "path": "docs/publication/phase-12/publication-rights-register.json",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "0dd3876418a96588a531cfe6a51bd3e1a3228afe6093c39518904f30d7445ea7"
+    },
+    {
+      "path": "docs/publication/phase-12/README.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "026464b573d67073e68c3152dd8e299cced849cb60322dee492ff10ce2890e98"
+    },
+    {
+      "path": "docs/publication/phase-12/remaining-restricted-artifacts.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "36c536c428de70e79cc45fc63279e44ef4f57372698ccd12042414708399e3ed"
+    },
+    {
+      "path": "docs/publication/phase-12/staging/README.md",
+      "artifactId": "ART-DOC-PHASE12",
+      "license": "CC-BY-4.0",
+      "sha256": "1148327685da2af18440c98ccf31fc688f90563a2bf32672eff07b4b946e89c0"
+    },
+    {
+      "path": "docs/security/publication-readiness-checklist.md",
+      "artifactId": "ART-DOC-SECURITY",
+      "license": "CC-BY-4.0",
+      "sha256": "100cbaa491999bb643440b31cd0d5032fbe27356c591ed899406fd3b77245037"
+    },
+    {
+      "path": "docs/security/threat-model.md",
+      "artifactId": "ART-DOC-SECURITY",
+      "license": "CC-BY-4.0",
+      "sha256": "4abf0c14d24b8c3e4584c2b4284940078af78c1bbdaa0a5f322a09342a63b48e"
+    },
+    {
+      "path": "e2e/enterprise-workflows.spec.ts",
+      "artifactId": "ART-SW-E2E",
+      "license": "Apache-2.0",
+      "sha256": "b2304548e98b15ab43a6b218e1a832e2d753b9dae561613c13908d2c1c7c5e66"
+    },
+    {
+      "path": "e2e/foodops-workflow.spec.ts",
+      "artifactId": "ART-SW-E2E",
+      "license": "Apache-2.0",
+      "sha256": "dc90ca19b2dc20d0f0db8a0203cd1ff88988b0935f4a9c5c2bfa30664d1601e0"
+    },
+    {
+      "path": "e2e/foodops-workflows.spec.ts",
+      "artifactId": "ART-SW-E2E",
+      "license": "Apache-2.0",
+      "sha256": "ad40813ff10f5a51ea07aadc1ba3834b37e6c0fa39a702de774938f03e071416"
+    },
+    {
+      "path": "e2e/warehouse-workflows.spec.ts",
+      "artifactId": "ART-SW-E2E",
+      "license": "Apache-2.0",
+      "sha256": "a55f510e91bee175988659194ebb9806ff0030eaa7a42a80b32ad67ab5f961ff"
+    },
+    {
+      "path": "index.html",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "62c171185213552998af008cb5d70cad87054d164ff2621536033222d407fe49"
+    },
+    {
+      "path": "LICENSE-APACHE-2.0",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "LICENSE-DATA",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "LICENSE-DOCUMENTATION",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "LICENSING.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "621139db0f35410e0d8fd76d62fee803f553de3ecb06f35b1a319b91308daf76"
+    },
+    {
+      "path": "NOTICE",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "c1aeaf8ed8d0e0e80beb7acbea0b88a691d4d8f52d048079decc17e3e183fa60"
+    },
+    {
+      "path": "package-lock.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "d7a75255c470ebf86dfe3c1612aa5d7088bb3c93382f5dc4a6f6764d9d6f7e01"
+    },
+    {
+      "path": "package.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "c2547cf09b0e50810d85a3c57d17fe500da65089c77dac2f846f2f7ecc483522"
+    },
+    {
+      "path": "playwright.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "a8675d9e6dac488985f6efe745641352a4396845f8066d8f45f2b76c4f21931f"
+    },
+    {
+      "path": "README.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "e9afd1dc7bac95aeab6df2175129cffa0451bf197f118472247224b95e6dbe0f"
+    },
+    {
+      "path": "scripts/export-enterprise-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "ac7a135426843b99b8572127a50ede211e6a6d2464cf7dfa10981a934317d83f"
+    },
+    {
+      "path": "scripts/export-foodops-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "b3bd688130bfd5136b2cf99108a3a71bffca6aaf03becced2af328c70aa62b5a"
+    },
+    {
+      "path": "scripts/export-hub-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "4cfc6173027c17201a0f7f8e2db30c289caded3f8d0eb9422a37310ed845cdb7"
+    },
+    {
+      "path": "scripts/export-presentation-slides.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "97d129164d61927c6d852e8464212c7785fe7546c9764679e1c855baac053313"
+    },
+    {
+      "path": "scripts/export-warehouse-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "a371b04e6088333df262f8486c426c28664083ee894f89564d9a43329626e571"
+    },
+    {
+      "path": "scripts/lib/pdf-export-common.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "6d8360281ba3a853727cf1ffad3bc91e254a28b24a80170e0ccd0934543e170e"
+    },
+    {
+      "path": "scripts/verify-financial-models.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "206dd4bd6d7694a6e0d94ac24fcf59797e2f0ba464e9a4ee7c0ad2724c7ec5c9"
+    },
+    {
+      "path": "scripts/verify-publication-package.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "55eb942a902dff1a29b019c31b8507be837aba8751497978772fbdb51371ce5e"
+    },
+    {
+      "path": "SECURITY.md",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "e35f14c046e382c4a693bb7eea6707b010997fb396c118e8930573c82c6c905c"
+    },
+    {
+      "path": "src/App.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "cd56634ef3774ee55bacf3cf0f6b8cb3ea76f9a427a49a9efd622a4b110cddb4"
+    },
+    {
+      "path": "src/assets/hero.png",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "path": "src/components/ADRViewer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dd9025e7a4acf1ddd120302e56411d2885f723e44269ed687e0fa339d13132da"
+    },
+    {
+      "path": "src/components/ArchitectureViewer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "a2eb023ec17a0cc0244f7d209894301dab0fdaecbe9e05ea1bf4660a29914f59"
+    },
+    {
+      "path": "src/components/ContactSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "11c05b661a99bf03e67286f70dfe4e0b07566e5b48ae22bb59cccc877423f9bd"
+    },
+    {
+      "path": "src/components/CredentialsView.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "10c816203e7f2f36ff9ff0c1a7b43b1e38da15a8a97a6e4344e65b3442ed3470"
+    },
+    {
+      "path": "src/components/EvidenceBadge.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c53dbec5bf89dc45fee9765c60fae277741a5c9c960be12bec8e61233a32d8b6"
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6d7954ef52c54ac6243ee64ee14dac9b81a88b69c798a25ffcfe9af3771caeaa"
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0e9bc05f13083fc49b92b4744e381b585eaefa57ca0ed2a8b321a729a3c2a296"
+    },
+    {
+      "path": "src/components/SecurityComplianceView.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9e63e086bc3c00bd22a270ce92e85521d96ff3bcd7f5a67ceb056c2a100ba1f5"
+    },
+    {
+      "path": "src/content/caseStudiesData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e6135a322cd41033c40a0ad50d18e1685c5746fdce2f3c70f2376a8308754b00"
+    },
+    {
+      "path": "src/content/evidenceCatalog.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f2c6e2a21911b5b791c755b7f06bdf6a7f7a70e2dd9cb239f21c6ab1ec76098d"
+    },
+    {
+      "path": "src/content/openScienceData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6b0f91336296d84d4b1e2084491a50c56fb49d8acc948c3811bc2c554e14eabc"
+    },
+    {
+      "path": "src/content/securityData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9f8925097470b5fab594b425f65279257f715151da329fff684c2f03e6dd1583"
+    },
+    {
+      "path": "src/features/digital-business-hub/attribution.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92d0dbae9bd4a4067314ecb896a433d42ecbb3a4f66ee315e046a60ec2411dff"
+    },
+    {
+      "path": "src/features/digital-business-hub/currency.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e1b02af4bcca1dff48f7661449bed07691413d64baeb89f57419e2fdc5e9ecae"
+    },
+    {
+      "path": "src/features/digital-business-hub/fixtures/loadSynthetic.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "cc887ce3c3249f04fa7b88d5b0ec899f668a3625175d52eafd28b315a7a6c789"
+    },
+    {
+      "path": "src/features/digital-business-hub/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92687dd12cffa01b2a42a5325db7e63b0e6f7b23cd6d0c91a8e31aba2c2aaec7"
+    },
+    {
+      "path": "src/features/digital-business-hub/kpis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "818f794b4c767daa051fbce546b6feeecfcbced77c4f00c1195cd81a053e4e70"
+    },
+    {
+      "path": "src/features/digital-business-hub/leadDedup.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "1cd9e62a3ef95e71f004e9a70d90c55d082f8d4132ad5c8be73d9ea99647dd01"
+    },
+    {
+      "path": "src/features/digital-business-hub/reconcileOrders.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b3da8da3df7a2428bb40b18dee9aefdc62565abccd66b53c4ae7a6d6b971ea52"
+    },
+    {
+      "path": "src/features/digital-business-hub/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c40e115e2577245d1208199256ba94242350016d137a4a16ead6507beb3230f6"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/agents/catalog.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "35bdc7d446e1fd3f938896330af907c489713ae0930023fa013b68a5d1d73836"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/agentWorkspace.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0dbbdba47a081cda1f43f3acfc2ecce5be17fc1086470bb85594558a528528ba"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/clientPortal.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "eb7a83c11a3817c7f50f63074e305ba5fad33ccb0b04f48ffbf865745f71a388"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/clients.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "1592ba7a04edf04ec05afda5d5d0a6b593e971b51211355e29f258e8c259addb"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/commandCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9afb13dbd032894d4df0c051ad5d92b909124e441b8941e39681db9042f729c6"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2f3cafbb1061e0ef8fd40338cb58540029595cf5de1bbb9cb1e04b2caf6a78b4"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/contactCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "62dfa4970599a6bf5e64fcce92caa3ec745a4b77ed12bc22cc9c017b7914256a"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/dataBi.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "fbf6e388b03da5ce341c423ab9fdafa187f7167efb91bf7d7fbf925731a2d138"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/evaluationLab.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "108974a1e3f22641c7cb526ec99e01669885b888162806d5e4bea13e39f1a158"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/finops.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "83327989d19a81593daf5c3440650ea7755a1a0cd420b0c6daa8529375964449"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/governance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8f3790057ea30766b7c5ad09bde32e6803d80660a03b9ea8acbce45e5110973a"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/identityGovernance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "546efc925652232213c14993f6652a0b895133c0cc10cb3d50c71fb9ca2489b6"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/integrationCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "bf3aa52c786243b27d9b6ea4a7930c46bacd19cbcc390b555395416224b7a9b1"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/knowledge.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "89ecced7ee462a5d1ff282e10db434b54bb1bd5163105435e6681bfc7bd832e0"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/kpis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "71fcc60f83930b68ef7a21ea622aa6dfb3946c07116630bf434149fa2d5e0b51"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/permissions.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5acd23110db1c04c0eef2c85a79bfea52ac91a5e3cf8142a1452c858cbdfbb70"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/qaIntelligence.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "923da9d8e031e620f2f9412b0928bc0bd30ffc0b640f7ebca754fb3f9f79c428"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/rca.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "03744c9c809c5b43b3a2f08e5ee927de7fdd318b50dd924f2192a854a3c523fb"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/retrievalSafety.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "413822d35579a2bf8b400d61ec8802c2767ad977d49efede29bebb71baf50b93"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/slaCapacity.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2fa02c3e148ba17a70224d831d00ee1fbdf9466b7a05391616d991998e86792a"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/ticketing.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "53ebe9fc548fa84dfd70d9cc8032553d7dab1252a6c6b56ce4dfc2df31d5538d"
+    },
+    {
+      "path": "src/features/enterprise-operations/application/toolGateway.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "04ca65098b08308d164592603595738314f02f63e0fd4e9d596d8dfcac915f4a"
+    },
+    {
+      "path": "src/features/enterprise-operations/components/EnterpriseWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "53230530a3ff0271fb5b34ed9f9ce843bff6a0bb52a228523b06e11881593ae8"
+    },
+    {
+      "path": "src/features/enterprise-operations/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f6b32b71d7497af7f6c8c086ceb3b6bcf9c87bab548b2823d1e49df6b093f212"
+    },
+    {
+      "path": "src/features/enterprise-operations/domain/clock.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8efd121f970f53b4cbb9046babd6ccdb4dc1df27736aa934aa4ca1e87ebd6086"
+    },
+    {
+      "path": "src/features/enterprise-operations/domain/hash.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "14b663bfba4a84fd05a39c6c98b27ba67fb358c90bb5ff4c652168b86132b748"
+    },
+    {
+      "path": "src/features/enterprise-operations/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f0f66daddab8d6eb8c27fe8dc4400555822a24c3e0aec7ef78ca4b6bb42e3d55"
+    },
+    {
+      "path": "src/features/enterprise-operations/domain/tenantScope.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0826c09086db37a7deaedb7bf22b77c8b5bd69509adafecd46b9ee6be4f8f578"
+    },
+    {
+      "path": "src/features/enterprise-operations/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6ac5e9f0e676f2a830d6bba47655a05646c274da4f0b9ef39d59c2993441d686"
+    },
+    {
+      "path": "src/features/enterprise-operations/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "45e21d25139e2ab6242e371120de7bfa06943cae02280381bcf9ba555ab6bbbb"
+    },
+    {
+      "path": "src/features/enterprise-operations/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f08fcfaefa65d6451ac20697eb0d397d99b261c8e08770b0943742f2d8380bde"
+    },
+    {
+      "path": "src/features/enterprise-operations/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "655ed445ad4e57a76c18b70cf43462008a39622da0632ddcdbd62a057e443c7f"
+    },
+    {
+      "path": "src/features/hospitality/components/HospitalityWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e3f050cf6d5d902d1ae021347932eb33d6281ff80fce5f925381d0ecc3eb82a3"
+    },
+    {
+      "path": "src/features/hospitality/components/MetricCard.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e03c2af40cb5eb33ae7942f5c00c7f13cabaec4d1a50c42e113fd6b920d0df02"
+    },
+    {
+      "path": "src/features/hospitality/engines/breakfastEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "48bd083d16a8bb4cdc02b0c0d05aba3b0fedf23247e2889e1e64f67895e9d195"
+    },
+    {
+      "path": "src/features/hospitality/engines/kpiEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "ae646edf7bca2df7a9fbf6f3cb27b932709cc9eaf398effbfad2eda3ec66a763"
+    },
+    {
+      "path": "src/features/hospitality/engines/lateArrivalEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "82d0835e19c742d6900d80b32cbf8e22048421d95886b9a1dddb2db5367bc0b7"
+    },
+    {
+      "path": "src/features/hospitality/engines/reconciliationEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "06bda6c87678c22b2d4fa927438cc1790197a16b0be17a774b0320a8198d55b1"
+    },
+    {
+      "path": "src/features/hospitality/engines/workflowEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "376ee88860bbbacfc7f1ac23cbcdcbc1d72ae4f922b14b40d35763b6d0e100b8"
+    },
+    {
+      "path": "src/features/hospitality/fixtures/syntheticData.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "46e354b1961f8855b971a2898a9bf77cee00a1f92549081cac2d1145009a9a85"
+    },
+    {
+      "path": "src/features/hospitality/foodops/adapters/syntheticAdapters.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "762f860d13d3a1ba6e4f9e8f9501dbedb8a77ee174195f6bfc881b3ae3741f60"
+    },
+    {
+      "path": "src/features/hospitality/foodops/application/analytics.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "60abb8afa6823ac5811fd14ec39690ca04f1868307cc9234aa6ae74067274636"
+    },
+    {
+      "path": "src/features/hospitality/foodops/application/commandErrors.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7343446c39f812a63c06345dfce8dd87f0740d0a402747e152ee6be82da73262"
+    },
+    {
+      "path": "src/features/hospitality/foodops/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0137bfabc6ce687485300986f6bc996d5a012265563f4aee59e127ad718c5b0a"
+    },
+    {
+      "path": "src/features/hospitality/foodops/application/scenarios.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "d25d2eef16550d97405cac9f17e1f224d2c4d861bb61c16fd8b053536b59c325"
+    },
+    {
+      "path": "src/features/hospitality/foodops/components/FoodOpsWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "4b312d71f67ed6a6ed17f3eb61a4fa0e0d5398ac2fc5a8b36e0948031ed67ed3"
+    },
+    {
+      "path": "src/features/hospitality/foodops/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dbc86a9da130ff8013437cc6574455b6944d9550cfadac1bb51239baf7a6c6b7"
+    },
+    {
+      "path": "src/features/hospitality/foodops/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "bc0db7f363b874af365be11e31710138ca935e214c887f287904997d5de6a7f9"
+    },
+    {
+      "path": "src/features/hospitality/foodops/domain/inventoryMath.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "43890ce0f86e4767fc428c4e7021a76f0cd8a09c6b708b2a635ab4eca1b8557e"
+    },
+    {
+      "path": "src/features/hospitality/foodops/domain/quantities.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92b912c13b1309b315bfa3c0f47531d6995ddccf35db71e458fdb0138e6d9a95"
+    },
+    {
+      "path": "src/features/hospitality/foodops/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5d8e76a86545f3075b539a55e25e02118407b97546c3a94444600192e94705ee"
+    },
+    {
+      "path": "src/features/hospitality/foodops/domain/validation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "a3a8dde4c827fbad0843c702418bb31691e315ee9f33a25ae4683d626d4b7747"
+    },
+    {
+      "path": "src/features/hospitality/foodops/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "830252f8cd9e6cd6cc1b40e158f425ffc55aa84d1968c1ecf77cef71fbe46b3f"
+    },
+    {
+      "path": "src/features/hospitality/foodops/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0ef68487989fc582a27b0a7d402d68f626d30564c10c75aa6bc9a16954684c8e"
+    },
+    {
+      "path": "src/features/hospitality/foodops/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f1c6b30ea02df53a28182f81d60965a93519782169929d57b28026be1481dc55"
+    },
+    {
+      "path": "src/features/hospitality/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "3628ade5e280d8639029fe7fe519a02e096d12503efd4b29599a1e0e4319bbe5"
+    },
+    {
+      "path": "src/features/hospitality/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "466f5932894eea70a04a7b16b655675d03c1e293e52fb69dd16530be18a6c401"
+    },
+    {
+      "path": "src/features/warehouse/application/businessIntel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "4d18a318a62aabd9ff13bfef99e611d9a98201aa990d657abec8fffac877c65b"
+    },
+    {
+      "path": "src/features/warehouse/application/capacityForecast.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "65f87b995ce4993fa34d8a8dd13e482f7a8a9efc00128521ef7fcb8899f23bca"
+    },
+    {
+      "path": "src/features/warehouse/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "10d4fd70cab622a2bd1ac2e59988bc1b8ae9bccb5ac37efc75b4abb9a191edeb"
+    },
+    {
+      "path": "src/features/warehouse/application/controlRoom.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6c7edabf0d302db75a10dc302c00539865d7daaf713b42e374349102cba4d7dd"
+    },
+    {
+      "path": "src/features/warehouse/application/dynamicSlotting.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b8df427608fdc27f46d071def833e33fd61e7a6ea4b40d6366cdf6d093270955"
+    },
+    {
+      "path": "src/features/warehouse/application/exceptions.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7a55c3d965f1b24f3b8caf927c8b7811e1361e75188b2855187a06c2fd7fd0ef"
+    },
+    {
+      "path": "src/features/warehouse/application/governance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e283f27a52ab5471e072bf82d4d150480e28e4600067589f6c80b29a690aba97"
+    },
+    {
+      "path": "src/features/warehouse/application/knowledge.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f9bc1b9908b6f1815a608adec1a6f03d420e259b310db44d57df124fc172ddb0"
+    },
+    {
+      "path": "src/features/warehouse/application/pickingAnalysis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9bbe813fc9524bf44a1a4f34d616d8b8dd0905a69545ed8025ad16e1cbcd3a3b"
+    },
+    {
+      "path": "src/features/warehouse/application/productivity.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f6369c957c9ab85c5ebc066c90e6b5a5dcc17cad5b0097d5b735f10812eadb45"
+    },
+    {
+      "path": "src/features/warehouse/application/simulation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dddd99414332fc1c054e9a74d9fdf11d9ed03ad92e6b967e1acf107bdb4d9497"
+    },
+    {
+      "path": "src/features/warehouse/application/storageIntel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5f947266ecc157620a0b2a229cfd498c02f019fce8e3993db696ab395d784c5a"
+    },
+    {
+      "path": "src/features/warehouse/application/warehouseModel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b3cb4b6732a470ae4331a35a88ce1bb878833dd6a1893b86f54d96856f8857ab"
+    },
+    {
+      "path": "src/features/warehouse/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c17482e7816f0408edc105012d812262f0cb9441ffdc173f30ed44e6a5b8c9e1"
+    },
+    {
+      "path": "src/features/warehouse/components/WarehouseWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f744868f0a163e8466b8fb100a3ee3c463e72f6f658619489bb9b9748a646883"
+    },
+    {
+      "path": "src/features/warehouse/domain/constraints.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "373e8bd79667d137980f640cf9891b771cb9ccb1cc52105d0f544bb27c3639b8"
+    },
+    {
+      "path": "src/features/warehouse/domain/geometry.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e73300eefeee969353fc082047063ccf84d7ad6149129027552b1ab91d955b0b"
+    },
+    {
+      "path": "src/features/warehouse/domain/graph.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f42e1fc937ab75f4b2c37b24ccaee122c3591bd3b5196bae13146efacfff8a8c"
+    },
+    {
+      "path": "src/features/warehouse/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "132a03a762598ea01dfd05b047cb449516f597dfe37f6b50362a7c6dac26cd27"
+    },
+    {
+      "path": "src/features/warehouse/domain/inventory.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0e38aaa6e486b107e24eda3762f991d15ec2e1861501d596860b451a716e3bc5"
+    },
+    {
+      "path": "src/features/warehouse/domain/quantities.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c667e7389e11b56a7179f95568df797e2dc0c913c0244426b0d12aa111d25037"
+    },
+    {
+      "path": "src/features/warehouse/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "674de91453b7f2cb4aa4734a42598c5df1d7a9742bb39dc366efbbda249c32e1"
+    },
+    {
+      "path": "src/features/warehouse/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "0e4b8c7d9e684120e5451424046286aea8a17d6ada189c597308ce6a0ef04b50"
+    },
+    {
+      "path": "src/features/warehouse/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "03a1525eacb7a933fe3c2533051a5704715b96642e2a4349c8110ba87d374a2e"
+    },
+    {
+      "path": "src/features/warehouse/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "167c2f2842a496d9973bfd10ca57f9224ea30b8a2673f59c7e19a7eb5855bb88"
+    },
+    {
+      "path": "src/index.css",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5e623fba9d47929893ab71c58d84ea327b32fc5bfc4722236348b24cabce69af"
+    },
+    {
+      "path": "src/lib/currency.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8c33bba210226c10cbdb890aacdfa1c0c4bf81b1bbc115fe2c61c3d1cc85aabb"
+    },
+    {
+      "path": "src/lib/evidenceValidation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "73c5e570eb27ffac1116ff2bad3b136250ba24ca73f643a3cb1a0c4722811d84"
+    },
+    {
+      "path": "src/lib/seedableRandom.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b9069bfffae9821ea604d8ed88c24717ef2e1cf1ccfbd2bc8ddc8fff550b49d6"
+    },
+    {
+      "path": "src/lib/sha256.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "991b81afa5fef23d8b99160ff3a8d7c93e49671647fbe8af46f83d260bb71f44"
+    },
+    {
+      "path": "src/main.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    {
+      "path": "src/sections/AboutSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f50f85e5ebb1fd49945a7bf4c10a6ab9f11c858ab3a4062997eaccfef808a411"
+    },
+    {
+      "path": "src/sections/CaseStudiesSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "912a76569183b921435d9164d2d5ecd638f6863121e8ee12d163e18b39646aa6"
+    },
+    {
+      "path": "src/sections/CaseStudyModal.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "aac6514dff76ea9e4dd5c5c7f455d4d2c7eb347813b87560ae35372591bc7f9a"
+    },
+    {
+      "path": "src/sections/HeroSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b195c7e4fb226fb8a8441c8a8e3b0089084f13563b3b6f1e2ed98f28a231452a"
+    },
+    {
+      "path": "src/sections/MethodologySection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2802a5cf865699d52618d8064864c0967ae659f7b6cf1df90095ed00c5c76359"
+    },
+    {
+      "path": "src/types/caseStudy.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7247576e9938fc9cf00b0003828e94bf97533132db8ae4686907ba0552a9a857"
+    },
+    {
+      "path": "src/types/evidence.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "80d74850c0c2a4bd3ce1569dd46a1f61e00f9fe905c677548e52920dc26a0306"
+    },
+    {
+      "path": "src/types/i18n.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dcc71879c13602191ff8c0587acd5dbd1eaa9b0b46c19c88448ec45d8fb24c4a"
+    },
+    {
+      "path": "tests/evidence/evidence-schema.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "8360827714b701498f619a2910ead9c9777aa2e2468edaf7ec69f94a51c932cd"
+    },
+    {
+      "path": "tests/features/digital-business-hub/attribution.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "d3770fe8c9796d719b9bc5240bcc97f1f2babcc98c2a853a16079e754863c7fa"
+    },
+    {
+      "path": "tests/features/digital-business-hub/kpis.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "60c1972d34e77299e537b93c8142d8d3aded4f0bd48d4374307cdff622dbb5f4"
+    },
+    {
+      "path": "tests/features/digital-business-hub/leadDedup.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "deeb60681af722a83cdfc49b29d4430e83ad983e5e2701fb231bfdb889f2e0c9"
+    },
+    {
+      "path": "tests/features/digital-business-hub/reconcileOrders.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "e323cb5b5e7dab22ed514d92475a59ff0687ea62478def39d1313d27bb21ac3e"
+    },
+    {
+      "path": "tests/features/enterprise-operations/domain.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "b886c2b416f06bd853a99c85bf4ef571a291f1645f615613112ba736854cdf68"
+    },
+    {
+      "path": "tests/features/enterprise-operations/evaluation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "44acb1c92837a91b49866386727cb3caff1b2de1c10045de61e279d21ed5ddcd"
+    },
+    {
+      "path": "tests/features/enterprise-operations/gateway.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "c400fed53ad1b07d0b8e92d75762da76920fd99502d4ce21b47e65128eb32a17"
+    },
+    {
+      "path": "tests/features/enterprise-operations/integration.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "a593e914e3554b1d4b309039406e06d1a5520d10aa9c9f804f466d1a29274a54"
+    },
+    {
+      "path": "tests/features/enterprise-operations/isolation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "ff320a3bee9db30fdbba73c006505af906cbb94a4904a46fbc6a415bbbe8826b"
+    },
+    {
+      "path": "tests/features/enterprise-operations/knowledge.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "574e7a5c1471da68f56fc7118755c6858e6cefe79f45814b9a726d8e21462b6f"
+    },
+    {
+      "path": "tests/features/enterprise-operations/kpis.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "3c2c02efacf44016c09e42c42d70ef113462b1b6f2eabd301be37d432d6664fb"
+    },
+    {
+      "path": "tests/features/hospitality/breakfast.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "cee0386bac1ef2b3c0145aab8e5ef06bac663e906c7c33a64a312516e210f5ab"
+    },
+    {
+      "path": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "1800f3c04b865f69aa1628a8c971b9b3575af163010d85c61a3f7f2650c712e4"
+    },
+    {
+      "path": "tests/features/hospitality/foodops/invariants.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "c3c3b3687f399462e7aba9b19669da4138bc8606410b4c4351c0c2dcfe5e60a5"
+    },
+    {
+      "path": "tests/features/hospitality/kpi.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "dc1a479db0ac4fe583abf03a0800cf7616257a99e11fc521d98adceb40294927"
+    },
+    {
+      "path": "tests/features/hospitality/late-arrival.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "806bc8cc7e1359ebc159d3bd835a20faefa5d0fd6497416f7d9dacd65ebec88d"
+    },
+    {
+      "path": "tests/features/hospitality/reconciliation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "2cbdc812c71d53c7dca17ec47131fb11da2268a5df5800e1c037e33e3820073c"
+    },
+    {
+      "path": "tests/features/hospitality/synthetic-data.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "ad034a971d39893e49545c554dfdf52576f8a41baf718f289d9cbcf233abb0b0"
+    },
+    {
+      "path": "tests/features/hospitality/workflow.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "dd6177d5c05b513c90f86113a95492e88cdfb876f520d7a01085fb4e9c35f1dc"
+    },
+    {
+      "path": "tests/features/warehouse/acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "07cecf1ee4f6857fab767a59b1339a66e5ea0e40ee1ad361f7adc3fab5fbe614"
+    },
+    {
+      "path": "tests/features/warehouse/invariants.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "6a4370fb518b2038dc64f7542396c2b2264a51a6c773701a5829cf52e29a640d"
+    },
+    {
+      "path": "tests/features/warehouse/phase81-validity.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "0edf1a41906bc7d4000405b7b79005750d3cf2d02260218a8a592f36a1d33c09"
+    },
+    {
+      "path": "tests/features/warehouse/phase82-acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "93177b658f6608fd223688ef3551935bac8cae3534a5f2c30939306c01a1d977"
+    },
+    {
+      "path": "tests/publication/publication-package.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "819afae6a085581702d56c3b623409699311646a451fcca780da041cd04b5024"
+    },
+    {
+      "path": "tests/security/privacy-audit.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "8bc5b1130d7d70f77851072676a1b2db02ca5e1eee0f6c3956e59d415e65f7b6"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES",
+      "artifactId": "ART-DOC-ROOT",
+      "license": "CC-BY-4.0",
+      "sha256": "7b8940c63eeee0711ea8365ec74b54b5d6188f594159d2082af516603075a09b"
+    },
+    {
+      "path": "tsconfig.app.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "062497397ba523985cc49bb81cee006049a77cd11fca239c8b34a3a7a2b2b4cb"
+    },
+    {
+      "path": "tsconfig.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "tsconfig.node.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+    },
+    {
+      "path": "vite.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "0c03207436c9eb3f2f35ec9ff13d17c6ae7e4c8d46ad394a556578cf12c80d74"
+    },
+    {
+      "path": "vitest.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "fd4e6b9b2741c7660fa8fdf95013b31763e2451884be447c65853650b56f42f8"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+openscienceAI
+Copyright (c) Portfolio owner of openscienceAI
+
+This product includes independently developed reference software, documentation,
+and synthetic datasets prepared for the openscienceAI portfolio (Applied
+Engineering & Open Research).
+
+Licensing is path-scoped. See LICENSING.md:
+
+  - Apache-2.0 — cleared reference software (LICENSE-APACHE-2.0)
+  - CC-BY-4.0 — cleared documentation (LICENSE-DOCUMENTATION)
+  - CC0-1.0 — cleared synthetic datasets (LICENSE-DATA)
+
+Materials marked EXCLUDED or THIRD_PARTY in
+docs/publication/phase-12/publication-rights-register.json are outside these
+portfolio license grants.
+
+Public release and repository visibility changes require separate owner
+authorization and are not granted by these license files alone.
+
+This NOTICE does not invent personal legal names for citation metadata.
+Confirm author fields in CITATION.cff before treating them as public authorship.
