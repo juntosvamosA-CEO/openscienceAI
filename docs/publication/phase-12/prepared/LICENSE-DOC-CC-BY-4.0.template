@@ -1,0 +1,12 @@
+# TEMPLATE — DOCUMENTATION LICENSE (CLEARED DOCS ONLY)
+
+When documentation artifacts are CLEARED, include the official text from:
+
+  docs/publication/phase-12/licenses/CC-BY-4.0.txt
+
+as LICENSE-DOC or equivalent in the documentation package.
+
+Do not apply to EMP/CON narratives still REWRITE_REQUIRED or PENDING.
+
+SPDX: CC-BY-4.0
+Owner decision: ODR-004

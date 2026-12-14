@@ -7,7 +7,7 @@
 
 ## 1. Project Purpose & Scope
 
-This repository houses the professional engineering, AI, systems architecture, and digital transformation portfolio for **OpenscienceAI**.
+This repository houses the professional engineering, AI, systems architecture, and digital transformation portfolio for **openscienceAI** (*Applied Engineering & Open Research*).
 
 It contains:
 - Anonymized, reproducible enterprise case studies grounded in direct professional experience.
@@ -23,13 +23,13 @@ Additional independent case studies may be added when explicitly authorized by t
 
 ## 2. Project Identity & Boundary (CRITICAL)
 
-### 2.1 OpenscienceAI Is an Independent Portfolio
+### 2.1 openscienceAI Is an Independent Portfolio
 
-OpenscienceAI is a standalone engineering and applied-research portfolio documenting real operational investigations, applied engineering methodologies, technical architectures, process improvement, automation, AI, and digital transformation initiatives.
+openscienceAI is a standalone engineering and applied-research portfolio documenting real operational investigations, applied engineering methodologies, technical architectures, process improvement, automation, AI, and digital transformation initiatives. Positioning: an independent portfolio of applied engineering, operational research, enterprise architecture, project management and digital transformation. Do not claim external institutional affiliation, accreditation, or NASA endorsement.
 
 ### 2.2 Strict Project Scope & External Project Separation
 
-**OpenscienceAI must remain a completely standalone and independent portfolio.**
+**openscienceAI must remain a completely standalone and independent portfolio.**
 
 AI agents and contributors MUST NEVER:
 - Access, import, or integrate source code, architecture, or documentation from unrelated external or proprietary projects.

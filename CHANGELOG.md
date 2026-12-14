@@ -6,6 +6,61 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [Unreleased] — Phase 12.1 owner decisions & final publication preparation
+
+### Added
+- ODR-010 independent-development confirmation and ODR-011 namespace/author-history acceptance; ODR-008 updated to existing-repository hosting.
+- Cleared artifact inventory (21 CLEARED), remaining restricted list, package inventory with path+sha256, final confidentiality report, PR #8/#9 integration prep.
+- Applied split licenses: `LICENSE-APACHE-2.0`, `LICENSE-DOCUMENTATION`, `LICENSE-DATA`, `LICENSING.md`, `NOTICE`, `THIRD-PARTY-NOTICES`.
+- Hardened `verify:publication` (clearance, hashes, restricted exclusions, overlaps, license consistency) with positive/negative tests; CI enforcement.
+
+### Changed
+- Publication-rights register: eligible independently developed materials → CLEARED; EXCLUDED/THIRD_PARTY preserved.
+- Risk register: prior P0 IP/licensing/hosting/package items resolved; **P0-REL-001** (public-release authorization) remains open → verdict **NOT READY**.
+- F&B Operations Intelligence rename still withheld (ODR-006).
+
+### Fixed
+- N/A (no application/lab expansion).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-024 |
+| Objective | Record owner confirmations, clear eligible artifacts, apply path-scoped licenses, decide existing-repo hosting, complete confidentiality + validator/CI gates without public release. |
+| Methodology | Fail-closed rights verification against development history + ODR-010 attestation; split SPDX application; confidentiality review of history/PRs/Actions/docs/PDFs/data; sequential PR integration prep. |
+| Verification | `npm run generate:publication-inventory`, `npm run verify:publication`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`; CI includes publication validation. |
+| Limitations | Public release/visibility not authorized; citation personal authorship pending; FoodOps rename residual risk open; no Phase 13. |
+
+---
+
+## [Unreleased] — Phase 12 identity, licensing & publication package preparation
+
+### Added
+- Phase 12 publication package under `docs/publication/phase-12/`: owner decision register (ODR-001…009), machine-readable publication-rights register, licensing manifest with authentic Apache-2.0 / CC-BY-4.0 / CC0-1.0 texts, naming verification report, professional identity guidelines, citation guidance, contribution/DCO package, fail-closed publication candidate manifest, updated risk register, release readiness report.
+- `npm run verify:publication` + Vitest gate preventing uncleared artifacts from entering an approved publication set.
+- Governance decisions DEC-006…DEC-010 in `docs/governance/decision-log.md`.
+
+### Changed
+- Institutional display name standardized to **openscienceAI** with subtitle **Applied Engineering & Open Research**; GitHub remains primary portfolio experience.
+- `CITATION.cff` updated for openscienceAI without inventing authors, ORCID, DOI, or release dates (`license: NOASSERTION`).
+- FoodOps public rename to **F&B Operations Intelligence** prepared but **withheld** after preliminary naming screening residual risk.
+- Sanitized historical derivatives accepted as portfolio reference documentation (ODR-007) without certifying fidelity, corporate approval, production implementation, measured outcomes, or publication rights.
+- CONTRIBUTING.md provenance/licensing declaration + proposed DCO pointer; Phase 11 risk register points to Phase 12 status update.
+
+### Fixed
+- N/A (editorial/IP preparation phase; no laboratory expansion).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-023 |
+| Objective | Integrate owner publication decisions into governance; prepare licensing/identity/citation/collaboration packages and a fail-closed private staging candidate without public release. |
+| Methodology | Restrictive fail-closed publication policy; artifact-level rights verification; SPDX architecture preparation without blanket root license; preliminary trademark/commercial name screening distinguished from formal legal clearance; GOV-001…011 preserved. |
+| Verification | `npm run verify:publication`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`; rights/licensing/candidate consistency checks; no visibility change; no public remote; no release. |
+| Limitations | P0 rights clearance, license application, hosting (deferred), and empty approved package remain open; naming residual risk open; verdict **NOT READY**; no Phase 13. |
+
+---
+
 ## [Unreleased] — Phase 11.1 publication blocker remediation
 
 ### Added

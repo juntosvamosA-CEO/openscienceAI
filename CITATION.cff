@@ -1,20 +1,23 @@
-# Proposed citation metadata for OpenscienceAI (Phase 11 draft).
-# DO NOT treat placeholders as verified authorship, affiliation, or DOI.
-# Owner must authorize all fields before public release.
+# Citation metadata for openscienceAI (Phase 12.1).
+# Personal author names, ORCID, DOI, and public release dates remain pending
+# until the owner confirms them explicitly. Do not invent these fields.
 cff-version: 1.2.0
 message: >-
-  If you use OpenscienceAI materials, please cite this software/portfolio
-  once the owner has finalized authorship and identifiers.
-title: OpenscienceAI
+  Prefer LICENSING.md for path-scoped licenses. Cite openscienceAI after the
+  owner confirms authorship fields. Until then, treat personal authorship as
+  pending. Public release is not authorized by the presence of this file.
+title: openscienceAI
 version: 0.9.1
-date-released: "2026-12-14"
 type: software
-license: "NOASSERTION"
+license: "Apache-2.0"
+license-url: "https://www.apache.org/licenses/LICENSE-2.0.txt"
 repository-code: "https://github.com/juntosvamosA-CEO/openscienceAI"
 abstract: >-
-  Independent engineering and applied-research portfolio of anonymized case
-  studies with synthetic reference laboratories (hospitality/FoodOps,
-  warehouse operations, enterprise operations, digital business hub).
+  Independent portfolio of applied engineering, operational research, enterprise
+  architecture, project management and digital transformation — anonymized case
+  studies with synthetic reference laboratories. Documentation uses CC-BY-4.0 and
+  eligible synthetic datasets use CC0-1.0 per LICENSING.md. FoodOps working title
+  remains pending proposed public label F&B Operations Intelligence (rename withheld).
 authors:
   - family-names: "PENDING_OWNER_AUTHORIZATION"
     given-names: "PENDING_OWNER_AUTHORIZATION"
@@ -24,5 +27,7 @@ keywords:
   - enterprise architecture
   - synthetic evaluation
   - evidence registers
+  - applied engineering
+# date-released: pending public release authorization
 # identifiers: []  # Do not invent DOIs
 # preferred-citation: pending owner authorization

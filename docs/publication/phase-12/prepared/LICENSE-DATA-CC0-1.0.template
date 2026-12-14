@@ -1,0 +1,12 @@
+# TEMPLATE — SYNTHETIC DATA DEDICATION (CLEARED DATA ONLY)
+
+When synthetic dataset artifacts are CLEARED and explicitly allowlisted, include:
+
+  docs/publication/phase-12/licenses/CC0-1.0.txt
+
+as LICENSE-DATA or equivalent for those files only.
+
+Exclude any non-synthetic residue.
+
+SPDX: CC0-1.0
+Owner decision: ODR-005

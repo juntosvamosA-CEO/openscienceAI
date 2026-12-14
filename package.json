@@ -20,6 +20,8 @@
     "export:presentation-slides": "node scripts/export-presentation-slides.mjs",
     "export:all-pdfs": "npm run export:foodops-pdfs && npm run export:warehouse-pdfs && npm run export:enterprise-pdfs && npm run export:hub-pdfs && npm run export:presentation-slides",
     "verify:financial": "node scripts/verify-financial-models.mjs",
+    "verify:publication": "node scripts/verify-publication-package.mjs",
+    "generate:publication-inventory": "node scripts/generate-publication-inventory.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false"
   },

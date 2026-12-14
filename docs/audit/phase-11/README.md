@@ -41,8 +41,12 @@
 
 - No force-push / history rewrite  
 - No public release / visibility change  
-- No Phase 12  
+- No Phase 12 *(Phase 11 boundary — Phase 12 delivered separately under `docs/publication/phase-12/`)*  
 - No automatic PR merge  
 - No invented DOIs, affiliations, or license application  
 - No global FoodOps rename until owner authorization  
 - No creation of a new public repository in Phase 11.1  
+
+## Phase 12 continuation
+
+Identity, licensing preparation, owner-decision register, and fail-closed publication candidate: [`docs/publication/phase-12/`](../../publication/phase-12/). Verdict remains **NOT READY**.  

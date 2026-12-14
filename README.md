@@ -1,12 +1,12 @@
-# OpenscienceAI
+# openscienceAI
 
-**Independent engineering, applied research, project management, and enterprise transformation portfolio.**
+**Applied Engineering & Open Research**
 
-> Turning operational fragmentation into structured, secure, measurable, and scalable technology solutions — documented as anonymized case studies with reproducible synthetic reference laboratories.
+An independent portfolio of applied engineering, operational research, enterprise architecture, project management and digital transformation — documented as anonymized case studies with reproducible synthetic reference laboratories.
 
-This repository is the **primary deliverable**. Interactive workbenches and executable prototypes are **supporting evidence** only. A recruiter, CTO, project manager, researcher, or client evaluator should be able to understand every flagship project by reading GitHub — without running software or visiting an external website.
+This GitHub repository is the **primary portfolio experience**. Interactive workbenches and executable prototypes are **supporting evidence** only. A recruiter, CTO, project manager, researcher, or client evaluator should be able to understand every flagship project by reading GitHub — without running software or visiting an external website.
 
-**Boundary:** OpenscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes otherwise. No open-source license is applied without owner authorization.
+**Boundary:** openscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes a visibility change. Path-scoped licenses apply to CLEARED materials only ([`LICENSING.md`](LICENSING.md)); Phase 12/12.1 package: [`docs/publication/phase-12/`](docs/publication/phase-12/) — verdict **NOT READY** for public release.
 
 ---
 
@@ -19,7 +19,9 @@ This repository is the **primary deliverable**. Interactive workbenches and exec
 | Scientific posture | NASA Open Science 101–aligned lifecycle; FAIR evidence registers; explicit fact / hypothesis / prototype / Pending separation |
 | Non-claims | No client identities · No forged approvals · No measured production ROI presented as fact · Prototypes ≠ production deployments |
 
-*(Application of open-science documentation practices; not affiliated with, sponsored by, or endorsed by NASA.)*
+*(Application of open-science documentation practices; not affiliated with, sponsored by, or endorsed by NASA. No external institutional accreditation is claimed.)*
+
+Identity guidelines: [`docs/publication/phase-12/05-professional-identity-guidelines.md`](docs/publication/phase-12/05-professional-identity-guidelines.md).
 
 ---
 
@@ -41,7 +43,7 @@ Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/eviden
 | Project | Research focus | Document library | Reference laboratory |
 |---------|----------------|------------------|----------------------|
 | **Hospitality Operations Intelligence** | Night audit, PMS/POS reconciliation, breakfast planning friction | [`case-studies/hospitality-operations/`](case-studies/hospitality-operations/) | `src/features/hospitality/` |
-| **FoodOps 365** (flagship F&B) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
+| **FoodOps 365** (working title; proposed public label **F&B Operations Intelligence** — rename withheld pending naming residual-risk acceptance) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
 | **AI-Augmented Warehouse Operations** | Stow/pick asymmetry, slotting feasibility, synthetic policy simulation | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) · [`documents/`](case-studies/warehouse-operations/documents/) | `#warehouse` W01–W12 |
 | **AI-Native Enterprise Operations** | Multi-tenant ops intelligence; L1–L4 autonomy; integration gateway | [`case-studies/enterprise-operations/`](case-studies/enterprise-operations/) · [`documents/`](case-studies/enterprise-operations/documents/) | `#enterprise` E01–E16 |
 | **Digital Business Operations Hub** | Workspace-first consulting design for made-to-order e-commerce (Client Helix) | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) · [`documents/`](case-studies/digital-business-hub/documents/) | Local TS reference logic (`src/features/digital-business-hub/`) — no large React workbench |
@@ -49,7 +51,7 @@ Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/eviden
 
 All hospitality, warehouse, and enterprise materials are **anonymized**. Synthetic tenants and fixtures do not reproduce real properties, warehouses, or BPO clients.
 
-**Documentation completeness:** current 01–14 libraries are present for FoodOps, Warehouse, Enterprise, and Digital Business Hub. Historical Phase 9.2 baseline matrix (pre-remediation): [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md). Phase 11 pre-publication audit: [`docs/audit/phase-11/`](docs/audit/phase-11/).
+**Documentation completeness:** current 01–14 libraries are present for FoodOps, Warehouse, Enterprise, and Digital Business Hub. Historical Phase 9.2 baseline matrix (pre-remediation): [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md). Phase 11 pre-publication audit: [`docs/audit/phase-11/`](docs/audit/phase-11/). Phase 12 identity/licensing/publication preparation: [`docs/publication/phase-12/`](docs/publication/phase-12/) — verdict **NOT READY**.
 
 ---
 

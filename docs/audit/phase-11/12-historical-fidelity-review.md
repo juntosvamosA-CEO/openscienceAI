@@ -54,4 +54,20 @@ This review used **in-repository sanitized derivatives and provenance registers 
 | Line-level historical fidelity to confidential originals | **Not certified** (P1-FID-001 remains owner acceptance) |
 | Architectural themes and business objectives appear consistent with in-repo provenance registers | **Supported at theme level only** |
 
-**Finding residual:** P1-FID-001 remains an **owner acceptance** item (accept sanitized derivatives as portfolio truth, or withhold contested narratives).
+**Finding residual (Phase 11.1):** P1-FID-001 remained an **owner acceptance** item.
+
+---
+
+## Phase 12 owner acceptance (ODR-007 / DEC-009)
+
+The owner **accepts sanitized historical derivatives as portfolio reference documentation** for governance and research narrative purposes.
+
+This acceptance does **not** certify:
+
+- Exact reproduction of historical materials  
+- Corporate approval  
+- Production implementation  
+- Measured operational outcomes  
+- Publication rights  
+
+Evidence limitations and provenance records remain authoritative. Publication-rights status for these derivatives remains **REWRITE_REQUIRED** / **PENDING** under the Phase 12 rights register until separately cleared.

@@ -40,6 +40,9 @@ jobs:
       - name: Verify financial models
         run: npm run verify:financial
 
+      - name: Verify publication package (fail-closed)
+        run: npm run verify:publication
+
       - name: Production build
         run: npm run build
 
