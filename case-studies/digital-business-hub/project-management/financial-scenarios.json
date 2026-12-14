@@ -1,0 +1,65 @@
+{
+  "note": "SYNTHETIC Phase 10 illustrations. Canonical narrative tables: tco-roi-sensitivity.md. KPI expectations must match src/features/digital-business-hub fixtures (SEED=42).",
+  "classification": "ILLUSTRATIVE — not measured savings",
+  "reporting_period": { "start": "2025-11-01", "end": "2025-11-30" },
+  "kpi_fixture_expectations": {
+    "net_revenue_cents": 1441000,
+    "order_count": 12,
+    "aov_cents": 120083,
+    "ad_spend_cents": 420000,
+    "roas_ratio": 3.43,
+    "new_customers": 9,
+    "cac_cents": 46666,
+    "gross_margin_cents": 657650,
+    "gross_margin_pct": 0.4564
+  },
+  "options": {
+    "A": {
+      "label": "Manual + standardized Workspace processes",
+      "capex_eur": 6000,
+      "opex_annual_eur": 1200,
+      "benefit_annual_eur": 8000
+    },
+    "B": {
+      "label": "Workspace-first automation (APPROVED BASELINE)",
+      "capex_eur": 38000,
+      "opex_annual_eur": 9900,
+      "benefit_annual_eur": 22000,
+      "notes": "€300 annual OPEX line is API-project contingency only — not BigQuery/Cloud Run baseline infrastructure"
+    },
+    "C": {
+      "label": "Specialized external CRM + reporting tools",
+      "capex_eur": 57000,
+      "opex_annual_eur": 25200,
+      "benefit_annual_eur": 24000
+    },
+    "D": {
+      "label": "Future scalable data platform (conditional — NOT approved baseline)",
+      "capex_eur": 128000,
+      "opex_annual_eur": 46800,
+      "benefit_annual_eur": 28000
+    }
+  },
+  "approved_baseline": "B",
+  "horizons_years": [1, 3],
+  "pricing_sources": [
+    {
+      "item": "Google Workspace Business Standard (list, region-dependent)",
+      "url": "https://workspace.google.com/pricing.html",
+      "accessed": "2026-12-14",
+      "use": "Order-of-magnitude synthetic OPEX only"
+    },
+    {
+      "item": "Google AppSheet pricing",
+      "url": "https://about.appsheet.com/pricing/",
+      "accessed": "2026-12-14",
+      "use": "Order-of-magnitude synthetic OPEX only — licensing not assumed bundled"
+    },
+    {
+      "item": "Apps Script quotas",
+      "url": "https://developers.google.com/apps-script/guides/services/quotas",
+      "accessed": "2026-12-14",
+      "use": "Technical feasibility constraint"
+    }
+  ]
+}

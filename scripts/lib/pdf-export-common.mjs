@@ -245,6 +245,7 @@ export function wrapDocumentHtml(opts) {
     .banner{padding:10px 12px;margin-bottom:16px;font-size:10pt;border:1px solid #856404;background:#fff3cd;}
     .banner.warehouse{border-color:#0f766e;background:#e6fffa;}
     .banner.enterprise{border-color:#1e3a5f;background:#eef2ff;}
+    .banner.hub{border-color:#0f4c5c;background:#e8f4f6;}
     .cover{page-break-after:always;min-height:85vh;display:flex;flex-direction:column;justify-content:center;}
     .cover h1{font-size:22pt;border:none;}
     .meta{font-size:10pt;color:#333;margin-top:1.5em;}

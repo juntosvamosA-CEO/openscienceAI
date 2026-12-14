@@ -215,10 +215,98 @@ function verifyEnterprise() {
   return out;
 }
 
+function hubRoi({ capex, opexAnnual, benefitAnnual, years }) {
+  const totalCosts = capex + opexAnnual * years;
+  const totalBenefits = benefitAnnual * years;
+  const roiPct = totalCosts === 0 ? NaN : ((totalBenefits - totalCosts) / totalCosts) * 100;
+  const netAnnual = benefitAnnual - opexAnnual;
+  const paybackMonths = netAnnual > 0 ? capex / (netAnnual / 12) : Infinity;
+  return { totalCosts, totalBenefits, roiPct, netAnnual, paybackMonths };
+}
+
+async function verifyDigitalBusinessHub() {
+  const scenarioPath = path.join(
+    root,
+    'case-studies/digital-business-hub/project-management/financial-scenarios.json'
+  );
+  const tcoPath = path.join(
+    root,
+    'case-studies/digital-business-hub/project-management/tco-roi-sensitivity.md'
+  );
+  const scenario = JSON.parse(await readFile(scenarioPath, 'utf8'));
+  const tcoMd = await readFile(tcoPath, 'utf8');
+  const k = scenario.kpi_fixture_expectations;
+
+  assertClose('Hub AOV cents', k.aov_cents, Math.floor(k.net_revenue_cents / k.order_count));
+  assertClose('Hub CAC cents', k.cac_cents, Math.floor(k.ad_spend_cents / k.new_customers));
+  assertClose(
+    'Hub ROAS',
+    k.roas_ratio,
+    Math.round((k.net_revenue_cents / k.ad_spend_cents) * 100) / 100
+  );
+  if (Math.abs(k.gross_margin_pct - k.gross_margin_cents / k.net_revenue_cents) > 0.001) {
+    throw new Error('Hub gross_margin_pct inconsistent with margin cents / net revenue');
+  }
+
+  const published = {
+    A: { tco1: 7200, tco3: 9600, net1: 800, roi1: 11, net3: 14400, roi3: 150 },
+    B: { tco1: 47900, tco3: 67700, net1: -25900, roi1: -54, net3: -1700, roi3: -3 },
+    C: { tco1: 82200, tco3: 132600, net1: -58200, roi1: -71, net3: -60600, roi3: -46 },
+    D: { tco1: 174800, tco3: 268400, net1: -146800, roi1: -84, net3: -184400, roi3: -69 },
+  };
+
+  const optionRows = {};
+  for (const [id, opt] of Object.entries(scenario.options)) {
+    const y1 = hubRoi({
+      capex: opt.capex_eur,
+      opexAnnual: opt.opex_annual_eur,
+      benefitAnnual: opt.benefit_annual_eur,
+      years: 1,
+    });
+    const y3 = hubRoi({
+      capex: opt.capex_eur,
+      opexAnnual: opt.opex_annual_eur,
+      benefitAnnual: opt.benefit_annual_eur,
+      years: 3,
+    });
+    const expect = published[id];
+    if (!expect) throw new Error(`Hub missing published expectations for option ${id}`);
+    assertClose(`Hub ${id} TCO 1Y`, y1.totalCosts, expect.tco1);
+    assertClose(`Hub ${id} TCO 3Y`, y3.totalCosts, expect.tco3);
+    assertClose(`Hub ${id} net 1Y`, y1.totalBenefits - y1.totalCosts, expect.net1);
+    assertClose(`Hub ${id} ROI 1Y`, y1.roiPct, expect.roi1);
+    assertClose(`Hub ${id} net 3Y`, y3.totalBenefits - y3.totalCosts, expect.net3);
+    assertClose(`Hub ${id} ROI 3Y`, y3.roiPct, expect.roi3);
+    const formatEur = (n) => n.toLocaleString('en-US');
+    if (!tcoMd.includes(formatEur(expect.tco1)) || !tcoMd.includes(formatEur(opt.capex_eur))) {
+      throw new Error(
+        `Hub option ${id} figures missing from tco-roi-sensitivity.md (expected ${formatEur(opt.capex_eur)} / ${formatEur(expect.tco1)})`
+      );
+    }
+    optionRows[id] = {
+      capex: opt.capex_eur,
+      opex: opt.opex_annual_eur,
+      benefit: opt.benefit_annual_eur,
+      tco1: round0(y1.totalCosts),
+      roi1: Math.round(y1.roiPct),
+      tco3: round0(y3.totalCosts),
+      roi3: Math.round(y3.roiPct),
+    };
+  }
+
+  if (scenario.approved_baseline !== 'B') {
+    throw new Error('Hub approved_baseline must remain Option B (Workspace-first)');
+  }
+
+  console.log('Digital Business Hub financial model: OK (KPI fixtures + Options A–D)');
+  return { kpi: k, options: optionRows, baseline: scenario.options.B };
+}
+
 async function main() {
   const foodops = verifyFoodops();
   const warehouse = verifyWarehouse();
   const enterprise = verifyEnterprise();
+  const digitalHub = await verifyDigitalBusinessHub();
 
   // Ensure canonical docs still mention critical formula strings
   const foodopsPath = path.join(
@@ -241,8 +329,11 @@ async function main() {
       Object.entries(enterprise).map(([k, v]) => [k, { interactions: v.interactions, variable: v.variable, fixed: v.fixed, total: v.total, unit: v.unit }])
     )
   );
+  console.log('\n--- Digital Business Hub KPI fixture (EUR cents) ---');
+  console.table(digitalHub.kpi);
+
   console.log('\nAll financial model verifications passed.');
-  return { foodops, warehouse, enterprise };
+  return { foodops, warehouse, enterprise, digitalHub };
 }
 
 main().catch((err) => {

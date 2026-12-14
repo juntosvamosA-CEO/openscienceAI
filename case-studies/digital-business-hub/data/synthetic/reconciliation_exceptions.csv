@@ -1,0 +1,9 @@
+record_id,exception_type,severity,store_order_id,expected_value,actual_value,status,assigned_to,opened_at
+HEL-REC-001,duplicate_order,high,SHOP-2025-11008,store_order_id unique,2 sheet rows HEL-ORD-017/018,open,finance@client-helix.invalid,2025-11-21T06:02:14Z
+HEL-REC-002,refund_mismatch,medium,SHOP-2025-11008,refund_cents=4000,refund_cents=0 on sheet row,open,finance@client-helix.invalid,2025-11-21T06:02:14Z
+HEL-REC-003,fulfillment_gap,high,SHOP-2025-11012,fulfillment row expected,none,open,ops.lead@client-helix.invalid,2025-11-22T07:00:00Z
+HEL-REC-004,amount_mismatch,low,SHOP-2025-11011,net_revenue_cents=88000,net_revenue_cents=92000 in stale draft,resolved,finance@client-helix.invalid,2025-11-14T10:00:00Z
+HEL-REC-005,duplicate_contact,medium,,dedup_hash julien.moreau@example.invalid,HEL-CNT-002 vs HEL-CNT-016,investigating,sales.coordinator@client-helix.invalid,2025-11-09T11:00:00Z
+HEL-REC-006,missing_order,high,SHOP-2025-11099,order in carrier manifest,not in hub,open,ops.lead@client-helix.invalid,2025-11-19T14:01:30Z
+HEL-REC-007,fulfillment_gap,medium,SHOP-2025-11004,processing order,unfulfilled only,open,ops.lead@client-helix.invalid,2025-11-10T08:00:00Z
+HEL-REC-008,amount_mismatch,medium,SHOP-2025-11003,line sum vs header,header net ok — closed,false alarm,waived,finance@client-helix.invalid,2025-11-08T09:00:00Z

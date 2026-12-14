@@ -1,0 +1,17 @@
+record_id,organization_id,first_name,last_name,email,phone_e164,locale,lifecycle_stage,store_customer_id,marketing_opt_in,dedup_hash,is_internal_test,is_deleted,created_at
+HEL-CNT-001,HEL-ORG-001,Emma,Kallio,emma.kallio@example.invalid,+358401234567,fi,customer,WOO-70001,true,emma.kallio@example.invalid,false,false,2024-03-15T09:00:00Z
+HEL-CNT-002,HEL-ORG-002,Julien,Moreau,Julien.Moreau@EXAMPLE.INVALID,+33612345678,fr,customer,WOO-70002,true,julien.moreau@example.invalid,false,false,2024-05-03T11:00:00Z
+HEL-CNT-003,HEL-ORG-003,Sophie,Bergmann,sophie.bergmann@example.invalid,+4930123456,de,lead,WOO-70003,false,sophie.bergmann@example.invalid,false,false,2024-08-20T14:00:00Z
+HEL-CNT-004,HEL-ORG-004,Lars,de Vries,lars.devries@example.invalid,+31612345678,nl,customer,WOO-70004,true,lars.devries@example.invalid,false,false,2024-07-25T08:00:00Z
+HEL-CNT-005,HEL-ORG-005,Ania,Nowak,ania.nowak@example.invalid,+48601234567,pl,customer,WOO-70005,true,ania.nowak@example.invalid,false,false,2024-09-10T10:30:00Z
+HEL-CNT-006,HEL-ORG-006,Rita,Almeida,rita.almeida@example.invalid,+351912345678,pt,lead,WOO-70006,false,rita.almeida@example.invalid,false,false,2025-01-12T09:00:00Z
+HEL-CNT-007,HEL-ORG-007,Marco,Weiss,marco.weiss@example.invalid,+41791234567,de,customer,WOO-70007,true,marco.weiss@example.invalid,false,false,2025-02-20T13:00:00Z
+HEL-CNT-008,HEL-ORG-008,Giulia,Romano,giulia.romano@example.invalid,+393331234567,it,customer,WOO-70008,true,giulia.romano@example.invalid,false,false,2025-04-05T15:00:00Z
+HEL-CNT-009,HEL-ORG-009,Test,Account,staff@client-helix-internal.invalid,+49300000001,de,customer,WOO-79999,false,staff@client-helix-internal.invalid,true,false,2025-08-01T00:00:00Z
+HEL-CNT-010,HEL-ORG-010,Niamh,O'Brien,niamh.obrien@example.invalid,+353861234567,en,customer,WOO-70010,true,niamh.obrien@example.invalid,false,false,2025-10-08T12:00:00Z
+HEL-CNT-011,,Pavel,Kowalski,pavel.kowalski@example.invalid,+48123456789,pl,lead,WOO-70011,true,pavel.kowalski@example.invalid,false,false,2025-11-02T08:00:00Z
+HEL-CNT-012,HEL-ORG-003,Helena,Bergmann,helena.bergmann@trade.example,+4930987654,de,lead,WOO-70012,false,helena.bergmann@trade.example,false,false,2025-11-04T09:00:00Z
+HEL-CNT-013,HEL-ORG-002,Claire,Dubois,claire.dubois@example.invalid,+33698765432,fr,subscriber,WOO-70013,true,claire.dubois@example.invalid,false,false,2025-11-06T11:00:00Z
+HEL-CNT-014,HEL-ORG-005,Tomasz,Lewandowski,tomasz.lewandowski@example.invalid,+48699887766,pl,customer,WOO-70014,true,tomasz.lewandowski@example.invalid,false,false,2025-03-01T10:00:00Z
+HEL-CNT-015,HEL-ORG-007,Elena,Schmidt,elena.schmidt@example.invalid,+41798877665,de,customer,WOO-70015,true,elena.schmidt@example.invalid,false,false,2025-11-18T14:00:00Z
+HEL-CNT-016,HEL-ORG-002,Julien,Moreau (duplicate import),julien.moreau@example.invalid,+33612345679,fr,lead,WOO-70016,false,julien.moreau@example.invalid,false,false,2025-11-09T10:00:00Z

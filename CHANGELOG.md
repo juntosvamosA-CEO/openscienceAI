@@ -6,6 +6,34 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.9.0] — 2026-12-14
+
+### Added
+- Phase 10 **Digital Business Operations Hub** flagship: GitHub-first consulting document library for anonymized Client Helix (European made-to-order e-commerce).
+- Full `documents/` deliverables 01–14, architecture pack, ADRs (HUB-001–004), PM pack, processes, presentation slides, eight-capability playbook, governance/privacy, synthetic CSV fixtures, Apps Script examples (not deployed), and local TypeScript reference logic with Vitest coverage.
+- PDF export pipeline `npm run export:hub-pdfs`; slides included in `export:presentation-slides`.
+- OVR-004–006 resolution audit (`docs/audits/phase10-ovr-004-006-resolution.md`).
+
+### Fixed
+- Phase 10 slide PDF export (`export:presentation-slides`): render fenced `mermaid` blocks on landscape slides (Hub slide 4 architecture diagram was previously dumped as raw source text).
+
+### Changed
+- Corrected hub evidence classifications and retired unsupported numeric baselines (`12+` sheets, `6–8h` reporting, `24–48h` lead delay) to hypotheses requiring verification.
+- Architecture baseline: Sheets / Apps Script / AppSheet / Forms / Sites / Drive; **Looker Studio, BigQuery, and Cloud Run excluded** from approved baseline; Sheets dashboards replace Looker for BI.
+- Portfolio root index and evidence master register updated for hub IDs `EVID-HUB-001`–`012`.
+- Version bump `0.8.3` → `0.9.0`.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-019 |
+| Objective | Complete fourth flagship as a professional consulting/engineering case study readable from GitHub without a large React application. |
+| Methodology | Historical proposal reconstruction (Simplified Architecture authoritative) → epistemic correction (OVR-004–006) → document library → synthetic validation → PDF exports → private PR. |
+| Verification | `npm test`, `npm run build`, `npm run lint`, `npm run verify:financial`, `npm run export:hub-pdfs`, `npm audit`; remote CI on private PR. |
+| Limitations | No client Workspace deployment; discovery workshop proposed not completed; financial scenarios synthetic; no measured savings. FoodOps, Warehouse, and Enterprise preserved. |
+
+---
+
 ## [0.8.3] — 2026-12-14
 
 ### Fixed
@@ -24,7 +52,7 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 | Objective | Documentation quality gate + sequential integration of Enterprise (#5) and GitHub-first docs (#6); financial/PDF/navigation acceptance without frontend refactors. |
 | Methodology | Enterprise acceptance re-verification → merge #5 → retarget #6 → financial audit/fix → PDF pipeline upgrade → regenerate exports → full regression → merge #6. |
 | Verification | `npm run verify:financial`, `npm test`, `npm run build`, `npm run export:all-pdfs`, Playwright E2E via CI; visual PDF spot-check; repository remains PRIVATE. |
-| Limitations | Empirical gaps unchanged (measured ROI, live connectors, DPIA, signed charters). Synthetic financial figures only. No public release. No Phase 10. |
+| Limitations | Empirical gaps unchanged (measured ROI, live connectors, DPIA, signed charters). Synthetic financial figures only. No public release. |
 
 ---
 

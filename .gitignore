@@ -42,3 +42,5 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+_verify-png/
+case-studies/**/exports/_verify-png/

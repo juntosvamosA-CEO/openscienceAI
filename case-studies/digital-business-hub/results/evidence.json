@@ -4,28 +4,102 @@
   "records": [
     {
       "id": "EVID-HUB-001",
-      "claim": "Business information was fragmented across multiple disconnected Google Sheets with conflicting schema versions (unverified discovery estimate: 12+ sheets; pending owner artifact confirmation).",
+      "claim": "Client Helix lacked a centralized, governed operational information hub; customer, production, and reporting context lived in fragmented ad-hoc Workspace and channel-specific tools rather than a single auditable spine.",
       "category": "Directly Observed",
-      "context": "Initial technical discovery of client shared Google Drive folders.",
-      "verificationMethod": "Consulting discovery observation; formal file inventory artifact pending.",
+      "context": "Consulting discovery walkthrough of Client Helix operations and shared Workspace access patterns (no consolidated hub at engagement start).",
+      "verificationMethod": "Qualitative discovery observation during architecture engagement; no contemporaneous inventory artifact retained in this repository.",
       "testedInCi": false,
-      "notes": "OVR-004 — confirm consulting discovery figure or keep qualitative."
+      "notes": "Phase 10 / OVR-004 — numeric spreadsheet counts and schema-conflict claims removed; fragmentation described qualitatively only."
     },
     {
       "id": "EVID-HUB-002",
-      "claim": "Event-driven Google Apps Script webhooks are designed to reduce lead routing latency from multi-day manual checks to near-real-time (unverified design target; benchmark measurement pending).",
+      "claim": "Inbound lead intake via Google Forms with Apps Script onFormSubmit triggers is designed to notify the on-duty sales coordinator within two minutes of submission.",
       "category": "Proposed",
-      "context": "Proposed solution architecture design document submitted to client leadership.",
-      "verificationMethod": "Architectural design target; benchmark sandbox/pilot measurement pending.",
+      "context": "Target workflow in architecture/workflows.md and Layer B integration design.",
+      "verificationMethod": "Architectural design target only; pilot measurement and Apps Script benchmark sandbox pending.",
       "testedInCi": false,
-      "notes": "OVR-006 — no Apps Script sandbox in this repository."
+      "notes": "Phase 10 / OVR-006 — no <2 min SLA claimed as Measured; prior >24h baseline narrative removed."
     },
     {
       "id": "EVID-HUB-003",
-      "claim": "Google AppSheet provides native mobile-friendly access with granular role-based permissions without server maintenance.",
+      "claim": "Google AppSheet provides mobile-friendly operational applications with user authentication via Google Workspace and row-level security filters without customer-operated application servers.",
       "category": "Publicly Documented",
-      "context": "Google Workspace enterprise documentation and AppSheet security whitepaper.",
-      "verificationMethod": "Review of Google Cloud security documentation and tenant isolation policies.",
+      "context": "Google AppSheet and Google Workspace security documentation.",
+      "verificationMethod": "Vendor platform documentation review; no Client Helix production AppSheet deployment claimed in this repository.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-004",
+      "claim": "Client Helix did not operate a dedicated CRM system at the start of the engagement; relationship and pipeline tracking relied on informal tools rather than a purpose-built CRM product.",
+      "category": "Directly Observed",
+      "context": "Discovery confirmation that no Salesforce, HubSpot, or equivalent CRM was in production use.",
+      "verificationMethod": "Consulting discovery interview and tooling review; vendor contracts not reproduced in public repo.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-005",
+      "claim": "Client Helix operated a WordPress-class public website as the primary customer-facing digital channel for product information and order placement.",
+      "category": "Directly Observed",
+      "context": "Observed storefront technology stack during discovery.",
+      "verificationMethod": "Consulting discovery; specific WooCommerce plugin inventory not verified in this repository.",
+      "testedInCi": false,
+      "notes": "WooCommerce is architecturally plausible for integrations but not established as a verified fact here."
+    },
+    {
+      "id": "EVID-HUB-006",
+      "claim": "Client Helix uses a made-to-order production model in which fulfillment depends on configurable or bespoke line items rather than pure off-the-shelf stock picking.",
+      "category": "Directly Observed",
+      "context": "Operational model described during discovery for production scheduling and hub status-tracking requirements.",
+      "verificationMethod": "Consulting discovery observation.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-007",
+      "claim": "The baseline target architecture standardizes on Google Workspace primitives (Sheets, Apps Script, AppSheet, Forms, Sites, Drive) before any dedicated cloud data infrastructure.",
+      "category": "Proposed",
+      "context": "ADR-HUB-001 Workspace-first baseline accepted for the design engagement.",
+      "verificationMethod": "Architecture decision record; production verification pending client pilot.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-008",
+      "claim": "E-commerce order data remains the system of record for paid orders; the hub consolidates imports and operational status without overwriting store financial totals from marketing platform exports.",
+      "category": "Proposed",
+      "context": "ADR-HUB-002 systems-of-record split and data-model import rules.",
+      "verificationMethod": "Architecture design; reconciliation logic not implemented as runnable prototype in this portfolio.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-009",
+      "claim": "Executive business intelligence for the baseline engagement is delivered through governed Google Sheets chart dashboards and a Google Sites portal, not through Looker Studio as a parallel BI stack.",
+      "category": "Proposed",
+      "context": "ADR-HUB-004 Sheets BI baseline and Layer E portfolio presentation.",
+      "verificationMethod": "Architecture decision record; dashboard build not claimed as deployed.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-010",
+      "claim": "A large number of disconnected spreadsheets (for example twelve or more), multi-hour weekly manual reporting cycles, multi-day inbound lead routing delays, conflicting product codes, or organization-wide open-link sharing of sensitive pricing materially worsened operations.",
+      "category": "Not Verified",
+      "context": "Early consulting notes and portfolio drafts prior to Phase 10 scientific-integrity remediation.",
+      "verificationMethod": "Requires owner-supplied anonymized file inventory, time-motion sample, or timestamp audit before upgrade to User-Reported or Directly Observed.",
+      "testedInCi": false,
+      "notes": "OVR-004 / OVR-005 — retained only as falsifiable hypotheses in research/hypotheses.md; not stated as discovery facts."
+    },
+    {
+      "id": "EVID-HUB-011",
+      "claim": "Net revenue and order-count KPIs for management reporting are defined to source imported e-commerce order rows using integer-cent arithmetic, not ad-platform conversion value fields.",
+      "category": "Proposed",
+      "context": "architecture/kpi-formulas.md KPI eligibility rules.",
+      "verificationMethod": "Design specification; automated reconciliation tests not present for Client Helix fixtures in this repository.",
+      "testedInCi": false
+    },
+    {
+      "id": "EVID-HUB-012",
+      "claim": "Optional Gemini in Google Workspace may assist with draft communications and meeting summaries from approved hub data, with mandatory human review before customer-facing send.",
+      "category": "Proposed",
+      "context": "Layer F governed AI assistance capability in eight-capabilities model.",
+      "verificationMethod": "Policy and architecture design; no autonomous customer messaging claimed.",
       "testedInCi": false
     }
   ]

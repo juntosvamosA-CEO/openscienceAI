@@ -1,0 +1,11 @@
+record_id,legal_name,country_code,vat_id,segment,default_payment_terms,created_at
+HEL-ORG-001,Nordic Craft Interiors Oy,FI,FI12345678,trade,Net 30,2024-03-12T09:00:00Z
+HEL-ORG-002,Atelier Lumière SARL,FR,FR998877665,retail,Prepay,2024-05-01T10:15:00Z
+HEL-ORG-003,Baumschmuck Berlin GmbH,DE,DE112233445,retail,Net 14,2024-06-18T11:30:00Z
+HEL-ORG-004,Studio Mare BV,NL,NL554433221,trade,Net 30,2024-07-22T08:45:00Z
+HEL-ORG-005,Helix Trade Partners Sp. z o.o.,PL,PL667788990,trade,Net 45,2024-09-03T14:00:00Z
+HEL-ORG-006,Municipal Gallery Lisbon,PT,,public,PO invoice,2025-01-10T09:30:00Z
+HEL-ORG-007,Bergmann Wohnkonzept AG,CH,CHCHE123456,retail,Prepay,2025-02-14T12:00:00Z
+HEL-ORG-008,Duomo Contract Furnishings Srl,IT,IT445566778,trade,Net 60,2025-04-01T16:20:00Z
+HEL-ORG-009,Client Helix Internal Testing,DE,,retail,Prepay,2025-08-01T00:00:00Z
+HEL-ORG-010,Riveroak Retail Cooperative,IE,IE889900112,retail,Net 14,2025-10-05T10:00:00Z

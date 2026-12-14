@@ -19,6 +19,7 @@ This directory is the documentation entry point so contributors can find decisio
 | `ADR-0010` | Warehouse scientific validity (paired CRN, transactional inventory) | Accepted |
 | `ADR-0011` | Enterprise operations third flagship (L1–L4, SoR separation) | Accepted |
 | `ADR-0012` | Identity-derived simulated auth + SHA-256 approval binding | Accepted |
+| `ADR-HUB-001` | Digital Business Hub Workspace-first baseline | Accepted — [`ADR-HUB-001.md`](ADR-HUB-001.md) |
 
 Viewer: portfolio UI `#architecture` → ADR panel.
 

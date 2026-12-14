@@ -1,0 +1,13 @@
+record_id,contact_id,channel,status,qualification_score,assigned_to,form_response_id,duplicate_of,created_at
+HEL-LED-001,HEL-CNT-003,web_form,qualified,78,sales.coordinator@client-helix.invalid,FRM-90001,,2025-11-01T10:00:00Z
+HEL-LED-002,HEL-CNT-011,web_form,new,55,sales.coordinator@client-helix.invalid,FRM-90002,,2025-11-02T08:05:00Z
+HEL-LED-003,HEL-CNT-006,trade_show,working,62,sales.coordinator@client-helix.invalid,FRM-90003,,2025-11-03T16:00:00Z
+HEL-LED-004,HEL-CNT-013,web_form,qualified,81,sales.coordinator@client-helix.invalid,FRM-90004,,2025-11-06T11:30:00Z
+HEL-LED-005,HEL-CNT-012,referral,new,49,sales.coordinator@client-helix.invalid,FRM-90005,,2025-11-04T09:10:00Z
+HEL-LED-006,HEL-CNT-003,web_form,disqualified,20,sales.coordinator@client-helix.invalid,FRM-90006,HEL-LED-001,2025-11-01T22:00:00Z
+HEL-LED-007,HEL-CNT-011,phone,converted,88,sales.coordinator@client-helix.invalid,FRM-90007,,2025-11-08T09:00:00Z
+HEL-LED-008,HEL-CNT-006,web_form,qualified,74,sales.coordinator@client-helix.invalid,FRM-90008,,2025-11-10T13:00:00Z
+HEL-LED-009,HEL-CNT-013,web_form,working,60,sales.coordinator@client-helix.invalid,FRM-90009,,2025-11-12T10:00:00Z
+HEL-LED-010,HEL-CNT-012,web_form,new,45,sales.coordinator@client-helix.invalid,FRM-90010,,2025-11-14T08:00:00Z
+HEL-LED-011,,web_form,new,40,sales.coordinator@client-helix.invalid,FRM-90011,,2025-10-28T09:00:00Z
+HEL-LED-012,HEL-CNT-004,referral,converted,90,sales.coordinator@client-helix.invalid,FRM-90012,,2025-09-15T11:00:00Z

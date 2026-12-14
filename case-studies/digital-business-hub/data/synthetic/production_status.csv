@@ -1,0 +1,14 @@
+record_id,order_id,order_item_id,status,promised_ship_date,blocker_code,updated_by,updated_at
+HEL-PRD-001,HEL-ORD-001,HEL-OLI-001,ready,2025-11-10,none,ops.lead@client-helix.invalid,2025-11-08T16:00:00Z
+HEL-PRD-002,HEL-ORD-002,HEL-OLI-002,shipped,2025-11-12,none,ops.lead@client-helix.invalid,2025-11-11T09:00:00Z
+HEL-PRD-003,HEL-ORD-003,HEL-OLI-003,assembly,2025-11-18,material_delay,ops.lead@client-helix.invalid,2025-11-10T11:00:00Z
+HEL-PRD-004,HEL-ORD-004,HEL-OLI-004,cutting,2025-11-20,none,ops.lead@client-helix.invalid,2025-11-09T08:00:00Z
+HEL-PRD-005,HEL-ORD-005,HEL-OLI-005,qa,2025-11-16,none,ops.lead@client-helix.invalid,2025-11-12T14:00:00Z
+HEL-PRD-006,HEL-ORD-006,HEL-OLI-006,ready,2025-11-14,none,ops.lead@client-helix.invalid,2025-11-11T17:00:00Z
+HEL-PRD-007,HEL-ORD-007,HEL-OLI-007,assembly,2025-11-19,none,ops.lead@client-helix.invalid,2025-11-13T10:00:00Z
+HEL-PRD-008,HEL-ORD-008,HEL-OLI-008,ready,2025-11-17,none,ops.lead@client-helix.invalid,2025-11-14T12:00:00Z
+HEL-PRD-009,HEL-ORD-009,HEL-OLI-009,queued,2025-11-22,none,ops.lead@client-helix.invalid,2025-11-12T09:00:00Z
+HEL-PRD-010,HEL-ORD-010,HEL-OLI-010,cutting,2025-11-25,none,ops.lead@client-helix.invalid,2025-11-13T15:00:00Z
+HEL-PRD-011,HEL-ORD-011,HEL-OLI-011,on_hold,2025-11-21,customer_hold,ops.lead@client-helix.invalid,2025-11-14T11:00:00Z
+HEL-PRD-012,HEL-ORD-012,HEL-OLI-012,qa,2025-11-28,none,ops.lead@client-helix.invalid,2025-11-21T08:00:00Z
+HEL-PRD-013,HEL-ORD-015,HEL-OLI-014,ready,2025-11-05,none,ops.lead@client-helix.invalid,2025-10-30T09:00:00Z

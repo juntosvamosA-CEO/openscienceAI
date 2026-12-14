@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openscienceai.local/schemas/digital-business-hub/config.schema.json",
+  "title": "Client Helix Hub Configuration (no credentials)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hub_id", "timezone", "currency", "imports", "reconciliation", "kpi_reporting"],
+  "properties": {
+    "hub_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "timezone": { "type": "string", "const": "Europe/Berlin" },
+    "currency": { "type": "string", "const": "EUR" },
+    "master_spreadsheet_id": {
+      "type": "string",
+      "description": "Placeholder; set in Workspace deployment only — not stored in repo."
+    },
+    "imports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orders", "marketing"],
+      "properties": {
+        "orders": {
+          "type": "object",
+          "required": ["source_label", "idempotency_key_field", "schedule_cron"],
+          "properties": {
+            "source_label": { "type": "string" },
+            "idempotency_key_field": { "const": "store_order_id" },
+            "schedule_cron": { "type": "string" },
+            "fixture_path": { "type": "string" }
+          }
+        },
+        "marketing": {
+          "type": "object",
+          "required": ["platforms"],
+          "properties": {
+            "platforms": {
+              "type": "array",
+              "items": { "enum": ["meta", "google_ads", "ga4"] }
+            },
+            "attribution_dedupe_key": { "const": "attribution_transaction_id" }
+          }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": ["fulfillment_gap_for_statuses"],
+      "properties": {
+        "fulfillment_gap_for_statuses": {
+          "type": "array",
+          "items": { "enum": ["completed", "processing"] }
+        },
+        "amount_tolerance_cents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "kpi_reporting": {
+      "type": "object",
+      "required": ["default_period", "eligible_order_statuses"],
+      "properties": {
+        "default_period": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+        "eligible_order_statuses": {
+          "type": "array",
+          "items": { "enum": ["processing", "completed"] }
+        },
+        "exclude_internal_test_contacts": { "type": "boolean", "default": true }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "properties": {
+        "admin_group_email": { "type": "string", "format": "email" }
+      }
+    }
+  }
+}

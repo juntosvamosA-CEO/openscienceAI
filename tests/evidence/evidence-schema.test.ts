@@ -38,6 +38,15 @@ describe('Canonical evidence registers', () => {
       'EVID-HUB-001',
       'EVID-HUB-002',
       'EVID-HUB-003',
+      'EVID-HUB-004',
+      'EVID-HUB-005',
+      'EVID-HUB-006',
+      'EVID-HUB-007',
+      'EVID-HUB-008',
+      'EVID-HUB-009',
+      'EVID-HUB-010',
+      'EVID-HUB-011',
+      'EVID-HUB-012',
     ]);
   });
 
