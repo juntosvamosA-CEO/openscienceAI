@@ -81,10 +81,10 @@ export const artifacts = [
   cleared(
     {
       artifactId: 'ART-SW-BUILD',
-      path: 'package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json',
+      path: 'package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/',
       materialClassification: 'IA',
-      origin: 'Build and toolchain configuration',
-      provenance: 'Portfolio authored; npm deps remain THIRD_PARTY',
+      origin: 'Build and toolchain configuration, static public assets, env example template, CI/workflows',
+      provenance: 'Portfolio authored; npm deps remain THIRD_PARTY; .env.example contains no secrets',
       priorHistory: [{ date: DATE, event: 'Phase 12 intake', status: 'PENDING' }],
     },
     'Apache-2.0',

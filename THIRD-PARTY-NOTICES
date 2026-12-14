@@ -1,11 +1,11 @@
 # Third-Party Notices — openscienceAI
 
-Direct npm dependencies (from package.json / installed package metadata).
-These packages retain their original licenses and are **not** relicensed by
-openscienceAI portfolio grants.
+Direct npm dependencies retain their original licenses and are **not** relicensed
+by openscienceAI portfolio grants. Versions and SPDX identifiers verified from
+installed `node_modules/*/package.json` at v1.0.0 preparation (2026-12-14).
 
-| Package | Version | License |
-|---------|---------|---------|
+| Package | Version | SPDX / license |
+|---------|---------|----------------|
 | @playwright/test | 1.66.0 | Apache-2.0 |
 | @tailwindcss/vite | 4.3.3 | MIT |
 | @types/node | 24.19.2 | MIT |
@@ -23,13 +23,11 @@ openscienceAI portfolio grants.
 | vite | 8.3.5 | MIT |
 | vitest | 5.0.5 | MIT |
 
-Transitive dependencies are declared in `package-lock.json` and retain their
-upstream licenses.
+Transitive dependencies are declared in `package-lock.json` under their upstream licenses.
 
-Vendor TARGET architecture citations (e.g. Microsoft, Google, WooCommerce, Meta)
-appearing in case-study documentation are third-party materials: **cite only**,
-do not relicense.
+Vendor TARGET architecture citations in case-study documentation (e.g. Microsoft,
+Google, WooCommerce, Meta) are third-party materials: cite only; do not relicense.
 
 Official Apache License 2.0 and Creative Commons legal texts under
-`docs/publication/phase-12/licenses/` are redistributed under their own terms
-for preparation and application to cleared portfolio materials.
+`docs/publication/phase-12/licenses/` (and applied root `LICENSE-*` copies) are
+redistributed under their own terms.

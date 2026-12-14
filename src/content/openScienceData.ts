@@ -176,7 +176,7 @@ export const ADR_RECORDS: ADRRecord[] = [
   },
   {
     id: 'ADR-0008',
-    title: 'FoodOps 365 local synthetic reference with Microsoft target mapping',
+    title: 'F&B Operations Intelligence local synthetic reference with Microsoft target mapping',
     status: 'Accepted',
     date: '2026-12-13',
     context:

@@ -124,28 +124,43 @@
     },
     {
       "decisionId": "ODR-006",
-      "title": "F&B Operations Intelligence as proposed public FoodOps replacement",
-      "status": "CONDITIONAL",
-      "exactAuthorizationScope": "Approve F&B Operations Intelligence as the proposed public display name for FoodOps, conditional on naming verification. Preserve historical working titles in restricted/provenance records. Do not break stable evidence IDs, document identifiers, or internal module references.",
+      "title": "F&B Operations Intelligence as public FoodOps display name",
+      "status": "AUTHORIZED_WITH_RESIDUAL_RISK",
+      "exactAuthorizationScope": "Approve F&B Operations Intelligence as the public display name for FoodOps. Preserve historical working titles in provenance records. Do not break stable evidence IDs, document identifiers, paths, or internal module references.",
       "restrictions": [
-        "Preliminary screening is not formal legal clearance",
-        "Withhold final public rename while residual naming risks remain unresolved",
-        "No mass path or evidence-ID rename in Phase 12"
+        "Preliminary screening is not formal legal clearance; residual commercial proximity risk is accepted by owner for descriptive portfolio use",
+        "No mass path or evidence-ID rename",
+        "Technical identifiers may retain FoodOps / foodops tokens"
       ],
       "applicableArtifacts": [
-        "ART-CASE-FOODOPS",
-        "ART-UI-FOODOPS-LABELS"
+        "ART-CASE-HOSP",
+        "ART-DOC-ROOT",
+        "ART-SW-SRC"
       ],
-      "relatedPublicationRisk": ["P1-DOC-001", "P1-NAME-001"],
+      "relatedPublicationRisk": ["P1-NAME-001"],
       "acceptanceCriteria": [
-        "Naming verification report completed",
-        "Migration package prepared without executing irreversible global rename",
-        "Stable IDs preserved"
+        "Public-facing display labels use F&B Operations Intelligence",
+        "Stable IDs and paths preserved",
+        "Residual risk recorded in naming report"
       ],
-      "remainingDependencies": [
-        "Owner acceptance of residual trademark proximity risk or counsel clearance",
-        "Later authorized display-label migration"
-      ]
+      "remainingDependencies": []
+    },
+    {
+      "decisionId": "ODR-012",
+      "title": "Confirmed authorship for citation metadata",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "Citation authorship is Luiz Paulo Estevez Todeschini (GitHub: juntosvamosA-CEO). Do not invent ORCID or DOI.",
+      "restrictions": [
+        "No fabricated ORCID/DOI",
+        "date-released remains unset until explicit public-release authorization"
+      ],
+      "applicableArtifacts": ["ART-DOC-ROOT"],
+      "relatedPublicationRisk": ["P1-CITE-001"],
+      "acceptanceCriteria": [
+        "CITATION.cff authors populated with confirmed name",
+        "ORCID/DOI omitted unless later confirmed"
+      ],
+      "remainingDependencies": []
     },
     {
       "decisionId": "ODR-007",

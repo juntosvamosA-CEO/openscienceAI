@@ -22,17 +22,17 @@ Leave publication-dependent metadata **pending** until the owner confirms values
 
 ---
 
-## CITATION.cff posture (Phase 12)
+## CITATION.cff posture (v1.0.0)
 
 | Field | Value |
 |-------|-------|
 | `title` | openscienceAI |
-| `version` | 0.9.1 |
-| `license` | NOASSERTION |
-| `authors` | PENDING placeholders only |
-| `doi` / identifiers | Omitted |
-| `date-released` | Omitted (no public release) |
-| `repository-code` | Current private GitHub URL (hosting strategy deferred; URL is not a publication authorization) |
+| `version` | 1.0.0 |
+| `license` | Apache-2.0 (see LICENSING.md for CC-BY-4.0 / CC0-1.0) |
+| `authors` | Luiz Paulo Estevez Todeschini (ODR-012) |
+| `doi` / identifiers | Omitted (not invented) |
+| `date-released` | Omitted until explicit public-release authorization |
+| `repository-code` | Existing private GitHub URL (visibility change not implied) |
 
 ---
 
@@ -41,12 +41,12 @@ Leave publication-dependent metadata **pending** until the owner confirms values
 Use a provisional form that does not fabricate personal names:
 
 ```
-openscienceAI (version 0.9.1). Applied Engineering & Open Research.
-Independent engineering and applied-research portfolio.
-GitHub repository (private; publication pending owner authorization).
+Todeschini, L. P. E. (2026). openscienceAI (Version 1.0.0).
+Applied Engineering & Open Research.
+https://github.com/juntosvamosA-CEO/openscienceAI
 ```
 
-When the owner authorizes authorship fields, replace the provisional form with CITATION.cff-generated citation output (`cffconvert` or GitHub citation UI).
+Prefer CITATION.cff / `cffconvert` once the repository visibility is authorized for public use.
 
 ---
 

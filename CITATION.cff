@@ -1,13 +1,10 @@
-# Citation metadata for openscienceAI (Phase 12.1).
-# Personal author names, ORCID, DOI, and public release dates remain pending
-# until the owner confirms them explicitly. Do not invent these fields.
 cff-version: 1.2.0
 message: >-
-  Prefer LICENSING.md for path-scoped licenses. Cite openscienceAI after the
-  owner confirms authorship fields. Until then, treat personal authorship as
-  pending. Public release is not authorized by the presence of this file.
+  If you use openscienceAI, please cite it using the metadata in this file.
+  Path-scoped licenses are documented in LICENSING.md (Apache-2.0 software,
+  CC-BY-4.0 documentation, CC0-1.0 synthetic datasets).
 title: openscienceAI
-version: 0.9.1
+version: "1.0.0"
 type: software
 license: "Apache-2.0"
 license-url: "https://www.apache.org/licenses/LICENSE-2.0.txt"
@@ -15,12 +12,13 @@ repository-code: "https://github.com/juntosvamosA-CEO/openscienceAI"
 abstract: >-
   Independent portfolio of applied engineering, operational research, enterprise
   architecture, project management and digital transformation — anonymized case
-  studies with synthetic reference laboratories. Documentation uses CC-BY-4.0 and
-  eligible synthetic datasets use CC0-1.0 per LICENSING.md. FoodOps working title
-  remains pending proposed public label F&B Operations Intelligence (rename withheld).
+  studies with synthetic reference laboratories (Hospitality Operations
+  Intelligence, F&B Operations Intelligence, AI-Augmented Warehouse Operations,
+  AI-Native Enterprise Operations, Digital Business Operations Hub).
 authors:
-  - family-names: "PENDING_OWNER_AUTHORIZATION"
-    given-names: "PENDING_OWNER_AUTHORIZATION"
+  - family-names: "Todeschini"
+    given-names: "Luiz Paulo Estevez"
+    alias: "juntosvamosA-CEO"
 keywords:
   - open science
   - operations research
@@ -28,6 +26,5 @@ keywords:
   - synthetic evaluation
   - evidence registers
   - applied engineering
-# date-released: pending public release authorization
+# date-released: set upon explicit public-release authorization
 # identifiers: []  # Do not invent DOIs
-# preferred-citation: pending owner authorization

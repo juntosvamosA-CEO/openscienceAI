@@ -61,7 +61,7 @@ Approved clarification sentence:
 | Internal / path | Public display (current Phase 12) |
 |-----------------|-----------------------------------|
 | hospitality-operations | Hospitality Operations Intelligence |
-| foodops | **FoodOps 365** (working title retained publicly until ODR-006 rename authorized) · proposed future: F&B Operations Intelligence |
+| foodops | **F&B Operations Intelligence** (public display) · technical path/IDs retain `foodops` / `EVID-FOPS-*` · historical working title FoodOps 365 in provenance |
 | warehouse-operations | AI-Augmented Warehouse Operations |
 | enterprise-operations | AI-Native Enterprise Operations |
 | digital-business-hub | Digital Business Operations Hub |

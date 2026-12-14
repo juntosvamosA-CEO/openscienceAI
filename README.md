@@ -6,7 +6,7 @@ An independent portfolio of applied engineering, operational research, enterpris
 
 This GitHub repository is the **primary portfolio experience**. Interactive workbenches and executable prototypes are **supporting evidence** only. A recruiter, CTO, project manager, researcher, or client evaluator should be able to understand every flagship project by reading GitHub — without running software or visiting an external website.
 
-**Boundary:** openscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes a visibility change. Path-scoped licenses apply to CLEARED materials only ([`LICENSING.md`](LICENSING.md)); Phase 12/12.1 package: [`docs/publication/phase-12/`](docs/publication/phase-12/) — verdict **NOT READY** for public release.
+**Boundary:** openscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until explicit final publication authorization. Path-scoped licenses apply to CLEARED materials only ([`LICENSING.md`](LICENSING.md)). Publication package: [`docs/publication/phase-12/`](docs/publication/phase-12/).
 
 ---
 
@@ -43,7 +43,7 @@ Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/eviden
 | Project | Research focus | Document library | Reference laboratory |
 |---------|----------------|------------------|----------------------|
 | **Hospitality Operations Intelligence** | Night audit, PMS/POS reconciliation, breakfast planning friction | [`case-studies/hospitality-operations/`](case-studies/hospitality-operations/) | `src/features/hospitality/` |
-| **FoodOps 365** (working title; proposed public label **F&B Operations Intelligence** — rename withheld pending naming residual-risk acceptance) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
+| **F&B Operations Intelligence** (technical path / IDs retain `foodops` / `EVID-FOPS-*`) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
 | **AI-Augmented Warehouse Operations** | Stow/pick asymmetry, slotting feasibility, synthetic policy simulation | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) · [`documents/`](case-studies/warehouse-operations/documents/) | `#warehouse` W01–W12 |
 | **AI-Native Enterprise Operations** | Multi-tenant ops intelligence; L1–L4 autonomy; integration gateway | [`case-studies/enterprise-operations/`](case-studies/enterprise-operations/) · [`documents/`](case-studies/enterprise-operations/documents/) | `#enterprise` E01–E16 |
 | **Digital Business Operations Hub** | Workspace-first consulting design for made-to-order e-commerce (Client Helix) | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) · [`documents/`](case-studies/digital-business-hub/documents/) | Local TS reference logic (`src/features/digital-business-hub/`) — no large React workbench |

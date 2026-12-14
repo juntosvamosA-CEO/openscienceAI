@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.1.0",
   "documentId": "PUB-INV-001",
-  "generatedAt": "2026-12-14T19:49:01.513Z",
+  "generatedAt": "2026-12-14T21:19:29.092Z",
   "changeId": "GOV-CHG-024",
   "policy": "fail-closed",
   "hosting": "EXISTING_GITHUB_REPOSITORY",
   "repository": "juntosvamosA-CEO/openscienceAI",
   "publicReleaseAuthorized": false,
   "clearedArtifactCount": 21,
-  "fileCount": 674,
+  "fileCount": 685,
   "excludedPrefixes": [
     "docs/audit/phase-11/restricted/",
     "node_modules/",
@@ -31,19 +31,19 @@
       "fileCount": 16,
       "license": "CC0-1.0"
     },
-    "ART-SW-BUILD": {
-      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json",
-      "fileCount": 10,
-      "license": "Apache-2.0"
-    },
     "ART-DOC-ROOT": {
       "pathPattern": "README.md|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|CHANGELOG.md|AGENTS.md|CITATION.cff|LICENSING.md|LICENSE-APACHE-2.0|LICENSE-DOCUMENTATION|LICENSE-DATA|NOTICE|THIRD-PARTY-NOTICES|.gitignore",
       "fileCount": 14,
       "license": "CC-BY-4.0"
     },
+    "ART-SW-BUILD": {
+      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/",
+      "fileCount": 17,
+      "license": "Apache-2.0"
+    },
     "ART-SW-SCRIPTS": {
       "pathPattern": "scripts/",
-      "fileCount": 8,
+      "fileCount": 12,
       "license": "Apache-2.0"
     },
     "ART-SW-TESTS": {
@@ -260,6 +260,42 @@
     }
   ],
   "files": [
+    {
+      "path": ".env.example",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "181812c9bb16b38cd2973662dffed582c64619d9b6c5d314ad3fefe77bcd44da"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "8656a72173d50b212c2ed6f2c5d9b18d0dbb149c6c2b2d045aac516caf805e9d"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "764b7e23ac7715caa13d66afeed76cce2630df4207127433c617ddc4c4705643"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/research_proposal.yml",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "58f3ef18af8fc490b1ea6ebdaf10c54b7eaae8338d881842e968e5734847ceed"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "aa6cb6cccd93c4330a971a30d27e6c5e23789191f12a2cdfd635d7713be4b19e"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "1eefec270f9d497ff82103253a20f7d676b4ff45ddbc16bdd8b04f7a2e20b766"
+    },
     {
       "path": ".gitignore",
       "artifactId": "ART-DOC-ROOT",
@@ -2844,13 +2880,13 @@
       "path": "CHANGELOG.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "bc71fa47cfad1fa137da3886adc19ddfa8496b121a42eeba76600499885102f2"
+      "sha256": "e536547ea041279f4dfcf7ff7fd88ef2d151a960d6daad32faf341ab3f2d6d28"
     },
     {
       "path": "CITATION.cff",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "5ab65d987f66c658b04cb488a1b2f54b90126f4cdaf19716873f1a086bba0c49"
+      "sha256": "ef850389f95d53eedef722803d6b9d77bb7be44a4c539168b9bbc73bc40d2aad"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -3018,7 +3054,7 @@
       "path": "docs/governance/decision-log.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "24150f894a99fc276d21089f5723458ccaecae03ed28e892ab6c192335f570dc"
+      "sha256": "1dbdaedb42e6d205ad6a24b4befc608d5b9fd8690885b7e084d00c51ca0fd489"
     },
     {
       "path": "docs/governance/evidence-register.md",
@@ -3072,7 +3108,7 @@
       "path": "docs/publication/phase-12/01-owner-decision-register.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "ccf021e7f7db2774e5228eb01d31b679a8719dd1e5f45bb38bfdce784b72f08e"
+      "sha256": "d048e436f0a0b9fea32d311d4f80609f449ed09bd90a493f1f944584bc410abe"
     },
     {
       "path": "docs/publication/phase-12/02-publication-rights-register.md",
@@ -3090,19 +3126,19 @@
       "path": "docs/publication/phase-12/04-naming-verification-report.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "4f19e6aba8e7cee6b138baf24534b314daf9734e990924ccc519ca76deeed6be"
+      "sha256": "a529bbe937da1a890fbbbe70a7ae2c7ceb9c938090c2e25a1f382db6bd3c7c37"
     },
     {
       "path": "docs/publication/phase-12/05-professional-identity-guidelines.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "f01c5937a56a087f5bdee6b7c9e13cd8c10efd480b7533701bc333ed834c7977"
+      "sha256": "4dfce79c15713850344d8f690434772a777f73c08fb804ff0e22fb1f9cd41f81"
     },
     {
       "path": "docs/publication/phase-12/06-citation-authorship-guidance.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "7ed3f042eade5d40eba4fd51ec907ace8e156604dc886a3f2d9a3da30f4d2e2a"
+      "sha256": "bf8ca8bf7b618c0b9dcb77ac0001665b9a578abe88b8b3d880ac963696a82e66"
     },
     {
       "path": "docs/publication/phase-12/07-contribution-policy.md",
@@ -3120,13 +3156,13 @@
       "path": "docs/publication/phase-12/09-publication-risk-register.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "f14ae600698fae4cfd0d2c228b77eafdfdb8605259eb531111926ba8264672e0"
+      "sha256": "2dc29c7dfafa193cd06a91c8d51626af851f0ec2a0cbac3f493a344ec48bfd2d"
     },
     {
       "path": "docs/publication/phase-12/10-release-readiness-report.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "979679e7ef2b1603ada46d091edabccbb6c7e0fb58753b80ce8b62cc368c068a"
+      "sha256": "afbba3798178ce73d93af8b4b1dec84032f54c6ea36741a8f5f05e2449739140"
     },
     {
       "path": "docs/publication/phase-12/11-phase-12.1-owner-clearance.md",
@@ -3138,7 +3174,7 @@
       "path": "docs/publication/phase-12/12-final-confidentiality-report.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "755452ecc547a364f238071bdccd6b750871065f1ac650925858c8ad73f3c9a7"
+      "sha256": "3bb15ae336faa2a52af019fb9cec03806af10cea38d82dc39171e3d77871584e"
     },
     {
       "path": "docs/publication/phase-12/13-pr-integration-preparation.md",
@@ -3174,13 +3210,13 @@
       "path": "docs/publication/phase-12/licensing-manifest.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "67508f375a3a30242f0bc18c35a2b84b5ed437cae930d020d890a2eab4909c33"
+      "sha256": "73b941e8b23c367f8d087c80ec8e4a0d020ec2a2c52f3e1ca972ba53fe9bb90d"
     },
     {
       "path": "docs/publication/phase-12/owner-decisions.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "6920eb29e48f79139c8fa8948bf7af3e366725e03e5242d4befe747d24cb82f0"
+      "sha256": "5841f6fbbeed11a43287c2862887b28bb04f2d77537120d47b77ba695c31a235"
     },
     {
       "path": "docs/publication/phase-12/prepared/DCO.txt",
@@ -3228,19 +3264,19 @@
       "path": "docs/publication/phase-12/publication-candidate-manifest.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "53c41275796209ad6e85248398d6027c89d73a46326c2c9b997c6ec0aa7271ce"
+      "sha256": "d3f634f765517398d61652e7be016af38d1799d5d63bc75d296c541730d91363"
     },
     {
       "path": "docs/publication/phase-12/publication-rights-register.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "0dd3876418a96588a531cfe6a51bd3e1a3228afe6093c39518904f30d7445ea7"
+      "sha256": "3222f4d61b5c3d28a4df19bdd0652c304b981a5285479db6b54b9185dd4efb7e"
     },
     {
       "path": "docs/publication/phase-12/README.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "026464b573d67073e68c3152dd8e299cced849cb60322dee492ff10ce2890e98"
+      "sha256": "343e6e688384fc8551f163f5eae6b342220d36771fb99f59f929be62657bef11"
     },
     {
       "path": "docs/publication/phase-12/remaining-restricted-artifacts.md",
@@ -3324,7 +3360,7 @@
       "path": "NOTICE",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "c1aeaf8ed8d0e0e80beb7acbea0b88a691d4d8f52d048079decc17e3e183fa60"
+      "sha256": "6a9bc7d7f7d7e19d95ad6ce476cde1a6247a8b00c1809c70795e000d83d8e3ce"
     },
     {
       "path": "package-lock.json",
@@ -3336,7 +3372,7 @@
       "path": "package.json",
       "artifactId": "ART-SW-BUILD",
       "license": "Apache-2.0",
-      "sha256": "c2547cf09b0e50810d85a3c57d17fe500da65089c77dac2f846f2f7ecc483522"
+      "sha256": "652a4067578c4181c36931c4f7075e7d3c456338250d55472a432d5d58564c3f"
     },
     {
       "path": "playwright.config.ts",
@@ -3345,10 +3381,22 @@
       "sha256": "a8675d9e6dac488985f6efe745641352a4396845f8066d8f45f2b76c4f21931f"
     },
     {
+      "path": "public/favicon.svg",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "6b1061e1d17af0b5f16086b60f625fb469a655677c11c5840d34c476a2f62f30"
+    },
+    {
       "path": "README.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "e9afd1dc7bac95aeab6df2175129cffa0451bf197f118472247224b95e6dbe0f"
+      "sha256": "510401f82e52637ae085598ae4bd1f1970e405c56c854be7adbdb2b2b41b440c"
+    },
+    {
+      "path": "scripts/apply-phase121-registers.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "388d7be12419905116b7639667c0fe8f9631dba2aebe714389e98e64b057e2da"
     },
     {
       "path": "scripts/export-enterprise-pdfs.mjs",
@@ -3381,10 +3429,28 @@
       "sha256": "a371b04e6088333df262f8486c426c28664083ee894f89564d9a43329626e571"
     },
     {
+      "path": "scripts/generate-publication-inventory.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "cdf47079e66197f29908f764486ff8d776a9ab6e287f0e85f99d72cdd2eded9b"
+    },
+    {
       "path": "scripts/lib/pdf-export-common.mjs",
       "artifactId": "ART-SW-SCRIPTS",
       "license": "Apache-2.0",
       "sha256": "6d8360281ba3a853727cf1ffad3bc91e254a28b24a80170e0ccd0934543e170e"
+    },
+    {
+      "path": "scripts/lib/phase121-registers.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "0113479381f86efb112786a16e892a3234ec841cf81a7bc77acadb2728cf2ac4"
+    },
+    {
+      "path": "scripts/lib/publication-validation.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "fbf00fe36e61f16ca435cd6e86e6b530e3ab4e2ec64aaa3715bdad7c68d74f3f"
     },
     {
       "path": "scripts/verify-financial-models.mjs",
@@ -3408,7 +3474,7 @@
       "path": "src/App.tsx",
       "artifactId": "ART-SW-SRC",
       "license": "Apache-2.0",
-      "sha256": "cd56634ef3774ee55bacf3cf0f6b8cb3ea76f9a427a49a9efd622a4b110cddb4"
+      "sha256": "dd381e836134f03990dafbc6b8c1b7aa3e39145cea8afbd9cf31335f1b322722"
     },
     {
       "path": "src/assets/hero.png",
@@ -3456,7 +3522,7 @@
       "path": "src/components/Navbar.tsx",
       "artifactId": "ART-SW-SRC",
       "license": "Apache-2.0",
-      "sha256": "0e9bc05f13083fc49b92b4744e381b585eaefa57ca0ed2a8b321a729a3c2a296"
+      "sha256": "1a2736771d00bad4def290e37fbb64094c068425a60994a1f7b8240824ded089"
     },
     {
       "path": "src/components/SecurityComplianceView.tsx",
@@ -3480,7 +3546,7 @@
       "path": "src/content/openScienceData.ts",
       "artifactId": "ART-SW-SRC",
       "license": "Apache-2.0",
-      "sha256": "6b0f91336296d84d4b1e2084491a50c56fb49d8acc948c3811bc2c554e14eabc"
+      "sha256": "ec8f9f5f13d35468ee0f0e872aaf025a81fb5afa2e6b0e79bcdefefb61b9206d"
     },
     {
       "path": "src/content/securityData.ts",
@@ -3852,7 +3918,7 @@
       "path": "src/features/hospitality/foodops/fixtures/seedState.ts",
       "artifactId": "ART-DATA-FIXTURES",
       "license": "CC0-1.0",
-      "sha256": "830252f8cd9e6cd6cc1b40e158f425ffc55aa84d1968c1ecf77cef71fbe46b3f"
+      "sha256": "4dd81e3a4141f02f0a16f3526b312d341fae510015914069a8917e4eb0493dad"
     },
     {
       "path": "src/features/hospitality/foodops/index.ts",
@@ -4260,7 +4326,7 @@
       "path": "tests/publication/publication-package.test.ts",
       "artifactId": "ART-SW-TESTS",
       "license": "Apache-2.0",
-      "sha256": "819afae6a085581702d56c3b623409699311646a451fcca780da041cd04b5024"
+      "sha256": "f6e216171448748369e57d78d3d31cbf8e0847993d6c7a50d14c3dde5a8d566f"
     },
     {
       "path": "tests/security/privacy-audit.test.ts",
@@ -4272,7 +4338,7 @@
       "path": "THIRD-PARTY-NOTICES",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "7b8940c63eeee0711ea8365ec74b54b5d6188f594159d2082af516603075a09b"
+      "sha256": "4a5610c5b5ffcec1d5b8e683ddc48b381ac2469f0b365efa44ba7bc9cedf74b0"
     },
     {
       "path": "tsconfig.app.json",

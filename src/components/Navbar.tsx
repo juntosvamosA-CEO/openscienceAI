@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLocale, onLocaleChange })
     { label: t.home, href: '#home' },
     { label: t.caseStudies, href: '#case-studies' },
     { label: t.flagshipDemo, href: '#prototype' },
-    { label: 'FoodOps', href: '#foodops' },
+    { label: 'F&B Ops', href: '#foodops' },
     { label: 'Warehouse', href: '#warehouse' },
     { label: 'Enterprise', href: '#enterprise' },
     { label: t.methodology, href: '#methodology' },
@@ -36,10 +36,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentLocale, onLocaleChange })
           </div>
           <div className="flex flex-col">
             <span className="font-mono font-bold text-sm tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-              Openscience<span className="text-cyan-400">AI</span>
+              openscience<span className="text-cyan-400">AI</span>
             </span>
             <span className="text-[10px] font-mono text-slate-400 -mt-1 hidden sm:inline">
-              Systems & AI Architecture
+              Applied Engineering & Open Research
             </span>
           </div>
         </a>

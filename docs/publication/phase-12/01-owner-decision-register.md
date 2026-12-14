@@ -19,11 +19,12 @@
 | ODR-003 | Apache-2.0 for eligible software | **APPLIED_TO_CLEARED** |
 | ODR-004 | CC-BY-4.0 for eligible documentation | **APPLIED_TO_CLEARED** |
 | ODR-005 | CC0-1.0 for eligible synthetic data | **APPLIED_TO_CLEARED** |
-| ODR-006 | F&B Operations Intelligence naming | CONDITIONAL (rename withheld) |
+| ODR-006 | F&B Operations Intelligence naming | **AUTHORIZED_WITH_RESIDUAL_RISK** |
 | ODR-007 | Sanitized derivatives as reference docs | AUTHORIZED_WITH_LIMITS |
 | ODR-008 | Hosting / repository strategy | **AUTHORIZED_EXISTING_REPOSITORY** |
-| ODR-009 | Non-authorization of public release | BINDING_RESTRICTION |
+| ODR-009 | Non-authorization of visibility change until explicit final authorization | BINDING_RESTRICTION |
 | ODR-010 | Independent development confirmation (four projects) | **AUTHORIZED** |
 | ODR-011 | Accept current namespace & author history | **AUTHORIZED** |
+| ODR-012 | Confirmed citation authorship | **AUTHORIZED** |
 
 Full exact authorization scope, restrictions, applicable artifacts, risks, acceptance criteria, and dependencies: see [`owner-decisions.json`](owner-decisions.json).

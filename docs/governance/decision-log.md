@@ -161,3 +161,15 @@ This log records portfolio-level decisions that are not covered by individual Ar
 | **Change Reference** | GOV-CHG-024 |
 | **Owner Decision IDs** | ODR-008, ODR-009, ODR-010, ODR-011 |
 
+---
+
+### DEC-012 — v1.0.0 Authorship, Public Naming, and Package Readiness
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Finalize citation authorship as Luiz Paulo Estevez Todeschini; finalize public display name F&B Operations Intelligence with accepted residual naming risk; declare v1.0.0 package READY while keeping the repository private until explicit final publication authorization. |
+| **Status** | Active |
+| **Change Reference** | GOV-CHG-025 |
+| **Owner Decision IDs** | ODR-006, ODR-012, ODR-009 |
+

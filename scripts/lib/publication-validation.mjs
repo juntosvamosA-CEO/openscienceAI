@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 export const ALLOWED_STATUS = new Set(['CLEARED', 'PENDING', 'REWRITE_REQUIRED', 'EXCLUDED', 'THIRD_PARTY']);
 
@@ -210,11 +211,33 @@ export function validatePublicationPackage(root, options = {}) {
     'ODR-009',
     'ODR-010',
     'ODR-011',
+    'ODR-012',
   ]) {
     if (!ids.has(required)) fail(`missing owner decision ${required}`);
   }
   const odr008 = (decisions.decisions || []).find((d) => d.decisionId === 'ODR-008');
   if (odr008 && odr008.status === 'DEFERRED') fail('ODR-008 must not remain DEFERRED after Phase 12.1 hosting decision');
+
+  // Tracked-file reconciliation (fail-closed): every tracked file must be inventoried
+  // or intentionally excluded (restricted companion README; self-referential inventory).
+  const intentionalUninventoried = new Set([
+    'docs/publication/phase-12/publication-package-inventory.json',
+    'docs/audit/phase-11/restricted/README.md',
+  ]);
+  const tracked = spawnSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' });
+  if (tracked.status === 0) {
+    const files = tracked.stdout.split('\n').filter(Boolean);
+    const invSet = new Set((inventory.files || []).map((f) => f.path));
+    for (const f of files) {
+      if (isRestrictedPath(f) && f !== 'docs/audit/phase-11/restricted/README.md') {
+        fail(`restricted path is tracked unexpectedly: ${f}`);
+        continue;
+      }
+      if (intentionalUninventoried.has(f)) continue;
+      if (isRestrictedPath(f)) continue;
+      if (!invSet.has(f)) fail(`tracked file missing from publication inventory: ${f}`);
+    }
+  }
 
   return {
     ok: errors.length === 0,
