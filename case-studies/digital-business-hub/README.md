@@ -161,16 +161,26 @@ Layered model and quotas: [`architecture/overview.md`](architecture/overview.md)
 
 ---
 
-## 9. Related documents
+## 9. Document library
 
-| Audience | Start here |
-|----------|------------|
-| Executives | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) · [PDF](exports/Hub-Executive-Summary.pdf) |
-| Engineers | [`architecture/overview.md`](architecture/overview.md) · [Blueprint PDF](exports/Hub-Technical-Blueprint.pdf) |
-| Project managers | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) |
-| Full library | [`documents/README.md`](documents/README.md) |
-| Evidence SSOT | [`results/evidence.json`](results/evidence.json) |
-| ADRs | [`adr/`](adr/) · [`ADR-HUB-001`](adr/ADR-HUB-001-workspace-first-baseline.md) · [`ADR-HUB-004`](adr/ADR-HUB-004-sheets-bi-baseline.md) |
+| # | Deliverable | Read online | PDF |
+|---|-------------|-----------------|-----|
+| 01 | Executive summary | [Markdown](documents/01-executive-summary.md) | [PDF](exports/Hub-Executive-Summary.pdf) |
+| 02 | Executive presentation | [Markdown](documents/02-executive-presentation.md) | [Slides](exports/Hub-Executive-Presentation-Slides.pdf) · [Bound](exports/Hub-Executive-Presentation.pdf) |
+| 03 | Operational research | [Markdown](documents/03-operational-research-report.md) | [PDF](exports/Hub-Operational-Research-Report.pdf) |
+| 04 | Project charter | [Markdown](documents/04-project-charter.md) | In the [research dossier](exports/Hub-Applied-Research-PM-Dossier.pdf) |
+| 05 | Business case | [Markdown](documents/05-business-case.md) | [PDF](exports/Hub-Business-Case.pdf) |
+| 06 | Feasibility study | [Markdown](documents/06-feasibility-study.md) | [PDF](exports/Hub-Feasibility-Study.pdf) |
+| 07 | Architecture blueprint | [Markdown](documents/07-architecture-blueprint.md) | [PDF](exports/Hub-Technical-Blueprint.pdf) |
+| 08 | Implementation playbook | [Markdown](documents/08-implementation-playbook.md) | No separate PDF |
+| 09 | Project management plan | [Markdown](documents/09-project-management-plan.md) | [PDF](exports/Hub-Project-Management-Plan.pdf) |
+| 10 | Process engineering dossier | [Markdown](documents/10-process-engineering-dossier.md) | No separate PDF |
+| 11 | Risk, security and compliance | [Markdown](documents/11-risk-security-compliance-assessment.md) | [PDF](exports/Hub-Risk-Security-Compliance.pdf) |
+| 12 | Financial analysis | [Markdown](documents/12-financial-analysis.md) | [PDF](exports/Hub-Financial-Analysis.pdf) |
+| 13 | Validation report | [Markdown](documents/13-validation-experimental-results.md) | [PDF](exports/Hub-Validation-Experimental-Results.pdf) |
+| 14 | References and methodology | [Markdown](documents/14-references-methodology-register.md) | No separate PDF |
+
+Index: [`documents/README.md`](documents/README.md). Evidence: [`results/evidence.json`](results/evidence.json). ADRs: [`adr/`](adr/).
 
 ---
 

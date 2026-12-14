@@ -16,8 +16,8 @@ Keep `package.json` version, `CHANGELOG.md`, and Git history aligned without imp
 
 1. **SemVer for the portfolio package** (`MAJOR.MINOR.PATCH`) recorded in `package.json` and mirrored by Keep-a-Changelog sections in `CHANGELOG.md`.
 2. **Changelog is authoritative for narrative history.** Every meaningful change gets a CHANGELOG entry with a GOV change ID (GOV-001).
-3. **Do not auto-create Git tags or GitHub Releases.** Tags/releases require explicit owner authorization.
-4. **Do not publish to npm.** `"private": true` remains mandatory.
+3. **Git tags and GitHub Releases require explicit owner authorization.** v1.0.0 is that authorization (ODR-013). Do not publish other tags automatically.
+4. **Do not publish to npm.** `"private": true` remains mandatory. A GitHub Release is not an npm release.
 5. **Bump policy:**
    - `PATCH` — documentation, CI, validation, or non-behavioral fixes.
    - `MINOR` — structural refactors, new case-study docs, additive evidence IDs, non-breaking module layout.

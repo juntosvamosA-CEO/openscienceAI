@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 export const ALLOWED_STATUS = new Set(['CLEARED', 'PENDING', 'REWRITE_REQUIRED', 'EXCLUDED', 'THIRD_PARTY']);
 
@@ -138,10 +139,16 @@ export function validatePublicationPackage(root, options = {}) {
     }
   }
 
-  // Candidate fail-closed
+  // Candidate fail-closed. ODR-013 is the explicit v1.0.0 release authorization.
   if (candidate.policy !== 'fail-closed') fail('candidate policy must be fail-closed');
-  if (candidate.publicReleaseAuthorized === true) {
-    fail('publicReleaseAuthorized must remain false until owner authorizes release');
+  const odr013 = (decisions.decisions || []).find((d) => d.decisionId === 'ODR-013');
+  const releaseAuthorized = odr013?.status === 'AUTHORIZED';
+  if (Boolean(candidate.publicReleaseAuthorized) !== releaseAuthorized) {
+    fail(
+      releaseAuthorized
+        ? 'ODR-013 AUTHORIZED requires candidate.publicReleaseAuthorized true'
+        : 'publicReleaseAuthorized must remain false until ODR-013 is AUTHORIZED',
+    );
   }
   if (candidate.hosting !== 'EXISTING_GITHUB_REPOSITORY' && candidate.hosting !== 'UNDECIDED') {
     fail(`unexpected hosting value ${candidate.hosting}`);
@@ -169,7 +176,13 @@ export function validatePublicationPackage(root, options = {}) {
 
   // Inventory: paths, hashes, restricted exclusions, package contents
   if (!inventory.files || !Array.isArray(inventory.files)) fail('inventory.files missing');
-  if (inventory.publicReleaseAuthorized === true) fail('inventory must not claim public release authorized');
+  if (Boolean(inventory.publicReleaseAuthorized) !== releaseAuthorized) {
+    fail(
+      releaseAuthorized
+        ? 'ODR-013 AUTHORIZED requires inventory.publicReleaseAuthorized true'
+        : 'inventory must not claim public release authorized without ODR-013',
+    );
+  }
   const invPaths = new Set();
   for (const entry of inventory.files) {
     if (!entry.path || !entry.sha256 || !entry.artifactId || !entry.license) {
@@ -210,11 +223,39 @@ export function validatePublicationPackage(root, options = {}) {
     'ODR-009',
     'ODR-010',
     'ODR-011',
+    'ODR-012',
+    'ODR-013',
   ]) {
     if (!ids.has(required)) fail(`missing owner decision ${required}`);
   }
   const odr008 = (decisions.decisions || []).find((d) => d.decisionId === 'ODR-008');
   if (odr008 && odr008.status === 'DEFERRED') fail('ODR-008 must not remain DEFERRED after Phase 12.1 hosting decision');
+
+  // Tracked-file reconciliation (fail-closed): every tracked file must be inventoried
+  // or intentionally excluded (restricted companion README; self-referential inventory).
+  const intentionalUninventoried = new Set([
+    'docs/publication/phase-12/publication-package-inventory.json',
+    'docs/audit/phase-11/restricted/README.md',
+  ]);
+  const tracked = spawnSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' });
+  if (tracked.error || tracked.status !== 0) {
+    const detail = `${tracked.error?.message || ''} ${tracked.stderr || ''}`.trim();
+    fail(
+      `git ls-files failed (status ${tracked.status ?? 'n/a'}); tracked-file reconciliation was not performed${detail ? `: ${detail}` : ''}`,
+    );
+  } else {
+    const files = tracked.stdout.split('\n').filter(Boolean);
+    const invSet = new Set((inventory.files || []).map((f) => f.path));
+    for (const f of files) {
+      if (isRestrictedPath(f) && f !== 'docs/audit/phase-11/restricted/README.md') {
+        fail(`restricted path is tracked unexpectedly: ${f}`);
+        continue;
+      }
+      if (intentionalUninventoried.has(f)) continue;
+      if (isRestrictedPath(f)) continue;
+      if (!invSet.has(f)) fail(`tracked file missing from publication inventory: ${f}`);
+    }
+  }
 
   return {
     ok: errors.length === 0,

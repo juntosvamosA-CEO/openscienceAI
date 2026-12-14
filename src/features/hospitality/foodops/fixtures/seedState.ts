@@ -39,7 +39,7 @@ export function createSeedFoodOpsState(
       seed,
       scenario,
       createdAtUtc: now,
-      simulationLabel: 'FoodOps 365 — LOCAL SYNTHETIC REFERENCE (not live Microsoft tenant)',
+      simulationLabel: 'F&B Operations Intelligence — LOCAL SYNTHETIC REFERENCE (not live Microsoft tenant)',
     },
     currentRole: 'manager',
     currentPropertyId: propertyId,

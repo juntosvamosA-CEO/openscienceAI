@@ -55,7 +55,7 @@ describe('Phase 12.1 publication package (fail-closed)', () => {
   it('inventory excludes restricted paths and matches content hashes', () => {
     const inv = readJson('docs/publication/phase-12/publication-package-inventory.json');
     expect(inv.files.length).toBeGreaterThan(100);
-    expect(inv.publicReleaseAuthorized).toBe(false);
+    expect(inv.publicReleaseAuthorized).toBe(true);
     for (const f of inv.files) {
       expect(f.path.includes('restricted/')).toBe(false);
     }
@@ -119,6 +119,7 @@ describe('Phase 12.1 publication package (fail-closed)', () => {
       const result = validatePublicationPackage(tmp);
       expect(result.ok).toBe(false);
       expect(result.errors.some((e) => e.includes('hash mismatch'))).toBe(true);
+      expect(result.errors.some((e) => e.includes('git ls-files failed'))).toBe(true);
       void rights;
     } finally {
       rmSync(tmp, { recursive: true, force: true });
@@ -174,14 +175,30 @@ describe('Phase 12.1 publication package (fail-closed)', () => {
     }
   });
 
-  it('records hosting as existing repository and release still unauthorized', () => {
+  it('records hosting as the existing repository and v1.0.0 release authorization', () => {
     const candidate = readJson('docs/publication/phase-12/publication-candidate-manifest.json');
     const decisions = readJson('docs/publication/phase-12/owner-decisions.json');
     expect(candidate.hosting).toBe('EXISTING_GITHUB_REPOSITORY');
-    expect(candidate.publicReleaseAuthorized).toBe(false);
+    expect(candidate.publicReleaseAuthorized).toBe(true);
+    const odr013 = decisions.decisions.find((d: { decisionId: string }) => d.decisionId === 'ODR-013');
+    expect(odr013.status).toBe('AUTHORIZED');
+    expect(candidate.baseline).toBe('v1.0.0');
     const odr008 = decisions.decisions.find((d: { decisionId: string }) => d.decisionId === 'ODR-008');
     expect(odr008.status).toBe('AUTHORIZED_EXISTING_REPOSITORY');
     const odr010 = decisions.decisions.find((d: { decisionId: string }) => d.decisionId === 'ODR-010');
     expect(odr010.status).toBe('AUTHORIZED');
+    const odr006 = decisions.decisions.find((d: { decisionId: string }) => d.decisionId === 'ODR-006');
+    expect(odr006.status).toBe('AUTHORIZED_WITH_RESIDUAL_RISK');
+    const odr012 = decisions.decisions.find((d: { decisionId: string }) => d.decisionId === 'ODR-012');
+    expect(odr012.status).toBe('AUTHORIZED');
+  });
+
+  it('reconciles every tracked non-excluded file into the inventory', () => {
+    const result = spawnSync(process.execPath, ['scripts/verify-publication-package.mjs'], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(result.stdout).toContain('inventoryFiles=');
   });
 });

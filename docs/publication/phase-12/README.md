@@ -4,8 +4,10 @@
 **Audit foundation:** Phase 11 / 11.1 @ `1014823055051856646d54ee346aff88ab1aeb87` (PR #8)  
 **Branch:** `publication/phase-12-identity-licensing`  
 **Date:** 2026-12-14  
-**Repo visibility:** PRIVATE (unchanged)  
-**Verdict:** **NOT READY** — public release / visibility still **NOT AUTHORIZED** (P0-REL-001)
+**Package verdict:** **READY** (v1.0.0 safety gates)  
+**Release authorization:** **ODR-013** — public release of this existing repository proceeds only if those gates still pass
+
+The mission below describes what Phase 12 itself was allowed to do. It is not the current release instruction.
 
 ## Mission
 
@@ -19,11 +21,11 @@ No new applications. No laboratory expansion. No public release. No repository v
 | Restrictive publication policy | **Authorized** (ODR-001) |
 | Artifact-level publication rights verification | **Authorized** (ODR-002) |
 | Apache-2.0 / CC-BY-4.0 / CC0-1.0 for *CLEARED* artifacts | **Applied** (ODR-003…005) |
-| Public display name candidate: F&B Operations Intelligence | **Conditional** (ODR-006; rename withheld) |
+| Public display name: F&B Operations Intelligence | **Authorized with residual risk** (ODR-006; paths unchanged) |
 | Sanitized historical derivatives as portfolio reference documentation | **Accepted with limits** (ODR-007) |
 | Hosting | **Existing GitHub repository** (ODR-008 / ODR-011) |
 | Independent development confirmation (four projects) | **Authorized** (ODR-010) — clearance basis |
-| Public release / visibility flip | **Not authorized** (ODR-009) |
+| Public release / visibility flip | **Authorized for v1.0.0** (ODR-013). ODR-009 was the prior boundary. |
 | Licensing of EXCLUDED / uncertain materials | **Not authorized** |
 
 **Critical rule:** Fail-closed export. EXCLUDED and THIRD_PARTY never auto-cleared.

@@ -1,7 +1,7 @@
 # Licensing — openscienceAI
 
 **Status:** Applied to **CLEARED** artifacts only (Phase 12.1 / GOV-CHG-024).  
-**Public release / visibility change:** **NOT AUTHORIZED** (ODR-009).
+**Public release:** Authorized for v1.0.0 of this existing repository (ODR-013). ODR-009 remains the record that release required an explicit authorization. The grant below still covers CLEARED materials only.
 
 This repository uses a **split licensing architecture**. There is **no** single blanket `LICENSE` that grants rights to excluded or third-party materials.
 

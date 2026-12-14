@@ -64,7 +64,24 @@ Fourteen professional deliverables. Markdown is canonical; PDFs are sanitized pu
 | Financial analysis | [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) | [PDF](exports/Warehouse-Financial-Analysis.pdf) |
 | Validation report | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) | [PDF](exports/Warehouse-Validation-Experimental-Results.pdf) |
 
-Full index: [`documents/README.md`](documents/README.md) · Export index: [`exports/README.md`](exports/README.md)
+| # | Deliverable | Read online | PDF |
+|---|-------------|-----------------|-----|
+| 01 | Executive summary | [Markdown](documents/01-executive-summary.md) | [PDF](exports/Warehouse-Executive-Summary.pdf) |
+| 02 | Executive presentation | [Markdown](documents/02-stakeholder-presentation.md) | [Slides](exports/Warehouse-Executive-Presentation-Slides.pdf) · [Bound](exports/Warehouse-Executive-Presentation.pdf) |
+| 03 | Operational research | [Markdown](documents/03-operational-research-report.md) | [PDF](exports/Warehouse-Operational-Research-Report.pdf) |
+| 04 | Project charter | [Markdown](documents/04-project-charter.md) | In the [research dossier](exports/Warehouse-Applied-Research-PM-Dossier.pdf) |
+| 05 | Business case | [Markdown](documents/05-business-case.md) | [PDF](exports/Warehouse-Business-Case.pdf) |
+| 06 | Feasibility study | [Markdown](documents/06-feasibility-study.md) | [PDF](exports/Warehouse-Feasibility-Study.pdf) |
+| 07 | Architecture blueprint | [Markdown](documents/07-architecture-blueprint.md) | [PDF](exports/Warehouse-Technical-Blueprint.pdf) |
+| 08 | Implementation playbook | [Markdown](documents/08-implementation-playbook.md) | No separate PDF |
+| 09 | Project management plan | [Markdown](documents/09-project-management-plan.md) | [PDF](exports/Warehouse-Project-Management-Plan.pdf) |
+| 10 | Process engineering dossier | [Markdown](documents/10-process-engineering-dossier.md) | No separate PDF |
+| 11 | Risk, security and compliance | [Markdown](documents/11-risk-security-compliance-assessment.md) | [PDF](exports/Warehouse-Risk-Security-Compliance.pdf) |
+| 12 | Financial analysis | [Markdown](documents/12-tco-roi-sensitivity.md) | [PDF](exports/Warehouse-Financial-Analysis.pdf) |
+| 13 | Validation report | [Markdown](documents/13-validation-experimental-results.md) | [PDF](exports/Warehouse-Validation-Experimental-Results.pdf) |
+| 14 | References and methodology | [Markdown](documents/14-references-methodology-register.md) | No separate PDF |
+
+Index: [`documents/README.md`](documents/README.md) · [`exports/README.md`](exports/README.md)
 
 ---
 

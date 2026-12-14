@@ -30,6 +30,21 @@ This register documents the engineering, scientific, and operational methodologi
 
 ---
 
+## Methods used in the flagship dossiers
+
+The entries below are the portfolio-level methods with execution evidence in this repository. Each flagship also has `documents/14-references-methodology-register.md`.
+
+| Method | Why it was selected | How it appears here |
+|--------|---------------------|---------------------|
+| Lean, Gemba, DMAIC | Separate what was seen, what caused it, and what might improve it, without treating a narrative as a measured result | Methodology-aligned or reconstructed. Hospitality immersion was direct participation without retained formal Gemba logs (METH-002). Warehouse and hub dossiers reconstruct discovery. They are not certified contemporaneous corporate DMAIC projects. |
+| SIPOC, BPMN, FMEA | Make scope, flow, and failure modes reviewable | Process dossiers and risk assessments. These are engineering reconstructions, not extracts from a certified management system. |
+| Project charter, WBS, RACI | Make scope, work breakdown, and accountability explicit | Portfolio project-management artifacts. Organizational approval and budget authority stay Pending unless an evidence record says otherwise. |
+| Financial feasibility and sensitivity | Show economic logic without presenting illustrative figures as achieved savings | Integer-cent code where it exists (METH-004). Scenario tables are synthetic or illustrative unless classified otherwise. |
+| ADR, STRIDE, privacy by design | Record decisions and design-time threats | Written in this repository (METH-003, METH-005, METH-006). No penetration test or production DPIA is claimed. |
+| Open Science and FAIR | Keep claims, seeds, and limitations inspectable | Documentation practice (METH-001, METH-007). This is not a NASA endorsement or an accreditation. |
+
+---
+
 ## Methodology Entries
 
 ---

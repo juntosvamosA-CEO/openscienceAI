@@ -4,7 +4,7 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-14  
 **Change ID:** GOV-CHG-023  
-**Status:** Prepared for owner review (repository remains private; external collaboration not yet opened)
+**Status:** Public intake is open for v1.0.0 (ODR-013). DCO sign-off is requested and is not a blocking CI check. The Phase 12 text below is the policy that was prepared before that authorization.
 
 Supplements root [`CONTRIBUTING.md`](../../../CONTRIBUTING.md). Preserves **GOV-001 through GOV-011**.
 
@@ -62,10 +62,11 @@ All PRs continue to require GOV-001…GOV-011 fields via the PR template: change
 
 ---
 
-## Explicit non-activation
+## Intake status
 
-While the repository is private and publication is unauthorized:
+The bullets below described the repository **before** ODR-013. They are kept so that record is not rewritten.
 
-- Do not advertise public contribution intake as open.  
-- Do not enable external fork-based collaboration assumptions.  
-- Keep this policy as the ready package for a future authorized public phase.
+- Public contribution intake was not advertised while publication was unauthorized.
+- DCO was prepared and was not turned into a mandatory CI gate.
+
+**From v1.0.0:** researchers, engineers, students, project managers, and companies may contribute under [`CONTRIBUTING.md`](../../../CONTRIBUTING.md) and this policy. A contribution states the problem, the proposed change, its objective, the methodology, the supporting evidence, the validation performed, and the intellectual-property provenance in the section above. DCO sign-off (`Signed-off-by`) is requested using [`prepared/DCO.txt`](prepared/DCO.txt) and remains **not** a CI gate.

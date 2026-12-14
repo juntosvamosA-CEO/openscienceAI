@@ -23,4 +23,4 @@
 |------|--------|
 | F&B Operations Intelligence public rename | ODR-006 — residual naming risk; **rename withheld** |
 | CITATION.cff personal author names | Pending confirmed authorship fields (not invented) |
-| Public visibility / release | ODR-009 — **NOT AUTHORIZED** |
+| Public visibility / release | ODR-013 — **AUTHORIZED** for v1.0.0 after safety gates. ODR-009 recorded the earlier boundary. |

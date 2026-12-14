@@ -4,8 +4,8 @@
 **Version:** 1.0.0  
 **Date:** 2026-12-14  
 **Change ID:** GOV-CHG-023  
-**Owner decision:** ODR-006 (conditional)  
-**Related risk:** P1-DOC-001 → P1-NAME-001
+**Owner decision:** ODR-006 (**AUTHORIZED_WITH_RESIDUAL_RISK** — v1.0.0)  
+**Related risk:** P1-NAME-001 (accepted residual proximity risk; not formal legal clearance)
 
 ---
 
@@ -65,11 +65,12 @@ These findings support **caution**, not automatic prohibition of a descriptive p
 
 | Question | Result |
 |----------|--------|
-| Acceptable for continued *proposal* as public display candidate? | **Yes, with residual risk disclosed** |
-| Formal legal clearance obtained? | **No** |
-| Execute final public rename / mass UI migration in Phase 12? | **No — withheld** (ODR-006 condition unmet) |
+| Acceptable as public display name with residual risk accepted? | **Yes** (ODR-006 finalized for v1.0.0) |
+| Formal legal clearance obtained? | **No** — residual proximity risk accepted for descriptive portfolio use |
+| Execute display-label migration (preserve IDs/paths)? | **Yes** |
+| Mass path / evidence-ID rename? | **No** |
 
-**Rationale for withhold:** ODR-006 is conditional on naming verification. Residual trademark/commercial proximity remains unresolved without counsel clearance or explicit owner acceptance of residual risk *after* reviewing this report. Phase 12 therefore prepares migration guidance only.
+**v1.0.0 finalization:** Owner accepted residual commercial proximity risk for the descriptive public title **F&B Operations Intelligence**. Technical identifiers (`foodops/`, `EVID-FOPS-*`, `#foodops`) remain stable.
 
 ---
 

@@ -4,7 +4,7 @@ Thank you for your interest in contributing to this engineering and applied-rese
 
 This project applies rigorous governance principles (GOV-001 to GOV-011) to every contribution. Please read this document before opening issues, submitting pull requests, or proposing new case studies.
 
-**Phase 12 collaboration package (prepared; repository remains private):** provenance/licensing declarations, contribution classes, and proposed DCO workflow — [`docs/publication/phase-12/07-contribution-policy.md`](docs/publication/phase-12/07-contribution-policy.md).
+**Collaboration policy:** provenance, licensing eligibility, contribution classes, and the DCO sign-off request — [`docs/publication/phase-12/07-contribution-policy.md`](docs/publication/phase-12/07-contribution-policy.md). DCO sign-off is requested. It is not a blocking CI check.
 
 ---
 

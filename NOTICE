@@ -1,5 +1,5 @@
 openscienceAI
-Copyright (c) Portfolio owner of openscienceAI
+Copyright (c) Luiz Paulo Estevez Todeschini
 
 This product includes independently developed reference software, documentation,
 and synthetic datasets prepared for the openscienceAI portfolio (Applied
@@ -15,8 +15,5 @@ Materials marked EXCLUDED or THIRD_PARTY in
 docs/publication/phase-12/publication-rights-register.json are outside these
 portfolio license grants.
 
-Public release and repository visibility changes require separate owner
-authorization and are not granted by these license files alone.
-
-This NOTICE does not invent personal legal names for citation metadata.
-Confirm author fields in CITATION.cff before treating them as public authorship.
+v1.0.0 public release of this repository is authorized by ODR-013.
+License files do not relicense EXCLUDED or THIRD_PARTY materials.

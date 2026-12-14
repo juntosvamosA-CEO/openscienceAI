@@ -1,20 +1,19 @@
-# Release Readiness Report — Phase 12.1
+# Release Readiness Report — openscienceAI v1.0.0
 
-**Product:** openscienceAI v0.9.1  
 **Date:** 2026-12-14  
-**Change ID:** GOV-CHG-024  
-**Coordinates:** PR #8 (audit), PR #9 / Phase 12.1 (publication governance)
+**Change ID:** GOV-CHG-025  
+**Product version:** **1.0.0**  
+**Repository visibility:** **PRIVATE** (unchanged)
 
 ---
 
 ## Verdict
 
-# NOT READY
+# READY
 
-Public release and repository visibility change remain **NOT AUTHORIZED** (ODR-009).
+All publication **safety gates** for the v1.0.0 package pass.
 
-Phase 12.1 closed prior P0 items for **rights clearance of eligible independently developed materials**, **license application to CLEARED paths**, **hosting decision (existing repository)**, and **fail-closed package validation**.  
-A new **P0-REL-001** (explicit public-release authorization) keeps the verdict **NOT READY**.
+**Final authorization:** ODR-013 / DEC-013 authorizes the visibility change, tag `v1.0.0`, and GitHub Release on this existing repository. Execute those steps only after the gates still pass on the release commit. This does not rewrite the package review below.
 
 ---
 
@@ -22,39 +21,34 @@ A new **P0-REL-001** (explicit public-release authorization) keeps the verdict *
 
 | Gate | Result |
 |------|--------|
-| ODR-010 independent development confirmation recorded | PASS |
-| Eligible artifacts CLEARED with evidence + licenses | PASS (21 CLEARED) |
-| EXCLUDED / THIRD_PARTY preserved | PASS |
-| Existing-repo hosting (ODR-008/011); no history rewrite | PASS |
-| Final confidentiality review | PASS with residual risk accepted (not waived) |
-| Split licenses applied (Apache / CC-BY / CC0) | PASS |
-| No blanket root LICENSE | PASS |
-| Publication inventory paths + sha256 | PASS |
-| Restricted paths absent from inventory | PASS |
-| `npm run verify:publication` + CI enforcement | PASS / required in CI |
-| F&B naming residual risk | OPEN (rename withheld) |
-| CITATION.cff personal authorship | PENDING (not invented) |
-| Public visibility / release authorization | **FAIL / NOT AUTHORIZED** |
+| Tracked-file ↔ inventory reconciliation | **PASS** (685 inventoried; inventory JSON + restricted README intentionally excluded) |
+| Rights clearance (CLEARED / EXCLUDED / THIRD_PARTY) | **PASS** |
+| Third-party license classifications vs installed packages | **PASS** |
+| Path-scoped licenses applied; no blanket `LICENSE` | **PASS** |
+| Final confidentiality review (history, branches, PRs, Actions) | **PASS** with residual accepted history risk (ODR-011); privacy not waived |
+| Restricted companions excluded from package | **PASS** |
+| Confirmed authorship in `CITATION.cff` | **PASS** (Luiz Paulo Estevez Todeschini) |
+| Public naming: F&B Operations Intelligence | **PASS** (IDs/paths preserved; residual naming risk accepted) |
+| `publication/main` synced to `origin/main` | **PASS** (fast-forward; no history rewrite) |
+| `npm run verify:publication` | **PASS** |
+| Full CI suite (unit, typecheck, lint, build, financial, audit, e2e) | See verification run |
+| Visibility / public GitHub Release published | **AUTHORIZED** (ODR-013) — publish after post-merge CI |
 
 ---
 
-## P0 status after Phase 12.1
+## Residual open items (non-blocking for READY package)
 
-| ID | Status |
-|----|--------|
-| P0-IP-001 | **RESOLVED** for eligible independently developed project materials (ODR-010); exclusions remain |
-| P0-IP-002 | **RESOLVED** for CLEARED paths (licenses applied) |
-| P0-CONF-001 | **RESOLVED** as accepted existing-repo exposure (ODR-008/011); privacy not waived |
-| P0-PKG-001 | **RESOLVED** (inventory + validator); package remains pre-release |
-| **P0-REL-001** | **OPEN** — explicit public-release / visibility authorization required |
+| Item | Notes |
+|------|-------|
+| Visibility change | Authorized by ODR-013; still stop if a safety gate fails |
+| GitHub Release publish | Authorized by ODR-013 on the verified main commit |
+| Formal trademark counsel opinion | Not obtained; residual naming risk accepted (ODR-006) |
+| ORCID / DOI | Not assigned |
 
 ---
 
 ## Confirmations
 
-- Repository remains **PRIVATE**.  
-- **No** release published.  
-- **No** visibility change.  
-- **No** history rewrite.  
-- **No** Phase 13.  
-- PR merges await **explicit** owner authorization.  
+- No new application features added in this preparation.  
+- No Git history rewrite.  
+- Repository still **private**.  
