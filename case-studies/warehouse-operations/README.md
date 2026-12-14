@@ -35,7 +35,7 @@ Start here for methodology and evidence:
 1. **[Operational Research Report](documents/03-operational-research-report.md)** — full research synthesis with temporal distinction (immersion vs retrospective)
 2. [Risk, Security & Compliance](documents/11-risk-security-compliance-assessment.md) — responsible AI, FMEA, GAP-WH-003
 3. [References & Methodology Register](documents/14-references-methodology-register.md) — evidence taxonomy, methodology catalogue, glossary
-4. Source code: [`src/features/warehouse/`](../../src/features/warehouse/)
+4. Source code: [`src/features/warehouse/`](../../labs/src/features/warehouse/)
 
 ### Project Manager
 Start here for scope, planning, and governance:
@@ -115,7 +115,7 @@ Index: [`documents/README.md`](documents/README.md) · [`exports/README.md`](exp
 | Governance | [`governance/responsible-ai.md`](governance/responsible-ai.md) | Responsible AI framework |
 | Presentation | [`presentation/`](presentation/) | Executive slide deck (12 slides) |
 | PDF exports | [`exports/`](exports/) | Presentation, blueprint, dossier PDFs |
-| Application code | [`../../src/features/warehouse/`](../../src/features/warehouse/) | Domain engines, simulation, BI sensitivity |
+| Application code | [`../../src/features/warehouse/`](../../labs/src/features/warehouse/) | Domain engines, simulation, BI sensitivity |
 
 ---
 
@@ -143,6 +143,7 @@ Manifest: [`data/module-manifest.json`](data/module-manifest.json)
 ## Reproduce
 
 ```bash
+cd labs
 npm ci
 npm test -- tests/features/warehouse    # domain invariants + acceptance
 npm run build                           # TypeScript compilation
@@ -156,4 +157,4 @@ Synthetic seed and snapshot export are available from the workbench toolbar (`wa
 
 ## Parent Portfolio
 
-[`../../README.md`](../../README.md) · Application code: [`../../src/features/warehouse/`](../../src/features/warehouse/)
+[`../../README.md`](../../README.md) · Application code: [`../../src/features/warehouse/`](../../labs/src/features/warehouse/)

@@ -1,23 +1,23 @@
 {
   "schemaVersion": "1.1.0",
   "documentId": "PUB-INV-001",
-  "generatedAt": "2026-12-14T21:44:56.148Z",
+  "generatedAt": "2026-12-14T22:31:42.860Z",
   "changeId": "GOV-CHG-024",
   "policy": "fail-closed",
   "hosting": "EXISTING_GITHUB_REPOSITORY",
   "repository": "juntosvamosA-CEO/openscienceAI",
   "publicReleaseAuthorized": true,
   "clearedArtifactCount": 21,
-  "fileCount": 686,
+  "fileCount": 683,
   "excludedPrefixes": [
-    "docs/audit/phase-11/restricted/",
+    "docs/archive/phase-11/restricted/",
     "node_modules/",
     "dist/",
     ".git/"
   ],
   "byArtifact": {
     "ART-DATA-FIXTURES": {
-      "pathPattern": "src/features/hospitality/fixtures/|src/features/hospitality/foodops/fixtures/|src/features/warehouse/fixtures/|src/features/enterprise-operations/fixtures/|src/features/digital-business-hub/fixtures/",
+      "pathPattern": "labs/src/features/hospitality/fixtures/|labs/src/features/hospitality/foodops/fixtures/|labs/src/features/warehouse/fixtures/|labs/src/features/enterprise-operations/fixtures/|labs/src/features/digital-business-hub/fixtures/",
       "fileCount": 5,
       "license": "CC0-1.0"
     },
@@ -31,24 +31,39 @@
       "fileCount": 16,
       "license": "CC0-1.0"
     },
+    "ART-DOC-AUDITS": {
+      "pathPattern": "docs/archive/README.md|docs/archive/phase5-scientific-integrity.md|docs/archive/phase92-documentation-gap-matrix.md|docs/archive/phase92-source-provenance-audit.md|docs/archive/phase10-ovr-004-006-resolution.md",
+      "fileCount": 5,
+      "license": "CC-BY-4.0"
+    },
     "ART-DOC-ROOT": {
       "pathPattern": "README.md|CONTRIBUTING.md|SECURITY.md|CODE_OF_CONDUCT.md|CHANGELOG.md|AGENTS.md|CITATION.cff|LICENSING.md|LICENSE-APACHE-2.0|LICENSE-DOCUMENTATION|LICENSE-DATA|NOTICE|THIRD-PARTY-NOTICES|.gitignore",
       "fileCount": 14,
       "license": "CC-BY-4.0"
     },
     "ART-SW-BUILD": {
-      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/",
-      "fileCount": 17,
+      "pathPattern": "labs/package.json|labs/package-lock.json|labs/vite.config.ts|labs/vitest.config.ts|labs/playwright.config.ts|labs/tsconfig.json|labs/tsconfig.app.json|labs/tsconfig.node.json|labs/index.html|labs/.oxlintrc.json|labs/README.md|.github/",
+      "fileCount": 16,
       "license": "Apache-2.0"
     },
     "ART-SW-SCRIPTS": {
-      "pathPattern": "scripts/",
-      "fileCount": 12,
+      "pathPattern": "labs/scripts/",
+      "fileCount": 10,
       "license": "Apache-2.0"
     },
     "ART-SW-TESTS": {
-      "pathPattern": "tests/",
+      "pathPattern": "labs/tests/",
       "fileCount": 26,
+      "license": "Apache-2.0"
+    },
+    "ART-SW-SRC": {
+      "pathPattern": "labs/src/",
+      "fileCount": 118,
+      "license": "Apache-2.0"
+    },
+    "ART-SW-E2E": {
+      "pathPattern": "labs/e2e/",
+      "fileCount": 4,
       "license": "Apache-2.0"
     },
     "ART-CASE-HOSP": {
@@ -60,16 +75,6 @@
       "pathPattern": "case-studies/enterprise-operations/",
       "fileCount": 103,
       "license": "CC-BY-4.0"
-    },
-    "ART-SW-SRC": {
-      "pathPattern": "src/",
-      "fileCount": 118,
-      "license": "Apache-2.0"
-    },
-    "ART-SW-E2E": {
-      "pathPattern": "e2e/",
-      "fileCount": 4,
-      "license": "Apache-2.0"
     },
     "ART-CASE-WH": {
       "pathPattern": "case-studies/warehouse-operations/",
@@ -92,7 +97,7 @@
       "license": "CC-BY-4.0"
     },
     "ART-DOC-PHASE11-SANITIZED": {
-      "pathPattern": "docs/audit/phase-11/",
+      "pathPattern": "docs/archive/phase-11/",
       "fileCount": 17,
       "license": "CC-BY-4.0"
     },
@@ -115,14 +120,34 @@
       "pathPattern": "docs/security/",
       "fileCount": 2,
       "license": "CC-BY-4.0"
-    },
-    "ART-DOC-AUDITS": {
-      "pathPattern": "docs/audits/",
-      "fileCount": 5,
-      "license": "CC-BY-4.0"
     }
   },
   "overlaps": [
+    {
+      "path": "labs/src/features/digital-business-hub/fixtures/loadSynthetic.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "labs/src/features/hospitality/fixtures/syntheticData.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
+    {
+      "path": "labs/src/features/warehouse/fixtures/seedState.ts",
+      "keptArtifactId": "ART-DATA-FIXTURES",
+      "alsoMatched": "ART-SW-SRC"
+    },
     {
       "path": "case-studies/hospitality-operations/foodops/results/evidence.json",
       "keptArtifactId": "ART-EVID-JSON",
@@ -137,31 +162,6 @@
       "path": "case-studies/enterprise-operations/results/evidence.json",
       "keptArtifactId": "ART-EVID-JSON",
       "alsoMatched": "ART-CASE-EO"
-    },
-    {
-      "path": "src/features/digital-business-hub/fixtures/loadSynthetic.ts",
-      "keptArtifactId": "ART-DATA-FIXTURES",
-      "alsoMatched": "ART-SW-SRC"
-    },
-    {
-      "path": "src/features/enterprise-operations/fixtures/seedState.ts",
-      "keptArtifactId": "ART-DATA-FIXTURES",
-      "alsoMatched": "ART-SW-SRC"
-    },
-    {
-      "path": "src/features/hospitality/fixtures/syntheticData.ts",
-      "keptArtifactId": "ART-DATA-FIXTURES",
-      "alsoMatched": "ART-SW-SRC"
-    },
-    {
-      "path": "src/features/hospitality/foodops/fixtures/seedState.ts",
-      "keptArtifactId": "ART-DATA-FIXTURES",
-      "alsoMatched": "ART-SW-SRC"
-    },
-    {
-      "path": "src/features/warehouse/fixtures/seedState.ts",
-      "keptArtifactId": "ART-DATA-FIXTURES",
-      "alsoMatched": "ART-SW-SRC"
     },
     {
       "path": "case-studies/warehouse-operations/results/evidence.json",
@@ -261,12 +261,6 @@
   ],
   "files": [
     {
-      "path": ".env.example",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "181812c9bb16b38cd2973662dffed582c64619d9b6c5d314ad3fefe77bcd44da"
-    },
-    {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
       "artifactId": "ART-SW-BUILD",
       "license": "Apache-2.0",
@@ -294,25 +288,19 @@
       "path": ".github/workflows/ci.yml",
       "artifactId": "ART-SW-BUILD",
       "license": "Apache-2.0",
-      "sha256": "1eefec270f9d497ff82103253a20f7d676b4ff45ddbc16bdd8b04f7a2e20b766"
+      "sha256": "ffcd2223d969f9b9afff4e892f12af66899f1ff2ee52eb57707062a8744c1876"
     },
     {
       "path": ".gitignore",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "b484a12822d93e74f8fa925ca61c2ac3f60b433c9e1bae01f53b1bae6cec24ea"
-    },
-    {
-      "path": ".oxlintrc.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+      "sha256": "7e27a721bd74284fe4c3beb902fb2dd4144b83f008994a1ecafdf1fecdfede23"
     },
     {
       "path": "AGENTS.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "8f6e7dc8766fa04c743ea0ca41f0dc384124254122cc5a80ce9e6f47b8d0e513"
+      "sha256": "2ee941b5425467ee0a59a74fa9bf574ab3abd1bcd06b2c1c031538f7579eccc1"
     },
     {
       "path": "case-studies/_project-template/README.md",
@@ -720,7 +708,7 @@
       "path": "case-studies/digital-business-hub/implementation/apps-script/README.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "9fddf173a9132bf6698e925561dbaa44676f8be4fa8318d04e41fa8fed4dac90"
+      "sha256": "4e2c26f03208ffa2833c3ab2e096145f60910a96c837a567258b4da2dc3f804b"
     },
     {
       "path": "case-studies/digital-business-hub/implementation/apps-script/weeklySnapshot.gs.md",
@@ -990,7 +978,7 @@
       "path": "case-studies/digital-business-hub/README.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "3b4710a025384148689c90cb3510beb90b422e38ae51c2a13fb045d5c58a5fca"
+      "sha256": "fc277f110b28fc64e64764730e3f9766aca405e5f64f68e7087d75fa9e361c20"
     },
     {
       "path": "case-studies/digital-business-hub/research/eight-capabilities.md",
@@ -1002,7 +990,7 @@
       "path": "case-studies/digital-business-hub/research/historical-design-choices.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "d4b698bcc1dcf92877fd4f5c3cc5c0693e0cef3d89c49cb1ba5bbd09f62e5f8f"
+      "sha256": "1cf3066165f80fc7296c21f06e4016afed378211ec02c0d601c869a18164f761"
     },
     {
       "path": "case-studies/digital-business-hub/research/hypotheses.md",
@@ -1014,7 +1002,7 @@
       "path": "case-studies/digital-business-hub/research/source-provenance.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "3f8fc1ae33a92d612fbd1f7185608dd7ccf7e1445d53d7f8b392cdcf77519a80"
+      "sha256": "8f571de526f67503255194c899bb4d185f62030fa4605135b7a8cdb2d4978e25"
     },
     {
       "path": "case-studies/digital-business-hub/results/acceptance-matrix.md",
@@ -1026,7 +1014,7 @@
       "path": "case-studies/digital-business-hub/results/evidence-register.md",
       "artifactId": "ART-CASE-HUB",
       "license": "CC-BY-4.0",
-      "sha256": "c1c9070f2d655a4ac2c390980a7fde907957b6f2a4e0891c2b91a8be3278d5e3"
+      "sha256": "c0bbd060f9184d096c2c018c516b31c1b35800e1387fcc814c7632beeddcf7ea"
     },
     {
       "path": "case-studies/digital-business-hub/results/evidence.json",
@@ -1182,7 +1170,7 @@
       "path": "case-studies/enterprise-operations/documents/README.md",
       "artifactId": "ART-CASE-EO",
       "license": "CC-BY-4.0",
-      "sha256": "8aecd0910e6644e9aa3bdcc933a96e35449b7454de0342518513c83426f03cab"
+      "sha256": "d7e0a518e7139a07fe4ad1e22d2c6408adf6fcbb0907ff3f4cdfd25562a9d4ca"
     },
     {
       "path": "case-studies/enterprise-operations/exports/AI-Native-Enterprise-Operations-Applied-Research-PM-Dossier.pdf",
@@ -1578,7 +1566,7 @@
       "path": "case-studies/enterprise-operations/README.md",
       "artifactId": "ART-CASE-EO",
       "license": "CC-BY-4.0",
-      "sha256": "37649aa9471320f2f2a60eadebd419c54ff095efa78bd8a1201a705458c473a8"
+      "sha256": "bfe347db84ff61ecf97016225798b15bd17cd8c899aba5302ee50f609d60055a"
     },
     {
       "path": "case-studies/enterprise-operations/research/historical-design-choices.md",
@@ -1620,7 +1608,7 @@
       "path": "case-studies/enterprise-operations/results/evidence.json",
       "artifactId": "ART-EVID-JSON",
       "license": "CC-BY-4.0",
-      "sha256": "cda12629e552267e145895367bb6fbdb9914228570c96486ea9d6ee687885198"
+      "sha256": "475f3a0633781702de28e269bdd86ccf1f0de1d0081d7e62f377ea37070e5c5d"
     },
     {
       "path": "case-studies/enterprise-operations/results/implementation-matrix.md",
@@ -2184,7 +2172,7 @@
       "path": "case-studies/hospitality-operations/foodops/README.md",
       "artifactId": "ART-CASE-HOSP",
       "license": "CC-BY-4.0",
-      "sha256": "cbae67941640ac0b004c80584c5ca6446fac05f5cc66cf0c2d02976229799409"
+      "sha256": "2c0850a1b3d59132a639041c47eae2e141883ff2777051228c3c41a3d9f3a4d2"
     },
     {
       "path": "case-studies/hospitality-operations/foodops/research/dmaic-plan.md",
@@ -2220,7 +2208,7 @@
       "path": "case-studies/hospitality-operations/foodops/results/evidence.json",
       "artifactId": "ART-EVID-JSON",
       "license": "CC-BY-4.0",
-      "sha256": "a72421d4e0314c710b9076f3b8a9de586c569bfd0bd24b2c8a7208134ad8e5a7"
+      "sha256": "f59ebf774e2d2815b1a4f8ee14e113e342f5b3711be4c34e8cfee1cb514a99d3"
     },
     {
       "path": "case-studies/hospitality-operations/foodops/results/implementation-matrix.md",
@@ -2274,7 +2262,7 @@
       "path": "case-studies/hospitality-operations/README.md",
       "artifactId": "ART-CASE-HOSP",
       "license": "CC-BY-4.0",
-      "sha256": "99e49e3446446f9a08fdc3ec66cd036d158b093f6af9545cf051625171a3f12e"
+      "sha256": "1afe99a345772b55fa3a3ed1f3a0eba1d24fc7953ec67a742567a7d4acc796aa"
     },
     {
       "path": "case-studies/hospitality-operations/research/problem-formulation.md",
@@ -2292,7 +2280,7 @@
       "path": "case-studies/hospitality-operations/results/evidence.json",
       "artifactId": "ART-EVID-JSON",
       "license": "CC-BY-4.0",
-      "sha256": "8b13ccad44008e15f2a38c5bac91761fe6656c9d3e06d938fe15f78e5af40524"
+      "sha256": "ab48fb7af4f9f00eac3c37d6aac6414db903ac1e2931a590ab3280b2add127b8"
     },
     {
       "path": "case-studies/hospitality-operations/tests/testing-strategy.md",
@@ -2430,7 +2418,7 @@
       "path": "case-studies/warehouse-operations/documents/README.md",
       "artifactId": "ART-CASE-WH",
       "license": "CC-BY-4.0",
-      "sha256": "61cc0a7fab65e76985c10ba26f62a8a79d78c4b794952d08b8cfa99821c87c95"
+      "sha256": "1f25582b59673890e6a97f12768b45ba0f50581ac940f18bc46a8db02972d5b7"
     },
     {
       "path": "case-studies/warehouse-operations/exports/README.md",
@@ -2784,7 +2772,7 @@
       "path": "case-studies/warehouse-operations/README.md",
       "artifactId": "ART-CASE-WH",
       "license": "CC-BY-4.0",
-      "sha256": "475adf209f7c019aca38587d6ef7ff7dd6b44d5cd2cdcb1ee3894b7fa06b0786"
+      "sha256": "76257b18a7e740d4077029c0b0343543c0ae0df6a4f009775b0293e68cb33c63"
     },
     {
       "path": "case-studies/warehouse-operations/research/dmaic-plan.md",
@@ -2838,7 +2826,7 @@
       "path": "case-studies/warehouse-operations/results/evidence.json",
       "artifactId": "ART-EVID-JSON",
       "license": "CC-BY-4.0",
-      "sha256": "873f8c236d469feb5ab8272b41a5903322d2e774fcd1cd59799d4583279c506c"
+      "sha256": "a1dd9cedb7d62824cd1f51db6540b2b7c76368bf229785193c715bf17f1b6b2f"
     },
     {
       "path": "case-studies/warehouse-operations/results/implementation-matrix.md",
@@ -2880,13 +2868,13 @@
       "path": "CHANGELOG.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "98b3c7321a5a0f8e4b3597ece2479d43f6cdf1b30c7234d2610e028bf57e2905"
+      "sha256": "31087b894c67acd8a431022426b9c0fb7832079d6dd3f080632313ca0976bae4"
     },
     {
       "path": "CITATION.cff",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "6fd811a088b464901d270e0544a4ad6859eb867113805eb8b3fb859484a6395a"
+      "sha256": "2bf90f54e4d073069c9830a079a6233d6b0010e8ed0dfcaccf1b0c6897bb7a69"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -2898,139 +2886,139 @@
       "path": "CONTRIBUTING.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "ebf7bd3dce0776d05c34e257e1f32afa86fa30a7475e82661c1a186773b72b9c"
+      "sha256": "b8bcb2e4c3e5737e932ec7798712b7e946b8554c1e617fadda45b45823761118"
     },
     {
-      "path": "docs/audit/phase-11/01-portfolio-integrity-audit.md",
+      "path": "docs/archive/phase-11/01-portfolio-integrity-audit.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "d9ee95d8704d6d582cc0bb02fdeaad8d6bdc0e55f4293502d61ead64c5e1fdd0"
     },
     {
-      "path": "docs/audit/phase-11/02-historical-confidentiality-audit.md",
+      "path": "docs/archive/phase-11/02-historical-confidentiality-audit.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "44e3f5264ae382ff17c5da25eae51d5ec99628fab239c1aed3bc9742799eb2db"
     },
     {
-      "path": "docs/audit/phase-11/03-intellectual-property-publication-rights.md",
+      "path": "docs/archive/phase-11/03-intellectual-property-publication-rights.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "306344b08f3b4e8082bc699aa192e7fbf60406a104022014bbf2b74455664365"
     },
     {
-      "path": "docs/audit/phase-11/04-scientific-evidence-audit.md",
+      "path": "docs/archive/phase-11/04-scientific-evidence-audit.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "0c909ef01665cb2685d6f94fe9502e93137a5b4a5b6431aca120ce7b69b8dbad"
     },
     {
-      "path": "docs/audit/phase-11/05-documentation-quality-matrix.md",
+      "path": "docs/archive/phase-11/05-documentation-quality-matrix.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "1a0d4dff10ac7efe3f45cb15bfeab59675f4f4b072d9c8c4eb5b22a3c9aefe01"
     },
     {
-      "path": "docs/audit/phase-11/06-reproducibility-report.md",
+      "path": "docs/archive/phase-11/06-reproducibility-report.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "834ce2eccdcba3be6c40bbe6eac437ab0c9a509f7f8fa80bf1e09626db72cfa9"
     },
     {
-      "path": "docs/audit/phase-11/07-fair-assessment.md",
+      "path": "docs/archive/phase-11/07-fair-assessment.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "cc359802201963456b98e51aeb103aaaabffe54b8d6c0453ae9c8b183e8f4b45"
     },
     {
-      "path": "docs/audit/phase-11/08-licensing-options-assessment.md",
+      "path": "docs/archive/phase-11/08-licensing-options-assessment.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "46eb469594afc5657d89d5dd08805cc8b9f978a11be9aa4ea994ec51f882ac19"
     },
     {
-      "path": "docs/audit/phase-11/09-publication-risk-register.md",
+      "path": "docs/archive/phase-11/09-publication-risk-register.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "b49a0356a231daa837a28f1b94be73533cdc17a0fdebf317411981742e164a87"
     },
     {
-      "path": "docs/audit/phase-11/10-release-readiness-report.md",
+      "path": "docs/archive/phase-11/10-release-readiness-report.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "9c38b0f13e03686eb8d457f57e9e8957f0a3065e53a5c0c9311e88ebef16194c"
     },
     {
-      "path": "docs/audit/phase-11/11-evidence-reclassification-log.md",
+      "path": "docs/archive/phase-11/11-evidence-reclassification-log.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "8d977e9a90bc021a04c3325343cf58d16fa72493cf0615554554fad9a843a3d7"
     },
     {
-      "path": "docs/audit/phase-11/12-historical-fidelity-review.md",
+      "path": "docs/archive/phase-11/12-historical-fidelity-review.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "5fc0e1de92965810b06d15988c2c0e0a6351734f77758d5548a344201313dc06"
     },
     {
-      "path": "docs/audit/phase-11/13-foodops-naming-proposal.md",
+      "path": "docs/archive/phase-11/13-foodops-naming-proposal.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "4ba3cf2caa09075a7b2f6432be4550024cb383814a77eb52d2de056cc85042df"
     },
     {
-      "path": "docs/audit/phase-11/14-material-rights-register.md",
+      "path": "docs/archive/phase-11/14-material-rights-register.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
-      "sha256": "fe135900e11fe0470f127eaeca46d1e46ea450af4336bcc362a5a21dd667b2e3"
+      "sha256": "387405110dd35d770f632d1a9347a89dcbebd1987a7b83c62205b49c5b29bf95"
     },
     {
-      "path": "docs/audit/phase-11/15-proposed-licensing-architecture.md",
+      "path": "docs/archive/phase-11/15-proposed-licensing-architecture.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
-      "sha256": "0e4a54429ab0a3f7222f970e10ea28860b805e42a46e05a9e2cfeb92e6cdbb5c"
+      "sha256": "9aa0062b818f90c86e750d74a977eccaa5be66d76d5dea349e0033b8a1662324"
     },
     {
-      "path": "docs/audit/phase-11/16-public-repository-strategy.md",
+      "path": "docs/archive/phase-11/16-public-repository-strategy.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
-      "sha256": "39959771e0899e88dc6d1e1ff27fdff03127ddaccfdd7288e8a902c55a705c0c"
+      "sha256": "5e54613829eabed3d8300eff6f0944ee76b15f507efe10d67eb3ae0778ef4bfe"
     },
     {
-      "path": "docs/audit/phase-11/README.md",
+      "path": "docs/archive/phase-11/README.md",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "license": "CC-BY-4.0",
       "sha256": "7dfc206085fd357286b961d8e60fc683996504be94190342ca412dcd8fbf4ddc"
     },
     {
-      "path": "docs/audits/phase10-ovr-004-006-resolution.md",
+      "path": "docs/archive/phase10-ovr-004-006-resolution.md",
       "artifactId": "ART-DOC-AUDITS",
       "license": "CC-BY-4.0",
-      "sha256": "f2c291fc58d02fb184246741051eabd56b1f0c6a5a8873e182bae3e1523709a8"
+      "sha256": "5dc65cc6fb3d47ddfcb0ee29d2a7ffc69ce0c1a4c9f371b285be4f3b1ffbdcdc"
     },
     {
-      "path": "docs/audits/phase5-scientific-integrity.md",
+      "path": "docs/archive/phase5-scientific-integrity.md",
       "artifactId": "ART-DOC-AUDITS",
       "license": "CC-BY-4.0",
       "sha256": "f4611af71e1739510894f5ec2ff0e247b55442c20c73375ed08640c2c221ed78"
     },
     {
-      "path": "docs/audits/phase92-documentation-gap-matrix.md",
+      "path": "docs/archive/phase92-documentation-gap-matrix.md",
       "artifactId": "ART-DOC-AUDITS",
       "license": "CC-BY-4.0",
-      "sha256": "cf9a61f22a92859e5595e7a3832a37ca7f114abec91436973496f909ce835d50"
+      "sha256": "eecd222dfb4ad212878f0fc2366d16317eff38b00095668a0aa53fd987e91c71"
     },
     {
-      "path": "docs/audits/phase92-source-provenance-audit.md",
+      "path": "docs/archive/phase92-source-provenance-audit.md",
       "artifactId": "ART-DOC-AUDITS",
       "license": "CC-BY-4.0",
       "sha256": "05d6e5bb5aa829272d4b7345ddb11071e763eaa86a65ab3f366715135a32b02d"
     },
     {
-      "path": "docs/audits/README.md",
+      "path": "docs/archive/README.md",
       "artifactId": "ART-DOC-AUDITS",
       "license": "CC-BY-4.0",
-      "sha256": "425ab8ce216660d5642eaa825c88471d9c66575b329eeb4ea841e302c0b241fb"
+      "sha256": "3009e4fa1c8b12094ae3c6122839c926759c183fa66f9936b3742968cc25c69b"
     },
     {
       "path": "docs/decisions/ADR-0008-foodops-reference.md",
@@ -3060,7 +3048,7 @@
       "path": "docs/governance/decision-log.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "c60233b0cd00d7433c61348bc780480d80c9cc25bc3d2453d9c0fbc5751914a1"
+      "sha256": "6c6ea59315c02590504a70edfc43c0552f16e2aa9f06da6b84771e465f0e31f9"
     },
     {
       "path": "docs/governance/evidence-register.md",
@@ -3084,13 +3072,13 @@
       "path": "docs/governance/portfolio-evidence.json",
       "artifactId": "ART-EVID-JSON",
       "license": "CC-BY-4.0",
-      "sha256": "f592d7be695ca6e9ae0c94b9b7fd307466ed692a9e7970fdc6c6c20f77e0125a"
+      "sha256": "bb9e3783939390b3f237aac9543bdd2acecdeabcbef0b6d58612513848964975"
     },
     {
       "path": "docs/governance/versioning-policy.md",
       "artifactId": "ART-DOC-GOV",
       "license": "CC-BY-4.0",
-      "sha256": "306b33c0f001b00cbad583afb1b517d6ca9f2f4ab40cf2e68d1a0c50206e263c"
+      "sha256": "7b12c304f372213bd375e82cfc2d8965f28465d346fe0ae19daedc790c44f467"
     },
     {
       "path": "docs/methodology/nasa-open-science-framework.md",
@@ -3150,7 +3138,7 @@
       "path": "docs/publication/phase-12/07-contribution-policy.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "a2dae0a2ae864c76b24df4ac8e12659b51d439b3c4f91e40658617bcda74866f"
+      "sha256": "bddc78bef63fdfe4ee9fcede2395975fa56ce16af29ee67d0940480e1abb22e3"
     },
     {
       "path": "docs/publication/phase-12/08-publication-candidate-manifest.md",
@@ -3174,7 +3162,7 @@
       "path": "docs/publication/phase-12/11-phase-12.1-owner-clearance.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "492147c141040dff4233d74e0db8f0d3ed6d8192c4e42249d40b6227196c99ea"
+      "sha256": "78795e5edc55aff967696d83b8ce0c905c868f1916621bf52566d590c840212d"
     },
     {
       "path": "docs/publication/phase-12/12-final-confidentiality-report.md",
@@ -3192,7 +3180,7 @@
       "path": "docs/publication/phase-12/cleared-artifact-inventory.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "9f072221d0b7f6afbb0afafedc2065985f07e6b40ddb4e6da1db643dd7f8a172"
+      "sha256": "3d8d880a864ecd643731d864572f1e8c176abb9124926a2e3358a04cd7bb96ca"
     },
     {
       "path": "docs/publication/phase-12/licenses/Apache-2.0.txt",
@@ -3216,7 +3204,7 @@
       "path": "docs/publication/phase-12/licensing-manifest.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "73b941e8b23c367f8d087c80ec8e4a0d020ec2a2c52f3e1ca972ba53fe9bb90d"
+      "sha256": "fa20d131684c45993fa5082f897c477b94819e4e0226f1e1de66786153a1ee68"
     },
     {
       "path": "docs/publication/phase-12/owner-decisions.json",
@@ -3270,13 +3258,13 @@
       "path": "docs/publication/phase-12/publication-candidate-manifest.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "e492c9bcde85ce0f35e3297b07cdf57bcc65041e24dfa8c2b47c6cc78dc14bd4"
+      "sha256": "ab2aa86861be87af4f99e2e57cc047a9022207b54fb5c8b56c64aff0f285f1c1"
     },
     {
       "path": "docs/publication/phase-12/publication-rights-register.json",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "3222f4d61b5c3d28a4df19bdd0652c304b981a5285479db6b54b9185dd4efb7e"
+      "sha256": "670b7d60e9265c60ce3846a8e4e89b1dda7963c106183d0467011b4ba6480234"
     },
     {
       "path": "docs/publication/phase-12/README.md",
@@ -3288,7 +3276,7 @@
       "path": "docs/publication/phase-12/remaining-restricted-artifacts.md",
       "artifactId": "ART-DOC-PHASE12",
       "license": "CC-BY-4.0",
-      "sha256": "45b7f201dbbd5e45c92a30033a2f1ed3d2340d571a7563a41ecd937b0648ed96"
+      "sha256": "dc0d516fa8823285170f6f89b5ac188e4235c8036a70af5dbeca1be17195855f"
     },
     {
       "path": "docs/publication/phase-12/staging/README.md",
@@ -3309,34 +3297,1018 @@
       "sha256": "4abf0c14d24b8c3e4584c2b4284940078af78c1bbdaa0a5f322a09342a63b48e"
     },
     {
-      "path": "e2e/enterprise-workflows.spec.ts",
+      "path": "labs/.oxlintrc.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+    },
+    {
+      "path": "labs/e2e/enterprise-workflows.spec.ts",
       "artifactId": "ART-SW-E2E",
       "license": "Apache-2.0",
       "sha256": "b2304548e98b15ab43a6b218e1a832e2d753b9dae561613c13908d2c1c7c5e66"
     },
     {
-      "path": "e2e/foodops-workflow.spec.ts",
+      "path": "labs/e2e/foodops-workflow.spec.ts",
       "artifactId": "ART-SW-E2E",
       "license": "Apache-2.0",
       "sha256": "dc90ca19b2dc20d0f0db8a0203cd1ff88988b0935f4a9c5c2bfa30664d1601e0"
     },
     {
-      "path": "e2e/foodops-workflows.spec.ts",
+      "path": "labs/e2e/foodops-workflows.spec.ts",
       "artifactId": "ART-SW-E2E",
       "license": "Apache-2.0",
       "sha256": "ad40813ff10f5a51ea07aadc1ba3834b37e6c0fa39a702de774938f03e071416"
     },
     {
-      "path": "e2e/warehouse-workflows.spec.ts",
+      "path": "labs/e2e/warehouse-workflows.spec.ts",
       "artifactId": "ART-SW-E2E",
       "license": "Apache-2.0",
       "sha256": "a55f510e91bee175988659194ebb9806ff0030eaa7a42a80b32ad67ab5f961ff"
     },
     {
-      "path": "index.html",
+      "path": "labs/index.html",
       "artifactId": "ART-SW-BUILD",
       "license": "Apache-2.0",
-      "sha256": "62c171185213552998af008cb5d70cad87054d164ff2621536033222d407fe49"
+      "sha256": "8a6746e5b7cdc6184625ed3b37ab10e06fda9aa97da89bb800dd28359e4e1667"
+    },
+    {
+      "path": "labs/package-lock.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "3dfe1c9938083981258a9ee039d5dc61f10a304b1f988912310108b9a0980c2c"
+    },
+    {
+      "path": "labs/package.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "8ab72449f73bcc7892e0aa6c3b6d787fb6b28357fbdd5c4fddfaa841b618bec7"
+    },
+    {
+      "path": "labs/playwright.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "a8675d9e6dac488985f6efe745641352a4396845f8066d8f45f2b76c4f21931f"
+    },
+    {
+      "path": "labs/README.md",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "436194ad28585968c7fccfae383b83a41ddcecfc77985d032bcd0eda8f20c483"
+    },
+    {
+      "path": "labs/scripts/export-enterprise-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "b7d9997123c8a6c79421eb15538a3471f23d91ba82d48ac60b54ecdb7bff83b5"
+    },
+    {
+      "path": "labs/scripts/export-foodops-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "7df1f2b0d2a914ecffcd8723535a282a35480c9d230dec60219f9bcdc0326896"
+    },
+    {
+      "path": "labs/scripts/export-hub-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "cfc36568ac24962b7ffe7d2b674e3b38006a3e20c8c34a1b2d656d784a0da7dd"
+    },
+    {
+      "path": "labs/scripts/export-presentation-slides.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "04397af0afb00b98a6bb7796ea7c3f9d6d78c12027ff3b68f63063bdfdb5344f"
+    },
+    {
+      "path": "labs/scripts/export-warehouse-pdfs.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "20efd093764afb6d1f247760e832ff0150aadf09621f98b7b0077167123efcdf"
+    },
+    {
+      "path": "labs/scripts/generate-publication-inventory.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "06192d01c04b5a622b0a0517be3b2b372ef844584f35e295876469f3fd5f5879"
+    },
+    {
+      "path": "labs/scripts/lib/pdf-export-common.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "6d8360281ba3a853727cf1ffad3bc91e254a28b24a80170e0ccd0934543e170e"
+    },
+    {
+      "path": "labs/scripts/lib/publication-validation.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "28b14651550e6c2c032390430ba38876b272cee50d97ad6f7faadfdfd43c286f"
+    },
+    {
+      "path": "labs/scripts/verify-financial-models.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "96d329519f69c8f0eaea1524c39dd19a20aa482a3c60b85f2220e1037fe078f7"
+    },
+    {
+      "path": "labs/scripts/verify-publication-package.mjs",
+      "artifactId": "ART-SW-SCRIPTS",
+      "license": "Apache-2.0",
+      "sha256": "6fe608d978973c7c7011adee9a8d6881270871738e5558d0b8547531c1c77429"
+    },
+    {
+      "path": "labs/src/App.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dd381e836134f03990dafbc6b8c1b7aa3e39145cea8afbd9cf31335f1b322722"
+    },
+    {
+      "path": "labs/src/assets/hero.png",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "path": "labs/src/components/ADRViewer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dd9025e7a4acf1ddd120302e56411d2885f723e44269ed687e0fa339d13132da"
+    },
+    {
+      "path": "labs/src/components/ArchitectureViewer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "a2eb023ec17a0cc0244f7d209894301dab0fdaecbe9e05ea1bf4660a29914f59"
+    },
+    {
+      "path": "labs/src/components/ContactSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "11c05b661a99bf03e67286f70dfe4e0b07566e5b48ae22bb59cccc877423f9bd"
+    },
+    {
+      "path": "labs/src/components/CredentialsView.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "10c816203e7f2f36ff9ff0c1a7b43b1e38da15a8a97a6e4344e65b3442ed3470"
+    },
+    {
+      "path": "labs/src/components/EvidenceBadge.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c53dbec5bf89dc45fee9765c60fae277741a5c9c960be12bec8e61233a32d8b6"
+    },
+    {
+      "path": "labs/src/components/Footer.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6d7954ef52c54ac6243ee64ee14dac9b81a88b69c798a25ffcfe9af3771caeaa"
+    },
+    {
+      "path": "labs/src/components/Navbar.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "1a2736771d00bad4def290e37fbb64094c068425a60994a1f7b8240824ded089"
+    },
+    {
+      "path": "labs/src/components/SecurityComplianceView.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9e63e086bc3c00bd22a270ce92e85521d96ff3bcd7f5a67ceb056c2a100ba1f5"
+    },
+    {
+      "path": "labs/src/content/caseStudiesData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e6135a322cd41033c40a0ad50d18e1685c5746fdce2f3c70f2376a8308754b00"
+    },
+    {
+      "path": "labs/src/content/evidenceCatalog.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b25cd25fb867c610c010ff50891845dfadd0d443530b513a5440ee9c09c89357"
+    },
+    {
+      "path": "labs/src/content/openScienceData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "ec8f9f5f13d35468ee0f0e872aaf025a81fb5afa2e6b0e79bcdefefb61b9206d"
+    },
+    {
+      "path": "labs/src/content/securityData.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9f8925097470b5fab594b425f65279257f715151da329fff684c2f03e6dd1583"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/attribution.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92d0dbae9bd4a4067314ecb896a433d42ecbb3a4f66ee315e046a60ec2411dff"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/currency.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e1b02af4bcca1dff48f7661449bed07691413d64baeb89f57419e2fdc5e9ecae"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/fixtures/loadSynthetic.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "21bee816ef3cb2c1d5825d4745c334fe7146a49b4b6a2cf817c19228b07dd752"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92687dd12cffa01b2a42a5325db7e63b0e6f7b23cd6d0c91a8e31aba2c2aaec7"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/kpis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "818f794b4c767daa051fbce546b6feeecfcbced77c4f00c1195cd81a053e4e70"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/leadDedup.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "1cd9e62a3ef95e71f004e9a70d90c55d082f8d4132ad5c8be73d9ea99647dd01"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/reconcileOrders.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b3da8da3df7a2428bb40b18dee9aefdc62565abccd66b53c4ae7a6d6b971ea52"
+    },
+    {
+      "path": "labs/src/features/digital-business-hub/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c40e115e2577245d1208199256ba94242350016d137a4a16ead6507beb3230f6"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/agents/catalog.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "35bdc7d446e1fd3f938896330af907c489713ae0930023fa013b68a5d1d73836"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/agentWorkspace.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0dbbdba47a081cda1f43f3acfc2ecce5be17fc1086470bb85594558a528528ba"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/clientPortal.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "eb7a83c11a3817c7f50f63074e305ba5fad33ccb0b04f48ffbf865745f71a388"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/clients.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "1592ba7a04edf04ec05afda5d5d0a6b593e971b51211355e29f258e8c259addb"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/commandCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9afb13dbd032894d4df0c051ad5d92b909124e441b8941e39681db9042f729c6"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2f3cafbb1061e0ef8fd40338cb58540029595cf5de1bbb9cb1e04b2caf6a78b4"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/contactCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "62dfa4970599a6bf5e64fcce92caa3ec745a4b77ed12bc22cc9c017b7914256a"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/dataBi.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "fbf6e388b03da5ce341c423ab9fdafa187f7167efb91bf7d7fbf925731a2d138"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/evaluationLab.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "108974a1e3f22641c7cb526ec99e01669885b888162806d5e4bea13e39f1a158"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/finops.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "83327989d19a81593daf5c3440650ea7755a1a0cd420b0c6daa8529375964449"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/governance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8f3790057ea30766b7c5ad09bde32e6803d80660a03b9ea8acbce45e5110973a"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/identityGovernance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "546efc925652232213c14993f6652a0b895133c0cc10cb3d50c71fb9ca2489b6"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/integrationCenter.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "bf3aa52c786243b27d9b6ea4a7930c46bacd19cbcc390b555395416224b7a9b1"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/knowledge.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "89ecced7ee462a5d1ff282e10db434b54bb1bd5163105435e6681bfc7bd832e0"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/kpis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "71fcc60f83930b68ef7a21ea622aa6dfb3946c07116630bf434149fa2d5e0b51"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/permissions.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5acd23110db1c04c0eef2c85a79bfea52ac91a5e3cf8142a1452c858cbdfbb70"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/qaIntelligence.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "923da9d8e031e620f2f9412b0928bc0bd30ffc0b640f7ebca754fb3f9f79c428"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/rca.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "03744c9c809c5b43b3a2f08e5ee927de7fdd318b50dd924f2192a854a3c523fb"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/retrievalSafety.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "413822d35579a2bf8b400d61ec8802c2767ad977d49efede29bebb71baf50b93"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/slaCapacity.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2fa02c3e148ba17a70224d831d00ee1fbdf9466b7a05391616d991998e86792a"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/ticketing.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "53ebe9fc548fa84dfd70d9cc8032553d7dab1252a6c6b56ce4dfc2df31d5538d"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/application/toolGateway.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "04ca65098b08308d164592603595738314f02f63e0fd4e9d596d8dfcac915f4a"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/components/EnterpriseWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "53230530a3ff0271fb5b34ed9f9ce843bff6a0bb52a228523b06e11881593ae8"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f6b32b71d7497af7f6c8c086ceb3b6bcf9c87bab548b2823d1e49df6b093f212"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/domain/clock.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8efd121f970f53b4cbb9046babd6ccdb4dc1df27736aa934aa4ca1e87ebd6086"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/domain/hash.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "14b663bfba4a84fd05a39c6c98b27ba67fb358c90bb5ff4c652168b86132b748"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f0f66daddab8d6eb8c27fe8dc4400555822a24c3e0aec7ef78ca4b6bb42e3d55"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/domain/tenantScope.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0826c09086db37a7deaedb7bf22b77c8b5bd69509adafecd46b9ee6be4f8f578"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6ac5e9f0e676f2a830d6bba47655a05646c274da4f0b9ef39d59c2993441d686"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "45e21d25139e2ab6242e371120de7bfa06943cae02280381bcf9ba555ab6bbbb"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f08fcfaefa65d6451ac20697eb0d397d99b261c8e08770b0943742f2d8380bde"
+    },
+    {
+      "path": "labs/src/features/enterprise-operations/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "655ed445ad4e57a76c18b70cf43462008a39622da0632ddcdbd62a057e443c7f"
+    },
+    {
+      "path": "labs/src/features/hospitality/components/HospitalityWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e3f050cf6d5d902d1ae021347932eb33d6281ff80fce5f925381d0ecc3eb82a3"
+    },
+    {
+      "path": "labs/src/features/hospitality/components/MetricCard.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e03c2af40cb5eb33ae7942f5c00c7f13cabaec4d1a50c42e113fd6b920d0df02"
+    },
+    {
+      "path": "labs/src/features/hospitality/engines/breakfastEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "48bd083d16a8bb4cdc02b0c0d05aba3b0fedf23247e2889e1e64f67895e9d195"
+    },
+    {
+      "path": "labs/src/features/hospitality/engines/kpiEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "ae646edf7bca2df7a9fbf6f3cb27b932709cc9eaf398effbfad2eda3ec66a763"
+    },
+    {
+      "path": "labs/src/features/hospitality/engines/lateArrivalEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "82d0835e19c742d6900d80b32cbf8e22048421d95886b9a1dddb2db5367bc0b7"
+    },
+    {
+      "path": "labs/src/features/hospitality/engines/reconciliationEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "06bda6c87678c22b2d4fa927438cc1790197a16b0be17a774b0320a8198d55b1"
+    },
+    {
+      "path": "labs/src/features/hospitality/engines/workflowEngine.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "376ee88860bbbacfc7f1ac23cbcdcbc1d72ae4f922b14b40d35763b6d0e100b8"
+    },
+    {
+      "path": "labs/src/features/hospitality/fixtures/syntheticData.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "46e354b1961f8855b971a2898a9bf77cee00a1f92549081cac2d1145009a9a85"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/adapters/syntheticAdapters.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "762f860d13d3a1ba6e4f9e8f9501dbedb8a77ee174195f6bfc881b3ae3741f60"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/application/analytics.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "60abb8afa6823ac5811fd14ec39690ca04f1868307cc9234aa6ae74067274636"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/application/commandErrors.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7343446c39f812a63c06345dfce8dd87f0740d0a402747e152ee6be82da73262"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0137bfabc6ce687485300986f6bc996d5a012265563f4aee59e127ad718c5b0a"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/application/scenarios.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "d25d2eef16550d97405cac9f17e1f224d2c4d861bb61c16fd8b053536b59c325"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/components/FoodOpsWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "4b312d71f67ed6a6ed17f3eb61a4fa0e0d5398ac2fc5a8b36e0948031ed67ed3"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dbc86a9da130ff8013437cc6574455b6944d9550cfadac1bb51239baf7a6c6b7"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "bc0db7f363b874af365be11e31710138ca935e214c887f287904997d5de6a7f9"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/domain/inventoryMath.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "43890ce0f86e4767fc428c4e7021a76f0cd8a09c6b708b2a635ab4eca1b8557e"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/domain/quantities.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "92b912c13b1309b315bfa3c0f47531d6995ddccf35db71e458fdb0138e6d9a95"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5d8e76a86545f3075b539a55e25e02118407b97546c3a94444600192e94705ee"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/domain/validation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "a3a8dde4c827fbad0843c702418bb31691e315ee9f33a25ae4683d626d4b7747"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "4dd81e3a4141f02f0a16f3526b312d341fae510015914069a8917e4eb0493dad"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0ef68487989fc582a27b0a7d402d68f626d30564c10c75aa6bc9a16954684c8e"
+    },
+    {
+      "path": "labs/src/features/hospitality/foodops/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f1c6b30ea02df53a28182f81d60965a93519782169929d57b28026be1481dc55"
+    },
+    {
+      "path": "labs/src/features/hospitality/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "3628ade5e280d8639029fe7fe519a02e096d12503efd4b29599a1e0e4319bbe5"
+    },
+    {
+      "path": "labs/src/features/hospitality/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "466f5932894eea70a04a7b16b655675d03c1e293e52fb69dd16530be18a6c401"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/businessIntel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "4d18a318a62aabd9ff13bfef99e611d9a98201aa990d657abec8fffac877c65b"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/capacityForecast.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "65f87b995ce4993fa34d8a8dd13e482f7a8a9efc00128521ef7fcb8899f23bca"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/commands.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "10d4fd70cab622a2bd1ac2e59988bc1b8ae9bccb5ac37efc75b4abb9a191edeb"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/controlRoom.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6c7edabf0d302db75a10dc302c00539865d7daaf713b42e374349102cba4d7dd"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/dynamicSlotting.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b8df427608fdc27f46d071def833e33fd61e7a6ea4b40d6366cdf6d093270955"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/exceptions.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7a55c3d965f1b24f3b8caf927c8b7811e1361e75188b2855187a06c2fd7fd0ef"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/governance.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e283f27a52ab5471e072bf82d4d150480e28e4600067589f6c80b29a690aba97"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/knowledge.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f9bc1b9908b6f1815a608adec1a6f03d420e259b310db44d57df124fc172ddb0"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/pickingAnalysis.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "9bbe813fc9524bf44a1a4f34d616d8b8dd0905a69545ed8025ad16e1cbcd3a3b"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/productivity.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f6369c957c9ab85c5ebc066c90e6b5a5dcc17cad5b0097d5b735f10812eadb45"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/simulation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dddd99414332fc1c054e9a74d9fdf11d9ed03ad92e6b967e1acf107bdb4d9497"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/storageIntel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5f947266ecc157620a0b2a229cfd498c02f019fce8e3993db696ab395d784c5a"
+    },
+    {
+      "path": "labs/src/features/warehouse/application/warehouseModel.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b3cb4b6732a470ae4331a35a88ce1bb878833dd6a1893b86f54d96856f8857ab"
+    },
+    {
+      "path": "labs/src/features/warehouse/components/modules/ModulePanels.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c17482e7816f0408edc105012d812262f0cb9441ffdc173f30ed44e6a5b8c9e1"
+    },
+    {
+      "path": "labs/src/features/warehouse/components/WarehouseWorkbench.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f744868f0a163e8466b8fb100a3ee3c463e72f6f658619489bb9b9748a646883"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/constraints.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "373e8bd79667d137980f640cf9891b771cb9ccb1cc52105d0f544bb27c3639b8"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/geometry.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "e73300eefeee969353fc082047063ccf84d7ad6149129027552b1ab91d955b0b"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/graph.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f42e1fc937ab75f4b2c37b24ccaee122c3591bd3b5196bae13146efacfff8a8c"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/ids.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "132a03a762598ea01dfd05b047cb449516f597dfe37f6b50362a7c6dac26cd27"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/inventory.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "0e38aaa6e486b107e24eda3762f991d15ec2e1861501d596860b451a716e3bc5"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/quantities.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "c667e7389e11b56a7179f95568df797e2dc0c913c0244426b0d12aa111d25037"
+    },
+    {
+      "path": "labs/src/features/warehouse/domain/types.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "674de91453b7f2cb4aa4734a42598c5df1d7a9742bb39dc366efbbda249c32e1"
+    },
+    {
+      "path": "labs/src/features/warehouse/fixtures/seedState.ts",
+      "artifactId": "ART-DATA-FIXTURES",
+      "license": "CC0-1.0",
+      "sha256": "0e4b8c7d9e684120e5451424046286aea8a17d6ada189c597308ce6a0ef04b50"
+    },
+    {
+      "path": "labs/src/features/warehouse/index.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "03a1525eacb7a933fe3c2533051a5704715b96642e2a4349c8110ba87d374a2e"
+    },
+    {
+      "path": "labs/src/features/warehouse/storage/localStore.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "167c2f2842a496d9973bfd10ca57f9224ea30b8a2673f59c7e19a7eb5855bb88"
+    },
+    {
+      "path": "labs/src/index.css",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "5e623fba9d47929893ab71c58d84ea327b32fc5bfc4722236348b24cabce69af"
+    },
+    {
+      "path": "labs/src/lib/currency.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "8c33bba210226c10cbdb890aacdfa1c0c4bf81b1bbc115fe2c61c3d1cc85aabb"
+    },
+    {
+      "path": "labs/src/lib/evidenceValidation.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "73c5e570eb27ffac1116ff2bad3b136250ba24ca73f643a3cb1a0c4722811d84"
+    },
+    {
+      "path": "labs/src/lib/seedableRandom.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b9069bfffae9821ea604d8ed88c24717ef2e1cf1ccfbd2bc8ddc8fff550b49d6"
+    },
+    {
+      "path": "labs/src/lib/sha256.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "991b81afa5fef23d8b99160ff3a8d7c93e49671647fbe8af46f83d260bb71f44"
+    },
+    {
+      "path": "labs/src/main.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    {
+      "path": "labs/src/sections/AboutSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "f50f85e5ebb1fd49945a7bf4c10a6ab9f11c858ab3a4062997eaccfef808a411"
+    },
+    {
+      "path": "labs/src/sections/CaseStudiesSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "912a76569183b921435d9164d2d5ecd638f6863121e8ee12d163e18b39646aa6"
+    },
+    {
+      "path": "labs/src/sections/CaseStudyModal.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "aac6514dff76ea9e4dd5c5c7f455d4d2c7eb347813b87560ae35372591bc7f9a"
+    },
+    {
+      "path": "labs/src/sections/HeroSection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "b195c7e4fb226fb8a8441c8a8e3b0089084f13563b3b6f1e2ed98f28a231452a"
+    },
+    {
+      "path": "labs/src/sections/MethodologySection.tsx",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "2802a5cf865699d52618d8064864c0967ae659f7b6cf1df90095ed00c5c76359"
+    },
+    {
+      "path": "labs/src/types/caseStudy.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "7247576e9938fc9cf00b0003828e94bf97533132db8ae4686907ba0552a9a857"
+    },
+    {
+      "path": "labs/src/types/evidence.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "80d74850c0c2a4bd3ce1569dd46a1f61e00f9fe905c677548e52920dc26a0306"
+    },
+    {
+      "path": "labs/src/types/i18n.ts",
+      "artifactId": "ART-SW-SRC",
+      "license": "Apache-2.0",
+      "sha256": "dcc71879c13602191ff8c0587acd5dbd1eaa9b0b46c19c88448ec45d8fb24c4a"
+    },
+    {
+      "path": "labs/tests/evidence/evidence-schema.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "64b35d4d93d02f2dcef2471eb4ca7f0dd2b1de64600c3985a7e14c5ce9f89c2c"
+    },
+    {
+      "path": "labs/tests/features/digital-business-hub/attribution.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "d3770fe8c9796d719b9bc5240bcc97f1f2babcc98c2a853a16079e754863c7fa"
+    },
+    {
+      "path": "labs/tests/features/digital-business-hub/kpis.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "60c1972d34e77299e537b93c8142d8d3aded4f0bd48d4374307cdff622dbb5f4"
+    },
+    {
+      "path": "labs/tests/features/digital-business-hub/leadDedup.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "deeb60681af722a83cdfc49b29d4430e83ad983e5e2701fb231bfdb889f2e0c9"
+    },
+    {
+      "path": "labs/tests/features/digital-business-hub/reconcileOrders.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "e323cb5b5e7dab22ed514d92475a59ff0687ea62478def39d1313d27bb21ac3e"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/domain.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "b886c2b416f06bd853a99c85bf4ef571a291f1645f615613112ba736854cdf68"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/evaluation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "44acb1c92837a91b49866386727cb3caff1b2de1c10045de61e279d21ed5ddcd"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/gateway.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "c400fed53ad1b07d0b8e92d75762da76920fd99502d4ce21b47e65128eb32a17"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/integration.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "a593e914e3554b1d4b309039406e06d1a5520d10aa9c9f804f466d1a29274a54"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/isolation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "ff320a3bee9db30fdbba73c006505af906cbb94a4904a46fbc6a415bbbe8826b"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/knowledge.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "574e7a5c1471da68f56fc7118755c6858e6cefe79f45814b9a726d8e21462b6f"
+    },
+    {
+      "path": "labs/tests/features/enterprise-operations/kpis.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "3c2c02efacf44016c09e42c42d70ef113462b1b6f2eabd301be37d432d6664fb"
+    },
+    {
+      "path": "labs/tests/features/hospitality/breakfast.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "cee0386bac1ef2b3c0145aab8e5ef06bac663e906c7c33a64a312516e210f5ab"
+    },
+    {
+      "path": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "1800f3c04b865f69aa1628a8c971b9b3575af163010d85c61a3f7f2650c712e4"
+    },
+    {
+      "path": "labs/tests/features/hospitality/foodops/invariants.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "c3c3b3687f399462e7aba9b19669da4138bc8606410b4c4351c0c2dcfe5e60a5"
+    },
+    {
+      "path": "labs/tests/features/hospitality/kpi.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "dc1a479db0ac4fe583abf03a0800cf7616257a99e11fc521d98adceb40294927"
+    },
+    {
+      "path": "labs/tests/features/hospitality/late-arrival.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "806bc8cc7e1359ebc159d3bd835a20faefa5d0fd6497416f7d9dacd65ebec88d"
+    },
+    {
+      "path": "labs/tests/features/hospitality/reconciliation.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "2cbdc812c71d53c7dca17ec47131fb11da2268a5df5800e1c037e33e3820073c"
+    },
+    {
+      "path": "labs/tests/features/hospitality/synthetic-data.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "ad034a971d39893e49545c554dfdf52576f8a41baf718f289d9cbcf233abb0b0"
+    },
+    {
+      "path": "labs/tests/features/hospitality/workflow.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "dd6177d5c05b513c90f86113a95492e88cdfb876f520d7a01085fb4e9c35f1dc"
+    },
+    {
+      "path": "labs/tests/features/warehouse/acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "07cecf1ee4f6857fab767a59b1339a66e5ea0e40ee1ad361f7adc3fab5fbe614"
+    },
+    {
+      "path": "labs/tests/features/warehouse/invariants.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "6a4370fb518b2038dc64f7542396c2b2264a51a6c773701a5829cf52e29a640d"
+    },
+    {
+      "path": "labs/tests/features/warehouse/phase81-validity.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "0edf1a41906bc7d4000405b7b79005750d3cf2d02260218a8a592f36a1d33c09"
+    },
+    {
+      "path": "labs/tests/features/warehouse/phase82-acceptance.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "93177b658f6608fd223688ef3551935bac8cae3534a5f2c30939306c01a1d977"
+    },
+    {
+      "path": "labs/tests/publication/publication-package.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "34fae6e0841f022d5d7fdee57963ea005f2860ec848b3c61086191273630cb4c"
+    },
+    {
+      "path": "labs/tests/security/privacy-audit.test.ts",
+      "artifactId": "ART-SW-TESTS",
+      "license": "Apache-2.0",
+      "sha256": "8bc5b1130d7d70f77851072676a1b2db02ca5e1eee0f6c3956e59d415e65f7b6"
+    },
+    {
+      "path": "labs/tsconfig.app.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "165f5d889f2edb3f43e61dbc0ce9bb3f74103a9daa4ef1c07af30a9aa2f0c8c9"
+    },
+    {
+      "path": "labs/tsconfig.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "labs/tsconfig.node.json",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+    },
+    {
+      "path": "labs/vite.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "0c03207436c9eb3f2f35ec9ff13d17c6ae7e4c8d46ad394a556578cf12c80d74"
+    },
+    {
+      "path": "labs/vitest.config.ts",
+      "artifactId": "ART-SW-BUILD",
+      "license": "Apache-2.0",
+      "sha256": "fd4e6b9b2741c7660fa8fdf95013b31763e2451884be447c65853650b56f42f8"
     },
     {
       "path": "LICENSE-APACHE-2.0",
@@ -3360,7 +4332,7 @@
       "path": "LICENSING.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "6513f19cda6851736e36450676a12cfc9bbd08ee46602fdefa609b0766baeba0"
+      "sha256": "ce09ba44c1363e8ae98c8ae5ade9b7a4f8998674ba7c9dd5b84dd76052d80946"
     },
     {
       "path": "NOTICE",
@@ -3369,106 +4341,10 @@
       "sha256": "5ce61fda0f906260e84662cb7dd605f89d1d395bdc7de31e59aab296c630600f"
     },
     {
-      "path": "package-lock.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "d7a75255c470ebf86dfe3c1612aa5d7088bb3c93382f5dc4a6f6764d9d6f7e01"
-    },
-    {
-      "path": "package.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "652a4067578c4181c36931c4f7075e7d3c456338250d55472a432d5d58564c3f"
-    },
-    {
-      "path": "playwright.config.ts",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "a8675d9e6dac488985f6efe745641352a4396845f8066d8f45f2b76c4f21931f"
-    },
-    {
-      "path": "public/favicon.svg",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "6b1061e1d17af0b5f16086b60f625fb469a655677c11c5840d34c476a2f62f30"
-    },
-    {
       "path": "README.md",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
-      "sha256": "9f4357f43db15b4f6b95c28a0baf8a968f4b580e3c627fde5d3b3c712d4610c0"
-    },
-    {
-      "path": "scripts/apply-phase121-registers.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "0e81fb369d5ddbb63cd420373ca0dcd800dd77a1e7f49eedb48c9fe2005b8d64"
-    },
-    {
-      "path": "scripts/export-enterprise-pdfs.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "ac7a135426843b99b8572127a50ede211e6a6d2464cf7dfa10981a934317d83f"
-    },
-    {
-      "path": "scripts/export-foodops-pdfs.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "b3bd688130bfd5136b2cf99108a3a71bffca6aaf03becced2af328c70aa62b5a"
-    },
-    {
-      "path": "scripts/export-hub-pdfs.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "4cfc6173027c17201a0f7f8e2db30c289caded3f8d0eb9422a37310ed845cdb7"
-    },
-    {
-      "path": "scripts/export-presentation-slides.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "97d129164d61927c6d852e8464212c7785fe7546c9764679e1c855baac053313"
-    },
-    {
-      "path": "scripts/export-warehouse-pdfs.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "a371b04e6088333df262f8486c426c28664083ee894f89564d9a43329626e571"
-    },
-    {
-      "path": "scripts/generate-publication-inventory.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "025ab3a17c5622f6b3251fb01346a8003b840b2ffcad3b5fbc0684f0016e8e51"
-    },
-    {
-      "path": "scripts/lib/pdf-export-common.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "6d8360281ba3a853727cf1ffad3bc91e254a28b24a80170e0ccd0934543e170e"
-    },
-    {
-      "path": "scripts/lib/phase121-registers.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "7f0f62e38a950381b32a6dd142c3802488a5260f72c1cc0fcacc487541a5a8a8"
-    },
-    {
-      "path": "scripts/lib/publication-validation.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "e3e4ec8da32d98e47b69f643876c81d6dc10a915d34fa11e88fb2a5ca94420ef"
-    },
-    {
-      "path": "scripts/verify-financial-models.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "206dd4bd6d7694a6e0d94ac24fcf59797e2f0ba464e9a4ee7c0ad2724c7ec5c9"
-    },
-    {
-      "path": "scripts/verify-publication-package.mjs",
-      "artifactId": "ART-SW-SCRIPTS",
-      "license": "Apache-2.0",
-      "sha256": "55eb942a902dff1a29b019c31b8507be837aba8751497978772fbdb51371ce5e"
+      "sha256": "38ed04dd1456d220fe3d7a64da1f421e6573011d2ae8fbd544438361d83d032b"
     },
     {
       "path": "SECURITY.md",
@@ -3477,904 +4353,10 @@
       "sha256": "e35f14c046e382c4a693bb7eea6707b010997fb396c118e8930573c82c6c905c"
     },
     {
-      "path": "src/App.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "dd381e836134f03990dafbc6b8c1b7aa3e39145cea8afbd9cf31335f1b322722"
-    },
-    {
-      "path": "src/assets/hero.png",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
-    },
-    {
-      "path": "src/components/ADRViewer.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "dd9025e7a4acf1ddd120302e56411d2885f723e44269ed687e0fa339d13132da"
-    },
-    {
-      "path": "src/components/ArchitectureViewer.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "a2eb023ec17a0cc0244f7d209894301dab0fdaecbe9e05ea1bf4660a29914f59"
-    },
-    {
-      "path": "src/components/ContactSection.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "11c05b661a99bf03e67286f70dfe4e0b07566e5b48ae22bb59cccc877423f9bd"
-    },
-    {
-      "path": "src/components/CredentialsView.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "10c816203e7f2f36ff9ff0c1a7b43b1e38da15a8a97a6e4344e65b3442ed3470"
-    },
-    {
-      "path": "src/components/EvidenceBadge.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "c53dbec5bf89dc45fee9765c60fae277741a5c9c960be12bec8e61233a32d8b6"
-    },
-    {
-      "path": "src/components/Footer.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "6d7954ef52c54ac6243ee64ee14dac9b81a88b69c798a25ffcfe9af3771caeaa"
-    },
-    {
-      "path": "src/components/Navbar.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "1a2736771d00bad4def290e37fbb64094c068425a60994a1f7b8240824ded089"
-    },
-    {
-      "path": "src/components/SecurityComplianceView.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "9e63e086bc3c00bd22a270ce92e85521d96ff3bcd7f5a67ceb056c2a100ba1f5"
-    },
-    {
-      "path": "src/content/caseStudiesData.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e6135a322cd41033c40a0ad50d18e1685c5746fdce2f3c70f2376a8308754b00"
-    },
-    {
-      "path": "src/content/evidenceCatalog.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f2c6e2a21911b5b791c755b7f06bdf6a7f7a70e2dd9cb239f21c6ab1ec76098d"
-    },
-    {
-      "path": "src/content/openScienceData.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "ec8f9f5f13d35468ee0f0e872aaf025a81fb5afa2e6b0e79bcdefefb61b9206d"
-    },
-    {
-      "path": "src/content/securityData.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "9f8925097470b5fab594b425f65279257f715151da329fff684c2f03e6dd1583"
-    },
-    {
-      "path": "src/features/digital-business-hub/attribution.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "92d0dbae9bd4a4067314ecb896a433d42ecbb3a4f66ee315e046a60ec2411dff"
-    },
-    {
-      "path": "src/features/digital-business-hub/currency.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e1b02af4bcca1dff48f7661449bed07691413d64baeb89f57419e2fdc5e9ecae"
-    },
-    {
-      "path": "src/features/digital-business-hub/fixtures/loadSynthetic.ts",
-      "artifactId": "ART-DATA-FIXTURES",
-      "license": "CC0-1.0",
-      "sha256": "cc887ce3c3249f04fa7b88d5b0ec899f668a3625175d52eafd28b315a7a6c789"
-    },
-    {
-      "path": "src/features/digital-business-hub/index.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "92687dd12cffa01b2a42a5325db7e63b0e6f7b23cd6d0c91a8e31aba2c2aaec7"
-    },
-    {
-      "path": "src/features/digital-business-hub/kpis.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "818f794b4c767daa051fbce546b6feeecfcbced77c4f00c1195cd81a053e4e70"
-    },
-    {
-      "path": "src/features/digital-business-hub/leadDedup.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "1cd9e62a3ef95e71f004e9a70d90c55d082f8d4132ad5c8be73d9ea99647dd01"
-    },
-    {
-      "path": "src/features/digital-business-hub/reconcileOrders.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "b3da8da3df7a2428bb40b18dee9aefdc62565abccd66b53c4ae7a6d6b971ea52"
-    },
-    {
-      "path": "src/features/digital-business-hub/types.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "c40e115e2577245d1208199256ba94242350016d137a4a16ead6507beb3230f6"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/agents/catalog.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "35bdc7d446e1fd3f938896330af907c489713ae0930023fa013b68a5d1d73836"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/agentWorkspace.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "0dbbdba47a081cda1f43f3acfc2ecce5be17fc1086470bb85594558a528528ba"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/clientPortal.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "eb7a83c11a3817c7f50f63074e305ba5fad33ccb0b04f48ffbf865745f71a388"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/clients.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "1592ba7a04edf04ec05afda5d5d0a6b593e971b51211355e29f258e8c259addb"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/commandCenter.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "9afb13dbd032894d4df0c051ad5d92b909124e441b8941e39681db9042f729c6"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/commands.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "2f3cafbb1061e0ef8fd40338cb58540029595cf5de1bbb9cb1e04b2caf6a78b4"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/contactCenter.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "62dfa4970599a6bf5e64fcce92caa3ec745a4b77ed12bc22cc9c017b7914256a"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/dataBi.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "fbf6e388b03da5ce341c423ab9fdafa187f7167efb91bf7d7fbf925731a2d138"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/evaluationLab.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "108974a1e3f22641c7cb526ec99e01669885b888162806d5e4bea13e39f1a158"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/finops.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "83327989d19a81593daf5c3440650ea7755a1a0cd420b0c6daa8529375964449"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/governance.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "8f3790057ea30766b7c5ad09bde32e6803d80660a03b9ea8acbce45e5110973a"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/identityGovernance.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "546efc925652232213c14993f6652a0b895133c0cc10cb3d50c71fb9ca2489b6"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/integrationCenter.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "bf3aa52c786243b27d9b6ea4a7930c46bacd19cbcc390b555395416224b7a9b1"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/knowledge.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "89ecced7ee462a5d1ff282e10db434b54bb1bd5163105435e6681bfc7bd832e0"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/kpis.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "71fcc60f83930b68ef7a21ea622aa6dfb3946c07116630bf434149fa2d5e0b51"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/permissions.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "5acd23110db1c04c0eef2c85a79bfea52ac91a5e3cf8142a1452c858cbdfbb70"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/qaIntelligence.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "923da9d8e031e620f2f9412b0928bc0bd30ffc0b640f7ebca754fb3f9f79c428"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/rca.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "03744c9c809c5b43b3a2f08e5ee927de7fdd318b50dd924f2192a854a3c523fb"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/retrievalSafety.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "413822d35579a2bf8b400d61ec8802c2767ad977d49efede29bebb71baf50b93"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/slaCapacity.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "2fa02c3e148ba17a70224d831d00ee1fbdf9466b7a05391616d991998e86792a"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/ticketing.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "53ebe9fc548fa84dfd70d9cc8032553d7dab1252a6c6b56ce4dfc2df31d5538d"
-    },
-    {
-      "path": "src/features/enterprise-operations/application/toolGateway.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "04ca65098b08308d164592603595738314f02f63e0fd4e9d596d8dfcac915f4a"
-    },
-    {
-      "path": "src/features/enterprise-operations/components/EnterpriseWorkbench.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "53230530a3ff0271fb5b34ed9f9ce843bff6a0bb52a228523b06e11881593ae8"
-    },
-    {
-      "path": "src/features/enterprise-operations/components/modules/ModulePanels.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f6b32b71d7497af7f6c8c086ceb3b6bcf9c87bab548b2823d1e49df6b093f212"
-    },
-    {
-      "path": "src/features/enterprise-operations/domain/clock.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "8efd121f970f53b4cbb9046babd6ccdb4dc1df27736aa934aa4ca1e87ebd6086"
-    },
-    {
-      "path": "src/features/enterprise-operations/domain/hash.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "14b663bfba4a84fd05a39c6c98b27ba67fb358c90bb5ff4c652168b86132b748"
-    },
-    {
-      "path": "src/features/enterprise-operations/domain/ids.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f0f66daddab8d6eb8c27fe8dc4400555822a24c3e0aec7ef78ca4b6bb42e3d55"
-    },
-    {
-      "path": "src/features/enterprise-operations/domain/tenantScope.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "0826c09086db37a7deaedb7bf22b77c8b5bd69509adafecd46b9ee6be4f8f578"
-    },
-    {
-      "path": "src/features/enterprise-operations/domain/types.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "6ac5e9f0e676f2a830d6bba47655a05646c274da4f0b9ef39d59c2993441d686"
-    },
-    {
-      "path": "src/features/enterprise-operations/fixtures/seedState.ts",
-      "artifactId": "ART-DATA-FIXTURES",
-      "license": "CC0-1.0",
-      "sha256": "45e21d25139e2ab6242e371120de7bfa06943cae02280381bcf9ba555ab6bbbb"
-    },
-    {
-      "path": "src/features/enterprise-operations/index.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f08fcfaefa65d6451ac20697eb0d397d99b261c8e08770b0943742f2d8380bde"
-    },
-    {
-      "path": "src/features/enterprise-operations/storage/localStore.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "655ed445ad4e57a76c18b70cf43462008a39622da0632ddcdbd62a057e443c7f"
-    },
-    {
-      "path": "src/features/hospitality/components/HospitalityWorkbench.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e3f050cf6d5d902d1ae021347932eb33d6281ff80fce5f925381d0ecc3eb82a3"
-    },
-    {
-      "path": "src/features/hospitality/components/MetricCard.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e03c2af40cb5eb33ae7942f5c00c7f13cabaec4d1a50c42e113fd6b920d0df02"
-    },
-    {
-      "path": "src/features/hospitality/engines/breakfastEngine.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "48bd083d16a8bb4cdc02b0c0d05aba3b0fedf23247e2889e1e64f67895e9d195"
-    },
-    {
-      "path": "src/features/hospitality/engines/kpiEngine.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "ae646edf7bca2df7a9fbf6f3cb27b932709cc9eaf398effbfad2eda3ec66a763"
-    },
-    {
-      "path": "src/features/hospitality/engines/lateArrivalEngine.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "82d0835e19c742d6900d80b32cbf8e22048421d95886b9a1dddb2db5367bc0b7"
-    },
-    {
-      "path": "src/features/hospitality/engines/reconciliationEngine.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "06bda6c87678c22b2d4fa927438cc1790197a16b0be17a774b0320a8198d55b1"
-    },
-    {
-      "path": "src/features/hospitality/engines/workflowEngine.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "376ee88860bbbacfc7f1ac23cbcdcbc1d72ae4f922b14b40d35763b6d0e100b8"
-    },
-    {
-      "path": "src/features/hospitality/fixtures/syntheticData.ts",
-      "artifactId": "ART-DATA-FIXTURES",
-      "license": "CC0-1.0",
-      "sha256": "46e354b1961f8855b971a2898a9bf77cee00a1f92549081cac2d1145009a9a85"
-    },
-    {
-      "path": "src/features/hospitality/foodops/adapters/syntheticAdapters.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "762f860d13d3a1ba6e4f9e8f9501dbedb8a77ee174195f6bfc881b3ae3741f60"
-    },
-    {
-      "path": "src/features/hospitality/foodops/application/analytics.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "60abb8afa6823ac5811fd14ec39690ca04f1868307cc9234aa6ae74067274636"
-    },
-    {
-      "path": "src/features/hospitality/foodops/application/commandErrors.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "7343446c39f812a63c06345dfce8dd87f0740d0a402747e152ee6be82da73262"
-    },
-    {
-      "path": "src/features/hospitality/foodops/application/commands.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "0137bfabc6ce687485300986f6bc996d5a012265563f4aee59e127ad718c5b0a"
-    },
-    {
-      "path": "src/features/hospitality/foodops/application/scenarios.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "d25d2eef16550d97405cac9f17e1f224d2c4d861bb61c16fd8b053536b59c325"
-    },
-    {
-      "path": "src/features/hospitality/foodops/components/FoodOpsWorkbench.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "4b312d71f67ed6a6ed17f3eb61a4fa0e0d5398ac2fc5a8b36e0948031ed67ed3"
-    },
-    {
-      "path": "src/features/hospitality/foodops/components/modules/ModulePanels.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "dbc86a9da130ff8013437cc6574455b6944d9550cfadac1bb51239baf7a6c6b7"
-    },
-    {
-      "path": "src/features/hospitality/foodops/domain/ids.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "bc0db7f363b874af365be11e31710138ca935e214c887f287904997d5de6a7f9"
-    },
-    {
-      "path": "src/features/hospitality/foodops/domain/inventoryMath.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "43890ce0f86e4767fc428c4e7021a76f0cd8a09c6b708b2a635ab4eca1b8557e"
-    },
-    {
-      "path": "src/features/hospitality/foodops/domain/quantities.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "92b912c13b1309b315bfa3c0f47531d6995ddccf35db71e458fdb0138e6d9a95"
-    },
-    {
-      "path": "src/features/hospitality/foodops/domain/types.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "5d8e76a86545f3075b539a55e25e02118407b97546c3a94444600192e94705ee"
-    },
-    {
-      "path": "src/features/hospitality/foodops/domain/validation.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "a3a8dde4c827fbad0843c702418bb31691e315ee9f33a25ae4683d626d4b7747"
-    },
-    {
-      "path": "src/features/hospitality/foodops/fixtures/seedState.ts",
-      "artifactId": "ART-DATA-FIXTURES",
-      "license": "CC0-1.0",
-      "sha256": "4dd81e3a4141f02f0a16f3526b312d341fae510015914069a8917e4eb0493dad"
-    },
-    {
-      "path": "src/features/hospitality/foodops/index.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "0ef68487989fc582a27b0a7d402d68f626d30564c10c75aa6bc9a16954684c8e"
-    },
-    {
-      "path": "src/features/hospitality/foodops/storage/localStore.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f1c6b30ea02df53a28182f81d60965a93519782169929d57b28026be1481dc55"
-    },
-    {
-      "path": "src/features/hospitality/index.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "3628ade5e280d8639029fe7fe519a02e096d12503efd4b29599a1e0e4319bbe5"
-    },
-    {
-      "path": "src/features/hospitality/types.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "466f5932894eea70a04a7b16b655675d03c1e293e52fb69dd16530be18a6c401"
-    },
-    {
-      "path": "src/features/warehouse/application/businessIntel.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "4d18a318a62aabd9ff13bfef99e611d9a98201aa990d657abec8fffac877c65b"
-    },
-    {
-      "path": "src/features/warehouse/application/capacityForecast.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "65f87b995ce4993fa34d8a8dd13e482f7a8a9efc00128521ef7fcb8899f23bca"
-    },
-    {
-      "path": "src/features/warehouse/application/commands.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "10d4fd70cab622a2bd1ac2e59988bc1b8ae9bccb5ac37efc75b4abb9a191edeb"
-    },
-    {
-      "path": "src/features/warehouse/application/controlRoom.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "6c7edabf0d302db75a10dc302c00539865d7daaf713b42e374349102cba4d7dd"
-    },
-    {
-      "path": "src/features/warehouse/application/dynamicSlotting.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "b8df427608fdc27f46d071def833e33fd61e7a6ea4b40d6366cdf6d093270955"
-    },
-    {
-      "path": "src/features/warehouse/application/exceptions.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "7a55c3d965f1b24f3b8caf927c8b7811e1361e75188b2855187a06c2fd7fd0ef"
-    },
-    {
-      "path": "src/features/warehouse/application/governance.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e283f27a52ab5471e072bf82d4d150480e28e4600067589f6c80b29a690aba97"
-    },
-    {
-      "path": "src/features/warehouse/application/knowledge.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f9bc1b9908b6f1815a608adec1a6f03d420e259b310db44d57df124fc172ddb0"
-    },
-    {
-      "path": "src/features/warehouse/application/pickingAnalysis.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "9bbe813fc9524bf44a1a4f34d616d8b8dd0905a69545ed8025ad16e1cbcd3a3b"
-    },
-    {
-      "path": "src/features/warehouse/application/productivity.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f6369c957c9ab85c5ebc066c90e6b5a5dcc17cad5b0097d5b735f10812eadb45"
-    },
-    {
-      "path": "src/features/warehouse/application/simulation.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "dddd99414332fc1c054e9a74d9fdf11d9ed03ad92e6b967e1acf107bdb4d9497"
-    },
-    {
-      "path": "src/features/warehouse/application/storageIntel.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "5f947266ecc157620a0b2a229cfd498c02f019fce8e3993db696ab395d784c5a"
-    },
-    {
-      "path": "src/features/warehouse/application/warehouseModel.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "b3cb4b6732a470ae4331a35a88ce1bb878833dd6a1893b86f54d96856f8857ab"
-    },
-    {
-      "path": "src/features/warehouse/components/modules/ModulePanels.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "c17482e7816f0408edc105012d812262f0cb9441ffdc173f30ed44e6a5b8c9e1"
-    },
-    {
-      "path": "src/features/warehouse/components/WarehouseWorkbench.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f744868f0a163e8466b8fb100a3ee3c463e72f6f658619489bb9b9748a646883"
-    },
-    {
-      "path": "src/features/warehouse/domain/constraints.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "373e8bd79667d137980f640cf9891b771cb9ccb1cc52105d0f544bb27c3639b8"
-    },
-    {
-      "path": "src/features/warehouse/domain/geometry.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "e73300eefeee969353fc082047063ccf84d7ad6149129027552b1ab91d955b0b"
-    },
-    {
-      "path": "src/features/warehouse/domain/graph.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f42e1fc937ab75f4b2c37b24ccaee122c3591bd3b5196bae13146efacfff8a8c"
-    },
-    {
-      "path": "src/features/warehouse/domain/ids.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "132a03a762598ea01dfd05b047cb449516f597dfe37f6b50362a7c6dac26cd27"
-    },
-    {
-      "path": "src/features/warehouse/domain/inventory.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "0e38aaa6e486b107e24eda3762f991d15ec2e1861501d596860b451a716e3bc5"
-    },
-    {
-      "path": "src/features/warehouse/domain/quantities.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "c667e7389e11b56a7179f95568df797e2dc0c913c0244426b0d12aa111d25037"
-    },
-    {
-      "path": "src/features/warehouse/domain/types.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "674de91453b7f2cb4aa4734a42598c5df1d7a9742bb39dc366efbbda249c32e1"
-    },
-    {
-      "path": "src/features/warehouse/fixtures/seedState.ts",
-      "artifactId": "ART-DATA-FIXTURES",
-      "license": "CC0-1.0",
-      "sha256": "0e4b8c7d9e684120e5451424046286aea8a17d6ada189c597308ce6a0ef04b50"
-    },
-    {
-      "path": "src/features/warehouse/index.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "03a1525eacb7a933fe3c2533051a5704715b96642e2a4349c8110ba87d374a2e"
-    },
-    {
-      "path": "src/features/warehouse/storage/localStore.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "167c2f2842a496d9973bfd10ca57f9224ea30b8a2673f59c7e19a7eb5855bb88"
-    },
-    {
-      "path": "src/index.css",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "5e623fba9d47929893ab71c58d84ea327b32fc5bfc4722236348b24cabce69af"
-    },
-    {
-      "path": "src/lib/currency.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "8c33bba210226c10cbdb890aacdfa1c0c4bf81b1bbc115fe2c61c3d1cc85aabb"
-    },
-    {
-      "path": "src/lib/evidenceValidation.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "73c5e570eb27ffac1116ff2bad3b136250ba24ca73f643a3cb1a0c4722811d84"
-    },
-    {
-      "path": "src/lib/seedableRandom.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "b9069bfffae9821ea604d8ed88c24717ef2e1cf1ccfbd2bc8ddc8fff550b49d6"
-    },
-    {
-      "path": "src/lib/sha256.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "991b81afa5fef23d8b99160ff3a8d7c93e49671647fbe8af46f83d260bb71f44"
-    },
-    {
-      "path": "src/main.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
-    },
-    {
-      "path": "src/sections/AboutSection.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "f50f85e5ebb1fd49945a7bf4c10a6ab9f11c858ab3a4062997eaccfef808a411"
-    },
-    {
-      "path": "src/sections/CaseStudiesSection.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "912a76569183b921435d9164d2d5ecd638f6863121e8ee12d163e18b39646aa6"
-    },
-    {
-      "path": "src/sections/CaseStudyModal.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "aac6514dff76ea9e4dd5c5c7f455d4d2c7eb347813b87560ae35372591bc7f9a"
-    },
-    {
-      "path": "src/sections/HeroSection.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "b195c7e4fb226fb8a8441c8a8e3b0089084f13563b3b6f1e2ed98f28a231452a"
-    },
-    {
-      "path": "src/sections/MethodologySection.tsx",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "2802a5cf865699d52618d8064864c0967ae659f7b6cf1df90095ed00c5c76359"
-    },
-    {
-      "path": "src/types/caseStudy.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "7247576e9938fc9cf00b0003828e94bf97533132db8ae4686907ba0552a9a857"
-    },
-    {
-      "path": "src/types/evidence.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "80d74850c0c2a4bd3ce1569dd46a1f61e00f9fe905c677548e52920dc26a0306"
-    },
-    {
-      "path": "src/types/i18n.ts",
-      "artifactId": "ART-SW-SRC",
-      "license": "Apache-2.0",
-      "sha256": "dcc71879c13602191ff8c0587acd5dbd1eaa9b0b46c19c88448ec45d8fb24c4a"
-    },
-    {
-      "path": "tests/evidence/evidence-schema.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "8360827714b701498f619a2910ead9c9777aa2e2468edaf7ec69f94a51c932cd"
-    },
-    {
-      "path": "tests/features/digital-business-hub/attribution.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "d3770fe8c9796d719b9bc5240bcc97f1f2babcc98c2a853a16079e754863c7fa"
-    },
-    {
-      "path": "tests/features/digital-business-hub/kpis.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "60c1972d34e77299e537b93c8142d8d3aded4f0bd48d4374307cdff622dbb5f4"
-    },
-    {
-      "path": "tests/features/digital-business-hub/leadDedup.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "deeb60681af722a83cdfc49b29d4430e83ad983e5e2701fb231bfdb889f2e0c9"
-    },
-    {
-      "path": "tests/features/digital-business-hub/reconcileOrders.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "e323cb5b5e7dab22ed514d92475a59ff0687ea62478def39d1313d27bb21ac3e"
-    },
-    {
-      "path": "tests/features/enterprise-operations/domain.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "b886c2b416f06bd853a99c85bf4ef571a291f1645f615613112ba736854cdf68"
-    },
-    {
-      "path": "tests/features/enterprise-operations/evaluation.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "44acb1c92837a91b49866386727cb3caff1b2de1c10045de61e279d21ed5ddcd"
-    },
-    {
-      "path": "tests/features/enterprise-operations/gateway.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "c400fed53ad1b07d0b8e92d75762da76920fd99502d4ce21b47e65128eb32a17"
-    },
-    {
-      "path": "tests/features/enterprise-operations/integration.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "a593e914e3554b1d4b309039406e06d1a5520d10aa9c9f804f466d1a29274a54"
-    },
-    {
-      "path": "tests/features/enterprise-operations/isolation.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "ff320a3bee9db30fdbba73c006505af906cbb94a4904a46fbc6a415bbbe8826b"
-    },
-    {
-      "path": "tests/features/enterprise-operations/knowledge.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "574e7a5c1471da68f56fc7118755c6858e6cefe79f45814b9a726d8e21462b6f"
-    },
-    {
-      "path": "tests/features/enterprise-operations/kpis.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "3c2c02efacf44016c09e42c42d70ef113462b1b6f2eabd301be37d432d6664fb"
-    },
-    {
-      "path": "tests/features/hospitality/breakfast.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "cee0386bac1ef2b3c0145aab8e5ef06bac663e906c7c33a64a312516e210f5ab"
-    },
-    {
-      "path": "tests/features/hospitality/foodops/acceptance.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "1800f3c04b865f69aa1628a8c971b9b3575af163010d85c61a3f7f2650c712e4"
-    },
-    {
-      "path": "tests/features/hospitality/foodops/invariants.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "c3c3b3687f399462e7aba9b19669da4138bc8606410b4c4351c0c2dcfe5e60a5"
-    },
-    {
-      "path": "tests/features/hospitality/kpi.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "dc1a479db0ac4fe583abf03a0800cf7616257a99e11fc521d98adceb40294927"
-    },
-    {
-      "path": "tests/features/hospitality/late-arrival.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "806bc8cc7e1359ebc159d3bd835a20faefa5d0fd6497416f7d9dacd65ebec88d"
-    },
-    {
-      "path": "tests/features/hospitality/reconciliation.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "2cbdc812c71d53c7dca17ec47131fb11da2268a5df5800e1c037e33e3820073c"
-    },
-    {
-      "path": "tests/features/hospitality/synthetic-data.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "ad034a971d39893e49545c554dfdf52576f8a41baf718f289d9cbcf233abb0b0"
-    },
-    {
-      "path": "tests/features/hospitality/workflow.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "dd6177d5c05b513c90f86113a95492e88cdfb876f520d7a01085fb4e9c35f1dc"
-    },
-    {
-      "path": "tests/features/warehouse/acceptance.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "07cecf1ee4f6857fab767a59b1339a66e5ea0e40ee1ad361f7adc3fab5fbe614"
-    },
-    {
-      "path": "tests/features/warehouse/invariants.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "6a4370fb518b2038dc64f7542396c2b2264a51a6c773701a5829cf52e29a640d"
-    },
-    {
-      "path": "tests/features/warehouse/phase81-validity.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "0edf1a41906bc7d4000405b7b79005750d3cf2d02260218a8a592f36a1d33c09"
-    },
-    {
-      "path": "tests/features/warehouse/phase82-acceptance.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "93177b658f6608fd223688ef3551935bac8cae3534a5f2c30939306c01a1d977"
-    },
-    {
-      "path": "tests/publication/publication-package.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "ee710dac43eae8d6ed752dbbae2700cf36941998c7d3c5d670e4c0385bd20c2f"
-    },
-    {
-      "path": "tests/security/privacy-audit.test.ts",
-      "artifactId": "ART-SW-TESTS",
-      "license": "Apache-2.0",
-      "sha256": "8bc5b1130d7d70f77851072676a1b2db02ca5e1eee0f6c3956e59d415e65f7b6"
-    },
-    {
       "path": "THIRD-PARTY-NOTICES",
       "artifactId": "ART-DOC-ROOT",
       "license": "CC-BY-4.0",
       "sha256": "4a5610c5b5ffcec1d5b8e683ddc48b381ac2469f0b365efa44ba7bc9cedf74b0"
-    },
-    {
-      "path": "tsconfig.app.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "062497397ba523985cc49bb81cee006049a77cd11fca239c8b34a3a7a2b2b4cb"
-    },
-    {
-      "path": "tsconfig.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
-    },
-    {
-      "path": "tsconfig.node.json",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
-    },
-    {
-      "path": "vite.config.ts",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "0c03207436c9eb3f2f35ec9ff13d17c6ae7e4c8d46ad394a556578cf12c80d74"
-    },
-    {
-      "path": "vitest.config.ts",
-      "artifactId": "ART-SW-BUILD",
-      "license": "Apache-2.0",
-      "sha256": "fd4e6b9b2741c7660fa8fdf95013b31763e2451884be447c65853650b56f42f8"
     }
   ]
 }

@@ -33,10 +33,10 @@
   "artifacts": [
     {
       "artifactId": "ART-SW-SRC",
-      "path": "src/",
+      "path": "labs/src/",
       "materialClassification": "IA",
       "origin": "Independently developed portfolio reference software",
-      "provenance": "Git history Phases 6–10; owner ODR-010",
+      "provenance": "Git history Phases 6\u201310; owner ODR-010",
       "rightsHolder": "Portfolio owner (ODR-010 confirmation)",
       "rightsHolderConfirmed": true,
       "supportingAuthorization": "ODR-010; ODR-003/004/005",
@@ -58,12 +58,18 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from src/"
         }
       ]
     },
     {
       "artifactId": "ART-SW-TESTS",
-      "path": "tests/",
+      "path": "labs/tests/",
       "materialClassification": "IA",
       "origin": "Portfolio Vitest suites",
       "provenance": "Mirrors features/; CI-enforced",
@@ -88,12 +94,18 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from tests/"
         }
       ]
     },
     {
       "artifactId": "ART-SW-E2E",
-      "path": "e2e/",
+      "path": "labs/e2e/",
       "materialClassification": "IA",
       "origin": "Playwright e2e suites",
       "provenance": "Portfolio authored",
@@ -118,12 +130,18 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from e2e/"
         }
       ]
     },
     {
       "artifactId": "ART-SW-SCRIPTS",
-      "path": "scripts/",
+      "path": "labs/scripts/",
       "materialClassification": "IA",
       "origin": "Export and verification scripts",
       "provenance": "Portfolio authored",
@@ -148,15 +166,21 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from scripts/"
         }
       ]
     },
     {
       "artifactId": "ART-SW-BUILD",
-      "path": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/",
+      "path": "labs/package.json|labs/package-lock.json|labs/vite.config.ts|labs/vitest.config.ts|labs/playwright.config.ts|labs/tsconfig.json|labs/tsconfig.app.json|labs/tsconfig.node.json|labs/index.html|labs/.oxlintrc.json|labs/README.md|.github/",
       "materialClassification": "IA",
-      "origin": "Build and toolchain configuration, static public assets, env example template, CI/workflows",
-      "provenance": "Portfolio authored; npm deps remain THIRD_PARTY; .env.example contains no secrets",
+      "origin": "Build and toolchain configuration under labs/, CI workflows at repository root",
+      "provenance": "Portfolio authored; npm deps remain THIRD_PARTY",
       "rightsHolder": "Portfolio owner (ODR-010 confirmation)",
       "rightsHolderConfirmed": true,
       "supportingAuthorization": "ODR-010; ODR-003/004/005",
@@ -178,6 +202,12 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/"
         }
       ]
     },
@@ -186,7 +216,7 @@
       "path": "docs/governance/",
       "materialClassification": "IA",
       "origin": "Portfolio governance framework",
-      "provenance": "GOV-001…011",
+      "provenance": "GOV-001\u2026011",
       "rightsHolder": "Portfolio owner (ODR-010 confirmation)",
       "rightsHolderConfirmed": true,
       "supportingAuthorization": "ODR-010; ODR-003/004/005",
@@ -303,7 +333,7 @@
     },
     {
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
-      "path": "docs/audit/phase-11/",
+      "path": "docs/archive/phase-11/",
       "materialClassification": "IA",
       "origin": "Sanitized audit suite (excluding restricted/)",
       "provenance": "Phase 11 / 11.1",
@@ -329,6 +359,12 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from docs/audit/phase-11/"
         }
       ]
     },
@@ -364,7 +400,7 @@
     },
     {
       "artifactId": "ART-DOC-AUDITS",
-      "path": "docs/audits/",
+      "path": "docs/archive/README.md|docs/archive/phase5-scientific-integrity.md|docs/archive/phase92-documentation-gap-matrix.md|docs/archive/phase92-source-provenance-audit.md|docs/archive/phase10-ovr-004-006-resolution.md",
       "materialClassification": "IA",
       "origin": "Historical audit markdown",
       "provenance": "Portfolio authored",
@@ -384,6 +420,12 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from docs/audits/"
         }
       ]
     },
@@ -450,7 +492,7 @@
     },
     {
       "artifactId": "ART-DATA-FIXTURES",
-      "path": "src/features/hospitality/fixtures/|src/features/hospitality/foodops/fixtures/|src/features/warehouse/fixtures/|src/features/enterprise-operations/fixtures/|src/features/digital-business-hub/fixtures/",
+      "path": "labs/src/features/hospitality/fixtures/|labs/src/features/hospitality/foodops/fixtures/|labs/src/features/warehouse/fixtures/|labs/src/features/enterprise-operations/fixtures/|labs/src/features/digital-business-hub/fixtures/",
       "materialClassification": "IA",
       "origin": "In-code synthetic seed fixtures (SEED=42)",
       "provenance": "Portfolio authored; overlapping software license Apache-2.0 for TS sources",
@@ -476,6 +518,12 @@
           "event": "Phase 12.1 owner independent-development confirmation",
           "status": "CLEARED",
           "note": "Cleared under ODR-010; license applied path-scoped"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "CLEARED",
+          "note": "Path updated from src/features/hospitality/fixtures/|src/features/hospitality/foodops/fixtures/|src/features/warehouse/fixtures/|src/features/enterprise-operations/fixtures/|src/features/digital-business-hub/fixtures/"
         }
       ]
     },
@@ -666,7 +714,7 @@
     },
     {
       "artifactId": "ART-EXCL-PHASE11-RESTRICTED",
-      "path": "docs/audit/phase-11/restricted/",
+      "path": "docs/archive/phase-11/restricted/",
       "materialClassification": "EXCL",
       "origin": "Local-only sensitive audit companion",
       "provenance": "Gitignored except README; SENSITIVE-FINDINGS.local.md must never publish",
@@ -692,6 +740,12 @@
           "event": "Phase 12.1",
           "status": "EXCLUDED",
           "note": "Explicit exclusion preserved"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "v1.0.1 labs/ and docs/archive path migration (GOV-CHG-026)",
+          "status": "EXCLUDED",
+          "note": "Path updated from docs/audit/phase-11/restricted/"
         }
       ]
     },
@@ -710,7 +764,7 @@
       "status": "EXCLUDED",
       "outstandingRestrictions": [
         "Not SPDX-licensed as portfolio content",
-        "Will be part of future public exposure surface if visibility changes — confidentiality/privacy not waived",
+        "Will be part of future public exposure surface if visibility changes \u2014 confidentiality/privacy not waived",
         "Do not rewrite history"
       ],
       "decisionHistory": [
@@ -761,7 +815,7 @@
       "path": "(policy)",
       "materialClassification": "EXCL",
       "origin": "Unrelated proprietary project references",
-      "provenance": "AGENTS.md §2.2",
+      "provenance": "AGENTS.md \u00a72.2",
       "rightsHolder": null,
       "rightsHolderConfirmed": false,
       "supportingAuthorization": "ODR-001",
@@ -853,7 +907,7 @@
       "provenance": "Fetched from apache.org / creativecommons.org",
       "rightsHolder": "Apache Software Foundation / Creative Commons",
       "rightsHolderConfirmed": true,
-      "supportingAuthorization": "ODR-003…005",
+      "supportingAuthorization": "ODR-003\u2026005",
       "proposedLicense": null,
       "appliedLicense": null,
       "publicationEligibility": false,

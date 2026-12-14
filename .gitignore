@@ -1,16 +1,26 @@
 # Dependencies
 node_modules/
-.pnp
+.pnp/
 .pnp.js
 
-# Production build
+# Generated builds
 dist/
 dist-ssr/
 build/
 
-# Environment and secrets
+# TypeScript metadata
+*.tsbuildinfo
+
+# Caches
+.vite/
+.cache/
+.turbo/
+.eslintcache
+
+# Environment and credentials
 .env
-.env*.local
+.env.*
+!.env.example
 *.pem
 *.key
 *.cert
@@ -25,17 +35,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# OS and Editor
-.DS_Store
-Thumbs.db
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-.idea/
-*.sw?
-*.bak
-
-# Testing & Coverage
+# Test artifacts
 coverage/
 .nyc_output/
 test-results/
@@ -44,7 +44,31 @@ blob-report/
 playwright/.cache/
 _verify-png/
 case-studies/**/exports/_verify-png/
+labs/**/exports/_verify-png/
 
-# Phase 11 restricted audit companions (local-only; not for public release)
-docs/audit/phase-11/restricted/**
-!docs/audit/phase-11/restricted/README.md
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+
+# Operating system / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Local documentation companions
+*.local.md
+
+# Python tooling
+__pycache__/
+.venv/
+*.pyc
+
+# Restricted Phase 11 audit companions (local-only; not for public release)
+docs/archive/phase-11/restricted/**
+!docs/archive/phase-11/restricted/README.md

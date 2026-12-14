@@ -4,7 +4,7 @@
   "title": "Path-Level Licensing Manifest",
   "version": "1.1.0",
   "date": "2026-12-14",
-  "changeId": "GOV-CHG-024",
+  "changeId": "GOV-CHG-026",
   "policy": "Apply approved architecture only to CLEARED artifacts; path-level exceptions for EXCLUDED/THIRD_PARTY",
   "ownerDecisions": [
     "ODR-003",
@@ -56,7 +56,7 @@
   },
   "pathMappings": [
     {
-      "pathPattern": "src/",
+      "pathPattern": "labs/src/",
       "artifactId": "ART-SW-SRC",
       "proposedSpdx": "Apache-2.0",
       "appliedSpdx": "Apache-2.0",
@@ -64,7 +64,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "tests/",
+      "pathPattern": "labs/tests/",
       "artifactId": "ART-SW-TESTS",
       "proposedSpdx": "Apache-2.0",
       "appliedSpdx": "Apache-2.0",
@@ -72,7 +72,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "e2e/",
+      "pathPattern": "labs/e2e/",
       "artifactId": "ART-SW-E2E",
       "proposedSpdx": "Apache-2.0",
       "appliedSpdx": "Apache-2.0",
@@ -80,7 +80,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "scripts/",
+      "pathPattern": "labs/scripts/",
       "artifactId": "ART-SW-SCRIPTS",
       "proposedSpdx": "Apache-2.0",
       "appliedSpdx": "Apache-2.0",
@@ -88,7 +88,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig.json|tsconfig.app.json|tsconfig.node.json|index.html|.oxlintrc.json|public/|.env.example|.github/",
+      "pathPattern": "labs/package.json|labs/package-lock.json|labs/vite.config.ts|labs/vitest.config.ts|labs/playwright.config.ts|labs/tsconfig.json|labs/tsconfig.app.json|labs/tsconfig.node.json|labs/index.html|labs/.oxlintrc.json|labs/README.md|.github/",
       "artifactId": "ART-SW-BUILD",
       "proposedSpdx": "Apache-2.0",
       "appliedSpdx": "Apache-2.0",
@@ -128,7 +128,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "docs/audit/phase-11/",
+      "pathPattern": "docs/archive/phase-11/",
       "artifactId": "ART-DOC-PHASE11-SANITIZED",
       "proposedSpdx": "CC-BY-4.0",
       "appliedSpdx": "CC-BY-4.0",
@@ -144,7 +144,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "docs/audits/",
+      "pathPattern": "docs/archive/README.md|docs/archive/phase5-scientific-integrity.md|docs/archive/phase92-documentation-gap-matrix.md|docs/archive/phase92-source-provenance-audit.md|docs/archive/phase10-ovr-004-006-resolution.md",
       "artifactId": "ART-DOC-AUDITS",
       "proposedSpdx": "CC-BY-4.0",
       "appliedSpdx": "CC-BY-4.0",
@@ -168,7 +168,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "src/features/hospitality/fixtures/|src/features/hospitality/foodops/fixtures/|src/features/warehouse/fixtures/|src/features/enterprise-operations/fixtures/|src/features/digital-business-hub/fixtures/",
+      "pathPattern": "labs/src/features/hospitality/fixtures/|labs/src/features/hospitality/foodops/fixtures/|labs/src/features/warehouse/fixtures/|labs/src/features/enterprise-operations/fixtures/|labs/src/features/digital-business-hub/fixtures/",
       "artifactId": "ART-DATA-FIXTURES",
       "proposedSpdx": "CC0-1.0",
       "appliedSpdx": "CC0-1.0",
@@ -224,7 +224,7 @@
       "action": "APPLIED"
     },
     {
-      "pathPattern": "docs/audit/phase-11/restricted/",
+      "pathPattern": "docs/archive/phase-11/restricted/",
       "artifactId": "ART-EXCL-PHASE11-RESTRICTED",
       "proposedSpdx": null,
       "appliedSpdx": null,

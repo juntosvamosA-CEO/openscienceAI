@@ -34,26 +34,26 @@
       "category": "Tested",
       "context": "Synthetic domain engines in src/features/warehouse.",
       "verificationMethod": "Vitest invariants: dimension mismatch with sufficient volume; hard-constraint suite.",
-      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/invariants.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-WH-005",
       "claim": "Paired CRN synthetic experiments compare manual search, visibility, ranked recommendations and congestion-aware policies on identical seeded initial states; sample size equals replications; throughput is null when undefined.",
       "category": "Tested",
-      "context": "W08 Simulation Laboratory Phase 8.1 protocol — synthetic only.",
+      "context": "W08 Simulation Laboratory Phase 8.1 protocol \u2014 synthetic only.",
       "verificationMethod": "Vitest phase81-validity + acceptance paired-design assertions.",
-      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true,
       "notes": "Synthetic deltas are not measured warehouse improvements. Within-replication tasks are not independent observations."
     },
     {
       "id": "EVID-WH-006",
-      "claim": "Reference implementation demonstrates autonomy L0–L3 on synthetic data; L4–L5 remain conceptual and are blocked by governance gates.",
+      "claim": "Reference implementation demonstrates autonomy L0\u2013L3 on synthetic data; L4\u2013L5 remain conceptual and are blocked by governance gates.",
       "category": "Tested",
       "context": "W12 Governance autonomy cap L3.",
       "verificationMethod": "Vitest human approval boundary tests.",
-      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/invariants.test.ts",
       "testedInCi": true
     },
     {
@@ -62,7 +62,7 @@
       "category": "Tested",
       "context": "domain/inventory.ts",
       "verificationMethod": "Vitest inventory conservation tests.",
-      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/invariants.test.ts",
       "testedInCi": true
     },
     {
@@ -71,9 +71,9 @@
       "category": "Tested",
       "context": "W06 Productivity Intelligence + responsible-AI policy SOP.",
       "verificationMethod": "Unit assertions on disclaimer text; UI module W06.",
-      "artifactRef": "src/features/warehouse/application/productivity.ts",
+      "artifactRef": "labs/src/features/warehouse/application/productivity.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested because disclaimer behavior is asserted in CI (testedInCi true)."
+      "notes": "Phase 11.1: reclassified Implemented in Prototype \u2192 Tested because disclaimer behavior is asserted in CI (testedInCi true)."
     },
     {
       "id": "EVID-WH-009",
@@ -94,13 +94,13 @@
     },
     {
       "id": "EVID-WH-011",
-      "claim": "W01–W12 modules are present in the warehouse workbench with domain logic and documentation; Playwright E2E covers control-room, facility, storage, stow/approval, exception, experiment, knowledge and persistence paths (not every module surface as a dedicated form suite).",
+      "claim": "W01\u2013W12 modules are present in the warehouse workbench with domain logic and documentation; Playwright E2E covers control-room, facility, storage, stow/approval, exception, experiment, knowledge and persistence paths (not every module surface as a dedicated form suite).",
       "category": "Tested",
       "context": "src/features/warehouse + case-studies/warehouse-operations; Phase 11.1 claim narrowed to tested paths.",
       "verificationMethod": "Vitest acceptance + Playwright e2e/warehouse-workflows.spec.ts.",
-      "artifactRef": "e2e/warehouse-workflows.spec.ts",
+      "artifactRef": "labs/e2e/warehouse-workflows.spec.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested; qualified breadth vs actual E2E coverage."
+      "notes": "Phase 11.1: reclassified Implemented in Prototype \u2192 Tested; qualified breadth vs actual E2E coverage."
     },
     {
       "id": "EVID-WH-012",
@@ -108,7 +108,7 @@
       "category": "Tested",
       "context": "W11 keyword retrieval over local knowledgeDocs.",
       "verificationMethod": "Vitest knowledge assistant tests.",
-      "artifactRef": "tests/features/warehouse/invariants.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/invariants.test.ts",
       "testedInCi": true
     },
     {
@@ -117,17 +117,17 @@
       "category": "Tested",
       "context": "Phase 8.1 governance + command boundaries; Phase 11.1 audit-semantics qualification.",
       "verificationMethod": "Vitest phase81-validity approval/role suites.",
-      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1: ‘immutable’ clarified as descriptor binding + consume-once semantics; not production tamper-evident storage."
+      "notes": "Phase 11.1: \u2018immutable\u2019 clarified as descriptor binding + consume-once semantics; not production tamper-evident storage."
     },
     {
       "id": "EVID-WH-014",
       "claim": "Discrete contiguous-compartment placement rejects spatial fragmentation; reserved locations reject unrelated products; volume alone remains insufficient for fit.",
       "category": "Tested",
-      "context": "Phase 8.1 geometry model — not full 3D packing.",
+      "context": "Phase 8.1 geometry model \u2014 not full 3D packing.",
       "verificationMethod": "Vitest phase81 physical-fit suites.",
-      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true,
       "notes": "Orientation/rotation/weight/stacking assumptions documented; full 3D packing not claimed."
     },
@@ -137,7 +137,7 @@
       "category": "Tested",
       "context": "Phase 8.1 transactional inventory corrections.",
       "verificationMethod": "Vitest phase81 transactional suites.",
-      "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/phase81-validity.test.ts",
       "testedInCi": true
     },
     {
@@ -146,9 +146,9 @@
       "category": "Tested",
       "context": "Phase 8.2 final acceptance gates.",
       "verificationMethod": "Vitest phase82-acceptance + Playwright WH04/WH08/WH12.",
-      "artifactRef": "tests/features/warehouse/phase82-acceptance.test.ts",
+      "artifactRef": "labs/tests/features/warehouse/phase82-acceptance.test.ts",
       "testedInCi": true,
-      "notes": "Synthetic laboratory acceptance — not a validated real-world warehouse deployment."
+      "notes": "Synthetic laboratory acceptance \u2014 not a validated real-world warehouse deployment."
     }
   ],
   "gaps": [

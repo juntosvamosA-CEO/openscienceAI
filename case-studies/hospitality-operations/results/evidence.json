@@ -17,7 +17,7 @@
       "category": "Tested",
       "context": "Unit test suite comparing direct floating point vs integer cents.",
       "verificationMethod": "Automated Vitest assertion in CI/local runner.",
-      "artifactRef": "tests/features/hospitality/reconciliation.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/reconciliation.test.ts",
       "testedInCi": true
     },
     {
@@ -26,7 +26,7 @@
       "category": "Tested",
       "context": "breakfastEngine against synthetic dataset fixtures.",
       "verificationMethod": "Vitest unit tests validating multi-occupancy counts and cancellation exclusions.",
-      "artifactRef": "tests/features/hospitality/breakfast.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/breakfast.test.ts",
       "testedInCi": true
     },
     {
@@ -44,7 +44,7 @@
       "category": "Tested",
       "context": "FAIR data verification over 100 iterations.",
       "verificationMethod": "Automated assertion of byte-for-byte identical output over 100 iterations.",
-      "artifactRef": "tests/features/hospitality/synthetic-data.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/synthetic-data.test.ts",
       "testedInCi": true
     },
     {
@@ -53,16 +53,16 @@
       "category": "Tested",
       "context": "Guard clauses in kpiEngine verified by edge-case suite.",
       "verificationMethod": "Vitest assertions confirm finite non-NaN values for zero-room and zero-occupancy scenarios.",
-      "artifactRef": "tests/features/hospitality/kpi.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/kpi.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-HOSP-007",
-      "claim": "Governed workflow state machine correctly sequences INGESTION → VALIDATION → DISCREPANCY_CHECK → REPORT_GENERATED → PENDING_APPROVAL → APPROVED with simulated SHA-256 hash-chained audit entries.",
+      "claim": "Governed workflow state machine correctly sequences INGESTION \u2192 VALIDATION \u2192 DISCREPANCY_CHECK \u2192 REPORT_GENERATED \u2192 PENDING_APPROVAL \u2192 APPROVED with simulated SHA-256 hash-chained audit entries.",
       "category": "Tested",
       "context": "workflow tests verify state transitions, halt on discrepancy, and simulated human approval side-effects.",
       "verificationMethod": "Vitest assertions on WorkflowState shape, status codes, and audit log entries.",
-      "artifactRef": "tests/features/hospitality/workflow.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/workflow.test.ts",
       "testedInCi": true
     },
     {
@@ -71,7 +71,7 @@
       "category": "Tested",
       "context": "Late-arrival engine date-boundary edge cases on synthetic fixtures.",
       "verificationMethod": "Automated Vitest assertions for midnight crossover scenarios.",
-      "artifactRef": "tests/features/hospitality/late-arrival.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/late-arrival.test.ts",
       "testedInCi": true
     },
     {
@@ -80,9 +80,9 @@
       "category": "Tested",
       "context": "Anti-leakage scanner scoped to hospitality synthetic fixtures only (not whole-repo / all-case-study fixtures).",
       "verificationMethod": "Automated privacy audit Vitest suite over hospitality synthetic generators.",
-      "artifactRef": "tests/security/privacy-audit.test.ts",
+      "artifactRef": "labs/tests/security/privacy-audit.test.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1: narrowed from ‘public demonstrator fixtures’ to hospitality synthetic dataset scope actually scanned."
+      "notes": "Phase 11.1: narrowed from \u2018public demonstrator fixtures\u2019 to hospitality synthetic dataset scope actually scanned."
     }
   ]
 }

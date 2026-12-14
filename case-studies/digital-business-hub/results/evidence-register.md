@@ -4,7 +4,7 @@
 
 Do **not** edit claim wording here. Update `evidence.json` only.
 
-**Phase 10 integrity:** OVR-004–006 resolved in [`docs/audits/phase10-ovr-004-006-resolution.md`](../../../docs/audits/phase10-ovr-004-006-resolution.md). **Phase 10.1:** briefing-derived engagement facts reclassified to User-Reported; local TS reference logic Tested in CI (008, 011).
+**Phase 10 integrity:** OVR-004–006 resolved in [`docs/archive/phase10-ovr-004-006-resolution.md`](../../../docs/archive/phase10-ovr-004-006-resolution.md). **Phase 10.1:** briefing-derived engagement facts reclassified to User-Reported; local TS reference logic Tested in CI (008, 011).
 
 | Evidence ID | Classification | CI Tested | Notes |
 | :--- | :--- | :---: | :--- |

@@ -27,4 +27,4 @@ Keep `package.json` version, `CHANGELOG.md`, and Git history aligned without imp
    - cite a specific commit SHA and/or CI run URL.
 
 Baseline at Phase 6 information architecture: `0.5.0`.  
-Current package version: see `package.json` (must match latest CHANGELOG section).
+Current package version: see `labs/package.json` (must match latest CHANGELOG section).

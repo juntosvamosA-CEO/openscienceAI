@@ -4,7 +4,7 @@ message: >-
   Path-scoped licenses are documented in LICENSING.md (Apache-2.0 software,
   CC-BY-4.0 documentation, CC0-1.0 synthetic datasets).
 title: openscienceAI
-version: "1.0.0"
+version: "1.0.1"
 type: software
 license: "Apache-2.0"
 license-url: "https://www.apache.org/licenses/LICENSE-2.0.txt"

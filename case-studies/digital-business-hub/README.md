@@ -16,7 +16,7 @@
 | Capability model | [`research/eight-capabilities.md`](research/eight-capabilities.md) |
 | Architecture (target) | [`architecture/overview.md`](architecture/overview.md), ADRs under `adr/` |
 | Evidence (canonical) | [`results/evidence.json`](results/evidence.json) |
-| Phase 5 integrity remediation | [`docs/audits/phase10-ovr-004-006-resolution.md`](../../docs/audits/phase10-ovr-004-006-resolution.md) |
+| Phase 5 integrity remediation | [`docs/archive/phase10-ovr-004-006-resolution.md`](../../docs/archive/phase10-ovr-004-006-resolution.md) |
 
 ---
 

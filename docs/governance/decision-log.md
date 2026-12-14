@@ -187,3 +187,16 @@ This log records portfolio-level decisions that are not covered by individual Ar
 | **Change Reference** | GOV-CHG-025 |
 | **Owner Decision IDs** | ODR-013 |
 
+---
+
+### DEC-014 — Repository organization under labs/ (v1.0.1)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Relocate the executable laboratory toolchain under `labs/`, archive historical audits under `docs/archive/`, remove unused favicon and `.env.example`, and publish maintenance release v1.0.1 without rewriting history or changing v1.0.0. |
+| **Context** | Public v1.0.0 presented frontend configuration at the repository root ahead of the portfolio libraries. |
+| **Rationale** | Documentation-first information architecture for a research and engineering portfolio, with reproducible laboratories kept intact as a secondary surface. |
+| **Status** | Active |
+| **Change Reference** | GOV-CHG-026 |
+

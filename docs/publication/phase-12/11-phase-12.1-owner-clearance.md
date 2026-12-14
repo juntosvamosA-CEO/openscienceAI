@@ -17,7 +17,7 @@
 
 | Cleared (eligible) | Remains restricted / third-party |
 |--------------------|----------------------------------|
-| Reference software (`src/`, `tests/`, `e2e/`, `scripts/`, build configs) | `docs/audit/phase-11/restricted/**` (EXCLUDED) |
+| Reference software (`src/`, `tests/`, `e2e/`, `scripts/`, build configs) | `docs/archive/phase-11/restricted/**` (EXCLUDED) |
 | Portfolio governance/methodology/ADR/security/publication docs | Secrets / `.env*` (EXCLUDED) |
 | Case-study documentation, presentations, architectures (four projects) | Unrelated proprietary projects (EXCLUDED) |
 | Synthetic datasets / fixtures (SEED=42) | Vendor TARGET docs & npm packages (THIRD_PARTY — cite/notice only) |

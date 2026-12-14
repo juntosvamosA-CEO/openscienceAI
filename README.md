@@ -6,13 +6,15 @@ Maintained by **Luiz Paulo Estevez Todeschini**.
 
 openscienceAI is an independent portfolio of applied engineering, operational research, enterprise architecture, project management, and digital transformation. It publishes anonymized case studies and synthetic reference laboratories.
 
-GitHub is the primary experience. The website and interactive workbenches are supporting evidence. This repository is not a commercial product, and it does not claim production deployments or measured operational savings.
+GitHub is the primary experience. The executable laboratories under [`labs/`](labs/) are supporting evidence. This repository is not a commercial product, and it does not claim production deployments or measured operational savings.
 
-## What the portfolio investigates
+## Navigation
 
-How work breaks across systems of record, and how an engineer can respond with requirements, architecture, project control, and reproducible checks.
-
-Field observations and synthetic laboratory results are labeled separately. Claim text lives only in each study’s `results/evidence.json`.
+1. **[Case studies](case-studies/)** — professional project libraries  
+2. **[Research and methodology](docs/)** — governance, methods, decisions, security  
+3. **[Engineering laboratories](labs/)** — reproducible synthetic implementations  
+4. **[Contributing](CONTRIBUTING.md)** — collaboration and DCO  
+5. **[Citation](CITATION.cff)** and **[licensing](LICENSING.md)**
 
 ## Flagship case studies
 
@@ -23,45 +25,25 @@ Field observations and synthetic laboratory results are labeled separately. Clai
 | [AI-Native Enterprise Operations](case-studies/enterprise-operations/) | Multi-tenant operations | Customer operations and integration lack a governed tenancy and autonomy model | Enterprise architecture, integration, AI governance | Reference laboratory tested in CI. Not a corporate rollout. | [Documents](case-studies/enterprise-operations/documents/) | [Read](case-studies/enterprise-operations/documents/02-executive-presentation.md) · [PDF](case-studies/enterprise-operations/exports/Enterprise-Executive-Presentation-Slides.pdf) | [Read](case-studies/enterprise-operations/documents/07-architecture-blueprint.md) · [PDF](case-studies/enterprise-operations/exports/AI-Native-Enterprise-Operations-Strategic-Technical-Blueprint.pdf) | [Read](case-studies/enterprise-operations/documents/13-validation-experimental-results.md) · [PDF](case-studies/enterprise-operations/exports/Enterprise-Validation-Experimental-Results.pdf) |
 | [Digital Business Operations Hub](case-studies/digital-business-hub/) | SME consulting / made-to-order commerce | Reporting, relationships, and production status are not in one auditable workspace | Business analysis, Google Workspace, CRM, operational automation | Design plus local reference logic tested in CI. Workspace tenant not deployed. | [Documents](case-studies/digital-business-hub/documents/) | [Read](case-studies/digital-business-hub/documents/02-executive-presentation.md) · [PDF](case-studies/digital-business-hub/exports/Hub-Executive-Presentation-Slides.pdf) | [Read](case-studies/digital-business-hub/documents/07-architecture-blueprint.md) · [PDF](case-studies/digital-business-hub/exports/Hub-Technical-Blueprint.pdf) | [Read](case-studies/digital-business-hub/documents/13-validation-experimental-results.md) · [PDF](case-studies/digital-business-hub/exports/Hub-Validation-Experimental-Results.pdf) |
 
-The hospitality parent architecture (night audit and PMS/POS reconciliation, plus this F&B program) is [Hospitality Operations Intelligence](case-studies/hospitality-operations/). Technical identifiers for the F&B program remain `foodops` and `EVID-FOPS-*`. A scaffold for later studies is [`case-studies/_project-template/`](case-studies/_project-template/).
-
-Each flagship keeps the same fourteen deliverables: executive summary, executive presentation, operational research, project charter, business case, feasibility study, architecture blueprint, implementation playbook, project management plan, process engineering dossier, risk and compliance assessment, financial analysis, validation report, and methodology register. Markdown is the source. Project READMEs link a PDF when one exists.
+The hospitality parent architecture is [Hospitality Operations Intelligence](case-studies/hospitality-operations/). Technical identifiers for the F&B program remain `foodops` and `EVID-FOPS-*`.
 
 ## Method
 
 ```text
-Operational Immersion
-        ↓
-Problem Identification
-        ↓
-Business and Requirements Analysis
-        ↓
-Root Cause Investigation
-        ↓
-Research and Alternative Evaluation
-        ↓
-Solution Architecture
-        ↓
-Project Planning
-        ↓
-Reference Implementation
-        ↓
-Validation
-        ↓
-Results and Limitations
-        ↓
-Continuous Improvement
+Operational Immersion → Problem Identification → Business Analysis
+→ Root Cause Investigation → Research → Solution Architecture
+→ Project Planning → Reference Implementation → Validation
+→ Results and Limitations → Continuous Improvement
 ```
 
-Why each method was selected, and whether it was executed in this repository or reconstructed afterwards, is recorded in [`docs/governance/methodology-register.md`](docs/governance/methodology-register.md). Case dossiers use Lean, DMAIC, Gemba, SIPOC, BPMN, FMEA, charters, WBS, RACI, architecture decision records, and financial sensitivity analysis only where that use is documented. None of this is a certification or an institutional endorsement.
-
-Governance rules GOV-001 through GOV-011: [`docs/governance/governance-framework.md`](docs/governance/governance-framework.md).
+Methodology register: [`docs/governance/methodology-register.md`](docs/governance/methodology-register.md).  
+Governance (GOV-001 … GOV-011): [`docs/governance/governance-framework.md`](docs/governance/governance-framework.md).  
+Historical audits: [`docs/archive/`](docs/archive/).
 
 ## Reproduce
 
-Requirements: Node.js 20+ and npm 9+.
-
 ```bash
+cd labs
 npm ci
 npm test
 npm run typecheck
@@ -72,13 +54,11 @@ npm run verify:publication
 npm run test:e2e
 ```
 
-Laboratories use seed `42`. Money is calculated in integer cents. Regenerate PDFs with `npm run export:all-pdfs` when a document source changes.
+Details: [`labs/README.md`](labs/README.md). Laboratories use seed `42`. Money is calculated in integer cents.
 
 ## Contribute
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · [`SECURITY.md`](SECURITY.md)
-
-Issues cover bugs, research proposals, and improvements. A pull request should state the problem, the change, its objective, the method, the evidence, the validation performed, and the intellectual-property provenance.
 
 ## Licenses
 
@@ -89,14 +69,4 @@ Issues cover bugs, research proposals, and improvements. A pull request should s
 | Eligible synthetic data | [CC0-1.0](LICENSE-DATA) |
 | Third-party material | Original terms ([notices](THIRD-PARTY-NOTICES)) |
 
-Path map: [`LICENSING.md`](LICENSING.md). Citation: [`CITATION.cff`](CITATION.cff). History: [`CHANGELOG.md`](CHANGELOG.md). Historical audits: [`docs/audits/README.md`](docs/audits/README.md).
-
-## Repository map
-
-| Area | Path |
-|------|------|
-| Case studies | [`case-studies/`](case-studies/) |
-| Governance, methodology, decisions, security | [`docs/`](docs/) |
-| Reference laboratories | [`src/`](src/) |
-| Tests | [`tests/`](tests/), [`e2e/`](e2e/) |
-| Reproduction and publication checks | [`scripts/`](scripts/) |
+Path map: [`LICENSING.md`](LICENSING.md). Citation: [`CITATION.cff`](CITATION.cff). History: [`CHANGELOG.md`](CHANGELOG.md).

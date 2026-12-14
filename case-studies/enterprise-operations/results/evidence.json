@@ -9,7 +9,7 @@
       "context": "Anonymized professional experience predating this repository; not attributed to Client Aurora, Client Borealis, or any identifiable employer.",
       "verificationMethod": "Portfolio owner field memory; sanitized in strategic blueprint.",
       "testedInCi": false,
-      "notes": "Directional observation only — no facility counts or employer names."
+      "notes": "Directional observation only \u2014 no facility counts or employer names."
     },
     {
       "id": "EVID-EO-002",
@@ -24,28 +24,28 @@
       "claim": "Staging autonomy as L1 Assist through L4 Execute with explicit approval reduces governance risk versus launching unsupervised generative customer messaging in early pilots.",
       "category": "Inferred",
       "context": "Interpretation of responsible-AI and operations risk themes in July 2026 framing.",
-      "verificationMethod": "Logical inference; Marco 0–7 roadmap alignment.",
+      "verificationMethod": "Logical inference; Marco 0\u20137 roadmap alignment.",
       "testedInCi": false
     },
     {
       "id": "EVID-EO-004",
       "claim": "July 2026 blueprint assigned provider ownership of the operational intelligence layer while clients retain CRM, ITSM, and ERP systems of record.",
       "category": "Proposed",
-      "context": "research/strategic-blueprint.md; independent conceptual proposal — not approved corporate strategy.",
+      "context": "research/strategic-blueprint.md; independent conceptual proposal \u2014 not approved corporate strategy.",
       "verificationMethod": "Documentation review.",
       "testedInCi": false
     },
     {
       "id": "EVID-EO-005",
-      "claim": "Target architecture maps experience to Google CCAI Platform / Agent Assist / Workspace, agents to Gemini and ADK, integration to Application Integration / Apigee / Cloud Run / MCP-inspired gateway, data to Cloud Storage / Pub/Sub / Dataflow / BigQuery / Looker, and identity/security to Cloud Identity / IAM / MFA / IAP / VPC-SC / Sensitive Data Protection — as design targets only.",
+      "claim": "Target architecture maps experience to Google CCAI Platform / Agent Assist / Workspace, agents to Gemini and ADK, integration to Application Integration / Apigee / Cloud Run / MCP-inspired gateway, data to Cloud Storage / Pub/Sub / Dataflow / BigQuery / Looker, and identity/security to Cloud Identity / IAM / MFA / IAP / VPC-SC / Sensitive Data Protection \u2014 as design targets only.",
       "category": "Proposed",
       "context": "architecture/google-reference.md; not a deployed stack in OpenscienceAI.",
-      "verificationMethod": "Architecture documentation review against public Google Cloud product docs (2025–2026).",
+      "verificationMethod": "Architecture documentation review against public Google Cloud product docs (2025\u20132026).",
       "testedInCi": false
     },
     {
       "id": "EVID-EO-006",
-      "claim": "Proposed pilot envelope: one operation, one queue, one language, one knowledge domain, one integration path, approximately 20–50 agents, 6–8 weeks — historical design parameters without executed pilot in this repository.",
+      "claim": "Proposed pilot envelope: one operation, one queue, one language, one knowledge domain, one integration path, approximately 20\u201350 agents, 6\u20138 weeks \u2014 historical design parameters without executed pilot in this repository.",
       "category": "Proposed",
       "context": "project-management/pilot-design.md",
       "verificationMethod": "Historical blueprint reconstruction.",
@@ -57,18 +57,18 @@
       "category": "Tested",
       "context": "src/features/enterprise-operations fixtures and domain scope gates.",
       "verificationMethod": "Vitest tenant isolation suite.",
-      "artifactRef": "tests/features/enterprise-operations/isolation.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/isolation.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-EO-008",
-      "claim": "E01–E16 reference modules implement domain logic and synthetic state transitions in the enterprise workbench; Playwright E2E exercises command-center, ticket lifecycle, knowledge, QA, SLA, portal, L4 prepare/approve/execute, integration failure, CSAT unavailable, isolation note, evaluation lab, viewer denial, tenant switch and persistence paths — not every module panel as a dedicated form suite.",
+      "claim": "E01\u2013E16 reference modules implement domain logic and synthetic state transitions in the enterprise workbench; Playwright E2E exercises command-center, ticket lifecycle, knowledge, QA, SLA, portal, L4 prepare/approve/execute, integration failure, CSAT unavailable, isolation note, evaluation lab, viewer denial, tenant switch and persistence paths \u2014 not every module panel as a dedicated form suite.",
       "category": "Tested",
       "context": "src/features/enterprise-operations workbench; Phase 11.1 claim narrowed to tested paths.",
       "verificationMethod": "Module manifest + Playwright e2e/enterprise-workflows.spec.ts.",
-      "artifactRef": "e2e/enterprise-workflows.spec.ts",
+      "artifactRef": "labs/e2e/enterprise-workflows.spec.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested; qualified breadth vs actual E2E coverage."
+      "notes": "Phase 11.1: reclassified Implemented in Prototype \u2192 Tested; qualified breadth vs actual E2E coverage."
     },
     {
       "id": "EVID-EO-009",
@@ -76,7 +76,7 @@
       "category": "Tested",
       "context": "application/toolGateway.ts; domain/hash.ts; Phase 11.1 audit-semantics qualification.",
       "verificationMethod": "Vitest gateway and approval binding tests; Node crypto digest parity.",
-      "artifactRef": "tests/features/enterprise-operations/gateway.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/gateway.test.ts",
       "testedInCi": true,
       "notes": "Phase 11.1: audit receipts qualified as simulated client-side records."
     },
@@ -91,7 +91,7 @@
     },
     {
       "id": "EVID-EO-011",
-      "claim": "Marco 0–7 roadmap sequences discovery, identity/Workspace, contact-center pilot, data/BI, AI operations, integration fabric, client portal/commercial packaging, then scale — as proposed historical planning only.",
+      "claim": "Marco 0\u20137 roadmap sequences discovery, identity/Workspace, contact-center pilot, data/BI, AI operations, integration fabric, client portal/commercial packaging, then scale \u2014 as proposed historical planning only.",
       "category": "Proposed",
       "context": "research/strategic-blueprint.md",
       "verificationMethod": "Documentation review.",
@@ -103,16 +103,16 @@
       "category": "Tested",
       "context": "application/knowledge.ts + retrievalSafety.ts",
       "verificationMethod": "Vitest knowledge and evaluation lab scenarios.",
-      "artifactRef": "tests/features/enterprise-operations/knowledge.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/knowledge.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-EO-013",
-      "claim": "Canonical KPI registry computes AHT (excludes ACW), ACW, FCR (explicit flag; resolved≠FCR), reopen (previously-resolved denominator), transfer/escalation, SLA vs SLA_RISK, abandonment, backlog age, QA coverage as distinct assessed interactions, QA score, CPC, integration failure/freshness; returns unavailable for CSAT without surveys.",
+      "claim": "Canonical KPI registry computes AHT (excludes ACW), ACW, FCR (explicit flag; resolved\u2260FCR), reopen (previously-resolved denominator), transfer/escalation, SLA vs SLA_RISK, abandonment, backlog age, QA coverage as distinct assessed interactions, QA score, CPC, integration failure/freshness; returns unavailable for CSAT without surveys.",
       "category": "Tested",
       "context": "application/kpis.ts",
       "verificationMethod": "Vitest KPI assertions.",
-      "artifactRef": "tests/features/enterprise-operations/kpis.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/kpis.test.ts",
       "testedInCi": true
     },
     {
@@ -121,25 +121,25 @@
       "category": "Tested",
       "context": "application/integrationCenter.ts; toolGateway delivery_failed mapping",
       "verificationMethod": "Vitest integration failure tests.",
-      "artifactRef": "tests/features/enterprise-operations/integration.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/integration.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-EO-015",
-      "claim": "Eight specialized agents (Knowledge, Triage, QA, SLA Risk, Reporting, RCA, Compliance, Integration) declare contracts and run as deterministic_rules or lexical_retrieval — not live Gemini/LLM agents.",
+      "claim": "Eight specialized agents (Knowledge, Triage, QA, SLA Risk, Reporting, RCA, Compliance, Integration) declare contracts and run as deterministic_rules or lexical_retrieval \u2014 not live Gemini/LLM agents.",
       "category": "Tested",
       "context": "fixtures agentDefinitions + application/agents/catalog.ts",
       "verificationMethod": "Vitest agent registry + evaluation suite.",
-      "artifactRef": "tests/features/enterprise-operations/evaluation.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/evaluation.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-EO-016",
-      "claim": "Deterministic evaluation laboratory covers grounded answers, abstention, outdated knowledge, cross-tenant blocked access, prompt injection, invalid args, unauthorized writes, duplicates, expired approvals, integration failure, PII redaction and escalation — without claiming empirical LLM hallucination rates.",
+      "claim": "Deterministic evaluation laboratory covers grounded answers, abstention, outdated knowledge, cross-tenant blocked access, prompt injection, invalid args, unauthorized writes, duplicates, expired approvals, integration failure, PII redaction and escalation \u2014 without claiming empirical LLM hallucination rates.",
       "category": "Tested",
       "context": "application/evaluationLab.ts",
       "verificationMethod": "Vitest evaluation reproducibility.",
-      "artifactRef": "tests/features/enterprise-operations/evaluation.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/evaluation.test.ts",
       "testedInCi": true
     },
     {
@@ -148,7 +148,7 @@
       "category": "Tested",
       "context": "application/rca.ts",
       "verificationMethod": "Vitest RCA disclaimer assertion.",
-      "artifactRef": "tests/features/enterprise-operations/domain.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/domain.test.ts",
       "testedInCi": true
     },
     {
@@ -158,7 +158,7 @@
       "context": "storage/localStore PERSISTENCE_LIMITATION; AUTH_SIMULATION_DISCLAIMER; identityGovernance productionIsolationNote.",
       "verificationMethod": "UI copy + unit string assertions.",
       "testedInCi": true,
-      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested because isolation disclaimer strings are asserted in CI."
+      "notes": "Phase 11.1: reclassified Implemented in Prototype \u2192 Tested because isolation disclaimer strings are asserted in CI."
     },
     {
       "id": "EVID-EO-019",
@@ -166,7 +166,7 @@
       "category": "Tested",
       "context": "application/permissions.ts; governance.setRole blocked; storage/localStore enforceImportSecurity; results/phase91-acceptance.md",
       "verificationMethod": "Vitest isolation/domain/gateway suites + Playwright unauthorized viewer path.",
-      "artifactRef": "tests/features/enterprise-operations/isolation.test.ts",
+      "artifactRef": "labs/tests/features/enterprise-operations/isolation.test.ts",
       "testedInCi": true
     }
   ],
@@ -185,7 +185,7 @@
     },
     {
       "id": "GAP-EO-003",
-      "description": "Live CCAI Platform / Agent Assist / ADK deployment and measured pilot outcomes — intentionally out of scope for this reference laboratory.",
+      "description": "Live CCAI Platform / Agent Assist / ADK deployment and measured pilot outcomes \u2014 intentionally out of scope for this reference laboratory.",
       "priority": "P2",
       "owner": "Production program (Pending authorization)"
     }

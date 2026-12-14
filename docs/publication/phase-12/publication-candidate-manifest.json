@@ -4,7 +4,7 @@
   "title": "Publication Candidate Manifest",
   "version": "1.2.0",
   "date": "2026-12-14",
-  "changeId": "GOV-CHG-025",
+  "changeId": "GOV-CHG-026",
   "packageType": "existing-repository-preparation",
   "hosting": "EXISTING_GITHUB_REPOSITORY",
   "repository": "juntosvamosA-CEO/openscienceAI",

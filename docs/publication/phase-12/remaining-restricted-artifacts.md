@@ -4,7 +4,7 @@
 
 | Artifact ID | Path | Reason |
 |-------------|------|--------|
-| ART-EXCL-PHASE11-RESTRICTED | `docs/audit/phase-11/restricted/` | Local sensitive audit companion; never publish |
+| ART-EXCL-PHASE11-RESTRICTED | `docs/archive/phase-11/restricted/` | Local sensitive audit companion; never publish |
 | ART-EXCL-GIT-METADATA | `.git/` | Not SPDX-licensed content; retained under existing-repo hosting; owner accepts history (ODR-011) without waiving privacy |
 | ART-EXCL-ENV | `.env*` | Secrets |
 | ART-EXCL-UNRELATED | (policy) | AGENTS.md §2.2 boundary |

@@ -1,0 +1,173 @@
+/**
+ * Sanitized PDF export for FoodOps documentation (Phase 9.3).
+ * Markdown remains canonical.
+ */
+import { mkdir, readdir, writeFile, access } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  buildToc,
+  concatMarkdown,
+  firstParagraph,
+  mdBodyToHtml,
+  printPdf,
+  wrapDocumentHtml,
+} from './lib/pdf-export-common.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const foodops = path.join(root, 'case-studies/hospitality-operations/foodops');
+const outDir = path.join(foodops, 'exports');
+const docsDir = path.join(foodops, 'documents');
+
+const BANNER =
+  '<strong>OpenscienceAI / FoodOps 365</strong> — Sanitized reference documentation. Synthetic data only. Not a live Microsoft tenant deployment. No client identity.';
+
+async function exists(p) {
+  try {
+    await access(p);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function exportOne({ title, documentId, files, pdfName, mdName, version = '1.1' }) {
+  const md = await concatMarkdown(files, title);
+  const html = wrapDocumentHtml({
+    title,
+    documentId,
+    version,
+    revisionDate: '2026-12-14',
+    caseLabel: 'FoodOps 365',
+    bannerHtml: BANNER,
+    bannerClass: 'banner',
+    executiveSummary: firstParagraph(md),
+    bodyHtml: mdBodyToHtml(md),
+    tocHtml: buildToc(md),
+  });
+  if (mdName) await writeFile(path.join(outDir, mdName), md);
+  await printPdf(html, path.join(outDir, pdfName));
+}
+
+async function main() {
+  await mkdir(outDir, { recursive: true });
+
+  const playbookDir = path.join(foodops, 'implementation/playbook');
+  const chapters = (await readdir(playbookDir))
+    .filter((f) => /^chapter-\d+\.md$/.test(f))
+    .sort()
+    .map((f) => path.join(playbookDir, f));
+  await exportOne({
+    title: 'FoodOps Technical Implementation Playbook',
+    documentId: 'FOPS-PDF-PLAYBOOK',
+    files: chapters,
+    pdfName: 'FoodOps-Technical-Implementation-Playbook.pdf',
+    mdName: 'FoodOps-Technical-Implementation-Playbook.md',
+  });
+
+  const slideDir = path.join(foodops, 'presentation');
+  const slides = (await readdir(slideDir))
+    .filter((f) => /^slide-\d+\.md$/.test(f))
+    .sort()
+    .map((f) => path.join(slideDir, f));
+  await exportOne({
+    title: 'FoodOps Executive Presentation',
+    documentId: 'FOPS-PDF-EXEC-PRES',
+    files: slides,
+    pdfName: 'FoodOps-Executive-Presentation.pdf',
+    mdName: 'FoodOps-Executive-Presentation.md',
+  });
+
+  const pmDir = path.join(foodops, 'project-management');
+  const pmFiles = (await readdir(pmDir))
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .map((f) => path.join(pmDir, f));
+  const extras = [
+    path.join(foodops, 'processes/sipoc.md'),
+    path.join(foodops, 'processes/as-is-to-be.md'),
+    path.join(foodops, 'processes/bpmn.md'),
+    path.join(foodops, 'research/dmaic-plan.md'),
+    path.join(foodops, 'validation/pilot-gates.md'),
+    path.join(foodops, 'validation/uat-acceptance.md'),
+  ];
+  await exportOne({
+    title: 'FoodOps Project Management Dossier',
+    documentId: 'FOPS-PDF-PM-DOSSIER',
+    files: [...pmFiles, ...extras],
+    pdfName: 'FoodOps-Project-Management-Dossier.pdf',
+    mdName: 'FoodOps-Project-Management-Dossier.md',
+  });
+
+  const librarySpecs = [
+    ['01-executive-summary.md', 'FoodOps-Executive-Summary.pdf', 'FOPS-PDF-001'],
+    ['03-operational-research-report.md', 'FoodOps-Operational-Research-Report.pdf', 'FOPS-PDF-003'],
+    ['06-feasibility-study.md', 'FoodOps-Feasibility-Study.pdf', 'FOPS-PDF-006'],
+    ['09-project-management-plan.md', 'FoodOps-Project-Management-Plan.pdf', 'FOPS-PDF-009'],
+    ['11-risk-security-compliance-assessment.md', 'FoodOps-Risk-Security-Compliance.pdf', 'FOPS-PDF-011'],
+    ['13-validation-experimental-results.md', 'FoodOps-Validation-Experimental-Results.pdf', 'FOPS-PDF-013'],
+  ];
+  for (const [src, pdfName, documentId] of librarySpecs) {
+    const full = path.join(docsDir, src);
+    if (await exists(full)) {
+      await exportOne({
+        title: src.replace(/\.md$/, '').replace(/^\d+-/, '').replace(/-/g, ' '),
+        documentId,
+        files: [full],
+        pdfName,
+      });
+    }
+  }
+
+  // Standalone business case + financial analysis PDFs (canonical PM sources)
+  const businessCase = path.join(pmDir, 'business-case.md');
+  if (await exists(businessCase)) {
+    await exportOne({
+      title: 'FoodOps Business Case',
+      documentId: 'FOPS-PDF-BUSINESS-CASE',
+      files: [businessCase],
+      pdfName: 'FoodOps-Business-Case.pdf',
+    });
+  }
+  const financial = path.join(pmDir, 'tco-roi-sensitivity.md');
+  if (await exists(financial)) {
+    await exportOne({
+      title: 'FoodOps Financial Analysis and Sensitivity Model',
+      documentId: 'FOPS-PDF-FINANCIAL',
+      files: [financial],
+      pdfName: 'FoodOps-Financial-Analysis.pdf',
+    });
+  }
+
+  await writeFile(
+    path.join(outDir, 'README.md'),
+    `# FoodOps sanitized PDF exports
+
+Generated by \`npm run export:foodops-pdfs\` (Phase 9.3 — tables, links, Mermaid, TOC, page numbers).
+
+| Artifact | PDF | Editable source |
+|----------|-----|-----------------|
+| Executive Presentation (bound) | FoodOps-Executive-Presentation.pdf | presentation/slide-*.md |
+| Executive Presentation (slides) | FoodOps-Executive-Presentation-Slides.pdf | \`npm run export:presentation-slides\` |
+| Technical Playbook | FoodOps-Technical-Implementation-Playbook.pdf | implementation/playbook/chapter-*.md |
+| Project Management Dossier | FoodOps-Project-Management-Dossier.pdf | project-management/*.md (+ companions) |
+| Executive Summary | FoodOps-Executive-Summary.pdf | documents/01-executive-summary.md |
+| Operational Research | FoodOps-Operational-Research-Report.pdf | documents/03-*.md |
+| Business Case | FoodOps-Business-Case.pdf | project-management/business-case.md |
+| Feasibility Study | FoodOps-Feasibility-Study.pdf | documents/06-*.md |
+| Project Management Plan | FoodOps-Project-Management-Plan.pdf | documents/09-*.md |
+| Risk / Security / Compliance | FoodOps-Risk-Security-Compliance.pdf | documents/11-*.md |
+| Financial Analysis | FoodOps-Financial-Analysis.pdf | project-management/tco-roi-sensitivity.md |
+| Validation Results | FoodOps-Validation-Experimental-Results.pdf | documents/13-*.md |
+
+**Classification:** Sanitized reference documentation. No client identity. Not production deployment evidence. Markdown remains canonical.
+`
+  );
+
+  console.log('Wrote FoodOps PDFs to', outDir);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
