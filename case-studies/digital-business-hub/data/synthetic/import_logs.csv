@@ -1,0 +1,9 @@
+record_id,job_name,started_at,finished_at,status,rows_read,rows_upserted,rows_rejected,error_summary,checkpoint
+HEL-IMP-001,orders_incremental,2025-11-21T06:00:00Z,2025-11-21T06:02:14Z,success,16,15,1,Duplicate store_order_id SHOP-2025-11008,2025-11-21T05:59:59Z
+HEL-IMP-002,meta_campaign_csv,2025-11-20T07:30:00Z,2025-11-20T07:31:02Z,success,12,12,0,,2025-11-19
+HEL-IMP-003,google_ads_billing,2025-11-20T08:00:00Z,2025-11-20T08:00:45Z,success,8,8,0,,2025-11-19
+HEL-IMP-004,fulfillment_carrier_deutsche_post,2025-11-19T14:00:00Z,2025-11-19T14:01:30Z,partial,25,11,2,Invalid tracking format x2,2025-11-19T13:00:00Z
+HEL-IMP-005,orders_incremental,2025-11-14T06:00:00Z,2025-11-14T06:01:50Z,success,14,14,0,,2025-11-14T05:59:59Z
+HEL-IMP-006,ga4_supplement,2025-11-18T09:00:00Z,2025-11-18T09:00:22Z,failed,0,0,0,OAuth credential placeholder — not configured in local lab,
+HEL-IMP-007,product_costs_monthly,2025-11-01T05:00:00Z,2025-11-01T05:00:10Z,success,15,15,0,,2025-11
+HEL-IMP-008,orders_full_reconcile,2025-11-22T22:00:00Z,2025-11-22T22:03:01Z,success,18,18,0,,full

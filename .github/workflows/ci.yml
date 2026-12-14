@@ -37,6 +37,9 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Verify financial models
+        run: npm run verify:financial
+
       - name: Production build
         run: npm run build
 

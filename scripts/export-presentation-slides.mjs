@@ -47,12 +47,23 @@ const decks = [
     accent: '#1e3a5f',
     banner: 'Strategic proposal reconstruction · Not corporate-approved · TARGET mappings only',
   },
+  {
+    id: 'DBH',
+    dir: 'case-studies/digital-business-hub/presentation',
+    out: 'case-studies/digital-business-hub/exports/Hub-Executive-Presentation-Slides.pdf',
+    title: 'Digital Business Operations Hub — Executive Presentation',
+    accent: '#0f4c5c',
+    banner: 'Client Helix · Workspace-first consulting design · Not a live deployment · Synthetic figures only',
+  },
 ];
 
 function slideBodyHtml(md) {
   const lines = md.split(/\r?\n/);
   const html = [];
   let inList = false;
+  let inCode = false;
+  let codeLang = '';
+  let codeBuf = [];
   let i = 0;
   const close = () => {
     if (inList) {
@@ -60,8 +71,38 @@ function slideBodyHtml(md) {
       inList = false;
     }
   };
+  const flushCode = () => {
+    const body = codeBuf.join('\n');
+    if (codeLang === 'mermaid') {
+      html.push(`<div class="mermaid">${escapeHtml(body)}</div>`);
+    } else {
+      html.push(
+        `<pre><code class="lang-${escapeHtml(codeLang)}">${escapeHtml(body)}</code></pre>`
+      );
+    }
+    codeBuf = [];
+    codeLang = '';
+    inCode = false;
+  };
   while (i < lines.length) {
     const line = lines[i];
+    if (line.startsWith('```')) {
+      if (!inCode) {
+        close();
+        inCode = true;
+        codeLang = line.slice(3).trim().toLowerCase();
+        codeBuf = [];
+      } else {
+        flushCode();
+      }
+      i += 1;
+      continue;
+    }
+    if (inCode) {
+      codeBuf.push(line);
+      i += 1;
+      continue;
+    }
     if (/^#\s+/.test(line)) {
       close();
       html.push(`<h1>${inlineMd(line.replace(/^#\s+/, ''))}</h1>`);
@@ -117,6 +158,10 @@ async function exportDeck(deck) {
     );
   }
   const html = `<!doctype html><html><head><meta charset="utf-8"/><title>${escapeHtml(deck.title)}</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict', flowchart: { curve: 'basis' } });
+  </script>
   <style>
     @page { size: 13.333in 7.5in; margin: 0; }
     html, body { margin: 0; padding: 0; }
@@ -142,6 +187,9 @@ async function exportDeck(deck) {
       box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
     .slide-table th, .slide-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
     .slide-table th { background: color-mix(in srgb, ${deck.accent} 12%, white); color: #0f172a; }
+    .mermaid { margin: 0.08in 0 0.05in; text-align: center; }
+    .mermaid svg { max-width: 100%; max-height: 4.35in; height: auto; }
+    pre { font-size: 11pt; background: #f1f5f9; padding: 8px; white-space: pre-wrap; margin: 0.1in 0; }
     .foot { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.28in; font-size: 10pt; color: #64748b; }
   </style></head><body>${sections.join('\n')}</body></html>`;
 
@@ -149,7 +197,17 @@ async function exportDeck(deck) {
   await mkdir(path.dirname(outPath), { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.setContent(html, { waitUntil: 'load' });
+  await page.setContent(html, { waitUntil: 'networkidle' });
+  try {
+    await page.waitForFunction(
+      () =>
+        !document.querySelector('.mermaid:not([data-processed])') ||
+        document.querySelectorAll('.mermaid svg').length > 0,
+      { timeout: 12000 }
+    );
+  } catch {
+    /* no mermaid or CDN blocked */
+  }
   await page.pdf({
     path: outPath,
     width: '13.333in',

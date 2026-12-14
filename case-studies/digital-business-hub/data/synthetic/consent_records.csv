@@ -1,0 +1,11 @@
+record_id,contact_id,purpose,lawful_basis,status,captured_at,source_proof,withdrawn_at
+HEL-CNS-001,HEL-CNT-001,marketing_email,consent,granted,2024-03-15T09:05:00Z,checkout_v3.2,
+HEL-CNS-002,HEL-CNT-001,transactional,contract,granted,2024-03-15T09:05:00Z,checkout_v3.2,
+HEL-CNS-003,HEL-CNT-002,marketing_email,consent,granted,2024-05-03T11:10:00Z,checkout_v3.2,
+HEL-CNS-004,HEL-CNT-003,marketing_email,consent,withdrawn,2024-08-20T14:10:00Z,form_trade_v1,2025-09-01T08:00:00Z
+HEL-CNS-005,HEL-CNT-004,analytics,legitimate_interest,granted,2024-07-25T08:05:00Z,cookie_banner_v4,
+HEL-CNS-006,HEL-CNT-009,transactional,contract,granted,2025-08-01T00:00:00Z,internal_policy,
+HEL-CNS-007,HEL-CNT-011,marketing_email,consent,granted,2025-11-02T08:06:00Z,form_trade_v1,
+HEL-CNS-008,HEL-CNT-013,marketing_email,consent,granted,2025-11-06T11:05:00Z,newsletter_v2,
+HEL-CNS-009,HEL-CNT-010,marketing_sms,consent,expired,2025-10-08T12:05:00Z,sms_optin_v1,2025-11-01T00:00:00Z
+HEL-CNS-010,HEL-CNT-015,marketing_email,consent,granted,2025-11-18T14:05:00Z,checkout_v3.2,

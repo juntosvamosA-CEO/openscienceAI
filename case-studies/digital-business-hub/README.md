@@ -1,60 +1,182 @@
-# Digital Business Operations Hub
-## Centralizing Information, Workflows & Reporting for a European Business
+# Digital Business Operations Hub (Client Helix)
 
-> **Classification:** Anonymized technology consulting and solution-design case study.  
-> **Maturity Status:** Solution Design & Consulting.  
-> **Important Note:** This case study represents a consulting and architecture advisory engagement. No production deployment is claimed without independent client verification. All client details remain strictly anonymous.
-
----
-
-## 1. Business Problem & Current Workflow Limitations
-A European commercial business experienced severe information fragmentation across departmental silos. Over several years of growth, operational units had independently adopted disconnected spreadsheets, third-party marketing tools, and ad-hoc email communications.
-
-Key operational bottlenecks identified during technical discovery *(qualitative and consulting-estimate figures below are marked `Pending` formal client artifact verification)*:
-1. **Decentralized Spreadsheet Silos:** Multiple disconnected Google Sheets (estimated at 12+ during discovery; formal inventory `Pending` owner confirmation) existed across sales, marketing, and inventory, containing conflicting product codes and contradictory customer statuses.
-2. **Manual Weekly Reporting Overhead:** Administrative coordinators reported spending an estimated 6 to 8 hours each week extracting, cleaning, and copy-pasting numbers from marketing channels and sales logs to prepare an executive summary *(self-reported estimate; formal time-motion log `Pending`)*.
-3. **Delayed Inbound Lead Routing:** Web inquiry forms routed entries to an unmonitored spreadsheet, introducing multi-day delays (estimated at 24–48 hours during discovery; timestamp audit sample `Pending` owner confirmation) before sales representatives contacted prospective clients.
-4. **Lack of Access Control & Version Governance:** Sensitive pricing spreadsheets were shared via open links, risking accidental deletion and unauthorized overwrites.
+**Anonymized consulting and solution-design case study** for a European made-to-order e-commerce operator (“**Client Helix**”).  
+**Maturity:** Solution design and architecture advisory — **no production deployment** is claimed in this repository.  
+**Phase 10 baseline:** Workspace-first hub on Google Sheets, Apps Script, AppSheet, Forms, Sites, and Drive.
 
 ---
 
-## 2. Proposed Target Architecture
-Rather than proposing an unnecessarily complex and expensive enterprise data warehouse (e.g. Snowflake or BigQuery) that the small team could not maintain, the solution leverages a **governed Google Workspace architecture**:
+## Research lifecycle (Open Science alignment)
+
+| Stage | Location |
+|-------|----------|
+| Problem & discovery context | This README; [`research/source-provenance.md`](research/source-provenance.md) |
+| Research questions & hypotheses | [`research/hypotheses.md`](research/hypotheses.md) |
+| Historical design decisions | [`research/historical-design-choices.md`](research/historical-design-choices.md) |
+| Capability model | [`research/eight-capabilities.md`](research/eight-capabilities.md) |
+| Architecture (target) | [`architecture/overview.md`](architecture/overview.md), ADRs under `adr/` |
+| Evidence (canonical) | [`results/evidence.json`](results/evidence.json) |
+| Phase 5 integrity remediation | [`docs/audits/phase10-ovr-004-006-resolution.md`](../../docs/audits/phase10-ovr-004-006-resolution.md) |
+
+---
+
+## 1. Client context (verified discovery facts only)
+
+The following statements are the **only operational facts** retained at *Directly Observed* or equivalent without further owner artifact:
+
+| Fact | Evidence |
+|------|----------|
+| **No centralized operational information hub** — reporting, customer context, and production status were not governed in one auditable place | `EVID-HUB-001` |
+| **No dedicated CRM** at engagement start — relationships and pipeline were not tracked in a purpose-built system | `EVID-HUB-004` |
+| **WordPress-class public website** as the customer-facing channel (specific WooCommerce plugins **not** verified in repo) | `EVID-HUB-005` |
+| **Made-to-order production model** — fulfillment depends on bespoke or configurable line items, not pure stock picking | `EVID-HUB-006` |
+
+Statements that appeared in early drafts — exact spreadsheet counts (`12+`), weekly reporting hours (`6–8`), multi-day lead delays (`24–48h`), conflicting SKU masters, or open-link pricing exposure — are **removed from factual claims** and reclassified as **hypotheses requiring verification** (`research/hypotheses.md`, `EVID-HUB-010`). See Phase 10 OVR resolution.
+
+---
+
+## 2. Business problem
+
+Client Helix grew paid acquisition and custom product lines faster than its **information architecture**. Leadership needed trustworthy weekly performance packs, sales needed visibility into inbound interest and B2B opportunities, and operations needed production status that matched what customers paid for online — without funding a data platform team or replacing the existing store.
+
+**Core pain (qualitative):** fragmentation of operational truth across ad platforms, email, and ad-hoc Workspace files, with **no CRM** and **no single reporting spine** (`EVID-HUB-001`).
+
+---
+
+## 3. Customer journey & systems of record
+
+**Journey (design scope):**
 
 ```
-[ Inbound Lead Forms & Marketing Webhooks ]
-                     │
-                     ▼
-[ Layer B: Google Apps Script Event Triggers ] ──► Schema validation & deduplication
-                     │
-                     ▼
-[ Layer A & C: Master Governed Google Sheets ] ──► Named ranges, protected cells, change log
-                     │
-        ┌────────────┴────────────┐
-        ▼                         ▼
-[ Layer D: Google AppSheet ]   [ Layer E: Google Sites & Looker Studio ]
- Frontline Mobile/Web CRUD      Executive KPI & Marketing Performance Portal
+Acquisition → Website Visit → Purchase → Production → Delivery → Repeat Purchase
 ```
 
+| Domain | System of record (baseline design) | Hub role |
+|--------|-------------------------------------|----------|
+| Orders, payments, refunds | E-commerce platform (WordPress-backed store; REST/CSV import) | Reconcile; never overwrite paid totals from marketing imports |
+| Customer relationships & pipeline | Governed Sheets (`Contacts`, `Leads`, `Opportunities`) + AppSheet | CRM-lite with deduplication rules |
+| Production & fulfillment status | Sheets + AppSheet operational updates | Status aligned to order lines |
+| Marketing spend & platform metrics | Meta / Google Ads / GA4 + hub import tables | Periodic import; attribution is indicative only |
+| Executive KPIs | Sheets dashboards embedded in Sites | Consolidated review surface |
+
+Detail: ADR-HUB-002, [`architecture/data-model.md`](architecture/data-model.md), [`architecture/integrations.md`](architecture/integrations.md).
+
 ---
 
-## 3. Automation Candidates & Governance Model (Proposed Design)
-1. **Event-Driven Lead Dispatch:** Apps Script trigger (`onFormSubmit`) normalizes inbound leads, validates email formatting, and targets near-real-time alert routing (< 2 minutes design target) to the on-duty sales coordinator.
-2. **Automated Weekly Management Snapshot:** Time-driven cron trigger aggregates weekly transaction metrics into a locked `Management_Summary` sheet every Sunday night at 23:59.
-3. **Role-Based Row Security via AppSheet:** Field technicians and sales reps access operational data through AppSheet, ensuring they can only edit assigned records without direct access to sensitive financial master sheets.
+## 4. Eight capability areas
+
+The engagement organizes work into eight capabilities (full narrative: [`research/eight-capabilities.md`](research/eight-capabilities.md)):
+
+1. **Organized Workspace** — folder taxonomy, naming, shared drives, admin audit.  
+2. **CRM / B2B opportunity management** — leads, contacts, pipeline stages without standalone CRM SaaS.  
+3. **Made-to-order tracking** — order lines → production tasks → shipment state.  
+4. **Customer journeys** — funnel definitions tied to import keys (not platform-modeled revenue as SoR).  
+5. **Data quality & reconciliation** — validation scripts, exception queues, import logs.  
+6. **Marketing agency collaboration** — controlled exports and briefing templates in Drive/Docs.  
+7. **Governance & GDPR** — consent ledger, purpose limitation, retention policy placeholders pending legal review.  
+8. **Governed AI-assisted work** — optional Gemini-in-Workspace for drafts; human review mandatory.
 
 ---
 
-## 4. Target Expectations & Technical Limitations
+## 5. Simplified target architecture (authoritative baseline)
 
-| Metric / Dimension | Discovery Baseline (Self-Reported / Estimate) | Proposed Target Architecture (Unverified Target) |
-| :--- | :--- | :--- |
-| Weekly Report Assembly | ~6–8 hours/week manual compilation (`Pending` log) | Automated in Looker Studio (< 15 mins review target) |
-| Inbound Lead Handoff | ~24–48 hours latency (`Pending` sample) | < 2 minutes automated trigger target |
-| System Maintenance Cost | Fragmented SaaS subscriptions | Included in existing Google Workspace licensing |
-| Infrastructure Complexity | Decentralized permissions | Centralized Workspace admin with 2SV & audit logs |
+**In scope:** Google **Sheets**, **Apps Script**, **AppSheet**, **Forms**, **Sites**, **Drive**. Executive BI uses **Sheets chart dashboards** published through **Sites** (ADR-HUB-004).
 
-**Technical Dependencies & Quotas:**
-- Google Apps Script daily execution quota: 90 min/day runtime limit and 6 min/execution timeout.
-- Maximum cell limit of 10 million cells per Google Spreadsheet.
-- Scalability boundary: Sufficient for organizations with under 100,000 annual transaction rows; larger volumes warrant migration to Cloud SQL / BigQuery.
+**Explicitly excluded from baseline** unless Client Helix funds a separate infrastructure phase:
+
+| Excluded | Rationale |
+|----------|-----------|
+| Looker Studio | Avoid parallel BI stack; Sheets + Sites suffice at current volume |
+| BigQuery / Cloud SQL | No warehouse-first design |
+| Cloud Run / dedicated GCP compute | No always-on custom services for core workflows |
+| Standalone CRM (Salesforce, HubSpot, …) | CRM-lite stays in Workspace |
+| Paid iPaaS middleware | Orchestration stays in Apps Script for auditability |
+| E-commerce platform replacement | Store remains transactional SoR |
+
+**Allowed:** Minimal Google Cloud project setup **only** to enable APIs (e.g. GA4 Data API, Google Ads API) — configuration, not dedicated data infrastructure.
+
+```mermaid
+flowchart TB
+  subgraph sor [External systems of record]
+    STORE[E-commerce store - WordPress class]
+    ADS[Meta and Google Ads]
+    GA[GA4]
+  end
+  subgraph ws [Google Workspace hub]
+    FORMS[Forms]
+    SCRIPT[Apps Script]
+    SHEETS[Sheets master tables and dashboards]
+    APPSHEET[AppSheet]
+    SITES[Sites executive portal]
+    DRIVE[Drive governance artifacts]
+  end
+  STORE -->|CSV or REST| SCRIPT
+  ADS --> SCRIPT
+  GA --> SCRIPT
+  FORMS --> SCRIPT
+  SCRIPT --> SHEETS
+  SHEETS --> APPSHEET
+  SHEETS --> SITES
+  SHEETS --> DRIVE
+```
+
+Layered model and quotas: [`architecture/overview.md`](architecture/overview.md).
+
+---
+
+## 6. Automation & governance (proposed design)
+
+| Pattern | Mechanism | Evidence / status |
+|---------|-----------|-------------------|
+| Inbound lead normalization | `onFormSubmit` Apps Script trigger, schema validation, dedup | `EVID-HUB-002` — **&lt;2 min** coordinator alert is an **unverified design target** (OVR-006) |
+| Scheduled management rollup | Time-driven script → locked `Management_Summary` tab | Proposed in Apps Script docs; KPI snapshot logic mirrored in TypeScript (`Tested` in CI) |
+| Field / mobile updates | AppSheet row filters, no direct edit on financial masters | `EVID-HUB-003` |
+| Weekly executive pack | Sheets charts + Sites embeds; PDF/export optional | `EVID-HUB-009` |
+
+**Operational guardrails:** least-privilege Workspace groups, 2SV, Drive audit logs, `Import logs` sheet for integration traceability.
+
+---
+
+## 7. Technical boundaries (design-time)
+
+| Constraint | Implication |
+|------------|-------------|
+| Apps Script 6 min / execution, daily runtime quotas | Batch imports; idempotent resumes via `Import logs` |
+| ~10M cells / spreadsheet | Archival policy; not OLTP |
+| AppSheet licensing | May carry incremental cost — verify Client Helix subscription |
+| Attribution vs orders | Platform conversion values are diagnostic; **order revenue** comes from store import only |
+
+---
+
+## 8. Validation status in this portfolio
+
+| Item | Status |
+|------|--------|
+| Architecture diagrams & ADRs | Documented target (`Proposed`) |
+| Professional document library (01–14) | [`documents/`](documents/) + [`exports/`](exports/) |
+| Local TypeScript reference logic | `src/features/digital-business-hub/` — reconciliation, dedup, KPIs, attribution (`Tested` in CI) |
+| Synthetic fixtures | `data/synthetic/` (SEED=42) |
+| Apps Script examples | Documented as **pending Workspace validation** — not deployed to Client Helix |
+| Client production rollout | **Not claimed** |
+
+---
+
+## 9. Related documents
+
+| Audience | Start here |
+|----------|------------|
+| Executives | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) · [PDF](exports/Hub-Executive-Summary.pdf) |
+| Engineers | [`architecture/overview.md`](architecture/overview.md) · [Blueprint PDF](exports/Hub-Technical-Blueprint.pdf) |
+| Project managers | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) |
+| Full library | [`documents/README.md`](documents/README.md) |
+| Evidence SSOT | [`results/evidence.json`](results/evidence.json) |
+| ADRs | [`adr/`](adr/) · [`ADR-HUB-001`](adr/ADR-HUB-001-workspace-first-baseline.md) · [`ADR-HUB-004`](adr/ADR-HUB-004-sheets-bi-baseline.md) |
+
+---
+
+## 10. Limitations & future work
+
+- Confirm or retire spreadsheet-sprawl and lead-latency hypotheses with anonymized inventories or timestamp studies (`research/hypotheses.md`).  
+- Legal review of consent, retention, and processor roles before any production cutover.  
+- Pilot one integration path (store orders → hub) before marketing API breadth.  
+- If order lines exceed Sheets comfort zone, revisit warehouse options as a **separate** ADR — not assumed here.

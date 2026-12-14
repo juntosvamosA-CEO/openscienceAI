@@ -1,0 +1,11 @@
+record_id,title,assignee_email,due_at,status,related_entity,priority
+HEL-TSK-001,Resolve duplicate SHOP-2025-11008 import,finance@client-helix.invalid,2025-11-12T17:00:00Z,open,recon:HEL-REC-001,high
+HEL-TSK-002,Call qualified lead FRM-90004,sales.coordinator@client-helix.invalid,2025-11-08T12:00:00Z,done,lead:HEL-LED-004,normal
+HEL-TSK-003,Schedule install for HEL-ORD-012,ops.lead@client-helix.invalid,2025-11-25T09:00:00Z,open,order:HEL-ORD-012,high
+HEL-TSK-004,Investigate missing fulfillment HEL-ORD-012,ops.lead@client-helix.invalid,2025-11-22T09:00:00Z,open,recon:HEL-REC-003,high
+HEL-TSK-005,Refresh Meta CSV import token,hub-admin@client-helix.invalid,2025-11-30T08:00:00Z,open,import:meta_csv,low
+HEL-TSK-006,Review refund on HEL-ORD-011,finance@client-helix.invalid,2025-11-16T15:00:00Z,investigating,order:HEL-ORD-011,normal
+HEL-TSK-007,Weekly snapshot PDF proofread,marketing@client-helix.invalid,2025-11-24T08:00:00Z,open,report:weekly_snapshot,normal
+HEL-TSK-008,Merge duplicate contact pair Julien, sales.coordinator@client-helix.invalid,2025-11-10T10:00:00Z,open,contact:HEL-CNT-002,high
+HEL-TSK-009,Validate COGS upload November,finance@client-helix.invalid,2025-11-05T12:00:00Z,done,table:Product_costs,normal
+HEL-TSK-010,Consent audit for campaign META-1002,dpo@client-helix.invalid,2025-11-20T17:00:00Z,open,campaign:META-1002,high

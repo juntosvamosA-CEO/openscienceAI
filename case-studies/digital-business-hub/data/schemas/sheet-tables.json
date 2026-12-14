@@ -1,0 +1,87 @@
+{
+  "workbook_id": "helix-master-synthetic",
+  "timezone": "Europe/Berlin",
+  "currency_default": "EUR",
+  "tables": [
+    {
+      "table_id": "Contacts",
+      "primary_key": "record_id",
+      "columns": ["record_id", "organization_id", "first_name", "last_name", "email", "phone_e164", "locale", "lifecycle_stage", "store_customer_id", "marketing_opt_in", "dedup_hash", "is_internal_test", "is_deleted", "created_at"]
+    },
+    {
+      "table_id": "Organizations",
+      "primary_key": "record_id",
+      "columns": ["record_id", "legal_name", "country_code", "vat_id", "segment", "default_payment_terms", "created_at"]
+    },
+    {
+      "table_id": "Leads",
+      "primary_key": "record_id",
+      "columns": ["record_id", "contact_id", "channel", "status", "qualification_score", "assigned_to", "form_response_id", "duplicate_of", "created_at"]
+    },
+    {
+      "table_id": "Opportunities",
+      "primary_key": "record_id",
+      "columns": ["record_id", "contact_id", "organization_id", "stage", "expected_value_cents", "currency", "close_date", "lost_reason", "linked_order_id", "opened_at"]
+    },
+    {
+      "table_id": "Orders",
+      "primary_key": "record_id",
+      "columns": ["record_id", "store_order_id", "contact_id", "order_placed_at", "order_status", "gross_revenue_cents", "discount_cents", "tax_cents", "shipping_cents", "refund_cents", "net_revenue_cents", "currency", "payment_status", "is_deleted"]
+    },
+    {
+      "table_id": "Order_items",
+      "primary_key": "record_id",
+      "columns": ["record_id", "order_id", "store_line_id", "sku", "product_name", "quantity", "unit_price_cents", "line_total_cents", "configuration_json"]
+    },
+    {
+      "table_id": "Production_status",
+      "primary_key": "record_id",
+      "columns": ["record_id", "order_id", "order_item_id", "status", "promised_ship_date", "blocker_code", "updated_by", "updated_at"]
+    },
+    {
+      "table_id": "Fulfillment",
+      "primary_key": "record_id",
+      "columns": ["record_id", "order_id", "carrier", "tracking_number", "shipped_at", "delivered_at", "fulfillment_status", "fulfillment_cost_cents"]
+    },
+    {
+      "table_id": "Campaign_performance",
+      "primary_key": "record_id",
+      "columns": ["record_id", "platform", "campaign_id", "campaign_name", "period_start", "period_end", "impressions", "clicks", "platform_conversions", "platform_conversion_value_cents", "attribution_transaction_id", "sessions"]
+    },
+    {
+      "table_id": "Advertising_spend",
+      "primary_key": "record_id",
+      "columns": ["record_id", "platform", "campaign_id", "spend_cents", "currency", "invoice_period", "period_start", "period_end"]
+    },
+    {
+      "table_id": "Product_costs",
+      "primary_key": "record_id",
+      "columns": ["record_id", "sku", "effective_from", "unit_cogs_cents", "material_notes"]
+    },
+    {
+      "table_id": "Consent_records",
+      "primary_key": "record_id",
+      "columns": ["record_id", "contact_id", "purpose", "lawful_basis", "status", "captured_at", "source_proof", "withdrawn_at"]
+    },
+    {
+      "table_id": "Tasks",
+      "primary_key": "record_id",
+      "columns": ["record_id", "title", "assignee_email", "due_at", "status", "related_entity", "priority"]
+    },
+    {
+      "table_id": "Import_logs",
+      "primary_key": "record_id",
+      "columns": ["record_id", "job_name", "started_at", "finished_at", "status", "rows_read", "rows_upserted", "rows_rejected", "error_summary", "checkpoint"]
+    },
+    {
+      "table_id": "Reconciliation_exceptions",
+      "primary_key": "record_id",
+      "columns": ["record_id", "exception_type", "severity", "store_order_id", "expected_value", "actual_value", "status", "assigned_to", "opened_at"]
+    },
+    {
+      "table_id": "KPI_definitions",
+      "primary_key": "record_id",
+      "columns": ["record_id", "kpi_code", "version", "effective_from", "formula_doc", "eligible_filters", "owner"]
+    }
+  ]
+}

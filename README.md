@@ -14,7 +14,7 @@ This repository is the **primary deliverable**. Interactive workbenches and exec
 
 | Dimension | Focus |
 |-----------|--------|
-| Domains | Hospitality / F&B operations · Automated fulfillment · Multi-tenant enterprise operations |
+| Domains | Hospitality / F&B operations · Automated fulfillment · Multi-tenant enterprise operations · SME Workspace digital hubs |
 | Disciplines | Operational immersion · Business analysis · Solution architecture · Project management · Deterministic engineering · Governed AI assistance |
 | Scientific posture | NASA Open Science 101–aligned lifecycle; FAIR evidence registers; explicit fact / hypothesis / prototype / Pending separation |
 | Non-claims | No client identities · No forged approvals · No measured production ROI presented as fact · Prototypes ≠ production deployments |
@@ -44,7 +44,7 @@ Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/eviden
 | **FoodOps 365** (flagship F&B) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
 | **AI-Augmented Warehouse Operations** | Stow/pick asymmetry, slotting feasibility, synthetic policy simulation | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) · [`documents/`](case-studies/warehouse-operations/documents/) | `#warehouse` W01–W12 |
 | **AI-Native Enterprise Operations** | Multi-tenant ops intelligence; L1–L4 autonomy; integration gateway | [`case-studies/enterprise-operations/`](case-studies/enterprise-operations/) · [`documents/`](case-studies/enterprise-operations/documents/) | `#enterprise` E01–E16 |
-| **Digital Business Operations Hub** | Consulting / solution design (docs-oriented) | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) | — |
+| **Digital Business Operations Hub** | Workspace-first consulting design for made-to-order e-commerce (Client Helix) | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) · [`documents/`](case-studies/digital-business-hub/documents/) | Local TS reference logic (`src/features/digital-business-hub/`) — no large React workbench |
 | **Project template** | Reusable scaffold | [`case-studies/_project-template/`](case-studies/_project-template/) | — |
 
 All hospitality, warehouse, and enterprise materials are **anonymized**. Synthetic tenants and fixtures do not reproduce real properties, warehouses, or BPO clients.
@@ -69,6 +69,7 @@ Operational Immersion → Field Observation → Problem Identification
 | Hospitality / FoodOps | European hotel & serviced-apartment operations (2026 Q3–Q4) | Direct participation; qualitative observations; no formal time-motion study retained |
 | Warehouse | Highly automated European e-commerce fulfillment (August 2026) | Sanitized field reconstruction; systems of record not accessed |
 | Enterprise | Strategic proposal (July 2026) + portfolio laboratory | Conceptual proposal **not** corporate-approved strategy |
+| Digital Business Hub | October 2026 Workspace proposal reconstruction | Consulting design; discovery workshop proposed not completed; synthetic validation only |
 
 Detail: [`docs/methodology/operational-discovery.md`](docs/methodology/operational-discovery.md).
 

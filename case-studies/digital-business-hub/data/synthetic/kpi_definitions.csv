@@ -1,0 +1,11 @@
+record_id,kpi_code,version,effective_from,formula_doc,eligible_filters,owner
+HEL-KPI-001,NET_REVENUE,1,2025-01-01,kpi-formulas.md#1-net-revenue-net_revenue,"{""order_status"":[""processing"",""completed""]}",finance@client-helix.invalid
+HEL-KPI-002,ORDER_COUNT,1,2025-01-01,kpi-formulas.md#2-order-count-order_count,{},finance@client-helix.invalid
+HEL-KPI-003,AOV,1,2025-01-01,kpi-formulas.md#3-average-order-value-aov,{},finance@client-helix.invalid
+HEL-KPI-004,AD_SPEND,1,2025-01-01,kpi-formulas.md#4-ad-spend-ad_spend,"{""platforms"":[""meta"",""google_ads""]}",marketing@client-helix.invalid
+HEL-KPI-005,ROAS,1,2025-01-01,kpi-formulas.md#5-roas-roas,{},marketing@client-helix.invalid
+HEL-KPI-006,CAC,1,2025-01-01,kpi-formulas.md#6-cac-cac,{},marketing@client-helix.invalid
+HEL-KPI-007,GROSS_MARGIN,1,2025-01-01,kpi-formulas.md#7-gross-margin-gross_margin,{},finance@client-helix.invalid
+HEL-KPI-008,LEAD_CONVERSION,1,2025-01-01,kpi-formulas.md#11-lead-conversion-lead_conversion,{},sales.coordinator@client-helix.invalid
+HEL-KPI-009,OPEN_RECON,1,2025-01-01,kpi-formulas.md#14-reconciliation-discrepancies-recon_count,{},hub-admin@client-helix.invalid
+HEL-KPI-010,PLATFORM_ROAS_META,1,2025-01-01,kpi-formulas.md#5-roas-roas-diagnostic,{},marketing@client-helix.invalid
