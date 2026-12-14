@@ -4,10 +4,12 @@ import { resolve } from 'node:path';
 import {
   ALL_EVIDENCE_REGISTERS,
   DIGITAL_HUB_EVIDENCE,
+  ENTERPRISE_EVIDENCE,
   FOODOPS_EVIDENCE,
   HOSPITALITY_EVIDENCE,
   PORTFOLIO_EVIDENCE,
   PORTFOLIO_EVIDENCE_GAPS,
+  WAREHOUSE_EVIDENCE,
 } from '../../src/content/evidenceCatalog';
 import {
   assertArtifactRefsExist,
@@ -192,14 +194,32 @@ describe('Canonical evidence registers', () => {
       resolve(process.cwd(), 'case-studies/hospitality-operations/foodops/results/evidence-register.md'),
       'utf8'
     );
+    const warehouseIndex = readFileSync(
+      resolve(process.cwd(), 'case-studies/warehouse-operations/results/evidence-register.md'),
+      'utf8'
+    );
+    const enterpriseIndex = readFileSync(
+      resolve(process.cwd(), 'case-studies/enterprise-operations/results/evidence-register.md'),
+      'utf8'
+    );
     assertIndexConsistentWithCanonical(
       FOODOPS_EVIDENCE.map((r) => r.id),
       extractEvidenceIdsFromMarkdown(foodopsIndex)
+    );
+    assertIndexConsistentWithCanonical(
+      WAREHOUSE_EVIDENCE.map((r) => r.id),
+      extractEvidenceIdsFromMarkdown(warehouseIndex)
+    );
+    assertIndexConsistentWithCanonical(
+      ENTERPRISE_EVIDENCE.map((r) => r.id),
+      extractEvidenceIdsFromMarkdown(enterpriseIndex)
     );
 
     for (const id of [
       ...HOSPITALITY_EVIDENCE.map((r) => r.id),
       ...FOODOPS_EVIDENCE.map((r) => r.id),
+      ...WAREHOUSE_EVIDENCE.map((r) => r.id),
+      ...ENTERPRISE_EVIDENCE.map((r) => r.id),
       ...DIGITAL_HUB_EVIDENCE.map((r) => r.id),
       ...PORTFOLIO_EVIDENCE.map((r) => r.id),
     ]) {

@@ -49,7 +49,7 @@ Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/eviden
 
 All hospitality, warehouse, and enterprise materials are **anonymized**. Synthetic tenants and fixtures do not reproduce real properties, warehouses, or BPO clients.
 
-**Documentation completeness audit:** [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md).
+**Documentation completeness:** current 01–14 libraries are present for FoodOps, Warehouse, Enterprise, and Digital Business Hub. Historical Phase 9.2 baseline matrix (pre-remediation): [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md). Phase 11 pre-publication audit: [`docs/audit/phase-11/`](docs/audit/phase-11/).
 
 ---
 
@@ -104,6 +104,7 @@ Approvals and budget authority in real organizations are **Pending** unless an e
 | FoodOps | [`foodops/architecture/`](case-studies/hospitality-operations/foodops/architecture/) · Microsoft mapping (target) |
 | Warehouse | [`research/field-blueprint.md`](case-studies/warehouse-operations/research/field-blueprint.md) · [`architecture/`](case-studies/warehouse-operations/architecture/) |
 | Enterprise | [`research/strategic-blueprint.md`](case-studies/enterprise-operations/research/strategic-blueprint.md) · [`architecture/`](case-studies/enterprise-operations/architecture/) |
+| Digital Business Hub | [`architecture/overview.md`](case-studies/digital-business-hub/architecture/overview.md) · [`architecture/`](case-studies/digital-business-hub/architecture/) · Workspace-first baseline |
 
 Architecture Decision Records: [`docs/decisions/`](docs/decisions/).  
 Security / STRIDE: [`docs/security/threat-model.md`](docs/security/threat-model.md).
@@ -159,6 +160,7 @@ Per-case registers: each flagship `documents/14-references-methodology-register.
 | FoodOps | [`foodops/exports/`](case-studies/hospitality-operations/foodops/exports/) | `npm run export:foodops-pdfs` |
 | Warehouse | [`warehouse-operations/exports/`](case-studies/warehouse-operations/exports/) | `npm run export:warehouse-pdfs` |
 | Enterprise | [`enterprise-operations/exports/`](case-studies/enterprise-operations/exports/) | `npm run export:enterprise-pdfs` |
+| Digital Business Hub | [`digital-business-hub/exports/`](case-studies/digital-business-hub/exports/) | `npm run export:hub-pdfs` |
 
 ---
 
@@ -180,7 +182,8 @@ Honest limitations are a feature of this portfolio, not a gap to paper over.
 | Area | Path |
 |------|------|
 | Case studies | [`case-studies/`](case-studies/) |
-| Phase 9.2 documentation audit | [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md) |
+| Phase 11 pre-publication audit | [`docs/audit/phase-11/`](docs/audit/phase-11/) |
+| Phase 9.2 documentation audit (historical baseline) | [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md) |
 | Governance | [`docs/governance/`](docs/governance/) |
 | Methodology | [`docs/methodology/`](docs/methodology/) |
 | Security | [`docs/security/`](docs/security/) |

@@ -6,6 +6,36 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [Unreleased] — Phase 11 pre-publication audit
+
+### Added
+- Phase 11 portfolio integrity audit suite under `docs/audit/phase-11/` (confidentiality, IP rights register, evidence, documentation matrix, reproducibility, FAIR, licensing options, risk register, release readiness).
+- Proposed `CITATION.cff` draft with **NOASSERTION** license and placeholder authorship (owner authorization required; no DOI invented).
+- Restricted local-only audit companion path (`docs/audit/phase-11/restricted/`, gitignored except README).
+
+### Fixed
+- Root README: Digital Business Hub architecture blueprint and PDF export navigation; Phase 9.2 gap matrix labeled historical; Phase 11 audit linked.
+- Phase 5 scientific integrity audit: replaced local absolute `file://` links with repo-relative paths.
+- Evidence master index completeness (warehouse + enterprise IDs) and nine-tier taxonomy notes (`docs/governance/evidence-register.md` v2.2).
+- Enterprise and warehouse human evidence indexes regenerated from canonical `evidence.json` (EO-001–019, WH-001–016).
+- Hub synthetic contact email domain hygiene (`@example.invalid`).
+- Publication readiness checklist: audit-gated items no longer marked verified prematurely.
+- Neutralized excluded-product token in selected governance/acceptance surfaces (AGENTS.md §2.2 language).
+
+### Changed
+- No silent reclassification of canonical evidence JSON claims; recommendations recorded in Phase 11 scientific evidence audit only.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-021 |
+| Objective | Pre-publication integrity audit for first public release readiness without publishing, force-pushing, or Phase 12. |
+| Methodology | Independent multi-role audit (confidentiality, IP, evidence, docs/PDF, reproducibility, FAIR, licensing); sanitized tree corrections only. |
+| Verification | `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, Playwright e2e, README link path check. |
+| Limitations | Publication rights / license / hosting metadata remain owner decisions; verdict NOT READY while P0 open. |
+
+---
+
 ## [0.9.1] — 2026-12-14
 
 ### Changed

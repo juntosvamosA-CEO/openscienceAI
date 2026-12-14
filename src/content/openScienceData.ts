@@ -248,7 +248,7 @@ export const ADR_RECORDS: ADRRecord[] = [
     status: 'Accepted',
     date: '2026-12-13',
     context:
-      'July 2026 independent strategic blueprint for ICT outsourcing AI operations must be reconstructed as an OpenscienceAI case study without claiming corporate approval, live CCAI deployment, or measured savings. FoodOps and Warehouse must remain untouched. A-CEO must not be referenced.',
+      'July 2026 independent strategic blueprint for ICT outsourcing AI operations must be reconstructed as an OpenscienceAI case study without claiming corporate approval, live CCAI deployment, or measured savings. FoodOps and Warehouse must remain untouched. Unrelated external/proprietary products must not be referenced (AGENTS.md §2.2).',
     decision:
       'Implement AI-Native Enterprise Operations as case-studies/enterprise-operations + src/features/enterprise-operations with synthetic multi-tenant fixtures (Aurora/Borealis), E01–E16 modules, historical authority L1 Assist→L4 Execute with approval, MCP-inspired tool gateway simulation (not MCP transport), lexical knowledge retrieval (not generative RAG), deterministic eight-agent catalog, and explicit client SoR separation.',
     consequences: {
