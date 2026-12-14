@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "PUB-ODR-001",
+  "title": "openscienceAI Owner Decision Register — Phase 12",
+  "version": "1.0.0",
+  "date": "2026-12-14",
+  "baseline": "v0.9.1",
+  "auditHead": "1014823055051856646d54ee346aff88ab1aeb87",
+  "relatedAuditPr": 8,
+  "changeId": "GOV-CHG-023",
+  "disclaimer": "Records owner authorization scope for portfolio governance. Not a legal opinion. Policy approval is not confirmation of copyright ownership.",
+  "decisions": [
+    {
+      "decisionId": "ODR-001",
+      "title": "Restrictive publication policy",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "Adopt fail-closed publication: only artifacts with documented rights clearance and explicit publication eligibility may enter an approved publication package.",
+      "restrictions": [
+        "Uncertain materials must not be exported as approved content",
+        "Anonymization alone does not establish publication rights",
+        "Rewriting confidential material does not automatically remove contractual restrictions"
+      ],
+      "applicableArtifacts": ["ALL"],
+      "relatedPublicationRisk": ["P0-IP-001", "P0-IP-002", "P0-PKG-001"],
+      "acceptanceCriteria": [
+        "Publication candidate manifest separates CLEARED / PENDING / THIRD_PARTY / EXCLUDED / REWRITE_REQUIRED",
+        "Validation gate rejects uncleared artifacts from approved export set"
+      ],
+      "remainingDependencies": [
+        "Per-artifact rights clearance decisions",
+        "Hosting strategy (deferred ODR-008)"
+      ]
+    },
+    {
+      "decisionId": "ODR-002",
+      "title": "Artifact-level publication rights verification",
+      "status": "AUTHORIZED",
+      "exactAuthorizationScope": "Maintain a machine-readable publication-rights register with CLEARED, PENDING, REWRITE_REQUIRED, EXCLUDED, and THIRD_PARTY statuses for portfolio artifacts.",
+      "restrictions": [
+        "Never automatically classify EMP or CON material as CLEARED",
+        "Default uncertain artifacts to PENDING",
+        "Do not treat repository ownership as copyright ownership"
+      ],
+      "applicableArtifacts": ["ALL"],
+      "relatedPublicationRisk": ["P0-IP-001"],
+      "acceptanceCriteria": [
+        "Machine-readable register present and validated",
+        "EMP/CON classes remain PENDING or REWRITE_REQUIRED unless owner records clearance"
+      ],
+      "remainingDependencies": [
+        "Owner written go/no-go per EMP/CON narrative class",
+        "Counsel review as owner deems necessary"
+      ]
+    },
+    {
+      "decisionId": "ODR-003",
+      "title": "Apache-2.0 for eligible reference software",
+      "status": "AUTHORIZED_ARCHITECTURE",
+      "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible reference software, the approved outbound license is Apache-2.0.",
+      "restrictions": [
+        "Do not apply Apache-2.0 to uncleared, EMP, CON, EXCLUDED, or THIRD_PARTY materials",
+        "Do not apply a blanket root LICENSE that covers uncleared paths",
+        "Keep unresolved licensing actions pending"
+      ],
+      "applicableArtifacts": [
+        "ART-SW-SRC",
+        "ART-SW-TESTS",
+        "ART-SW-E2E",
+        "ART-SW-SCRIPTS",
+        "ART-SW-BUILD"
+      ],
+      "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
+      "acceptanceCriteria": [
+        "Authentic Apache-2.0 text staged",
+        "Licensing manifest maps only CLEARED software paths to Apache-2.0 when applied",
+        "appliedLicense remains null until rights clearance documented"
+      ],
+      "remainingDependencies": [
+        "Documented rights-holder confirmation for independently authored software",
+        "NOTICE / attribution content owner approval"
+      ]
+    },
+    {
+      "decisionId": "ODR-004",
+      "title": "CC-BY-4.0 for eligible documentation",
+      "status": "AUTHORIZED_ARCHITECTURE",
+      "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible documentation, the approved outbound license is CC-BY-4.0.",
+      "restrictions": [
+        "Do not license EMP/CON narratives or restricted audit companions under CC-BY-4.0 without clearance",
+        "Do not relicense third-party documentation"
+      ],
+      "applicableArtifacts": [
+        "ART-DOC-GOV",
+        "ART-DOC-METHOD",
+        "ART-DOC-ADR",
+        "ART-DOC-CASE-CLEARED"
+      ],
+      "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
+      "acceptanceCriteria": [
+        "Authentic CC-BY-4.0 text staged",
+        "Manifest excludes restricted and uncleared documentation from applied CC-BY-4.0"
+      ],
+      "remainingDependencies": [
+        "Per-document or class clearance for case-study prose"
+      ]
+    },
+    {
+      "decisionId": "ODR-005",
+      "title": "CC0-1.0 for eligible synthetic datasets",
+      "status": "AUTHORIZED_ARCHITECTURE",
+      "exactAuthorizationScope": "When an artifact is CLEARED and classified as eligible synthetic dataset/fixture, the approved outbound dedication is CC0-1.0.",
+      "restrictions": [
+        "Exclude any non-synthetic residue",
+        "Do not assume synthetic generation alone clears contractual restrictions on derived structures"
+      ],
+      "applicableArtifacts": [
+        "ART-DATA-SYNTH-HUB",
+        "ART-DATA-FIXTURES"
+      ],
+      "relatedPublicationRisk": ["P0-IP-002", "P1-LIC-001"],
+      "acceptanceCriteria": [
+        "Authentic CC0-1.0 text staged",
+        "Explicit allowlist of synthetic files before dedication is applied"
+      ],
+      "remainingDependencies": [
+        "File-level synthetic allowlist confirmation",
+        "Rights clearance for fixture generators if employment-derived schemas suspected"
+      ]
+    },
+    {
+      "decisionId": "ODR-006",
+      "title": "F&B Operations Intelligence as proposed public FoodOps replacement",
+      "status": "CONDITIONAL",
+      "exactAuthorizationScope": "Approve F&B Operations Intelligence as the proposed public display name for FoodOps, conditional on naming verification. Preserve historical working titles in restricted/provenance records. Do not break stable evidence IDs, document identifiers, or internal module references.",
+      "restrictions": [
+        "Preliminary screening is not formal legal clearance",
+        "Withhold final public rename while residual naming risks remain unresolved",
+        "No mass path or evidence-ID rename in Phase 12"
+      ],
+      "applicableArtifacts": [
+        "ART-CASE-FOODOPS",
+        "ART-UI-FOODOPS-LABELS"
+      ],
+      "relatedPublicationRisk": ["P1-DOC-001", "P1-NAME-001"],
+      "acceptanceCriteria": [
+        "Naming verification report completed",
+        "Migration package prepared without executing irreversible global rename",
+        "Stable IDs preserved"
+      ],
+      "remainingDependencies": [
+        "Owner acceptance of residual trademark proximity risk or counsel clearance",
+        "Later authorized display-label migration"
+      ]
+    },
+    {
+      "decisionId": "ODR-007",
+      "title": "Sanitized historical derivatives as reference documentation",
+      "status": "AUTHORIZED_WITH_LIMITS",
+      "exactAuthorizationScope": "Accept sanitized historical derivatives as portfolio reference documentation for governance and research narrative purposes.",
+      "restrictions": [
+        "Does not certify exact reproduction of historical materials",
+        "Does not certify corporate approval",
+        "Does not certify production implementation",
+        "Does not certify measured operational outcomes",
+        "Does not certify publication rights"
+      ],
+      "applicableArtifacts": [
+        "ART-DOC-HOSP-IMMERSION",
+        "ART-DOC-FOPS-SRC-DERIV",
+        "ART-DOC-WH-IMMERSION",
+        "ART-DOC-EO-BLUEPRINT",
+        "ART-DOC-HUB-CONSULTING"
+      ],
+      "relatedPublicationRisk": ["P1-FID-001", "P0-IP-001"],
+      "acceptanceCriteria": [
+        "Historical fidelity acceptance recorded",
+        "Evidence limitations and provenance preserved",
+        "Publication-rights status remains independent of fidelity acceptance"
+      ],
+      "remainingDependencies": [
+        "Separate rights clearance before any public export of these narratives"
+      ]
+    },
+    {
+      "decisionId": "ODR-008",
+      "title": "Public hosting and repository strategy",
+      "status": "DEFERRED",
+      "exactAuthorizationScope": "No hosting decision is authorized in Phase 12. Neutral public-repo strategy remains a design proposal only.",
+      "restrictions": [
+        "Do not create a public repository",
+        "Do not change repository visibility",
+        "Do not publish a release",
+        "Do not export an approved public package as if hosting were decided"
+      ],
+      "applicableArtifacts": ["ALL"],
+      "relatedPublicationRisk": ["P0-CONF-001"],
+      "acceptanceCriteria": [
+        "Hosting remains explicitly undecided in risk and readiness reports"
+      ],
+      "remainingDependencies": [
+        "Future owner go/no-go on hosting after rights and licensing clearance"
+      ]
+    },
+    {
+      "decisionId": "ODR-009",
+      "title": "Non-authorization boundary for Phase 12",
+      "status": "BINDING_RESTRICTION",
+      "exactAuthorizationScope": "Record that the owner has NOT authorized public release, repository visibility changes, creation of a public repository, or licensing of materials with uncertain rights.",
+      "restrictions": [
+        "Phase 12 must not initiate Phase 13",
+        "Release readiness must remain NOT READY while unresolved P0 blockers persist"
+      ],
+      "applicableArtifacts": ["ALL"],
+      "relatedPublicationRisk": ["P0-IP-001", "P0-IP-002", "P0-CONF-001", "P0-PKG-001"],
+      "acceptanceCriteria": [
+        "No visibility change",
+        "No public remote creation",
+        "No applied license on PENDING/REWRITE_REQUIRED/EXCLUDED artifacts",
+        "Readiness verdict NOT READY"
+      ],
+      "remainingDependencies": []
+    }
+  ]
+}

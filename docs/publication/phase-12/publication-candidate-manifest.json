@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "PUB-CAND-001",
+  "title": "Publication Candidate Manifest",
+  "version": "1.0.0",
+  "date": "2026-12-14",
+  "changeId": "GOV-CHG-023",
+  "packageType": "local-private-staging-only",
+  "hosting": "UNDECIDED",
+  "policy": "fail-closed",
+  "baseline": "v0.9.1",
+  "auditHead": "1014823055051856646d54ee346aff88ab1aeb87",
+  "rules": [
+    "Only CLEARED artifacts may appear in publicationEligible",
+    "PENDING, REWRITE_REQUIRED, and EXCLUDED must not appear in publicationEligible",
+    "THIRD_PARTY may appear only in thirdPartyExceptions with notices, never as relicensed content",
+    "Uncertain materials default out of approved export"
+  ],
+  "publicationEligible": [],
+  "pending": [
+    "ART-SW-SRC",
+    "ART-SW-TESTS",
+    "ART-SW-E2E",
+    "ART-SW-SCRIPTS",
+    "ART-SW-BUILD",
+    "ART-DOC-GOV",
+    "ART-DOC-METHOD",
+    "ART-DOC-ADR",
+    "ART-DOC-SECURITY",
+    "ART-DOC-PHASE11-SANITIZED",
+    "ART-DOC-PHASE12",
+    "ART-DOC-ROOT",
+    "ART-DATA-SYNTH-HUB",
+    "ART-DATA-FIXTURES",
+    "ART-EVID-JSON",
+    "ART-CASE-HOSP-CORE",
+    "ART-CASE-WH",
+    "ART-CASE-EO"
+  ],
+  "rewriteRequired": [
+    "ART-DOC-HOSP-IMMERSION",
+    "ART-DOC-FOPS-SRC-DERIV",
+    "ART-DOC-WH-IMMERSION",
+    "ART-DOC-EO-BLUEPRINT",
+    "ART-DOC-HUB-CONSULTING"
+  ],
+  "thirdPartyExceptions": [
+    {
+      "artifactId": "ART-3P-VENDOR-DOCS",
+      "treatment": "cite-only",
+      "relicense": false
+    },
+    {
+      "artifactId": "ART-3P-NPM",
+      "treatment": "dependency-notices-on-future-software-release",
+      "relicense": false
+    },
+    {
+      "artifactId": "ART-3P-LICENSE-TEXTS",
+      "treatment": "official-license-text-staging",
+      "relicense": false
+    }
+  ],
+  "restricted": [
+    {
+      "artifactId": "ART-EXCL-PHASE11-RESTRICTED",
+      "path": "docs/audit/phase-11/restricted/",
+      "note": "Local-only sensitive companion"
+    },
+    {
+      "artifactId": "ART-EXCL-GIT-METADATA",
+      "path": ".git/",
+      "note": "Private history excluded from any future neutral export"
+    }
+  ],
+  "excluded": [
+    "ART-EXCL-PHASE11-RESTRICTED",
+    "ART-EXCL-GIT-METADATA",
+    "ART-EXCL-ENV",
+    "ART-EXCL-UNRELATED"
+  ],
+  "stagingDirectory": "docs/publication/phase-12/staging/",
+  "stagingContents": {
+    "approvedExportTree": [],
+    "note": "Fail-closed: approved export tree is empty until CLEARED artifacts exist"
+  },
+  "nonActions": [
+    "No new remote repository created",
+    "No release published",
+    "No visibility change",
+    "No Phase 13"
+  ]
+}

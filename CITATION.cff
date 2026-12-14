@@ -1,20 +1,23 @@
-# Proposed citation metadata for OpenscienceAI (Phase 11 draft).
-# DO NOT treat placeholders as verified authorship, affiliation, or DOI.
-# Owner must authorize all fields before public release.
+# Citation metadata for openscienceAI (Phase 12 preparation).
+# DO NOT treat placeholders as verified authorship, affiliation, DOI, or release date.
+# Owner must authorize all authorship fields before public release.
+# Publication-dependent metadata intentionally omitted or pending (ODR-009).
 cff-version: 1.2.0
 message: >-
-  If you use OpenscienceAI materials, please cite this software/portfolio
-  once the owner has finalized authorship and identifiers.
-title: OpenscienceAI
+  If you use openscienceAI materials after the owner finalizes authorship and
+  identifiers, please cite using this file. Until then, treat authorship and
+  publication identifiers as pending.
+title: openscienceAI
 version: 0.9.1
-date-released: "2026-12-14"
 type: software
 license: "NOASSERTION"
 repository-code: "https://github.com/juntosvamosA-CEO/openscienceAI"
 abstract: >-
-  Independent engineering and applied-research portfolio of anonymized case
-  studies with synthetic reference laboratories (hospitality/FoodOps,
-  warehouse operations, enterprise operations, digital business hub).
+  Independent portfolio of applied engineering, operational research, enterprise
+  architecture, project management and digital transformation — anonymized case
+  studies with synthetic reference laboratories (hospitality / FoodOps working
+  title with proposed public label F&B Operations Intelligence pending naming
+  clearance, warehouse operations, enterprise operations, digital business hub).
 authors:
   - family-names: "PENDING_OWNER_AUTHORIZATION"
     given-names: "PENDING_OWNER_AUTHORIZATION"
@@ -24,5 +27,7 @@ keywords:
   - enterprise architecture
   - synthetic evaluation
   - evidence registers
+  - applied engineering
+# date-released: pending public release authorization
 # identifiers: []  # Do not invent DOIs
 # preferred-citation: pending owner authorization

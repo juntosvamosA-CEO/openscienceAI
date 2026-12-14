@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "PUB-RIGHTS-001",
+  "title": "Artifact-Level Publication Rights Register",
+  "version": "1.0.0",
+  "date": "2026-12-14",
+  "changeId": "GOV-CHG-023",
+  "policy": "fail-closed",
+  "disclaimer": "Not a legal opinion. Repository ownership is not copyright ownership. Default for uncertain artifacts is PENDING. EMP/CON never auto-CLEARED.",
+  "statusEnum": ["CLEARED", "PENDING", "REWRITE_REQUIRED", "EXCLUDED", "THIRD_PARTY"],
+  "supportingOwnerDecisions": ["ODR-001", "ODR-002", "ODR-007", "ODR-009"],
+  "counts": {
+    "CLEARED": 0,
+    "PENDING": 18,
+    "REWRITE_REQUIRED": 5,
+    "EXCLUDED": 4,
+    "THIRD_PARTY": 3
+  },
+  "artifacts": [
+    {
+      "artifactId": "ART-SW-SRC",
+      "path": "src/",
+      "materialClassification": "IA",
+      "origin": "Independently developed portfolio reference software in this repository",
+      "provenance": "Phase 6–10 feature modules; synthetic laboratories",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-003 (architecture only)",
+      "proposedLicense": "Apache-2.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Copyright ownership not confirmed in writing",
+        "Policy approval of Apache-2.0 is not rights clearance"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING", "note": "Default uncertain IA software to PENDING pending rights-holder confirmation" }
+      ]
+    },
+    {
+      "artifactId": "ART-SW-TESTS",
+      "path": "tests/",
+      "materialClassification": "IA",
+      "origin": "Portfolio Vitest suites",
+      "provenance": "Mirrors features/; CI-enforced",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-003",
+      "proposedLicense": "Apache-2.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-SW-E2E",
+      "path": "e2e/",
+      "materialClassification": "IA",
+      "origin": "Playwright e2e suites",
+      "provenance": "Portfolio authored",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-003",
+      "proposedLicense": "Apache-2.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-SW-SCRIPTS",
+      "path": "scripts/",
+      "materialClassification": "IA",
+      "origin": "Export and verification scripts",
+      "provenance": "Portfolio authored",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-003",
+      "proposedLicense": "Apache-2.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-SW-BUILD",
+      "path": "package.json",
+      "pathNotes": "Also vite/tsconfig/tailwind/playwright/vitest configs and package-lock.json",
+      "materialClassification": "IA",
+      "origin": "Build and toolchain configuration",
+      "provenance": "Portfolio authored; third-party packages remain under their own licenses",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-003",
+      "proposedLicense": "Apache-2.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Rights-holder confirmation pending",
+        "Dependency licenses tracked separately as THIRD_PARTY notices"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-GOV",
+      "path": "docs/governance/",
+      "materialClassification": "IA",
+      "origin": "Portfolio governance framework",
+      "provenance": "GOV-001…011 documentation",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-METHOD",
+      "path": "docs/methodology/",
+      "materialClassification": "IA",
+      "origin": "Methodology guides",
+      "provenance": "Portfolio authored",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-ADR",
+      "path": "docs/decisions/",
+      "materialClassification": "IA",
+      "origin": "Architecture decision records",
+      "provenance": "Portfolio authored",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-SECURITY",
+      "path": "docs/security/",
+      "materialClassification": "IA",
+      "origin": "Security and publication-readiness docs",
+      "provenance": "Portfolio authored",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "path": "docs/audit/phase-11/",
+      "materialClassification": "IA",
+      "origin": "Sanitized audit suite",
+      "provenance": "Phase 11 / 11.1",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Rights-holder confirmation pending",
+        "Exclude restricted/ companion even if parent path later cleared"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-PHASE12",
+      "path": "docs/publication/phase-12/",
+      "materialClassification": "IA",
+      "origin": "Phase 12 publication preparation package",
+      "provenance": "GOV-CHG-023",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["Rights-holder confirmation pending"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-ROOT",
+      "path": "README.md",
+      "pathNotes": "Also CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, CHANGELOG.md, AGENTS.md, CITATION.cff",
+      "materialClassification": "IA",
+      "origin": "Portfolio shell documentation",
+      "provenance": "Portfolio authored; contains FoodOps working title and immersion framing",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Rights-holder confirmation pending",
+        "Public display naming migration still withheld (ODR-006)"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "path": "case-studies/digital-business-hub/data/synthetic/",
+      "materialClassification": "IA",
+      "origin": "Synthetic Hub CSV fixtures",
+      "provenance": "Deterministic synthetic; example.invalid hygiene",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-005",
+      "proposedLicense": "CC0-1.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Rights-holder confirmation pending",
+        "Consulting-derived schema risk remains under review (related CON narrative)"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING", "note": "Synthetic ≠ automatically CLEARED" }
+      ]
+    },
+    {
+      "artifactId": "ART-DATA-FIXTURES",
+      "path": "src/features/*/fixtures/",
+      "materialClassification": "IA",
+      "origin": "In-code synthetic seed fixtures (SEED=42)",
+      "provenance": "Hospitality, FoodOps, warehouse, enterprise, hub fixtures",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-005",
+      "proposedLicense": "CC0-1.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Bundled with software paths; clearance must address both data dedication and software license",
+        "Rights-holder confirmation pending"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-EVID-JSON",
+      "path": "case-studies/**/results/evidence.json",
+      "pathNotes": "Also docs/governance/portfolio-evidence.json",
+      "materialClassification": "IA",
+      "origin": "Canonical evidence registers",
+      "provenance": "SSOT claim text; classifications include Directly Observed / User-Reported immersion claims",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-004",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Some claims describe EMP/CON context; clearance required before public export",
+        "Rights-holder confirmation pending"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-CASE-HOSP-CORE",
+      "path": "case-studies/hospitality-operations/",
+      "materialClassification": "MIXED",
+      "origin": "Hospitality case study library + FoodOps subtree",
+      "provenance": "Sanitized portfolio docs + immersion narrative",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007 (fidelity acceptance only)",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Contains EMP-class immersion material",
+        "Fidelity acceptance does not clear publication rights"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-CASE-WH",
+      "path": "case-studies/warehouse-operations/",
+      "materialClassification": "MIXED",
+      "origin": "Warehouse case study library",
+      "provenance": "Sanitized field reconstruction + independent laboratory docs",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": ["EMP/field immersion elements pending rights decision"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-CASE-EO",
+      "path": "case-studies/enterprise-operations/",
+      "materialClassification": "MIXED",
+      "origin": "Enterprise case study library + PDF exports",
+      "provenance": "Independent laboratory + reconstructed July 2026 blueprint narrative",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": "CC-BY-4.0",
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "PENDING",
+      "outstandingRestrictions": [
+        "Historical blueprint reconstruction rights uncertain",
+        "PDF metadata/confidentiality must re-pass before any future export"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "PENDING" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-HOSP-IMMERSION",
+      "path": "case-studies/hospitality-operations/README.md",
+      "pathNotes": "Immersion narrative surfaces across hospitality discovery docs",
+      "materialClassification": "EMP",
+      "origin": "Employment/operational participation framing",
+      "provenance": "Sanitized derivative; originals unavailable",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007 (reference documentation only; not rights clearance)",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "REWRITE_REQUIRED",
+      "outstandingRestrictions": [
+        "No employer publication clearance in repo",
+        "Must clear, withhold, or independently rewrite before CLEARED"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 11.1 material class EMP", "status": "PENDING" },
+        { "date": "2026-12-14", "event": "Phase 12 restrictive policy", "status": "REWRITE_REQUIRED", "note": "EMP never auto-CLEARED; rewrite or withhold path preferred under ODR-001" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-FOPS-SRC-DERIV",
+      "path": "case-studies/hospitality-operations/foodops/",
+      "materialClassification": "EMP",
+      "origin": "FoodOps planning reconstructions (SRC-FOPS-001…003 derivatives)",
+      "provenance": "Sanitized slides/playbook/PM derivatives; originals unavailable",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "REWRITE_REQUIRED",
+      "outstandingRestrictions": [
+        "Sanitized ≠ cleared",
+        "Naming migration withheld pending residual trademark risk (ODR-006)"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "REWRITE_REQUIRED" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-WH-IMMERSION",
+      "path": "case-studies/warehouse-operations/README.md",
+      "materialClassification": "EMP",
+      "origin": "Warehouse field immersion narrative",
+      "provenance": "SRC-WH-FIELD-001 derivative; field notes excluded",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "REWRITE_REQUIRED",
+      "outstandingRestrictions": ["No field-note originals; EMP rights undecided"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "REWRITE_REQUIRED" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-EO-BLUEPRINT",
+      "path": "case-studies/enterprise-operations/research/strategic-blueprint.md",
+      "materialClassification": "EMP",
+      "origin": "July 2026 strategic blueprint reconstruction",
+      "provenance": "Explicitly not corporate-approved; reconstructed in portfolio",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "REWRITE_REQUIRED",
+      "outstandingRestrictions": [
+        "Ownership of proposal text vs portfolio authoring not documented",
+        "Not corporate-approved strategy"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "REWRITE_REQUIRED" }
+      ]
+    },
+    {
+      "artifactId": "ART-DOC-HUB-CONSULTING",
+      "path": "case-studies/digital-business-hub/",
+      "materialClassification": "CON",
+      "origin": "Client Helix consulting design reconstruction",
+      "provenance": "Sanitized consulting spine; no SOW/authorization letter in repo",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-007",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "REWRITE_REQUIRED",
+      "outstandingRestrictions": [
+        "Consulting-derived; no client publication authorization letter",
+        "CON never auto-CLEARED"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "REWRITE_REQUIRED" }
+      ]
+    },
+    {
+      "artifactId": "ART-EXCL-PHASE11-RESTRICTED",
+      "path": "docs/audit/phase-11/restricted/",
+      "materialClassification": "EXCL",
+      "origin": "Local-only sensitive audit companion",
+      "provenance": "Gitignored except README",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-001",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "EXCLUDED",
+      "outstandingRestrictions": ["Never publish"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "EXCLUDED" }
+      ]
+    },
+    {
+      "artifactId": "ART-EXCL-GIT-METADATA",
+      "path": ".git/",
+      "materialClassification": "EXCL",
+      "origin": "Private Git history, author emails, org merge metadata",
+      "provenance": "Current private repository history",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-008 deferred; ODR-009",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "EXCLUDED",
+      "outstandingRestrictions": [
+        "Public flip of this history exposes linkage (P0-CONF-001)",
+        "Hosting deferred"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "EXCLUDED" }
+      ]
+    },
+    {
+      "artifactId": "ART-EXCL-ENV",
+      "path": ".env*",
+      "materialClassification": "EXCL",
+      "origin": "Secrets / environment",
+      "provenance": "Gitignored; .env.example may remain separately reviewed",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-001",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "EXCLUDED",
+      "outstandingRestrictions": ["Never publish secrets"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "EXCLUDED" }
+      ]
+    },
+    {
+      "artifactId": "ART-EXCL-UNRELATED",
+      "path": "(policy)",
+      "materialClassification": "EXCL",
+      "origin": "Unrelated proprietary project references",
+      "provenance": "AGENTS.md §2.2 boundary",
+      "rightsHolder": null,
+      "rightsHolderConfirmed": false,
+      "supportingAuthorization": "ODR-001",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "EXCLUDED",
+      "outstandingRestrictions": ["Out of portfolio scope"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "EXCLUDED" }
+      ]
+    },
+    {
+      "artifactId": "ART-3P-VENDOR-DOCS",
+      "path": "case-studies/**/documents/* (vendor TARGET citations)",
+      "materialClassification": "3P",
+      "origin": "Microsoft / Google / WooCommerce / Meta documentation mappings",
+      "provenance": "Cited TARGET architectures; not redeployed vendor docs",
+      "rightsHolder": "Respective vendors",
+      "rightsHolderConfirmed": true,
+      "supportingAuthorization": null,
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "THIRD_PARTY",
+      "outstandingRestrictions": [
+        "Do not relicense vendor documentation",
+        "Brand-use comfort review recommended before public release"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "THIRD_PARTY" }
+      ]
+    },
+    {
+      "artifactId": "ART-3P-NPM",
+      "path": "node_modules/ (not published from tree; declared via package-lock.json)",
+      "materialClassification": "3P",
+      "origin": "npm dependencies",
+      "provenance": "React, Vite, Vitest, Playwright, Tailwind, etc.",
+      "rightsHolder": "Respective package authors",
+      "rightsHolderConfirmed": true,
+      "supportingAuthorization": null,
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "THIRD_PARTY",
+      "outstandingRestrictions": ["Require NOTICE / attribution on any future software release"],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "THIRD_PARTY" }
+      ]
+    },
+    {
+      "artifactId": "ART-3P-LICENSE-TEXTS",
+      "path": "docs/publication/phase-12/licenses/",
+      "materialClassification": "3P",
+      "origin": "Official Apache / Creative Commons license legal texts",
+      "provenance": "Fetched 2026-12-14 from apache.org and creativecommons.org",
+      "rightsHolder": "Apache Software Foundation / Creative Commons",
+      "rightsHolderConfirmed": true,
+      "supportingAuthorization": "ODR-003…005 preparation",
+      "proposedLicense": null,
+      "appliedLicense": null,
+      "publicationEligibility": false,
+      "status": "THIRD_PARTY",
+      "outstandingRestrictions": [
+        "Texts may be redistributed per their own terms",
+        "Staging here is not application of licenses to portfolio content"
+      ],
+      "decisionHistory": [
+        { "date": "2026-12-14", "event": "Phase 12 intake", "status": "THIRD_PARTY" }
+      ]
+    }
+  ]
+}

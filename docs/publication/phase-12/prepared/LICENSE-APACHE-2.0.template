@@ -1,0 +1,13 @@
+# TEMPLATE — DO NOT ACTIVATE AS ROOT LICENSE WHILE UNCLEARED MATERIALS EXIST
+
+When ART-SW-* artifacts are CLEARED and an approved software package is exported,
+copy the official text from:
+
+  docs/publication/phase-12/licenses/Apache-2.0.txt
+
+into the export tree as LICENSE (software) or LICENSE-APACHE-2.0.
+
+Copyright attribution line must use the owner-confirmed string (not invented).
+
+SPDX: Apache-2.0
+Owner decision: ODR-003

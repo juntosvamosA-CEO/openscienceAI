@@ -1,5 +1,7 @@
 # Publication Risk Register — Phase 11 / 11.1
 
+> **Phase 12 status update:** Decision tracking for publication risks continues in [`docs/publication/phase-12/09-publication-risk-register.md`](../../publication/phase-12/09-publication-risk-register.md). This Phase 11 file remains the audit-era baseline.
+
 **Severity:** P0 must-fix before public · P1 high · P2 medium · P3 low  
 **Rule:** Do **not** declare READY while unresolved **P0** remain.
 

@@ -1,0 +1,12 @@
+# THIRD-PARTY-NOTICES (template)
+
+Generate the authoritative dependency notice list from package-lock.json when
+software artifacts are CLEARED for an approved publication package.
+
+Until then, this file is a placeholder only.
+
+Vendor TARGET documentation citations (Microsoft, Google, WooCommerce, Meta, etc.)
+remain third-party materials: cite, do not relicense.
+
+Official license legal texts under docs/publication/phase-12/licenses/ are
+redistributed under their own terms for preparation purposes.

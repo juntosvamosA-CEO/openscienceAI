@@ -81,3 +81,69 @@ This log records portfolio-level decisions that are not covered by individual Ar
 | **Rationale** | Creating a zero-parent root commit from the sanitized tree guarantees a clean published history while preserving the local archive untouched. |
 | **Status** | Implemented |
 
+---
+
+### DEC-006 — Restrictive Publication Policy (Phase 12)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Adopt fail-closed publication: only artifacts with documented rights clearance may enter an approved publication package (ODR-001). |
+| **Context** | Phase 11 identified P0 publication-rights blockers; owner authorized restrictive policy without authorizing public release. |
+| **Rationale** | Prevents uncertain EMP/CON and uncleared IA materials from being treated as publishable by implication. |
+| **Status** | Active policy |
+| **Change Reference** | GOV-CHG-023 |
+| **Owner Decision IDs** | ODR-001, ODR-002, ODR-009 |
+
+---
+
+### DEC-007 — Licensing Architecture for Eligible Cleared Artifacts (Phase 12)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Approve Apache-2.0 (software), CC-BY-4.0 (documentation), CC0-1.0 (synthetic datasets) for *eligible CLEARED* artifacts only; withhold blanket root LICENSE (ODR-003…005, ODR-009). |
+| **Context** | Owner authorized license architecture while forbidding licensing of uncertain-rights materials. |
+| **Rationale** | Separates preparation from application; policy approval ≠ copyright ownership confirmation. |
+| **Status** | Architecture authorized; application pending clearance |
+| **Change Reference** | GOV-CHG-023 |
+
+---
+
+### DEC-008 — FoodOps Proposed Public Name Conditional (Phase 12)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Propose **F&B Operations Intelligence** as public replacement for FoodOps, conditional on naming verification; withhold final rename while residual risk remains (ODR-006). |
+| **Context** | Preliminary screening found no exact mark but adjacent commercial “operations intelligence” usage. |
+| **Rationale** | Distinguishes preliminary screening from formal legal clearance; preserves stable evidence IDs and paths. |
+| **Status** | Conditional — rename withheld |
+| **Change Reference** | GOV-CHG-023 |
+
+---
+
+### DEC-009 — Sanitized Derivatives as Reference Documentation (Phase 12)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Accept sanitized historical derivatives as portfolio reference documentation without certifying historical fidelity, corporate approval, production implementation, measured outcomes, or publication rights (ODR-007). |
+| **Context** | Phase 11.1 fidelity review could not certify line-level fidelity to unavailable originals. |
+| **Rationale** | Enables portfolio governance truth while preserving evidence limitations and independent rights review. |
+| **Status** | Accepted with limits |
+| **Change Reference** | GOV-CHG-023 |
+
+---
+
+### DEC-010 — Public Hosting Strategy Deferred (Phase 12)
+
+| Field | Value |
+|-------|-------|
+| **Date** | 2026-12-14 |
+| **Decision** | Defer public hosting and repository strategy; do not create a public repository or change visibility (ODR-008, ODR-009). |
+| **Context** | P0-CONF-001 remains open; Phase 11.1 drafted neutral-repo strategy only. |
+| **Rationale** | Hosting is independent of rights/licensing preparation and remains an owner go/no-go. |
+| **Status** | Deferred |
+| **Change Reference** | GOV-CHG-023 |
+

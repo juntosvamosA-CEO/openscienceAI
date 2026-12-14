@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "PUB-LIC-001",
+  "title": "Path-Level Licensing Manifest",
+  "version": "1.0.0",
+  "date": "2026-12-14",
+  "changeId": "GOV-CHG-023",
+  "policy": "Prepare approved architecture; apply only to CLEARED artifacts; no blanket root license",
+  "ownerDecisions": ["ODR-003", "ODR-004", "ODR-005", "ODR-009"],
+  "officialTexts": {
+    "Apache-2.0": {
+      "spdx": "Apache-2.0",
+      "path": "docs/publication/phase-12/licenses/Apache-2.0.txt",
+      "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "fetched": "2026-12-14"
+    },
+    "CC-BY-4.0": {
+      "spdx": "CC-BY-4.0",
+      "path": "docs/publication/phase-12/licenses/CC-BY-4.0.txt",
+      "source": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "fetched": "2026-12-14"
+    },
+    "CC0-1.0": {
+      "spdx": "CC0-1.0",
+      "path": "docs/publication/phase-12/licenses/CC0-1.0.txt",
+      "source": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+      "fetched": "2026-12-14"
+    }
+  },
+  "rootLicense": {
+    "present": false,
+    "reason": "Blanket root LICENSE intentionally withheld so uncleared materials are not implied covered (ODR-009)."
+  },
+  "copyrightAttributionGuidance": {
+    "status": "PENDING",
+    "rules": [
+      "Do not invent copyright holder names",
+      "Use PENDING_OWNER_AUTHORIZATION until owner confirms attribution string",
+      "NOTICE file remains prepared-only until CLEARED software exists",
+      "Third-party packages retain their own copyright and license notices"
+    ],
+    "proposedNoticeTemplatePath": "docs/publication/phase-12/prepared/NOTICE.template"
+  },
+  "mixedLicenseDocumentation": {
+    "summary": "Eligible cleared software Apache-2.0; eligible cleared documentation CC-BY-4.0; eligible cleared synthetic data CC0-1.0; third-party materials not relicensed.",
+    "contributorInbound": "See docs/publication/phase-12/07-contribution-policy.md and prepared DCO",
+    "spdxFileTags": "Deferred until paths are CLEARED; do not mass-insert SPDX headers on PENDING paths"
+  },
+  "thirdPartyNotices": {
+    "status": "PENDING",
+    "path": "docs/publication/phase-12/prepared/THIRD-PARTY-NOTICES.template",
+    "notes": [
+      "Generate final NOTICE from package-lock when software is CLEARED for release",
+      "Vendor TARGET documentation citations require attribution, not relicensing"
+    ]
+  },
+  "pathMappings": [
+    {
+      "pathPattern": "src/**",
+      "artifactId": "ART-SW-SRC",
+      "proposedSpdx": "Apache-2.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "tests/**",
+      "artifactId": "ART-SW-TESTS",
+      "proposedSpdx": "Apache-2.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "e2e/**",
+      "artifactId": "ART-SW-E2E",
+      "proposedSpdx": "Apache-2.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "scripts/**",
+      "artifactId": "ART-SW-SCRIPTS",
+      "proposedSpdx": "Apache-2.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "package.json|package-lock.json|vite.config.ts|vitest.config.ts|playwright.config.ts|tsconfig*.json|index.html",
+      "artifactId": "ART-SW-BUILD",
+      "proposedSpdx": "Apache-2.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "docs/governance/**",
+      "artifactId": "ART-DOC-GOV",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "docs/methodology/**",
+      "artifactId": "ART-DOC-METHOD",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "docs/decisions/**",
+      "artifactId": "ART-DOC-ADR",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "docs/security/**",
+      "artifactId": "ART-DOC-SECURITY",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "docs/audit/phase-11/**",
+      "artifactId": "ART-DOC-PHASE11-SANITIZED",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY",
+      "exceptions": ["docs/audit/phase-11/restricted/** → EXCLUDED"]
+    },
+    {
+      "pathPattern": "docs/publication/phase-12/**",
+      "artifactId": "ART-DOC-PHASE12",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY",
+      "notes": "Official license legal texts under licenses/ remain THIRD_PARTY redistributable texts"
+    },
+    {
+      "pathPattern": "case-studies/**/results/evidence.json",
+      "artifactId": "ART-EVID-JSON",
+      "proposedSpdx": "CC-BY-4.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "case-studies/digital-business-hub/data/synthetic/**",
+      "artifactId": "ART-DATA-SYNTH-HUB",
+      "proposedSpdx": "CC0-1.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY"
+    },
+    {
+      "pathPattern": "src/features/*/fixtures/**",
+      "artifactId": "ART-DATA-FIXTURES",
+      "proposedSpdx": "CC0-1.0",
+      "appliedSpdx": null,
+      "rightsStatus": "PENDING",
+      "action": "PREPARED_ONLY",
+      "notes": "If published with software, dual marking may be required; unresolved"
+    },
+    {
+      "pathPattern": "case-studies/hospitality-operations/foodops/**",
+      "artifactId": "ART-DOC-FOPS-SRC-DERIV",
+      "proposedSpdx": null,
+      "appliedSpdx": null,
+      "rightsStatus": "REWRITE_REQUIRED",
+      "action": "UNRESOLVED_PENDING"
+    },
+    {
+      "pathPattern": "case-studies/digital-business-hub/**",
+      "artifactId": "ART-DOC-HUB-CONSULTING",
+      "proposedSpdx": null,
+      "appliedSpdx": null,
+      "rightsStatus": "REWRITE_REQUIRED",
+      "action": "UNRESOLVED_PENDING"
+    },
+    {
+      "pathPattern": "docs/audit/phase-11/restricted/**",
+      "artifactId": "ART-EXCL-PHASE11-RESTRICTED",
+      "proposedSpdx": null,
+      "appliedSpdx": null,
+      "rightsStatus": "EXCLUDED",
+      "action": "NEVER_LICENSE"
+    }
+  ],
+  "unresolvedLicensingActions": [
+    "Confirm copyright attribution string",
+    "Clear IA software/docs/data rights before appliedSpdx is set",
+    "Clear or rewrite EMP/CON paths before any license mapping",
+    "Generate final THIRD-PARTY-NOTICES from lockfile at clearance time",
+    "Decide SPDX file-header policy for CLEARED software only",
+    "Do not create root LICENSE until approved publication package exists"
+  ]
+}

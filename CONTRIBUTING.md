@@ -1,8 +1,10 @@
-# Contributing to OpenscienceAI
+# Contributing to openscienceAI
 
-Thank you for your interest in contributing to this engineering and applied-research portfolio.
+Thank you for your interest in contributing to this engineering and applied-research portfolio (**Applied Engineering & Open Research**).
 
 This project applies rigorous governance principles (GOV-001 to GOV-011) to every contribution. Please read this document before opening issues, submitting pull requests, or proposing new case studies.
+
+**Phase 12 collaboration package (prepared; repository remains private):** provenance/licensing declarations, contribution classes, and proposed DCO workflow — [`docs/publication/phase-12/07-contribution-policy.md`](docs/publication/phase-12/07-contribution-policy.md).
 
 ---
 
@@ -23,7 +25,7 @@ This project applies rigorous governance principles (GOV-001 to GOV-011) to ever
 
 ## 1. Project Scope
 
-OpenscienceAI is a professional engineering and applied-research portfolio documenting:
+openscienceAI is a professional engineering and applied-research portfolio documenting:
 - Real operational investigations.
 - Applied engineering methodologies.
 - Technical architectures and process improvement.
@@ -109,6 +111,8 @@ All issues must state:
 4. Fill in the **pull request template** completely. Incomplete PRs will be closed.
 5. Ensure CHANGELOG.md is updated.
 6. PRs require at least one review before merging to `main`.
+7. Declare provenance and licensing eligibility of submitted material (independently authored / third-party / employment-derived / consulting-derived / unknown). Unknown eligibility is treated as pending under the fail-closed publication policy.
+8. Proposed DCO sign-off (`Signed-off-by`) is prepared for owner review; see [`docs/publication/phase-12/prepared/DCO.txt`](docs/publication/phase-12/prepared/DCO.txt). Do not submit EMP/CON material as if CLEARED.
 
 ### PR Template Requirements
 

@@ -1,0 +1,18 @@
+# Mixed-license documentation (template)
+
+openscienceAI uses a split licensing architecture for *eligible CLEARED* artifacts:
+
+| Material | SPDX |
+|----------|------|
+| Reference software | Apache-2.0 |
+| Documentation | CC-BY-4.0 |
+| Synthetic datasets | CC0-1.0 |
+| Third-party | Original licenses / citation only |
+
+Until artifacts are CLEARED and an approved publication package exists, treat
+portfolio contents as **All rights reserved / NOASSERTION** for outbound reuse.
+
+See:
+
+- docs/publication/phase-12/03-licensing-manifest.md
+- docs/publication/phase-12/02-publication-rights-register.md
