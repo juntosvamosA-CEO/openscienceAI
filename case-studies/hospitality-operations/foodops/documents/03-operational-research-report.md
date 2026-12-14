@@ -20,7 +20,7 @@ The FoodOps initiative originated from direct operational immersion within a Eur
 
 This immersion followed a Lean Gemba philosophy: understanding value streams by being physically present where work happens. The observations were qualitative — no formal time-and-motion study was conducted, and no instrumented telemetry captured cycle times or error frequencies.
 
-**Epistemic classification:** The discovery is classified as `Directly Observed` for qualitative observations and `Owner-reported` for the management-initiated interest (source: `SRC-FOPS-004`). See `EVID-FOPS-006`.
+**Epistemic classification:** Qualitative immersion observations are `Directly Observed` (`EVID-FOPS-006`); management-initiated interest is `User-Reported` (`EVID-FOPS-012`; source: `SRC-FOPS-004`).
 
 ### 1.2 What Was Observed
 

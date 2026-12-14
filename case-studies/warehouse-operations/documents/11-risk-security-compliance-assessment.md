@@ -108,7 +108,7 @@ Consolidate risk management, failure-mode analysis, responsible AI governance, s
 |-------|----------|---------------|--------|
 | L0–L1 | Suggestions / summaries | Informational only | Implemented |
 | L2 | Ranked options with explain text | Operator chooses; system advises | Implemented |
-| L3 | Human-approved apply | Named approver on immutable audit log | Tested (EVID-WH-013) |
+| L3 | Human-approved apply | Named approver on simulated audit log (frozen operation descriptor; not WORM storage) | Tested (EVID-WH-013) |
 | L4 | Auto-apply within policy | **Blocked** — requires new FMEA, legal, operations sign-off | Not implemented |
 | L5 | Closed-loop equipment control | **Blocked** — no PLC path | Not implemented |
 

@@ -68,11 +68,12 @@
     {
       "id": "EVID-WH-008",
       "claim": "Context-adjusted productivity analysis is designed for process diagnosis and explicitly disclaims automated employment discipline, ranking or individual responsibility conclusions.",
-      "category": "Implemented in Prototype",
+      "category": "Tested",
       "context": "W06 Productivity Intelligence + responsible-AI policy SOP.",
       "verificationMethod": "Unit assertions on disclaimer text; UI module W06.",
       "artifactRef": "src/features/warehouse/application/productivity.ts",
-      "testedInCi": true
+      "testedInCi": true,
+      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested because disclaimer behavior is asserted in CI (testedInCi true)."
     },
     {
       "id": "EVID-WH-009",
@@ -93,12 +94,13 @@
     },
     {
       "id": "EVID-WH-011",
-      "claim": "W01–W12 modules are operable in the warehouse workbench with domain logic, tests and documentation.",
-      "category": "Implemented in Prototype",
-      "context": "src/features/warehouse + case-studies/warehouse-operations.",
-      "verificationMethod": "Vitest acceptance + Playwright E2E warehouse workflows.",
+      "claim": "W01–W12 modules are present in the warehouse workbench with domain logic and documentation; Playwright E2E covers control-room, facility, storage, stow/approval, exception, experiment, knowledge and persistence paths (not every module surface as a dedicated form suite).",
+      "category": "Tested",
+      "context": "src/features/warehouse + case-studies/warehouse-operations; Phase 11.1 claim narrowed to tested paths.",
+      "verificationMethod": "Vitest acceptance + Playwright e2e/warehouse-workflows.spec.ts.",
       "artifactRef": "e2e/warehouse-workflows.spec.ts",
-      "testedInCi": true
+      "testedInCi": true,
+      "notes": "Phase 11.1: reclassified Implemented in Prototype → Tested; qualified breadth vs actual E2E coverage."
     },
     {
       "id": "EVID-WH-012",
@@ -111,12 +113,13 @@
     },
     {
       "id": "EVID-WH-013",
-      "claim": "L3 approvals bind an immutable operation descriptor and are consumed once; safety-blocked locations cannot be overridden by approval; viewer roles cannot mutate domain state.",
+      "claim": "L3 approvals bind a frozen (mutate-resistant) operation descriptor and are consumed once; safety-blocked locations cannot be overridden by approval; viewer roles cannot mutate domain state. Audit entries are simulated client-side records, not WORM/server-immutable storage.",
       "category": "Tested",
-      "context": "Phase 8.1 governance + command boundaries.",
+      "context": "Phase 8.1 governance + command boundaries; Phase 11.1 audit-semantics qualification.",
       "verificationMethod": "Vitest phase81-validity approval/role suites.",
       "artifactRef": "tests/features/warehouse/phase81-validity.test.ts",
-      "testedInCi": true
+      "testedInCi": true,
+      "notes": "Phase 11.1: ‘immutable’ clarified as descriptor binding + consume-once semantics; not production tamper-evident storage."
     },
     {
       "id": "EVID-WH-014",

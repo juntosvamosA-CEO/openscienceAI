@@ -73,7 +73,7 @@ Full 01–14 index: [`documents/README.md`](documents/README.md) · Export index
 
 ## Evidence Register
 
-**Canonical SSOT:** [`results/evidence.json`](results/evidence.json) — 11 records (`EVID-FOPS-001` … `EVID-FOPS-011`).
+**Canonical SSOT:** [`results/evidence.json`](results/evidence.json) — 12 records (`EVID-FOPS-001` … `EVID-FOPS-012`).
 
 | Classification | Count |
 |:-------------:|:-----:|

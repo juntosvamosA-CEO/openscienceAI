@@ -15,7 +15,7 @@ Sources are classified by their relationship to the FoodOps program:
 | SRC-FOPS-001 | Recovered planning source | Executive presentation original (sanitized) | Private — sanitized derivatives only | Presentation slides 1–12 |
 | SRC-FOPS-002 | Recovered planning source | Technical implementation playbook original (sanitized) | Private — sanitized derivatives only | Playbook chapters 1–17 |
 | SRC-FOPS-003 | Recovered planning source | Project management dossier original (sanitized) | Private — sanitized derivatives only | PM documents |
-| SRC-FOPS-004 | Owner-reported | Professional initiative context (Oct 2026) | Portfolio owner attestation | `EVID-FOPS-006` operational immersion origin |
+| SRC-FOPS-004 | Owner-reported | Professional initiative context (Oct 2026) | Portfolio owner attestation | `EVID-FOPS-006` immersion + `EVID-FOPS-012` stakeholder interest |
 
 ### 1.1 Source Provenance Notes
 
@@ -66,7 +66,8 @@ The FoodOps evidence register (`../results/evidence.json`) contains 11 records. 
 | `EVID-FOPS-003` | Tested | Vitest T11 — breakfast forecast no stock posting | Yes |
 | `EVID-FOPS-004` | Tested | Vitest T01 — three-way match blocks unresolved approval | Yes |
 | `EVID-FOPS-005` | Tested | Vitest T12 — outbox notification failure isolation | Yes |
-| `EVID-FOPS-006` | Directly Observed | Owner attestation — operational immersion origin (SRC-FOPS-004) | No (qualitative) |
+| `EVID-FOPS-006` | Directly Observed | Owner attestation — operational immersion origin | No (qualitative) |
+| `EVID-FOPS-012` | User-Reported | Stakeholder interest (SRC-FOPS-004 interest component) | No (qualitative) |
 | `EVID-FOPS-007` | Tested | Vitest invariants.test.ts + acceptance T01–T12 | Yes |
 | `EVID-FOPS-008` | Tested | Vitest T09 — document attachment quarantine | Yes |
 | `EVID-FOPS-009` | Tested | Playwright WF01–WF11 — 24 E2E executions | Yes |

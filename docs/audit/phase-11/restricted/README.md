@@ -1,5 +1,3 @@
-# Restricted / local-only audit companions
-
 **Status:** NOT FOR PUBLIC RELEASE
 
 This directory may hold machine-local notes that expand on sanitized findings in the parent Phase 11 reports (e.g., exact git author email patterns, filesystem usernames already removed from the tree, GitHub org linkage detail).
@@ -8,4 +6,6 @@ This directory may hold machine-local notes that expand on sanitized findings in
 - Gitignored: all other files under this path
 - Do not paste secrets, credentials, real client names, or production endpoints into committed files
 
-If a local companion file is needed for owner review, create it locally as `SENSITIVE-FINDINGS.local.md` (ignored) and keep the publication-bound reports sanitized.
+## Phase 11.1 private naming note
+
+Historical working title **FoodOps 365 / FoodOps** is preserved for private provenance. Proposed public display name: **F&B Operations Intelligence** (see [`../13-foodops-naming-proposal.md`](../13-foodops-naming-proposal.md)). Do not global-rename until owner authorization.

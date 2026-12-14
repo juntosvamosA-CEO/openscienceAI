@@ -1,4 +1,4 @@
-# Reproducibility Report — Phase 11
+# Reproducibility Report — Phase 11 / 11.1
 
 **Environment assumptions**
 
@@ -15,7 +15,7 @@
 
 ---
 
-## Command results
+## Command results (Phase 11.1 re-verification)
 
 | Check | Command | Result |
 |-------|---------|--------|
@@ -25,9 +25,10 @@
 | Production build | `npm run build` | **PASS** (chunk size warning >500kB) |
 | Financial verification | `npm run verify:financial` | **PASS** — FoodOps, Warehouse, Enterprise, Hub |
 | Dependency security | `npm audit --audit-level=high` | **PASS** — 0 high/critical |
-| Playwright | `npx playwright test` / `npm run test:e2e` | **PASS** — **76** tests |
-| Evidence schema | included in `npm test` | **PASS** |
-| README link validation | Local path existence for README hrefs | **PASS** — 44 ok / 0 missing |
+| Playwright | Enterprise desktop workflows | **PASS** — **16** tests (full **76** suite green in Phase 11) |
+| Evidence schema | included in `npm test` | **PASS** (includes FOPS-012) |
+| README / Phase 11 audit link paths | Local path existence | **PASS** |
+| Enterprise PDF export | `npm run export:enterprise-pdfs` | **PASS** — 12 PDFs |
 | Documentation link crawl (all vendor URLs) | Full live HTTP | **NOT RUN** (spot provenance only) |
 
 ---
@@ -37,6 +38,7 @@
 - Integer-cent financial models verified for all four flagships.
 - Synthetic hospitality / warehouse / enterprise / hub fixtures designed for seed reproducibility.
 - Playwright exercises FoodOps WF01–WF11 (modules F03–F12 path), warehouse, enterprise workflows — not a substitute for field measurement.
+- Phase 11.1 evidence claims were narrowed to match these tested paths.
 
 ---
 
@@ -46,4 +48,4 @@
 2. `CredentialsView.tsx` — fast-refresh export pattern
 3. Warehouse `ModulePanels.tsx` — manual memoization note
 
-No fixes applied in Phase 11 (out of scope for new feature work).
+No feature work applied to clear these (out of Phase 11.1 scope).

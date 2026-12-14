@@ -38,3 +38,15 @@
 ## Explicit non-action
 
 No `LICENSE` applied by this audit. Proposed `CITATION.cff` uses placeholders and must not invent institutional affiliation or DOI.
+
+---
+
+## Phase 11.1 preferred architecture (still unauthorized)
+
+See [15-proposed-licensing-architecture.md](15-proposed-licensing-architecture.md):
+
+- Apache-2.0 — eligible reference software  
+- CC-BY-4.0 — eligible research documentation  
+- CC0-1.0 — eligible synthetic datasets  
+
+Third-party exceptions and contribution policy are drafted there. **Do not apply without owner authorization.**

@@ -50,12 +50,12 @@
     },
     {
       "id": "EVID-FOPS-006",
-      "claim": "FoodOps originated from firsthand operational immersion and owner-reported early implementation interest in October 2026; enterprise go-live, budget authority and measured savings are not established in this repository.",
+      "claim": "FoodOps originated from firsthand operational immersion in hospitality F&B operations; enterprise go-live, budget authority and measured savings are not established in this repository.",
       "category": "Directly Observed",
-      "context": "SRC-FOPS-004 owner-reported professional initiative; qualitative discovery.",
-      "verificationMethod": "Owner verification register (pending confirmation of phrasing).",
+      "context": "Qualitative discovery during operational immersion (SRC-FOPS-004 immersion component).",
+      "verificationMethod": "Owner attestation of firsthand immersion; no retained field notebook in repository.",
       "testedInCi": false,
-      "notes": "Do not treat as production deployment evidence."
+      "notes": "Phase 11.1: stakeholder interest separated to EVID-FOPS-012 (User-Reported). Do not treat as production deployment evidence."
     },
     {
       "id": "EVID-FOPS-007",
@@ -77,13 +77,13 @@
     },
     {
       "id": "EVID-FOPS-009",
-      "claim": "F01–F14 modules are operable through form/table interfaces in the FoodOps workbench; scenario runner is secondary; browser E2E covers form-driven PO→receive→exception without relying on scenario buttons.",
+      "claim": "Playwright E2E (WF01–WF11) covers form-driven F03–F12 workflows (procurement through analytics) without relying on scenario buttons; F01/F02/F13/F14 are present in the FoodOps workbench with domain/unit coverage but are not claimed as full browser E2E form suites.",
       "category": "Tested",
-      "context": "Phase 7.2 UI completion + Playwright suite in CI.",
-      "verificationMethod": "Playwright e2e/foodops-workflows.spec.ts WF01–WF11; CI job Playwright E2E (FoodOps)",
+      "context": "Phase 7.2 UI + Playwright suite; Phase 11.1 claim narrowed to actual E2E module coverage.",
+      "verificationMethod": "Playwright e2e/foodops-workflows.spec.ts WF01–WF11; CI job Playwright E2E (FoodOps); module-manifest.json for F01–F14 presence.",
       "artifactRef": "e2e/foodops-workflows.spec.ts",
       "testedInCi": true,
-      "notes": "12 distinct cases × 2 viewports = 24 executions; see validation/e2e-results.md."
+      "notes": "Phase 11.1 reclassification/qualification: previously implied F01–F14 full E2E operability. 12 distinct cases × 2 viewports = 24 executions; see validation/e2e-results.md."
     },
     {
       "id": "EVID-FOPS-010",
@@ -103,6 +103,15 @@
       "artifactRef": "case-studies/hospitality-operations/foodops/exports/README.md",
       "testedInCi": false,
       "notes": "PDF generation is a local/export script; not required for Vitest gate."
+    },
+    {
+      "id": "EVID-FOPS-012",
+      "claim": "Stakeholders expressed early implementation interest in the FoodOps initiative around October 2026; formal budget authority, enterprise go-live approval and measured savings are not established in this repository.",
+      "category": "User-Reported",
+      "context": "SRC-FOPS-004 stakeholder-interest component; owner-reported professional initiative context.",
+      "verificationMethod": "Owner attestation of stakeholder interest; no meeting minutes retained in repository.",
+      "testedInCi": false,
+      "notes": "Phase 11.1: split from EVID-FOPS-006 to separate Directly Observed immersion from User-Reported interest."
     }
   ]
 }

@@ -61,3 +61,11 @@ References to Microsoft, Google, WooCommerce, Meta are documentation mappings an
 | IP-P2-001 | P2 | Portfolio owner | Brand-use comfort for vendor TARGET mappings |
 
 **No unsupported legal determination is made here.**
+
+---
+
+## Phase 11.1 extension
+
+Material-level classification, withhold/rewrite options, and path-level treatment: [14-material-rights-register.md](14-material-rights-register.md).  
+Proposed licensing architecture (not applied): [15-proposed-licensing-architecture.md](15-proposed-licensing-architecture.md).  
+Public hosting / allowlist (not executed): [16-public-repository-strategy.md](16-public-repository-strategy.md).

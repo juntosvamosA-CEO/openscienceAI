@@ -6,6 +6,33 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [Unreleased] — Phase 11.1 publication blocker remediation
+
+### Added
+- Phase 11.1 packages: evidence reclassification log, historical fidelity review, FoodOps naming proposal, material rights register, proposed licensing architecture, public repository allowlist strategy (`docs/audit/phase-11/11`–`16`).
+- `EVID-FOPS-012` (User-Reported stakeholder interest) split from immersion claim.
+
+### Changed
+- GOV-005 / AGENTS.md aligned to nine-tier evidence schema + `testedInCi` authority.
+- Qualified `EVID-FOPS-009`, `EVID-HOSP-009`, `EVID-WH-011`, `EVID-EO-008`, `EVID-WH-013`, `EVID-EO-009`; reclassified WH-008/011 and EO-008/018 to Tested where CI asserts claims.
+- Simulated audit semantics clarified in hospitality/warehouse/enterprise narratives.
+- Proposed public FoodOps display name: **F&B Operations Intelligence** (no global rename executed).
+
+### Fixed
+- Human evidence indexes regenerated (including FoodOps through FOPS-012).
+- Enterprise Operations PDF exports regenerated from canonical Markdown (Phase 11.1).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-022 |
+| Objective | Resolve technically actionable Phase 11 publication findings and prepare owner decision packages for remaining P0 legal/licensing/hosting blockers. |
+| Methodology | Evidence integrity remediation; historical fidelity documentation; naming/licensing/public-export proposals without applying licenses or publishing. |
+| Verification | `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, Playwright as feasible, enterprise PDF export, documentation path checks, confidentiality scan. |
+| Limitations | P0 rights/license/hosting and P1 naming/fidelity acceptance remain owner decisions; verdict remains NOT READY; no Phase 12. |
+
+---
+
 ## [Unreleased] — Phase 11 pre-publication audit
 
 ### Added
@@ -23,7 +50,7 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Neutralized excluded-product token in selected governance/acceptance surfaces (AGENTS.md §2.2 language).
 
 ### Changed
-- No silent reclassification of canonical evidence JSON claims; recommendations recorded in Phase 11 scientific evidence audit only.
+- Phase 11 recorded recommendations only; Phase 11.1 applied authorized evidence qualifications (GOV-CHG-022).
 
 ### Change Record
 | Field | Value |
