@@ -48,8 +48,8 @@ When extending or maintaining this project:
 - **Never expose client-identifying data:** No real hotel names, corporate entities, employee or guest names, real room numbers, physical addresses, or vendor-specific endpoints.
 - **Never commit credentials or tokens:** The public demonstration must run 100% locally on synthetic fixtures with zero paid cloud or database dependencies.
 - **Deterministic logic over LLMs:** Never use an LLM for basic arithmetic, financial reconciliation, or simple status filtering.
-- **Evidence accuracy:** Every claim must be classified accurately in the Evidence Register using one of: `Proposed`, `Implemented in Prototype`, `Tested`, `Directly Observed`. Never present a design or proposal as a verified production deployment.
-- **Mark gaps honestly:** Where evidence is unavailable, mark the information as `Pending` rather than fabricating it.
+- **Evidence accuracy:** Every claim must be classified accurately in the Evidence Register using the nine-tier schema in `src/types/evidence.ts`: `Publicly Documented`, `Directly Observed`, `User-Reported`, `Inferred`, `Proposed`, `Implemented in Prototype`, `Tested`, `Measured`, `Not Verified`. `testedInCi` is authoritative for CI coverage; do not treat Markdown indexes as canonical over `evidence.json`. Never present a design or proposal as a verified production deployment.
+- **Mark gaps honestly:** Where evidence is unavailable, mark gaps in prose as pending collection and use `Not Verified` (or an explicit gap record) in canonical JSON rather than fabricating results.
 
 ---
 

@@ -1647,7 +1647,7 @@ No deception of end customers; shadow is internal-only. Production ethics review
 |---|-------------|-----|------|--------|-----|------------|
 | R1 | Case study tree `case-studies/enterprise-operations/` with blueprint §1–26 | ✓ | n/a | n/a | n/a | n/a |
 | R2 | Feature + tests paths; FoodOps/Warehouse preserved | ✓ | ✓ | ✓ (166 total) | ✓ | n/a |
-| R3 | No A-CEO access/import/reference | ✓ | ✓ | n/a | n/a | n/a |
+| R3 | No unrelated external/proprietary product access/import/reference (AGENTS.md §2.2) | ✓ | ✓ | n/a | n/a | n/a |
 | R4 | Synthetic-only executable data; no real client/employer identity | ✓ | ✓ | ✓ | ✓ | n/a |
 | R5 | Historical proposal ≠ approved strategy ≠ live deployment | ✓ | ✓ UI copy | ✓ EVID-EO-010 | ✓ | **Not Verified** |
 | R6 | Provider ops intelligence; client SoR retained | ✓ | ✓ adapters | ✓ integration | ✓ | Pending |

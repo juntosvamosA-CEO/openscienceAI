@@ -6,6 +6,63 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [Unreleased] — Phase 11.1 publication blocker remediation
+
+### Added
+- Phase 11.1 packages: evidence reclassification log, historical fidelity review, FoodOps naming proposal, material rights register, proposed licensing architecture, public repository allowlist strategy (`docs/audit/phase-11/11`–`16`).
+- `EVID-FOPS-012` (User-Reported stakeholder interest) split from immersion claim.
+
+### Changed
+- GOV-005 / AGENTS.md aligned to nine-tier evidence schema + `testedInCi` authority.
+- Qualified `EVID-FOPS-009`, `EVID-HOSP-009`, `EVID-WH-011`, `EVID-EO-008`, `EVID-WH-013`, `EVID-EO-009`; reclassified WH-008/011 and EO-008/018 to Tested where CI asserts claims.
+- Simulated audit semantics clarified in hospitality/warehouse/enterprise narratives.
+- Proposed public FoodOps display name: **F&B Operations Intelligence** (no global rename executed).
+
+### Fixed
+- Human evidence indexes regenerated (including FoodOps through FOPS-012).
+- Enterprise Operations PDF exports regenerated from canonical Markdown (Phase 11.1).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-022 |
+| Objective | Resolve technically actionable Phase 11 publication findings and prepare owner decision packages for remaining P0 legal/licensing/hosting blockers. |
+| Methodology | Evidence integrity remediation; historical fidelity documentation; naming/licensing/public-export proposals without applying licenses or publishing. |
+| Verification | `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, Playwright as feasible, enterprise PDF export, documentation path checks, confidentiality scan. |
+| Limitations | P0 rights/license/hosting and P1 naming/fidelity acceptance remain owner decisions; verdict remains NOT READY; no Phase 12. |
+
+---
+
+## [Unreleased] — Phase 11 pre-publication audit
+
+### Added
+- Phase 11 portfolio integrity audit suite under `docs/audit/phase-11/` (confidentiality, IP rights register, evidence, documentation matrix, reproducibility, FAIR, licensing options, risk register, release readiness).
+- Proposed `CITATION.cff` draft with **NOASSERTION** license and placeholder authorship (owner authorization required; no DOI invented).
+- Restricted local-only audit companion path (`docs/audit/phase-11/restricted/`, gitignored except README).
+
+### Fixed
+- Root README: Digital Business Hub architecture blueprint and PDF export navigation; Phase 9.2 gap matrix labeled historical; Phase 11 audit linked.
+- Phase 5 scientific integrity audit: replaced local absolute `file://` links with repo-relative paths.
+- Evidence master index completeness (warehouse + enterprise IDs) and nine-tier taxonomy notes (`docs/governance/evidence-register.md` v2.2).
+- Enterprise and warehouse human evidence indexes regenerated from canonical `evidence.json` (EO-001–019, WH-001–016).
+- Hub synthetic contact email domain hygiene (`@example.invalid`).
+- Publication readiness checklist: audit-gated items no longer marked verified prematurely.
+- Neutralized excluded-product token in selected governance/acceptance surfaces (AGENTS.md §2.2 language).
+
+### Changed
+- Phase 11 recorded recommendations only; Phase 11.1 applied authorized evidence qualifications (GOV-CHG-022).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-021 |
+| Objective | Pre-publication integrity audit for first public release readiness without publishing, force-pushing, or Phase 12. |
+| Methodology | Independent multi-role audit (confidentiality, IP, evidence, docs/PDF, reproducibility, FAIR, licensing); sanitized tree corrections only. |
+| Verification | `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run verify:financial`, `npm audit --audit-level=high`, Playwright e2e, README link path check. |
+| Limitations | Publication rights / license / hosting metadata remain owner decisions; verdict NOT READY while P0 open. |
+
+---
+
 ## [0.9.1] — 2026-12-14
 
 ### Changed

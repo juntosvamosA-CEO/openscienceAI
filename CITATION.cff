@@ -1,0 +1,28 @@
+# Proposed citation metadata for OpenscienceAI (Phase 11 draft).
+# DO NOT treat placeholders as verified authorship, affiliation, or DOI.
+# Owner must authorize all fields before public release.
+cff-version: 1.2.0
+message: >-
+  If you use OpenscienceAI materials, please cite this software/portfolio
+  once the owner has finalized authorship and identifiers.
+title: OpenscienceAI
+version: 0.9.1
+date-released: "2026-12-14"
+type: software
+license: "NOASSERTION"
+repository-code: "https://github.com/juntosvamosA-CEO/openscienceAI"
+abstract: >-
+  Independent engineering and applied-research portfolio of anonymized case
+  studies with synthetic reference laboratories (hospitality/FoodOps,
+  warehouse operations, enterprise operations, digital business hub).
+authors:
+  - family-names: "PENDING_OWNER_AUTHORIZATION"
+    given-names: "PENDING_OWNER_AUTHORIZATION"
+keywords:
+  - open science
+  - operations research
+  - enterprise architecture
+  - synthetic evaluation
+  - evidence registers
+# identifiers: []  # Do not invent DOIs
+# preferred-citation: pending owner authorization

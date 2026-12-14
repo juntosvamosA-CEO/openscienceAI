@@ -44,3 +44,7 @@ blob-report/
 playwright/.cache/
 _verify-png/
 case-studies/**/exports/_verify-png/
+
+# Phase 11 restricted audit companions (local-only; not for public release)
+docs/audit/phase-11/restricted/**
+!docs/audit/phase-11/restricted/README.md

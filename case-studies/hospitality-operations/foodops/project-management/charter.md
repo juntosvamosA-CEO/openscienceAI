@@ -84,7 +84,7 @@ The objective is to reduce the time and friction in the "Detect → Assign → R
 
 | Criterion | Status |
 |-----------|--------|
-| F01–F14 modules operable via forms (not dependent on scenario buttons) | Achieved — `EVID-FOPS-009` |
+| F03–F12 form-driven Playwright coverage; F01/F02/F13/F14 workbench presence | Achieved (qualified) — `EVID-FOPS-009` |
 | Acceptance tests T01–T12 green | Achieved — Vitest CI |
 | Invariant suite green | Achieved — `EVID-FOPS-007` |
 | Playwright E2E passing (desktop + mobile) | Achieved — 24/24 executions |

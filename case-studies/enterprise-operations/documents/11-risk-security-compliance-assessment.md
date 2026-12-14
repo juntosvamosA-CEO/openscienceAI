@@ -106,7 +106,7 @@ Risk review is conducted at each Marco gate. Risk owners are illustrative for mu
 | **Application** | Gateway allowlist, schema validation, L4 approval binding | E12 gateway with SHA-256 digests (EVID-EO-009) |
 | **Data** | BigQuery row-level access policies, SDP classification | Tenant-scoped domain queries |
 | **Secrets** | Secret Manager with per-tenant rotation | No real secrets in repository |
-| **Audit** | Immutable approval and gateway receipts | E14 event schema + E12 audit log |
+| **Audit** | TARGET: immutable/WORM approval and gateway receipts · Portfolio: simulated in-memory receipts | E14 event schema + E12 audit log (EVID-EO-009) |
 | **Monitoring** | Cloud Logging, Error Reporting, alerting | E01 command center (synthetic) |
 
 ### 4.2 Zero-Trust Principles Applied
@@ -213,7 +213,7 @@ The L4 approval pathway implements separation of duties (SoD) to prevent a singl
 | **Separation of duties** | Proposer ≠ approver enforced at gateway level | EVID-EO-019 |
 | **Expiry** | Approval tokens expire after configurable TTL | EVID-EO-009 |
 | **Revocation** | Approvals can be revoked before consumption | EVID-EO-009 |
-| **Audit receipt** | Every execution produces an immutable audit receipt with correlation IDs | EVID-EO-009 |
+| **Audit receipt** | Every execution produces a simulated audit receipt with correlation IDs (prototype; not WORM storage) | EVID-EO-009 |
 
 ### 7.2 Approval Lifecycle
 
@@ -314,7 +314,7 @@ Despite not being production-grade, the prototype demonstrates important **desig
 |-------|-----------|-------------------|
 | Data protection (GDPR-style) | Interaction logging, PII in suggestions | SDP classification; data minimization; residency controls |
 | Workforce monitoring | QA insights, agent performance data | Responsible AI: aggregate at queue level; no covert scoring |
-| Financial services | If clients operate in regulated sectors | L4 audit trail; dual-control approvals; immutable receipts |
+| Financial services | If clients operate in regulated sectors | L4 audit trail; dual-control approvals; TARGET immutable receipts (prototype: simulated) |
 | Telecommunications | CCAI telephony integration | Carrier compliance; recording consent |
 | Cross-border data transfer | Multi-region operations | Regional BigQuery datasets; contractual clauses |
 

@@ -127,8 +127,9 @@ Full architecture: [`../architecture/overview.md`](../architecture/overview.md) 
 | `EVID-FOPS-004` | Tested | Three-way match blocks auto-approval of unresolved exceptions |
 | `EVID-FOPS-006` | Directly Observed | Operational immersion origin; no production deployment claimed |
 | `EVID-FOPS-007` | Tested | Phase 7.1 domain invariant hardening |
-| `EVID-FOPS-009` | Tested | 24 Playwright E2E executions passing across viewports |
+| `EVID-FOPS-009` | Tested | Playwright WF01–WF11 (F03–F12); F01/F02/F13/F14 not full E2E |
 | `EVID-FOPS-010` | Tested | Analytics correctly returns unavailable when denominators missing |
+| `EVID-FOPS-012` | User-Reported | Stakeholder interest (Oct 2026); no budget/go-live claimed |
 
 Full evidence register: [`../results/evidence.json`](../results/evidence.json)
 

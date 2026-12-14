@@ -114,10 +114,12 @@ export const PUBLICATION_READINESS_CHECKLIST = [
   { item: 'No physical property addresses or uniquely identifying European locations disclosed', verified: true },
   { item: 'Zero employee or guest PII (all names are synthetic pseudonyms like "Guest A-101")', verified: true },
   { item: 'Zero internal API domains, staging URLs, or private IP addresses', verified: true },
-  { item: 'Zero credentials, private keys, API tokens, or secrets committed in git history', verified: true },
+  // Phase 11: tree scan found no credential literals; historical/metadata linkage remains owner-gated (see docs/audit/phase-11/).
+  { item: 'Zero credentials, private keys, API tokens, or secrets committed in git history', verified: false },
   { item: 'All currency and accounting formulas tested with integer cents arithmetic', verified: true },
   { item: 'Synthetic data generator verified 100% reproducible with Mulberry32 Seed 42', verified: true },
-  { item: 'NASA Open Science evidence categories clearly distinguished across all claims', verified: true },
+  // Phase 11: taxonomy alignment improved; residual claim-breadth qualifications remain in scientific evidence audit.
+  { item: 'NASA Open Science evidence categories clearly distinguished across all claims', verified: false },
   { item: 'Clear simulation disclaimers displayed prominently on interactive demonstrator', verified: true },
   { item: 'Vitest automated test suite passing cleanly in CI/local runner', verified: true },
 ];

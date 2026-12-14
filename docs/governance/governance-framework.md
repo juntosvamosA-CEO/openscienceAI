@@ -76,19 +76,27 @@ This governance framework defines the principles, rules, and processes that gove
 
 **Requirements:**
 - Every architectural decision must reference supporting evidence.
-- Evidence must be classified using one of: `Directly Observed`, `Implemented in Prototype`, `Tested`, `Proposed`.
+- Evidence must be classified using the canonical nine-tier schema in `src/types/evidence.ts` (also indexed in `docs/governance/evidence-register.md`).
+- `testedInCi` on each record is authoritative for whether automated CI verifies the claim; category alone does not imply CI coverage.
 - Never present a hypothesis or proposal as a tested or observed result.
 - Numerical claims (savings, error rates, performance metrics) require a verified measurement source.
+- Do not silently reclassify evidence; record rationale when classifications or claim wording change.
 
-**Evidence Classification Definitions:**
+**Evidence Classification Definitions (canonical):**
 
 | Classification | Meaning |
 |---------------|---------|
-| `Directly Observed` | Personally witnessed in the operational environment. |
-| `Implemented in Prototype` | Built into the reference prototype but not tested in CI. |
-| `Tested` | Verified by automated tests in the CI pipeline. |
-| `Proposed` | Architectural design or hypothesis; not yet implemented. |
-| `Pending` | Planned for verification; evidence not yet collected. |
+| `Publicly Documented` | Supported by published vendor/platform documentation. |
+| `Directly Observed` | Personally witnessed in the operational environment by the portfolio owner. |
+| `User-Reported` | Stated by operators/stakeholders; not independently measured by the author. |
+| `Inferred` | Logical interpretation of observations or reports; not a direct measurement. |
+| `Proposed` | Architectural design or hypothesis; not yet implemented or verified. |
+| `Implemented in Prototype` | Built into the reference prototype; may or may not have automated CI coverage (`testedInCi` is authoritative). |
+| `Tested` | Verified by automated tests (typically Vitest/Playwright) that run in CI or documented local suites. |
+| `Measured` | Quantified with retained measurement protocol/results (production or authorized pilot). |
+| `Not Verified` | Explicitly disclaimed / anti-claim; not to be treated as demonstrated. |
+
+> **Prose note:** Narrative gaps may still say “Pending.” Canonical JSON uses `Not Verified` and/or explicit gap IDs (`EVID-GAP-*`) rather than a separate `Pending` category.
 
 ---
 

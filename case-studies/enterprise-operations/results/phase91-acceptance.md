@@ -23,7 +23,7 @@ The Enterprise Operations reference laboratory now demonstrates **coherent simul
 | E01–E16 functional E2E expansion | Pass |
 | Docs / evidence / ADR / CHANGELOG | Pass |
 | FoodOps / Warehouse preserved | Pass (full Vitest) |
-| No merge / no A-CEO / no cloud deploy | Honored |
+| No merge / no unrelated external product / no cloud deploy | Honored |
 
 ## Limitations retained
 

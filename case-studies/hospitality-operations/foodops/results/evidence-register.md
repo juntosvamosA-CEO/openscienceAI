@@ -15,3 +15,4 @@
 | `EVID-FOPS-009` | Tested | Yes |
 | `EVID-FOPS-010` | Tested | Yes |
 | `EVID-FOPS-011` | Implemented in Prototype | No |
+| `EVID-FOPS-012` | User-Reported | No |

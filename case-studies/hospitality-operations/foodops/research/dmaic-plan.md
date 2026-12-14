@@ -27,7 +27,7 @@ DMAIC (Define–Measure–Analyze–Improve–Control) provides a structured imp
 | Stakeholder identification (anonymized) | [`../project-management/stakeholders-raci.md`](../project-management/stakeholders-raci.md) | Completed |
 | Research questions formulated | [`hypotheses.md`](hypotheses.md) | Completed |
 
-**Define gap:** No formal project sponsor tollgate review was conducted. Management expressed interest (`EVID-FOPS-006`) but no formal Define-phase sign-off is recorded.
+**Define gap:** No formal project sponsor tollgate review was conducted. Management expressed interest (`EVID-FOPS-012`, User-Reported) but no formal Define-phase sign-off is recorded.
 
 ---
 
@@ -74,7 +74,7 @@ DMAIC (Define–Measure–Analyze–Improve–Control) provides a structured imp
 | Three-way match with approval guard | T01 — `EVID-FOPS-004` | Tested |
 | Exception lifecycle (ownership, escalation) | F11 — WF08 | Tested |
 | Read-only breakfast forecast | T11 — `EVID-FOPS-003` | Tested |
-| UI workbench (F01–F14 form-based modules) | FoodOps Workbench | Tested (E2E) — `EVID-FOPS-009` |
+| UI workbench (F03–F12 E2E; F01/F02/F13/F14 present) | FoodOps Workbench | Tested (qualified E2E) — `EVID-FOPS-009` |
 | Outbox pattern for notification isolation | T12 — `EVID-FOPS-005` | Tested |
 
 **Improve gap:** Improvements are implemented in the reference prototype only. Production implementation on Microsoft Power Platform is `Pending`.

@@ -10,7 +10,7 @@ HEL-CNT-008,HEL-ORG-008,Giulia,Romano,giulia.romano@example.invalid,+39333123456
 HEL-CNT-009,HEL-ORG-009,Test,Account,staff@client-helix-internal.invalid,+49300000001,de,customer,WOO-79999,false,staff@client-helix-internal.invalid,true,false,2025-08-01T00:00:00Z
 HEL-CNT-010,HEL-ORG-010,Niamh,O'Brien,niamh.obrien@example.invalid,+353861234567,en,customer,WOO-70010,true,niamh.obrien@example.invalid,false,false,2025-10-08T12:00:00Z
 HEL-CNT-011,,Pavel,Kowalski,pavel.kowalski@example.invalid,+48123456789,pl,lead,WOO-70011,true,pavel.kowalski@example.invalid,false,false,2025-11-02T08:00:00Z
-HEL-CNT-012,HEL-ORG-003,Helena,Bergmann,helena.bergmann@trade.example,+4930987654,de,lead,WOO-70012,false,helena.bergmann@trade.example,false,false,2025-11-04T09:00:00Z
+HEL-CNT-012,HEL-ORG-003,Helena,Bergmann,helena.bergmann@example.invalid,+4930987654,de,lead,WOO-70012,false,helena.bergmann@example.invalid,false,false,2025-11-04T09:00:00Z
 HEL-CNT-013,HEL-ORG-002,Claire,Dubois,claire.dubois@example.invalid,+33698765432,fr,subscriber,WOO-70013,true,claire.dubois@example.invalid,false,false,2025-11-06T11:00:00Z
 HEL-CNT-014,HEL-ORG-005,Tomasz,Lewandowski,tomasz.lewandowski@example.invalid,+48699887766,pl,customer,WOO-70014,true,tomasz.lewandowski@example.invalid,false,false,2025-03-01T10:00:00Z
 HEL-CNT-015,HEL-ORG-007,Elena,Schmidt,elena.schmidt@example.invalid,+41798877665,de,customer,WOO-70015,true,elena.schmidt@example.invalid,false,false,2025-11-18T14:00:00Z
