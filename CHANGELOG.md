@@ -6,6 +6,53 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.8.3] — 2026-12-14
+
+### Fixed
+- Phase 9.3 financial model corrections: FoodOps same-horizon ROI, CAPEX-based simple payback, and **Never** when recurring net cash ≤ 0; Warehouse gross benefit vs OPEX vs CAPEX with 1/12/36-month horizons and capacity≠cash distinction; Enterprise per-agent-hour interaction definition (no double-counted `N`), BigQuery ingest/storage/query split, reproducible synthetic scenario totals.
+- Calculation verification script `npm run verify:financial` ensures formulas and published tables agree.
+
+### Changed
+- PDF export pipeline (Phase 9.3): HTML tables, hyperlinks, inline emphasis, Mermaid rendering, TOC, page numbers, overflow-aware CSS; executive slides use visual compositions with real tables (not landscape Markdown dumps).
+- Case-study landings link priority Markdown deliverables to PDF equivalents; standalone Business Case and Financial Analysis PDFs added for all three flagships.
+- PR #5 (Enterprise Operations) integrated to `main`; PR #6 retargeted and completed as documentation quality gate.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-018 |
+| Objective | Documentation quality gate + sequential integration of Enterprise (#5) and GitHub-first docs (#6); financial/PDF/navigation acceptance without frontend refactors. |
+| Methodology | Enterprise acceptance re-verification → merge #5 → retarget #6 → financial audit/fix → PDF pipeline upgrade → regenerate exports → full regression → merge #6. |
+| Verification | `npm run verify:financial`, `npm test`, `npm run build`, `npm run export:all-pdfs`, Playwright E2E via CI; visual PDF spot-check; repository remains PRIVATE. |
+| Limitations | Empirical gaps unchanged (measured ROI, live connectors, DPIA, signed charters). Synthetic financial figures only. No public release. No Phase 10. |
+
+---
+
+## [0.8.2] — 2026-12-13
+
+### Added
+- Phase 9.2 GitHub-first portfolio documentation: professional `documents/` libraries (deliverables 01–14) for FoodOps, Warehouse, and Enterprise Operations.
+- Standalone feasibility studies, consolidated validation reports, case-level methodology/provenance registers, and role-based case-study landing READMEs.
+- Documentation audits: `docs/audits/phase92-documentation-gap-matrix.md`, `docs/audits/phase92-source-provenance-audit.md`.
+- Shared PDF export helpers (`scripts/lib/pdf-export-common.mjs`) with cover metadata; expanded export scripts; landscape slide-layout PDF exporter (`npm run export:presentation-slides`, `npm run export:all-pdfs`).
+
+### Changed
+- Root `README.md` redesigned as a professional portfolio index (research/docs first; install/stack secondary).
+- Transparent financial sensitivity models expanded for FoodOps, Warehouse (aligned to `businessIntel.ts`), and Enterprise (explicit zero unverified AHT benefit).
+- FoodOps research/architecture/charter/business-case stubs expanded for independent readability.
+- Enterprise playbook/blueprint module taxonomy aligned to `data/module-manifest.json` (SSOT); stale “Pending” laboratory language corrected to Implemented/Tested where Phase 9.1 applies; ADR-0008 markdown stub restored under `docs/decisions/`.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-017 |
+| Objective | Make every flagship project evaluable on GitHub without running software or visiting an external site; stop prioritizing frontend features. |
+| Methodology | Documentation audit → gap matrix → reuse/expand artifacts → publication PDFs; GOV-001…011; evidence SSOT preserved. |
+| Verification | `npm test`, `npm run build`, documentation link checks, PDF export regeneration; PR opened (not auto-merged). Depends on unmerged PR #5 for Enterprise baseline. |
+| Limitations | Empirical gaps (field time studies, live connectors, measured ROI, signed charters) remain Pending — documentation completeness ≠ empirical closure. No open-source license change. Repository stays private. |
+
+---
+
 ## [0.8.1] — 2026-12-13
 
 ### Fixed

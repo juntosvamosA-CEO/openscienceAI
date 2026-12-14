@@ -1,8 +1,8 @@
-# Playbook Chapter 08 — E08 Quality & Compliance
+# Playbook Chapter 08 — E08 SLA Risk & Capacity Planning
 
 ## Purpose
 
-Rubric sampling tied to assist version; aggregate reporting only in UI copy.
+SLA risk and capacity planning: threshold monitoring, staffing scenarios, and risk vs breach distinctions.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Rubric sampling tied to assist version; aggregate reporting only in UI copy.
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

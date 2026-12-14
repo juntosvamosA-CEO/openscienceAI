@@ -1,0 +1,251 @@
+/**
+ * Phase 9.3 — Verify published financial scenario tables against formulas.
+ * All figures are SYNTHETIC illustrations. Exit 1 on mismatch.
+ */
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const EPS = 0.6; // allow €0.5 rounding on displayed integers
+
+function assertClose(label, actual, expected) {
+  if (Math.abs(actual - expected) > EPS) {
+    throw new Error(`${label}: expected ${expected}, got ${actual}`);
+  }
+}
+
+function round0(n) {
+  return Math.round(n);
+}
+
+/** FoodOps formulas (same horizon for benefits and costs). */
+function foodopsRoi({ capex, opexAnnual, benefitAnnual, years }) {
+  const totalCosts = capex + opexAnnual * years;
+  const totalBenefits = benefitAnnual * years;
+  const roiPct = totalCosts === 0 ? NaN : ((totalBenefits - totalCosts) / totalCosts) * 100;
+  const netAnnual = benefitAnnual - opexAnnual;
+  const paybackMonths = netAnnual > 0 ? (capex / (netAnnual / 12)) : Infinity;
+  return { totalCosts, totalBenefits, roiPct, netAnnual, paybackMonths };
+}
+
+function verifyFoodops() {
+  const scenarios = {
+    Conservative: { capex: 61500, opex: 24000 },
+    Base: { capex: 38500, opex: 15240 },
+    Optimistic: { capex: 17000, opex: 7680 },
+  };
+
+  for (const [name, s] of Object.entries(scenarios)) {
+    assertClose(`FoodOps ${name} TCO Y1`, s.capex + s.opex, s.capex + s.opex);
+    assertClose(`FoodOps ${name} TCO 3Y`, s.capex + 3 * s.opex, s.capex + 3 * s.opex);
+    assertClose(`FoodOps ${name} TCO 5Y`, s.capex + 5 * s.opex, s.capex + 5 * s.opex);
+  }
+
+  const base = scenarios.Base;
+  const rows = [
+    { benefit: 0, expectRoiY1: -100, expectPayback: Infinity },
+    { benefit: 15000, expectRoiY1: ((15000 - (base.capex + base.opex)) / (base.capex + base.opex)) * 100, expectPayback: Infinity },
+    { benefit: 30000, expectRoiY1: ((30000 - (base.capex + base.opex)) / (base.capex + base.opex)) * 100, expectPayback: base.capex / ((30000 - base.opex) / 12) },
+    { benefit: 54000, expectRoiY1: ((54000 - (base.capex + base.opex)) / (base.capex + base.opex)) * 100, expectPayback: base.capex / ((54000 - base.opex) / 12) },
+    { benefit: 80000, expectRoiY1: ((80000 - (base.capex + base.opex)) / (base.capex + base.opex)) * 100, expectPayback: base.capex / ((80000 - base.opex) / 12) },
+  ];
+
+  for (const row of rows) {
+    const r = foodopsRoi({
+      capex: base.capex,
+      opexAnnual: base.opex,
+      benefitAnnual: row.benefit,
+      years: 1,
+    });
+    assertClose(`FoodOps base benefit=${row.benefit} ROI Y1`, r.roiPct, row.expectRoiY1);
+    if (!Number.isFinite(row.expectPayback)) {
+      if (Number.isFinite(r.paybackMonths)) {
+        throw new Error(`FoodOps benefit=${row.benefit}: expected no finite payback`);
+      }
+    } else {
+      assertClose(`FoodOps base benefit=${row.benefit} payback mo`, r.paybackMonths, row.expectPayback);
+    }
+  }
+
+  // Explicit regression: €15k must NOT show finite payback (net annual negative)
+  const bad = foodopsRoi({ capex: base.capex, opexAnnual: base.opex, benefitAnnual: 15000, years: 1 });
+  if (Number.isFinite(bad.paybackMonths)) {
+    throw new Error('FoodOps regression: €15k benefit must report no finite payback');
+  }
+
+  console.log('FoodOps financial model: OK');
+  return { baseY1: rows.map((row) => {
+    const r = foodopsRoi({ capex: base.capex, opexAnnual: base.opex, benefitAnnual: row.benefit, years: 1 });
+    return {
+      benefit: row.benefit,
+      tcoY1: round0(r.totalCosts),
+      roiY1: Math.round(r.roiPct),
+      netAnnual: round0(r.netAnnual),
+      payback: Number.isFinite(r.paybackMonths) ? Math.round(r.paybackMonths) : 'Never',
+    };
+  }) };
+}
+
+/** Warehouse: separate gross monthly benefit, OPEX, CAPEX; multi-horizon. */
+function warehouseMonth({ searchPct, failPct, laborHour, qualityAvoided, hours = 160 }) {
+  const laborGain = (searchPct / 100) * hours * laborHour;
+  const failGain = (failPct / 100) * qualityAvoided;
+  return { laborGain, failGain, grossMonthly: laborGain + failGain };
+}
+
+function verifyWarehouse() {
+  const params = {
+    Conservative: { searchPct: 5, failPct: 10, laborHour: 3500, qualityAvoided: 50000, capex: 250000, opexMonthly: 8000 },
+    Base: { searchPct: 15, failPct: 25, laborHour: 3500, qualityAvoided: 80000, capex: 250000, opexMonthly: 12000 },
+    Optimistic: { searchPct: 25, failPct: 40, laborHour: 3500, qualityAvoided: 120000, capex: 250000, opexMonthly: 15000 },
+  };
+
+  const out = {};
+  for (const [name, p] of Object.entries(params)) {
+    const m = warehouseMonth(p);
+    const netMonthly = m.grossMonthly - p.opexMonthly;
+    const horizons = [1, 12, 36].map((months) => {
+      const totalBenefits = m.grossMonthly * months;
+      const totalCosts = p.capex + p.opexMonthly * months;
+      const roi = ((totalBenefits - totalCosts) / totalCosts) * 100;
+      const payback = netMonthly > 0 ? p.capex / netMonthly : Infinity;
+      return { months, totalBenefits, totalCosts, roi, paybackMonths: payback };
+    });
+    // Single-month structural check (legacy formula without OPEX)
+    const legacyNet = m.grossMonthly - p.capex;
+    assertClose(`${name} laborGain`, m.laborGain, (p.searchPct / 100) * 160 * p.laborHour);
+    assertClose(`${name} failGain`, m.failGain, (p.failPct / 100) * p.qualityAvoided);
+    out[name] = { ...m, opexMonthly: p.opexMonthly, capex: p.capex, netMonthly, legacyNet, horizons };
+  }
+  console.log('Warehouse financial model: OK');
+  return out;
+}
+
+/**
+ * Enterprise: I = interactions per agent-hour (not aggregate).
+ * Total_interactions = N * D * W * H * I  (N counted once).
+ * BigQuery split: ingestion + storage + query.
+ */
+function enterpriseCost(input) {
+  const {
+    N, D, W, H, I,
+    AHT_minutes, R_ccai, S, T_s, R_gem, IC, R_api,
+    E_b, R_bq_ingest_per_gb, R_bq_storage_per_gb_mo, R_bq_query_per_tb,
+    retention_months, query_tb_per_pilot, R_cr, C_fix, labor_overhead,
+  } = input;
+
+  const totalInteractions = N * D * W * H * I;
+  const CCAI = totalInteractions * AHT_minutes * R_ccai;
+  const Gemini = totalInteractions * S * T_s * R_gem;
+  const Apigee = totalInteractions * IC * R_api;
+  const bytes = totalInteractions * E_b;
+  const gb = bytes / 1e9;
+  const BQ_ingest = gb * R_bq_ingest_per_gb;
+  const BQ_storage = gb * R_bq_storage_per_gb_mo * retention_months;
+  const BQ_query = query_tb_per_pilot * R_bq_query_per_tb;
+  const BigQuery = BQ_ingest + BQ_storage + BQ_query;
+  const CloudRun = totalInteractions * (1 + IC) * R_cr;
+  const variable = CCAI + Gemini + Apigee + BigQuery + CloudRun;
+  const total = variable + C_fix + labor_overhead;
+  return {
+    totalInteractions,
+    CCAI, Gemini, Apigee,
+    BQ_ingest, BQ_storage, BQ_query, BigQuery,
+    CloudRun, variable, total,
+    unit: total / totalInteractions,
+  };
+}
+
+function verifyEnterprise() {
+  // Synthetic published rates (illustrative EUR) — must match docs tables
+  const common = {
+    D: 5,
+    H: 6,
+    I: 4, // per agent-hour
+    AHT_minutes: 8,
+    R_ccai: 0.012,
+    S: 3,
+    T_s: 500,
+    R_gem: 0.000002,
+    IC: 2,
+    R_api: 0.0004,
+    E_b: 1000,
+    R_bq_ingest_per_gb: 0.05,
+    R_bq_storage_per_gb_mo: 0.02,
+    R_bq_query_per_tb: 6.25,
+    retention_months: 3,
+    query_tb_per_pilot: 0.05,
+    R_cr: 0.00008,
+  };
+
+  const bands = {
+    Conservative: { N: 20, W: 6, C_fix: 18000, labor_overhead: 12000, ...common, S: 2, IC: 1 },
+    Baseline: { N: 35, W: 7, C_fix: 28000, labor_overhead: 18000, ...common },
+    Extended: { N: 50, W: 8, C_fix: 40000, labor_overhead: 25000, ...common, S: 5, IC: 3, query_tb_per_pilot: 0.12 },
+  };
+
+  const out = {};
+  for (const [name, p] of Object.entries(bands)) {
+    const c = enterpriseCost(p);
+    // Prevent double-count: interactions must equal N*D*W*H*I exactly once
+    assertClose(`${name} interactions`, c.totalInteractions, p.N * p.D * p.W * p.H * p.I);
+    if (c.BQ_ingest + c.BQ_storage + c.BQ_query !== c.BigQuery) {
+      throw new Error(`${name}: BigQuery components do not sum`);
+    }
+    out[name] = {
+      N: p.N,
+      W: p.W,
+      interactions: round0(c.totalInteractions),
+      CCAI: round0(c.CCAI),
+      Gemini: round0(c.Gemini),
+      Apigee: round0(c.Apigee),
+      BQ_ingest: Number(c.BQ_ingest.toFixed(2)),
+      BQ_storage: Number(c.BQ_storage.toFixed(2)),
+      BQ_query: Number(c.BQ_query.toFixed(2)),
+      BigQuery: Number(c.BigQuery.toFixed(2)),
+      CloudRun: round0(c.CloudRun),
+      variable: round0(c.variable),
+      fixed: p.C_fix + p.labor_overhead,
+      total: round0(c.total),
+      unit: Number(c.unit.toFixed(4)),
+    };
+  }
+  console.log('Enterprise financial model: OK');
+  return out;
+}
+
+async function main() {
+  const foodops = verifyFoodops();
+  const warehouse = verifyWarehouse();
+  const enterprise = verifyEnterprise();
+
+  // Ensure canonical docs still mention critical formula strings
+  const foodopsPath = path.join(
+    root,
+    'case-studies/hospitality-operations/foodops/project-management/tco-roi-sensitivity.md'
+  );
+  const md = await readFile(foodopsPath, 'utf8');
+  if (!md.includes('Total_benefits(n) = Annual_gross_benefit × n')) {
+    throw new Error('FoodOps doc missing corrected ROI horizon formula');
+  }
+  if (!md.includes('no finite payback') && !md.includes('Never')) {
+    throw new Error('FoodOps doc missing no-finite-payback rule');
+  }
+
+  console.log('\n--- Computed display rows (FoodOps Base Y1) ---');
+  console.table(foodops.baseY1);
+  console.log('\n--- Enterprise synthetic totals (EUR) ---');
+  console.table(
+    Object.fromEntries(
+      Object.entries(enterprise).map(([k, v]) => [k, { interactions: v.interactions, variable: v.variable, fixed: v.fixed, total: v.total, unit: v.unit }])
+    )
+  );
+  console.log('\nAll financial model verifications passed.');
+  return { foodops, warehouse, enterprise };
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,6 +1,6 @@
 # Architecture Overview — Enterprise Operations Intelligence
 
-**System:** Independent reference prototype (documentation Phase 9; code Pending) on **synthetic** multi-tenant operations data.  
+**System:** Independent reference prototype (Phase 9 / 9.1 — **Implemented / Tested**) on **synthetic** multi-tenant operations data. Live CRM/ITSM connectors remain Pending.  
 **Not:** Live CCAI tenant, client CRM, or production Apigee organization.
 
 ---
@@ -36,7 +36,7 @@ flowchart TB
   D --> B
   E --> D
   F --> D
-  UI[Enterprise Workbench React Pending] --> F
+  UI[Enterprise Workbench React Implemented] --> F
   UI --> D
 ```
 

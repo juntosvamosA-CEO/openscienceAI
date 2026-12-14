@@ -1,8 +1,8 @@
-# Playbook Chapter 06 — E06 Work-Item Routing
+# Playbook Chapter 06 — E06 Knowledge Management
 
 ## Purpose
 
-Work item lifecycle states; correlation ids for events; synthetic case generator seeded.
+Knowledge management: versioned corpus partitions, retrieval fail-closed behavior, and prompt-injection defenses.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Work item lifecycle states; correlation ids for events; synthetic case generator
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

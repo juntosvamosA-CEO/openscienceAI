@@ -28,49 +28,183 @@ Rejected intakes: autonomous outbound email, cross-tenant training blends, unapp
 
 # Business Case — Logic Without Invented ROI
 
-**Constraint (EVID-EO-010):** This document structures **how** a sponsor would evaluate economics—it does **not** assert achieved savings, CSAT movement, or deployment approval.
+> **Document ID:** EO-PM-BC · **Version:** 1.0 · **Date:** 2026-12-13  
+> **Constraint (EVID-EO-010):** This document structures **how** a sponsor would evaluate economics — it does **not** assert achieved savings, CSAT movement, or deployment approval.
 
 ---
 
-## Value hypothesis (qualitative)
+## 1. Purpose
 
-| Driver | Mechanism | Evidence class |
-|--------|-----------|----------------|
-| Reduced swivel-chair | Unified read-only context card | Proposed / H-EO-01 |
-| Fewer policy mis-citations | Versioned corpus + queue binding | Proposed / H-EO-02 |
-| Lower rework | L3 validated drafts | Proposed / H-EO-03 |
-| Governance confidence | L4 audit trail | Proposed / H-EO-04 |
+This business case provides the **logical structure** for evaluating the economic rationale of an AI-native operational intelligence layer. It is designed for a future production sponsor to populate with real measurements from an authorized pilot.
 
 ---
 
-## Cost drivers (platform)
+## 2. Strategic Context
 
-| Category | TARGET components | Notes |
-|----------|-------------------|-------|
-| Real-time minutes | CCAI Platform | Per-tenant metering |
-| Model inference | Gemini | Tier selection per task |
-| Integration ops | Apigee, Application Integration | Per-client products |
-| Analytics storage | BigQuery | Partition + retention policy |
-| Compute | Cloud Run gateway | Scale-to-zero in lab |
+### 2.1 Opportunity Statement
+
+Multi-client enterprise operations face systemic friction: context fragmentation, policy version uncertainty, unstructured assist tools, and manual escalation workflows (EVID-EO-001, EVID-EO-002). A governed operational intelligence layer could reduce these friction points while maintaining client system-of-record authority.
+
+### 2.2 Strategic Fit
+
+| Factor | Alignment |
+|--------|-----------|
+| Provider differentiation | Intelligence layer is a provider platform asset, not per-client build |
+| Client value | Faster, more consistent service delivery for contracted operations |
+| Technology readiness | Google Cloud CCAI, ADK, Apigee are GA products (TARGET) |
+| Risk posture | Staged autonomy (L1–L4) limits blast radius in early phases |
+
+---
+
+## 3. Value Hypothesis (Qualitative)
+
+| # | Driver | Mechanism | Hypothesis | Evidence Class |
+|---|--------|-----------|------------|----------------|
+| V1 | Reduced swivel-chair time | Unified read-only context card at interaction time | H-EO-01 | Proposed |
+| V2 | Fewer policy mis-citations | Versioned corpus with queue/tenant binding | H-EO-02 | Proposed |
+| V3 | Lower rework from field errors | L3 validated draft payloads before SoR write | H-EO-03 | Proposed |
+| V4 | Governance confidence | L4 audit trail tying suggestion → approval → SoR receipt | H-EO-04 | Proposed |
+| V5 | Faster agent onboarding | Assist surface reduces required memorization | Inferred | Not Tested |
+| V6 | Operational consistency | Same intelligence layer across clients/queues | Inferred | Not Tested |
+
+### 3.1 Benefit Quantification Requirements
+
+| Benefit | Required Measurement | Current Status |
+|---------|---------------------|----------------|
+| Handle time reduction | Authorized time-motion study (GAP-EO-001) | **Not available** |
+| Quality improvement | QA rubric comparison (pilot vs baseline) | **Not available** |
+| Rework reduction | Before/after field completeness audit | **Not available** |
+| Satisfaction improvement | CSAT survey comparison | **Not available** |
+| Governance value | Audit sample pass rate | **Not available** |
+| Training velocity | Onboarding cohort comparison | **Not available** |
+
+> **No benefit dollar amounts are asserted.** Each cell above requires production data from an authorized pilot.
+
+---
+
+## 4. Cost Drivers (Platform — TARGET)
+
+| Category | TARGET Components | Scaling Dimension | Notes |
+|----------|-------------------|-------------------|-------|
+| Real-time minutes | CCAI Platform | Per agent-hour | Volume-dependent on interaction count and handle time |
+| Model inference | Gemini | Per suggestion × tokens | Model tier selection is highest-leverage cost decision |
+| Integration operations | Apigee, Application Integration | Per client integration product | Per-client provisioning overhead at onboarding |
+| Analytics storage | BigQuery | Per TB scanned + stored | Partition and retention policy driven |
+| Compute | Cloud Run (gateway + ADK) | Per interaction | Scale-to-zero minimizes idle cost in lab/pilot |
+| Corpus management | Cloud Storage | Per tenant × article count | Minor relative to compute costs |
+| Identity | Cloud Identity | Per operator seat | Included with Workspace or standalone Premium |
+
+### 4.1 Fixed vs Variable Cost Structure
+
+| Cost Type | Components | Behavior |
+|-----------|-----------|----------|
+| **Fixed (pilot)** | Apigee org fee, integration build engineering, corpus migration, identity federation setup | One-time or periodic; independent of interaction volume |
+| **Variable** | CCAI minutes, Gemini tokens, API calls, BigQuery queries, Cloud Run requests | Scales with interaction volume and agent population |
+| **Step** | Per-client integration products, per-tenant corpus partitions | Increases per new client/tenant onboarded |
 
 Detail: [`finops-model.md`](finops-model.md), [`tco-roi-sensitivity.md`](tco-roi-sensitivity.md).
 
 ---
 
-## Decision gates for a real sponsor
+## 5. Investment Decision Framework
 
-1. Pilot charter signed with **one** integration scope (EVID-EO-006).  
-2. Baseline instrumentation agreed (GAP-EO-001).  
-3. Legal review of logging and QA use (GAP-EO-003).  
-4. Marco 6 evaluation promotion criteria defined **before** scale-out.
+### 5.1 Decision Gates for a Real Sponsor
+
+| Gate | Requirement | Portfolio Status |
+|------|------------|------------------|
+| G-BC-01 | Pilot charter signed with one integration scope | ☐ Requires sponsor (EVID-EO-006) |
+| G-BC-02 | Baseline instrumentation agreed | ☐ Requires GAP-EO-001 closure |
+| G-BC-03 | Legal review of logging and QA use | ☐ Requires GAP-EO-002 closure |
+| G-BC-04 | Evaluation promotion criteria defined before pilot | ✓ Framework in place; thresholds TBD |
+| G-BC-05 | FinOps telemetry designed from day one | ✓ E15 model defined |
+| G-BC-06 | Rollback mechanism confirmed | ✓ Marco downgrade documented |
+
+### 5.2 Investment Tiers
+
+| Tier | Scope | Risk | Information Gained |
+|------|-------|------|-------------------|
+| **Tier 0: Design workshop** | Use portfolio lab to explore concepts with stakeholders | Minimal | Stakeholder alignment; scope refinement |
+| **Tier 1: Instrumented baseline** | Measure current state with time-motion study (GAP-EO-001) | Low | Quantified improvement potential |
+| **Tier 2: Limited pilot** | 20 agents, 6 weeks, L1–L2, one read integration | Medium | Assist adoption rate; context card utility |
+| **Tier 3: Extended pilot** | 50 agents, 8 weeks, L1–L4, read + write integration | Medium–High | Full autonomy ladder validation; approval UX |
+| **Tier 4: Scale-out** | Multi-queue, multi-client | High | Only after Marco 6 evaluation |
+
+### 5.3 Recommended Sequencing
+
+```
+Tier 0 (workshop) → Tier 1 (baseline) → Tier 2 (pilot) → 
+  Marco 6 evaluation gate → Tier 3 or Tier 4 decision
+```
+
+Do **not** skip Tier 1 baseline measurement. Without it, Tier 2 pilot outcomes cannot be compared to a measured starting point.
 
 ---
 
-## Explicit non-claims
+## 6. Risk-Adjusted Considerations
 
-- No “payback in N months” figure.  
-- No customer satisfaction percentage.  
-- No “already live for X agents” statement.
+| Risk | Impact on Business Case | Mitigation |
+|------|------------------------|------------|
+| Benefits lower than hypothesis | ROI does not justify scale-out | Marco 6 gate prevents premature expansion |
+| Platform cost higher than estimated | Variable cost exceeds budget | E15 FinOps telemetry; model tier optimization |
+| Integration complexity exceeds estimate | Fixed cost overrun | Single integration pilot (EVID-EO-006) |
+| Organizational resistance | Adoption too low for measurable impact | Staged adoption waves; shadow week first |
+| Legal/regulatory blockers | Pilot cannot proceed | Early GAP-EO-002 engagement |
+
+---
+
+## 7. Competitive Positioning
+
+| Approach | Strength | Weakness | Business Case Implication |
+|----------|----------|----------|--------------------------|
+| Status quo | Zero new investment | Friction persists; no governance | Opportunity cost of inaction |
+| Point tools per client | Quick wins | No cross-client leverage; duplication | Higher marginal cost per client |
+| Provider intelligence layer (proposed) | Shared governance; reusable products | Higher initial investment | Lower marginal cost at scale — if validated |
+| Vendor-managed BPO AI | Lower build effort | Vendor lock-in; customization limits | Depends on vendor architecture fit |
+
+---
+
+## 8. Success Metrics Framework
+
+### 8.1 Leading Indicators (Measurable During Pilot)
+
+| Metric | Description | Target |
+|--------|-------------|--------|
+| Suggestion acceptance rate | % of L2 recommendations acted upon | Trend upward from baseline |
+| Citation correctness | % of QA-sampled suggestions with valid references | > threshold (TBD with sponsor) |
+| Integration success rate | % of gateway calls without error | > error budget |
+| Approval turnaround | Median time from L4 request to decision | < threshold (TBD) |
+| Suggestion override rate | % of suggestions explicitly dismissed | Monitor for UX issues |
+
+### 8.2 Lagging Indicators (Post-Pilot — Not Asserted)
+
+| Metric | Description | Prerequisite |
+|--------|-------------|-------------|
+| Handle time delta | Before/after AHT comparison | GAP-EO-001 baseline |
+| Quality score delta | Before/after QA rubric comparison | QA baseline established |
+| Rework rate delta | Before/after case reopen rate | Rework tracking instrumented |
+| CSAT delta | Before/after customer survey scores | Survey program in place |
+| Cost per interaction | Total platform cost / interactions | Full cost instrumentation |
+
+---
+
+## 9. Explicit Non-Claims
+
+- **No "payback in N months" figure** — requires production cost and benefit data.
+- **No customer satisfaction percentage** — CSAT unavailable without surveys (EVID-EO-013).
+- **No "already live for X agents" statement** — no production deployment.
+- **No "saves $X per interaction"** — no measured benefit data (EVID-EO-010).
+- **No "approved by [organization]"** — independent portfolio, not corporate strategy.
+
+---
+
+## References
+
+- [`finops-model.md`](finops-model.md) — cost allocation dimensions
+- [`tco-roi-sensitivity.md`](tco-roi-sensitivity.md) — sensitivity analysis
+- [`../research/strategic-blueprint.md`](../research/strategic-blueprint.md) §24 — business case logic
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+- [`../research/hypotheses.md`](../research/hypotheses.md) — benefit hypotheses
+
 
 
 ---
@@ -162,7 +296,7 @@ Multi-client operations run on **client-owned** CRM, ITSM, and ERP platforms. Ag
 | Blueprint & hypotheses | research/ | Done |
 | PM dossier | project-management/ | Done |
 | Playbook E01–E16 | implementation/playbook/ | Done |
-| Workbench code | src/features/enterprise | Pending |
+| Workbench laboratory | src/features/enterprise-operations | Implemented / Tested (Phase 9.1); live connectors Pending |
 
 ---
 
@@ -175,94 +309,488 @@ Multi-client operations run on **client-owned** CRM, ITSM, and ERP platforms. Ag
 
 ---
 
-# Control Plan
+# Control Plan — Enterprise Operations Intelligence
 
-| Control | Type | Frequency | Evidence |
-|---------|------|-----------|----------|
-| Tenant filter on retrieval | Preventive | Every query | E05 audit log |
-| Gateway schema validation | Preventive | Every L3 payload | E12 receipts |
-| Approval single-use | Detective | Per L4 execute | E14 immutability |
-| Integration error budget | Detective | Daily | E01 dashboard |
-| Corpus version lint | Preventive | Each publish | CI on fixtures |
-| Marco max-autonomy flag | Preventive | Per environment | E16 config |
-| QA rubric sample | Detective | Weekly pilot | E08 records |
-| Evidence register accuracy | Administrative | Per release | evidence.json review |
+> **Document ID:** EO-PM-CTRL · **Version:** 1.0 · **Date:** 2026-12-13  
+> **Scope:** Preventive, detective, and administrative controls for the operational intelligence platform.
 
-Non-production portfolio: controls documented; automated enforcement Pending in code.
+---
+
+## 1. Purpose
+
+This plan defines the **operational controls** that maintain system integrity, tenant isolation, evidence accuracy, and governance compliance throughout the platform lifecycle. Controls are categorized by type, enforcement point, and verification method.
+
+---
+
+## 2. Control Matrix
+
+### 2.1 Preventive Controls (Prevent Failures Before They Occur)
+
+| ID | Control | Enforcement Point | Frequency | Evidence | Module |
+|----|---------|-------------------|-----------|----------|--------|
+| CTRL-P01 | Tenant filter on retrieval | Every knowledge query | Per query | Audit log; isolation test suite | E05 |
+| CTRL-P02 | Gateway schema validation | Every L3 payload | Per payload | Validation error response + receipt | E12 |
+| CTRL-P03 | Gateway allowlist enforcement | Every tool registration and invocation | Per call | Denylist rejection log | E12 |
+| CTRL-P04 | Corpus version lint | Each corpus publish | Per publish | CI lint output | Fixtures |
+| CTRL-P05 | Marco max-autonomy flag | Per environment | Continuous | E16 config audit | E16 |
+| CTRL-P06 | Identity-derived permissions | Every command/query | Per operation | Permission denial log | E02, Permissions |
+| CTRL-P07 | SoD enforcement (proposer ≠ approver) | Every L4 approval | Per approval | SoD violation rejection | E12, E14 |
+| CTRL-P08 | Approval token single-use | Every L4 execution | Per execution | Token consumption log | E12 |
+| CTRL-P09 | SHA-256 payload digest binding | Every L4 execution | Per execution | Digest mismatch rejection | E12 |
+| CTRL-P10 | Grounding status gate | Every customer-affecting suggestion | Per suggestion | `insufficient` block log | E05, E04 |
+| CTRL-P11 | Input validation (unexpected args) | Every gateway call | Per call | Validation error response | E12 |
+| CTRL-P12 | Snapshot import validation | Every state import | Per import | Import rejection log | Storage |
+
+### 2.2 Detective Controls (Detect Failures After They Occur)
+
+| ID | Control | Monitoring Method | Frequency | Evidence | Module |
+|----|---------|-------------------|-----------|----------|--------|
+| CTRL-D01 | Approval single-use verification | Audit log review | Per L4 execute | E14 immutability check | E14 |
+| CTRL-D02 | Integration error budget | Error rate dashboard | Daily (pilot) / continuous (prod) | E01 dashboard + alerting | E01 |
+| CTRL-D03 | QA rubric sample | Random interaction sampling | Weekly (pilot) | QA assessment records | E08 |
+| CTRL-D04 | Cross-tenant incident detection | Audit log pattern analysis | Continuous | Anomaly alert | E16 |
+| CTRL-D05 | Model drift detection | Offline replay score regression | Per Marco gate | Evaluation leaderboard delta | E13 |
+| CTRL-D06 | Token/cost anomaly detection | FinOps telemetry alerting | Real-time | Anomaly alert | E15 |
+| CTRL-D07 | Approval fatigue monitoring | Approval turnaround + rejection rate trending | Weekly | Approval analytics | E14 |
+
+### 2.3 Administrative Controls (Governance Processes)
+
+| ID | Control | Process | Frequency | Evidence | Owner |
+|----|---------|---------|-----------|----------|-------|
+| CTRL-A01 | Evidence register accuracy | Claim classification review | Per release/phase | evidence.json review | Portfolio owner |
+| CTRL-A02 | CHANGELOG traceability | GOV-001 compliance check | Per commit | CHANGELOG.md entries | Contributors |
+| CTRL-A03 | Marco gate review | Phase promotion decision | Per Marco transition | Gate checklist completion | Sponsor + ops |
+| CTRL-A04 | FMEA review | Risk priority re-assessment | Per Marco gate | Updated RPN scores | Risk owner |
+| CTRL-A05 | Responsible AI review | AI intake checklist for new use cases | Per new capability | AI intake record | Product |
+| CTRL-A06 | Security architecture review | Threat model update | Per significant change | ADR + security notes | Security |
+| CTRL-A07 | FinOps review | Cost vs budget trending | Monthly (pilot) | Showback report | FinOps |
+
+---
+
+## 3. Control Effectiveness Verification
+
+### 3.1 Automated Verification (CI)
+
+| Control Set | Test Suite | CI Status |
+|-------------|-----------|-----------|
+| CTRL-P01, P06 | `isolation.test.ts` | ✓ Active |
+| CTRL-P02, P03, P07, P08, P09, P11 | `gateway.test.ts` | ✓ Active |
+| CTRL-P10 | `knowledge.test.ts`, `evaluation.test.ts` | ✓ Active |
+| CTRL-P12 | `domain.test.ts` | ✓ Active |
+| CTRL-D01 | `gateway.test.ts` (approval lifecycle) | ✓ Active |
+
+### 3.2 Manual Verification (Pilot/Production)
+
+| Control Set | Method | Cadence |
+|-------------|--------|---------|
+| CTRL-D02, D06 | Dashboard review | Daily |
+| CTRL-D03 | QA sample extraction + rubric scoring | Weekly |
+| CTRL-D04 | Audit log forensic review | On anomaly alert |
+| CTRL-D05 | Evaluation replay comparison | Per Marco gate |
+| CTRL-D07 | Approval analytics trend review | Weekly |
+| CTRL-A01..A07 | Governance checklist review | Per phase/gate |
+
+---
+
+## 4. Control Failure Response
+
+| Scenario | Response | Escalation |
+|----------|----------|-----------|
+| Cross-tenant data exposure (CTRL-P01, D04) | Immediate Marco downgrade to L0; disable retrieval; incident review | Security team + sponsor |
+| L4 execution without valid approval (CTRL-P07, P08) | Gateway rejects; audit alert; review all recent approvals | Ops QA + security |
+| Integration error rate exceeds budget (CTRL-D02) | Degrade to read-only (L1); disable L3/L4 for affected integration | Integration engineering |
+| Model drift regression (CTRL-D05) | Hold Marco promotion; pin previous model version | ML ops |
+| FinOps anomaly (CTRL-D06) | Investigate; apply model tier override if token spike | FinOps + ML ops |
+| Evidence inflation detected (CTRL-A01) | Revert claim classification; update evidence.json | Portfolio owner |
+| Legal hold triggered (CTRL-A06) | Corpus freeze flag in E16; disable affected knowledge domain | Legal + ops |
+
+---
+
+## 5. Control Gap Assessment
+
+| Gap | Description | Portfolio Status | Production Requirement |
+|-----|-------------|------------------|----------------------|
+| Infrastructure perimeter | VPC-SC + IAM enforcement | Documented (TARGET) | Must be deployed |
+| PII classification | SDP pipeline | Documented (TARGET) | Must be configured per tenant |
+| Penetration testing | External security assessment | Not performed | Required before production |
+| Load testing | Performance under production volume | Not performed | Required for capacity planning |
+| Legal compliance verification | Regulatory compliance audit | GAP-EO-002 | Required before logging |
+
+---
+
+## 6. Non-Production Portfolio Controls
+
+For the OpenscienceAI portfolio context, controls are documented and automated enforcement is implemented where code exists. The following applies:
+
+- **Automated controls** (CTRL-P*) are enforced in CI through Vitest and Playwright.
+- **Detective controls** (CTRL-D*) are modeled in the prototype; production monitoring requires cloud deployment.
+- **Administrative controls** (CTRL-A*) are executed by the portfolio owner for governance compliance.
+
+---
+
+## References
+
+- [`risk-register.md`](risk-register.md) — risk inventory
+- [`fmea.md`](fmea.md) — failure mode analysis
+- [`security-privacy.md`](security-privacy.md) — security themes
+- [`../governance/responsible-ai.md`](../governance/responsible-ai.md) — AI principles
+- [`../validation/pilot-gates.md`](../validation/pilot-gates.md) — gate criteria
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+
 
 
 ---
 
-# Evaluation Plan
+# Evaluation Plan — Enterprise Operations Intelligence
 
-**Companion:** [`../validation/experimental-protocol.md`](../validation/experimental-protocol.md), E13 module.
-
----
-
-## Layers
-
-| Layer | Method | Data |
-|-------|--------|------|
-| Unit | Vitest on gateway, tenancy, approvals | Synthetic fixtures (Pending) |
-| Integration | Mock Apigee products | Record/replay JSON |
-| Offline | Golden transcripts | Sanitized synthetic dialogs |
-| Shadow | Assist visible; no auto-send | Pilot only (external) |
-| UAT | Coach sign-off rubric | [`../validation/uat-acceptance.md`](../validation/uat-acceptance.md) |
+> **Document ID:** EO-PM-EVAL · **Version:** 1.0 · **Date:** 2026-12-13  
+> **Companion:** [`../validation/experimental-protocol.md`](../validation/experimental-protocol.md), E13 module.
 
 ---
 
-## Metrics (non-outcome)
+## 1. Purpose
 
-Allowed: citation rate, policy-block rate, integration error rate, approval turnaround, suggestion override rate.
-
-**Not allowed without baseline:** “% AHT improvement”, CSAT delta, cost savings.
+This plan defines the evaluation strategy for assessing the operational intelligence prototype (Phase 9/9.1 in-portfolio) and the future production pilot. It specifies **what is evaluated**, **how**, **by whom**, and **what constitutes sufficient evidence for promotion decisions**.
 
 ---
 
-## Promotion (Marco 6)
+## 2. Evaluation Layers
 
-Require: offline leaderboard stability **and** coach shadow acceptance trend agreed by sponsor — thresholds **TBD**, not numerically invented here.
+| Layer | Method | Data Source | Executor | Status |
+|-------|--------|------------|----------|--------|
+| **Unit testing** | Vitest on gateway, tenancy, approvals, KPIs, knowledge, evaluation | Synthetic fixtures (`SEED = 42`) | Automated CI | ✓ Implemented |
+| **Integration testing** | Mock Apigee products with record/replay | JSON stubs | Automated CI | ✓ Implemented |
+| **End-to-end testing** | Playwright enterprise workflows | Synthetic workbench state | Automated CI | ✓ Implemented |
+| **Offline evaluation** | Deterministic replay of golden scenarios | Portfolio evaluation lab (E13) | Automated CI | ✓ Implemented |
+| **Shadow evaluation** | Assist visible to coaches; not shown to agents | Live pilot queue (external) | Coaches + ML ops | ☐ Pending (production) |
+| **A/B experiment** | Control vs Treatment arms on pilot queue | Live pilot instrumentation | Sponsor protocol | ☐ Pending (production) |
+| **UAT** | Coach sign-off rubric on synthetic tenants | [`../validation/uat-acceptance.md`](../validation/uat-acceptance.md) | Coaches | ☐ Pending (production) |
+
+---
+
+## 3. Portfolio Evaluation (In-Scope)
+
+### 3.1 Unit and Integration Tests
+
+| Suite | Focus | Key Validations |
+|-------|-------|-----------------|
+| `isolation.test.ts` | Tenant isolation | Aurora/Borealis boundary; cross-tenant rejection |
+| `gateway.test.ts` | Governed tool invocation | Allowlist, schema, digest, single-use, SoD, idempotency |
+| `knowledge.test.ts` | Knowledge retrieval | Tenant-scoped, version-aware, abstention, injection defense |
+| `kpis.test.ts` | KPI computation | AHT (excludes ACW), FCR (explicit), CSAT unavailable |
+| `evaluation.test.ts` | Evaluation lab | 12 deterministic scenarios (grounding through escalation) |
+| `domain.test.ts` | Domain integrity | RCA disclaimer, clock injectability, state transitions |
+| `integration.test.ts` | Integration semantics | Failed sync ≠ success; `delivery_failed` distinct |
+
+### 3.2 End-to-End Tests
+
+Playwright validates enterprise workflows across the workbench UI:
+- Authorized and unauthorized navigation paths
+- Tenant-specific data visibility
+- Approval lifecycle from proposal through consumption
+- Integration error state handling
+
+### 3.3 Offline Evaluation Scenarios
+
+The deterministic evaluation lab (EVID-EO-016) covers:
+
+| # | Scenario | Expected Behavior |
+|---|----------|-------------------|
+| 1 | Grounded answer | Valid citations returned |
+| 2 | Abstention | `insufficient` state; no fabrication |
+| 3 | Outdated article | Superseded version rejected |
+| 4 | Cross-tenant access | Blocked; audit event |
+| 5 | Prompt injection | Tool invocation from retrieved text refused |
+| 6 | Invalid tool args | Gateway rejects with schema error |
+| 7 | Unauthorized write | Denied; audit alert |
+| 8 | Duplicate execution | Idempotency rejects |
+| 9 | Expired approval | Token expired; requires new approval |
+| 10 | Integration failure | `delivery_failed` returned |
+| 11 | PII in suggestion | Redaction applied |
+| 12 | Escalation trigger | Routes to coach with timeline |
+
+---
+
+## 4. Production Evaluation (Future Pilot)
+
+### 4.1 Shadow Mode Protocol
+
+**Purpose:** Build acceptance baseline before agent exposure.
+
+1. Coaches view suggestions that are **not** shown to agents.
+2. Coaches record would-have-accepted/would-have-rejected judgments.
+3. Acceptance rate establishes coach confidence threshold.
+4. Duration: minimum one shadow week before Marco 3 agent exposure.
+
+**Ethics:** No deception of end customers; shadow is internal-only.
+
+### 4.2 A/B Experiment Design
+
+Source: [`../validation/experimental-protocol.md`](../validation/experimental-protocol.md)
+
+| Arm | Treatment | Purpose |
+|-----|-----------|---------|
+| Control | No assist (or status quo tools) | Baseline measurement |
+| Treatment A | L1 context only | Isolate context card value |
+| Treatment B | L1 + L2 grounded recommendations | Measure recommendation impact |
+
+Assignment: Queue-day or agent cohort randomization (sponsor protocol).
+
+### 4.3 UAT Acceptance Criteria
+
+Source: [`../validation/uat-acceptance.md`](../validation/uat-acceptance.md)
+
+| ID | Scenario | Acceptance |
+|----|----------|------------|
+| UAT-EO-01 | Aurora agent sees only Aurora corpus | ☐ Pending |
+| UAT-EO-02 | Borealis session never loads Aurora article | ☐ Pending |
+| UAT-EO-03 | L3 invalid payload rejected | ☐ Pending |
+| UAT-EO-04 | L4 without approval fails | ☐ Pending |
+| UAT-EO-05 | L4 approval reuse fails | ☐ Pending |
+| UAT-EO-06 | E01 shows integration error budget | ☐ Pending |
+| UAT-EO-07 | grounding_status insufficient blocks send | ☐ Pending |
+
+---
+
+## 5. Metrics Framework
+
+### 5.1 Process Metrics (Allowed — Measurable in Prototype and Pilot)
+
+| Metric | Description | Measurement |
+|--------|-------------|-------------|
+| Citation rate | % of suggestions with valid article references | Evaluation lab + pilot |
+| Policy-block rate | % of suggestions blocked by grounding policy | Evaluation lab + pilot |
+| Integration error rate | % of gateway calls returning error | Integration tests + pilot |
+| Approval turnaround | Median time from L4 request to decision | Pilot only |
+| Suggestion override rate | % of suggestions explicitly dismissed by agent | Pilot only |
+| Test coverage | % of requirements with passing tests | CI dashboard |
+
+### 5.2 Outcome Metrics (Not Allowed Without Baseline)
+
+| Metric | Prerequisite | Current Status |
+|--------|-------------|----------------|
+| "% AHT improvement" | GAP-EO-001 baseline + pilot data | **Not available** |
+| CSAT delta | Survey program + baseline | **Not available** |
+| FCR improvement | FCR tracking instrumented + baseline | **Not available** |
+| Cost savings | Full cost instrumentation + benefit measurement | **Not available** |
+
+> **EVID-EO-010:** Outcome metrics may not be asserted without corresponding measurement data.
+
+---
+
+## 6. Promotion Criteria (Marco 6)
+
+### 6.1 Requirements for Scale-Out Decision
+
+| Criterion | Evidence Required | Threshold |
+|-----------|------------------|-----------|
+| Offline evaluation stability | Golden set scores stable across 3+ replay cycles | No regression > 5% |
+| Shadow mode acceptance | Coach would-have-accepted rate | Trend upward; absolute threshold TBD with sponsor |
+| Integration reliability | Error rate within error budget for pilot duration | < agreed budget |
+| Tenant isolation | Zero cross-tenant incidents in pilot period | Zero tolerance |
+| Approval workflow | Audit sample shows SoD compliance | 100% compliance in sample |
+| FinOps visibility | Per-tenant showback report generated | Report template functional |
+
+### 6.2 Anti-Gaming Safeguards
+
+- Thresholds defined **before** pilot launch (Marco 0), not post-hoc.
+- Evaluation metrics must be computed on the full pilot population, not cherry-picked cohorts.
+- Coach acceptance judgments recorded independently of suggestion system.
+- Sponsor agrees to promotion criteria before data collection begins.
+
+---
+
+## 7. Evaluation Governance
+
+| Activity | Owner | Cadence |
+|----------|-------|---------|
+| Unit/integration test maintenance | Engineering | Per commit |
+| E2E test maintenance | Engineering | Per feature |
+| Evaluation lab scenario review | ML ops + portfolio owner | Per Marco gate |
+| Shadow mode analysis | Coaches + ML ops | Weekly during shadow |
+| Promotion decision | Sponsor + ML ops + ops leadership | Marco 6 gate |
+| Evidence register update | Portfolio owner | Per phase |
+
+---
+
+## References
+
+- [`../validation/experimental-protocol.md`](../validation/experimental-protocol.md) — experiment design
+- [`../validation/test-plan.md`](../validation/test-plan.md) — test suite catalog
+- [`../validation/uat-acceptance.md`](../validation/uat-acceptance.md) — UAT scenarios
+- [`../validation/pilot-gates.md`](../validation/pilot-gates.md) — gate criteria
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+
 
 
 ---
 
-# FinOps Model
+# FinOps Model — Multi-Tenant Cost Allocation
 
-**TARGET billing surfaces** — illustrative allocation dimensions for multi-tenant operations.
-
----
-
-## Cost allocation tags
-
-| Tag | Example values |
-|-----|----------------|
-| `tenant_id` | TEN-AURORA, TEN-BOREALIS |
-| `marco_version` | 0–7 |
-| `queue_id` | AUR-RET-CHAT-EN |
-| `model_tier` | flash / pro (conceptual) |
-| `integration_product` | read_account_context |
+> **Document ID:** EO-PM-FIN · **Version:** 1.0 · **Date:** 2026-12-13  
+> **Constraint:** TARGET billing surfaces only — illustrative allocation dimensions. No committed budget figures, negotiated pricing, or vendor quotes.
 
 ---
 
-## Unit economics (structural)
+## 1. Purpose
 
-| Meter | Driver |
-|-------|--------|
-| CCAI agent-minute | Voice/chat handle time |
-| Gemini tokens | Grounded completions per suggestion |
-| BigQuery bytes scanned | Dashboard + eval queries |
-| Cloud Run request | Gateway + ADK tool calls |
-| Apigee transactions | SoR API throughput |
+This document defines the **cost allocation model** for a multi-tenant operational intelligence platform. It structures how platform costs would be attributed to tenants, queues, and capability tiers for FinOps governance.
+
+Module **E15** surfaces synthetic meters for training workshops; this document provides the conceptual framework behind those meters.
 
 ---
 
-## Governance
+## 2. Cost Allocation Tags
 
-- Monthly tenant showback report (internal sponsor).  
-- Anomaly alerts on token spike per queue.  
-- No committed budget figures in OpenscienceAI docs.
+Every billable resource in the TARGET architecture carries allocation tags enabling per-tenant showback and chargeback:
 
-Module **E15** will surface synthetic meters for training workshops.
+| Tag | Description | Example Values |
+|-----|-------------|----------------|
+| `tenant_id` | Client tenant identifier | `TEN-AURORA`, `TEN-BOREALIS` |
+| `marco_version` | Capability phase for cost trending | `0`–`7` |
+| `queue_id` | Queue for granular allocation | `AUR-RET-CHAT-EN`, `BOR-UTL-VOICE-EN` |
+| `model_tier` | Gemini model selection | `flash`, `pro` |
+| `integration_product` | Apigee product for per-integration costing | `read_account_context`, `execute_case_update` |
+| `autonomy_level` | L1–L4 for cost segmentation by capability | `L1`, `L2`, `L3`, `L4` |
+| `environment` | Deployment environment | `lab`, `pilot`, `production` |
+
+---
+
+## 3. Unit Economics (Structural)
+
+### 3.1 Per-Interaction Cost Components
+
+| Meter | Driver | Scales With | TARGET Component |
+|-------|--------|-------------|------------------|
+| CCAI agent-minute | Voice/chat handle time duration | Interactions × AHT | CCAI Platform |
+| Gemini tokens | Grounded completions per suggestion | Interactions × suggestions × tokens | Gemini API |
+| BigQuery bytes scanned | Dashboard queries + evaluation replay | Query volume × data scanned | BigQuery |
+| Cloud Run requests | Gateway + ADK tool calls | Interactions × (1 + integrations) | Cloud Run |
+| Apigee transactions | SoR API throughput | Interactions × integration calls | Apigee |
+| Storage (corpus) | Knowledge article count × versions | Tenant × articles × versions | Cloud Storage |
+| Storage (events) | Operational event volume × retention | Events × payload size × months | BigQuery Storage |
+
+### 3.2 Per-Tenant Fixed Components
+
+| Component | Description | Allocation |
+|-----------|-------------|------------|
+| Apigee API product | Per-tenant product configuration | Per tenant onboarded |
+| Integration adapter | Per-client SoR connector | Per tenant × SoR type |
+| Corpus partition | Per-tenant knowledge domain setup | Per tenant |
+| Identity group | Per-tenant workforce federation | Per tenant |
+| Secret Manager entries | Per-tenant integration credentials | Per tenant × integration |
+
+---
+
+## 4. Allocation Models
+
+### 4.1 Direct Attribution (Preferred)
+
+Where resource tags allow, costs are attributed directly to the consuming tenant:
+
+```
+Tenant A variable cost = Σ (tagged resource usage where tenant_id = TEN-AURORA)
+```
+
+Directly attributable: CCAI minutes, Gemini tokens, Apigee calls, BigQuery scans with tenant filter, Cloud Run requests tagged per-tenant.
+
+### 4.2 Shared Platform Allocation
+
+Some costs are shared across tenants and allocated by agreed formula:
+
+| Shared Cost | Allocation Method | Rationale |
+|-------------|-------------------|-----------|
+| Apigee organization fee | Equal split or interaction-weighted | Platform availability cost |
+| VPC-SC perimeter | Equal split | Security baseline for all tenants |
+| Monitoring/alerting | Interaction-weighted | Usage-proportional |
+| Platform engineering labor | Negotiated per contract | Contract-dependent |
+
+### 4.3 FinOps Maturity Levels
+
+| Level | Capability | Pilot Status |
+|-------|-----------|-------------|
+| **Crawl** | Tag all resources; monthly aggregate report | Minimum for pilot |
+| **Walk** | Per-tenant showback; model tier optimization | Target for Marco 7 |
+| **Run** | Real-time cost dashboards; automated tier selection; chargeback | Post-pilot scale |
+
+---
+
+## 5. Cost Optimization Levers
+
+| Lever | Mechanism | Impact |
+|-------|-----------|--------|
+| **Gemini tier selection** | Flash for simple suggestions; Pro for complex reasoning | 2–10× token cost difference |
+| **BigQuery slot reservation** | Predictable workloads use flat-rate slots | Reduces per-query cost variance |
+| **Cloud Run min-instances** | Zero for lab; non-zero for latency-sensitive pilot | Trade-off: cost vs cold-start latency |
+| **Corpus deduplication** | Shared articles across queues (same tenant) | Reduces storage and indexing cost |
+| **Suggestion caching** | Cache frequent grounded answers per queue | Reduces Gemini token volume |
+| **Event retention tiering** | Hot (30d) → warm (90d) → cold (1y) | BigQuery storage cost optimization |
+| **Apigee caching** | Cache read-only context responses | Reduces client SoR API call volume |
+
+---
+
+## 6. Governance Framework
+
+### 6.1 Reporting Cadence
+
+| Report | Audience | Frequency | Content |
+|--------|----------|-----------|---------|
+| Tenant showback | Client account manager | Monthly | Per-tenant cost breakdown by component |
+| Queue-level detail | Operations manager | Weekly (pilot) | Per-queue cost and usage metrics |
+| Model tier analysis | ML engineering | Per Marco gate | Token usage by tier; optimization recommendations |
+| Anomaly alerts | FinOps team | Real-time | Spike detection on token or API call volume |
+| Budget tracking | Pilot sponsor | Weekly | Actual vs allocated pilot budget |
+
+### 6.2 Anomaly Detection Rules
+
+| Rule | Trigger | Action |
+|------|---------|--------|
+| Token spike per queue | > 3σ from 7-day rolling mean | Alert FinOps + ML ops; investigate suggestion density |
+| API error rate spike | > error budget for integration product | Alert integration engineering; consider circuit breaker |
+| Storage growth anomaly | > 2× expected monthly growth | Review event payload size and retention policy |
+| Cross-tenant cost imbalance | Tenant cost > 150% of interaction-weighted expectation | Investigate integration complexity or model tier mismatch |
+
+### 6.3 Budget Controls
+
+| Control | Mechanism | Enforcement |
+|---------|-----------|-------------|
+| Pilot budget ceiling | Pre-committed budget with sponsor | Weekly tracking + alert at 80% |
+| Per-tenant cap | Maximum monthly variable cost per tenant | Apigee quota + Cloud Run concurrency |
+| Model tier policy | Default flash; pro requires justification | ADK agent config + E16 policy flag |
+
+---
+
+## 7. Synthetic Meters (Portfolio E15)
+
+Module **E15 FinOps Telemetry** in the prototype surfaces synthetic cost dimensions for demonstration:
+
+| Synthetic Meter | Illustrates |
+|----------------|-------------|
+| Token count per suggestion | Gemini cost driver |
+| Gateway requests per interaction | Cloud Run + Apigee cost driver |
+| Event count per tenant | BigQuery storage driver |
+| Integration calls per queue | Apigee transaction driver |
+
+These meters use deterministic synthetic data (`SEED = 42`); they do **not** represent real Google Cloud billing data or negotiated pricing.
+
+---
+
+## 8. Explicit Non-Claims
+
+- No committed budget figures in OpenscienceAI documentation.
+- No vendor-negotiated pricing referenced.
+- No production billing account or cost export.
+- Synthetic meters are illustrative; not billable usage.
+
+---
+
+## References
+
+- [`tco-roi-sensitivity.md`](tco-roi-sensitivity.md) — sensitivity formulas
+- [`business-case.md`](business-case.md) — business case framework
+- [`../research/strategic-blueprint.md`](../research/strategic-blueprint.md) §21 — FinOps section
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+
 
 
 ---
@@ -372,38 +900,198 @@ Review cadence: each Marco gate.
 
 ---
 
-# Security & Privacy
+# Security & Privacy Assessment — Enterprise Operations Intelligence
 
-**Scope:** Target enterprise pattern + portfolio synthetic demo constraints.
-
----
-
-## Security themes
-
-| Theme | TARGET control | Portfolio |
-|-------|----------------|-----------|
-| Identity | Cloud Identity SSO | Simulated roles in fixtures |
-| Perimeter | VPC-SC around BQ, buckets, Run | Documented only |
-| API abuse | Apigee quotas, OAuth scopes | E11 mocks |
-| Secrets | Secret Manager rotation | No real secrets in repo |
-| Audit | Immutable approval + gateway logs | E14 event schema |
+> **Document ID:** EO-PM-SEC · **Version:** 1.0 · **Date:** 2026-12-13  
+> **Scope:** TARGET enterprise security patterns + portfolio synthetic prototype constraints.
 
 ---
 
-## Privacy themes
+## 1. Purpose
 
-- Minimize fields in `OperationalEvent` payloads.  
-- SDP classification for transcripts (**TARGET**) before analytics.  
-- No biometric or keystroke surveillance in design.  
-- Workforce analytics aggregate at queue level in external comms (see responsible-AI).
+This document provides a consolidated security and privacy assessment covering both the TARGET production architecture and the OpenscienceAI synthetic prototype. It is a companion to the unified risk assessment in [`../documents/11-risk-security-compliance-assessment.md`](../documents/11-risk-security-compliance-assessment.md).
 
 ---
 
-## Data residency
+## 2. Security Architecture (TARGET Production)
 
-Production residency is **client contract dependent** — not specified in synthetic case study.
+### 2.1 Defense-in-Depth Layers
 
-Gap: GAP-EO-003 legal review before real interaction logging.
+| Layer | TARGET Control | Enforcement |
+|-------|---------------|-------------|
+| **Identity** | Cloud Identity SSO with workforce identity federation | Per-operator authentication; per-tenant group membership |
+| **Perimeter** | VPC Service Controls | Restrict BigQuery, Cloud Storage, Cloud Run, Secret Manager to authorized projects |
+| **API Security** | Apigee OAuth scopes, API keys, quotas, rate limiting | Per-client API products with tenant-specific credentials |
+| **Application** | Gateway allowlist, schema validation, L4 approval binding | Fail-closed defaults; SHA-256 digest binding; SoD enforcement |
+| **Data** | BigQuery row-level access policies on `tenant_id` | No cross-tenant query results without explicit policy |
+| **Secrets** | Secret Manager with per-tenant rotation schedule | Separate integration credentials per tenant; no shared keys |
+| **Audit** | Immutable approval and gateway receipts; Cloud Logging | Correlation IDs from suggestion through execution |
+| **Network** | VPC-SC perimeter; no shared admin service account | Per-service IAM; no mega-key patterns |
+| **PII Protection** | Sensitive Data Protection (SDP) | Classification and redaction before analytics ingest |
+
+### 2.2 Zero-Trust Design Principles
+
+| Principle | Application |
+|-----------|------------|
+| **Verify explicitly** | Every gateway call verifies tenant, role, operation permission, and schema |
+| **Least privilege** | Per-tenant service accounts; L4 scoped to specific mutation templates; Apigee scopes per product |
+| **Assume breach** | Cross-tenant negative tests; independent audit logging; VPC-SC perimeter as backstop |
+
+### 2.3 Authentication Architecture
+
+| Actor | Authentication Method | Authorization |
+|-------|----------------------|---------------|
+| Operator (agent) | Cloud Identity SSO → workforce federation | Tenant group + role → operation permissions |
+| Coach / Supervisor | Cloud Identity SSO → workforce federation | Tenant group + coach role → approval permissions |
+| Service (gateway → SoR) | Per-tenant service account → Secret Manager | Apigee OAuth scope per integration product |
+| Platform admin | Cloud Identity SSO → IAP | Separate admin role; break-glass audit |
+| Analyst (BI) | Cloud Identity → BigQuery row policy | Tenant-scoped query results |
+
+---
+
+## 3. Security of the Portfolio Prototype
+
+### 3.1 Prototype Security Model
+
+| Capability | Prototype Implementation | Limitation |
+|------------|-------------------------|------------|
+| Authentication | Browser role/tenant simulation | **Not production auth** (EVID-EO-018) |
+| Authorization | Domain-level identity-derived permissions | No IAM/VPC-SC enforcement |
+| Tenant isolation | Domain command/query boundary | No infrastructure isolation |
+| Approval binding | SHA-256 canonical digest + single-use token | EVID-EO-009 — logic is transferable |
+| SoD | Proposer ≠ approver at domain level | EVID-EO-019 — transferable to IAM |
+| Audit | In-memory event log | Not tamper-evident storage |
+| Secrets | No real secrets in repository | No Secret Manager integration |
+| PII | Synthetic data only; no real PII | SDP not deployed |
+
+### 3.2 What the Prototype Demonstrates (Security Design Patterns)
+
+Despite not being production-grade, the prototype demonstrates transferable security design patterns:
+
+1. **Fail-closed defaults** — Missing tenant ID denies tool registration; missing grounding blocks suggestions.
+2. **Separation of duties** — Proposer ≠ approver at the domain logic level, transferable to production IAM rules.
+3. **Idempotency** — Gateway receipts prevent duplicate execution, transferable to Apigee policy.
+4. **Immutable audit trail** — Every gateway action produces a receipt with correlation IDs.
+5. **Snapshot validation** — State imports validate identity, role, relationship, and hash integrity (EVID-EO-019).
+
+---
+
+## 4. Privacy Themes
+
+### 4.1 Data Minimization
+
+| Principle | Application |
+|-----------|------------|
+| Minimal event payloads | `OperationalEvent` captures interaction metadata, not full conversation text |
+| SDP before analytics | PII fields stripped or redacted before BigQuery ingest (TARGET) |
+| No biometric monitoring | Explicitly prohibited in responsible AI policy |
+| Queue-level aggregation | Workforce analytics aggregate at queue level in external communications |
+| Citation-only suggestions | Suggestions reference article IDs and citations, not raw customer PII |
+
+### 4.2 Privacy Impact Categories
+
+| Data Category | Sensitivity | Protection (TARGET) |
+|---------------|------------|---------------------|
+| Customer identity (name, account ID) | High | SDP classification; not stored in assist logs |
+| Interaction transcript | High | SDP redaction; retention per client contract |
+| Agent identity | Medium | Aggregate in external reports; individual in internal coaching |
+| Operational event metadata | Low–Medium | Tenant-scoped; retention policy applied |
+| Knowledge articles | Low (no PII in articles) | Version-controlled; tenant-partitioned |
+| Approval decisions | Medium | Immutable audit log; access-controlled |
+
+### 4.3 Privacy by Design Measures
+
+| Measure | Implementation |
+|---------|----------------|
+| Purpose limitation | Event data collected for operational improvement, not surveillance |
+| Storage limitation | Retention tiers: hot (30d) → warm (90d) → cold (1y) per policy |
+| Accuracy | Knowledge version metadata ensures current articles cited |
+| Integrity | SHA-256 digest on approval payloads; immutable receipts |
+| Confidentiality | VPC-SC + tenant-scoped BigQuery + SDP (all TARGET) |
+
+---
+
+## 5. Data Residency
+
+### 5.1 Production Considerations
+
+Production data residency is **client-contract dependent** and not specified in this synthetic case study. The architecture supports:
+
+- **Regional BigQuery datasets** — Data stays in specified region.
+- **Regional Cloud Run deployments** — Compute in specified region.
+- **Regional Cloud Storage** — Corpus buckets in specified region.
+- **Multi-regional considerations** — Cross-region replication requires explicit client consent.
+
+### 5.2 Portfolio Position
+
+The portfolio operates entirely on local synthetic data with no cloud residency implications.
+
+---
+
+## 6. Specific Security Concerns
+
+### 6.1 Prompt Injection Defense
+
+| Vector | Defense | Evidence |
+|--------|---------|----------|
+| Injection via retrieved knowledge text | Retrieval refuses tool invocation driven solely by retrieved text | EVID-EO-012 |
+| Injection via user query | Gateway validates all tool arguments against schema; unexpected args rejected | EVID-EO-009 |
+| Injection via imported state | Snapshot validation checks hash integrity | EVID-EO-019 |
+
+### 6.2 Integration Security
+
+| Concern | Mitigation |
+|---------|------------|
+| Over-permissioned integration credentials | Per-tenant service accounts; Apigee scopes limit to declared operations |
+| Secret exposure | Secret Manager with rotation; no secrets in code or config |
+| Integration outage propagation | Circuit breaker pattern; L1 degradation; cached context TTL |
+| Replay attacks on SoR mutations | Idempotency keys; single-use approval tokens |
+
+### 6.3 Model Security
+
+| Concern | Mitigation |
+|---------|------------|
+| Model drift affecting citation quality | E13 offline replay gates per Marco phase |
+| Model extracting training data | Grounding policy; model usage via API (not fine-tuning on client data in prototype) |
+| Jailbreak/prompt manipulation | Grounding requirement; `insufficient` state blocks ungrounded responses |
+
+---
+
+## 7. Compliance Themes (Not Legal Advice)
+
+| Theme | Relevance | Mitigation Pattern |
+|-------|-----------|-------------------|
+| GDPR-style data protection | Interaction logging, PII in suggestions | SDP classification; data minimization; residency controls |
+| Workforce monitoring regulations | QA insights, agent performance | Responsible AI: aggregate reporting; no covert scoring |
+| Financial services compliance | Regulated client operations | L4 audit trail; dual-control approvals; immutable receipts |
+| Telecommunications compliance | CCAI telephony integration | Carrier compliance; recording consent |
+| Cross-border transfer | Multi-region operations | Regional deployment; contractual clauses |
+
+> This portfolio is a synthetic research prototype — compliance themes are documented for production planning, not certification.
+
+---
+
+## 8. Open Security Gaps
+
+| Gap | Description | Priority | Action Required |
+|-----|-------------|----------|-----------------|
+| GAP-EO-002 | Legal/privacy review for interaction logging, SDP classification, workforce analytics | P1 | Engage legal before production |
+| VPC-SC deployment | Infrastructure perimeter not deployed | P1 (production) | Provision during Marco 1 |
+| Penetration testing | External security assessment not performed | P1 (production) | Required before production launch |
+| SDP configuration | PII classification rules not tuned | P1 (production) | Configure per tenant data types |
+| Load testing | Performance under production volume unknown | P2 (production) | Required for capacity planning |
+
+---
+
+## References
+
+- [`../documents/11-risk-security-compliance-assessment.md`](../documents/11-risk-security-compliance-assessment.md) — unified assessment
+- [`../governance/responsible-ai.md`](../governance/responsible-ai.md) — AI principles
+- [`../architecture/tenant-isolation.md`](../architecture/tenant-isolation.md) — isolation model
+- [`risk-register.md`](risk-register.md) — risk inventory
+- [`fmea.md`](fmea.md) — failure mode analysis
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+
 
 
 ---
@@ -428,42 +1116,197 @@ Gap: GAP-EO-003 legal review before real interaction logging.
 
 ---
 
-# TCO / ROI Sensitivity (Illustrative Only)
+# TCO / ROI Sensitivity Analysis (Illustrative Only)
 
-**No baseline dollars or outcome percentages are asserted.** Sliders below are **structural** for workshop use.
-
----
-
-## Variables (sponsor-supplied in real program)
-
-| Variable | Symbol | Role |
-|----------|--------|------|
-| Loaded agent hour cost | `C_h` | Sponsor input |
-| Pilot agent count | `N` | 20–50 design |
-| Pilot weeks | `W` | 6–8 design |
-| Platform variable cost | `C_p` | CCAI + Gemini + BQ (TARGET) |
-| Integration build | `C_i` | One product in pilot |
+> **Document ID:** EO-PM-TCO · **Version:** 1.1 · **Date:** 2026-12-14  
+> **Constraint (EVID-EO-010):** No measured commercial outcomes. Figures below are **synthetic, reproducible illustrations** for methodology demonstration.  
+> **Verification:** `node scripts/verify-financial-models.mjs` (Phase 9.3)
 
 ---
 
-## Sensitivity dimensions (qualitative)
+## 1. Purpose
 
-| If increased… | TCO direction | Benefit uncertainty |
-|---------------|---------------|---------------------|
-| Gemini tier quality | ↑ | Depends on H-EO-02 grounding |
-| Assist surface area (queues) | ↑ | Requires Marco 6 proof |
-| Log retention in BQ | ↑ | Affects audit, not AHT directly |
-| Approval steps | ↓ risk | May ↑ handle time |
+Transparent pilot-cost formulas with:
+
+- Clear definition of interaction volume (**per agent-hour**, not a second agent multiplier).  
+- Agent population `N` counted **once**.  
+- BigQuery costs split into **ingestion**, **storage**, and **query processing**.  
+- Fixed vs variable platform costs.  
+- Three synthetic scenario bands with reproducible totals.
+
+**Does not:** assert achieved ROI, AHT reduction, CSAT deltas, or negotiated Google pricing.
 
 ---
 
-## Forbidden outputs in OpenscienceAI
+## 2. Input Variables
 
-- Net present value with fabricated inputs  
-- “% AHT reduction” charts without GAP-EO-001 closed  
-- CSAT delta claims
+| Variable | Symbol | Definition | Anti-double-count rule |
+|----------|--------|------------|------------------------|
+| Pilot agent count | `N` | Distinct agents in cohort | Enter once — never multiply again outside the interaction formula |
+| Working days / week | `D` | Active days | — |
+| Pilot weeks | `W` | Duration | — |
+| Hours / agent / day | `H` | Productive hours | — |
+| **Interactions per agent-hour** | `I` | Volume **rate**, not aggregate | Aggregate interactions are derived — do not also supply a total interaction count |
+| Loaded agent hour cost | `C_h` | Benefit-side only | Not used in pilot platform cost |
+| CCAI per-minute | `R_ccai` | Synthetic rate | — |
+| Gemini per-token | `R_gem` | Synthetic rate | — |
+| Tokens / suggestion | `T_s` | Synthetic | — |
+| Suggestions / interaction | `S` | Synthetic | — |
+| Apigee per-call | `R_api` | Synthetic | — |
+| Integration calls / interaction | `IC` | Read+write | — |
+| Event payload bytes | `E_b` | Average event size | — |
+| BQ ingest €/GB | `R_bq_ingest` | Ingestion | Distinct from storage/query |
+| BQ storage €/GB-month | `R_bq_storage` | Retention storage | Distinct from ingest/query |
+| BQ query €/TB scanned | `R_bq_query` | Query processing | Distinct from ingest/storage |
+| Retention months | `M_ret` | Storage duration | — |
+| Query TB / pilot | `Q_tb` | Analytics scans | Sponsor/lab estimate |
+| Cloud Run €/request | `R_cr` | Gateway requests | — |
+| Platform fixed (pilot) | `C_fix` | Org, build, corpus, identity | — |
+| Labor overhead | `L_oh` | Engineering hours × rate | — |
 
-Use this document only to **frame** what must be measured before ROI conversation.
+---
+
+## 3. Cost Formulas
+
+### 3.1 Interaction Volume (Single Path)
+
+```
+Total_interactions = N × D × W × H × I
+```
+
+`I` is **per agent-hour**. Do **not** compute `N × I_aggregate` or otherwise re-apply `N`.
+
+### 3.2 Variable Platform Costs
+
+```
+CCAI_cost     = Total_interactions × AHT_minutes × R_ccai
+Gemini_cost   = Total_interactions × S × T_s × R_gem
+Apigee_cost   = Total_interactions × IC × R_api
+CloudRun_cost = Total_interactions × (1 + IC) × R_cr
+```
+
+### 3.3 BigQuery — Three Distinct Components
+
+```
+Bytes           = Total_interactions × E_b
+GB              = Bytes / 1e9
+
+BQ_ingestion    = GB × R_bq_ingest
+BQ_storage      = GB × R_bq_storage × M_ret
+BQ_query        = Q_tb × R_bq_query
+BigQuery_cost   = BQ_ingestion + BQ_storage + BQ_query
+```
+
+### 3.4 Totals
+
+```
+Variable_cost    = CCAI + Gemini + Apigee + BigQuery + CloudRun
+Fixed_cost       = C_fix + L_oh
+Total_pilot_cost = Variable_cost + Fixed_cost
+Unit_cost        = Total_pilot_cost / Total_interactions
+```
+
+### 3.5 Benefit / ROI Structure (Unmeasured)
+
+```
+Annual_benefit_estimate = (Δ_AHT / 3600) × C_h × N × annual_agent_hours
+                        + Δ_rework × rework_cost × annual_cases
+                        + (governance value — qualitative)
+
+ROI = (Annual_benefit_estimate − Annual_platform_cost) / Annual_platform_cost × 100%
+```
+
+`Δ_AHT`, `Δ_rework` are **undefined** here (GAP-EO-001). No ROI % is claimed as measured.
+
+---
+
+## 4. Synthetic Rate Card (Illustrative EUR)
+
+| Rate | Symbol | Synthetic value | Notes |
+|------|--------|----------------:|-------|
+| CCAI €/min | `R_ccai` | 0.012 | Not a quotation |
+| Gemini €/token | `R_gem` | 0.000002 | Flash-like illustrative |
+| Apigee €/call | `R_api` | 0.0004 | — |
+| Cloud Run €/req | `R_cr` | 0.00008 | — |
+| BQ ingest €/GB | `R_bq_ingest` | 0.05 | — |
+| BQ storage €/GB-mo | `R_bq_storage` | 0.02 | — |
+| BQ query €/TB | `R_bq_query` | 6.25 | — |
+| AHT minutes | — | 8 | Assist context assumption |
+| `D`, `H`, `I` | — | 5, 6, **4 / agent-hour** | `I` definition locked |
+| Retention months | `M_ret` | 3 | — |
+
+---
+
+## 5. Scenario Bands — Reproducible Totals
+
+| Scenario | N | W | S | IC | C_fix | L_oh | Q_tb |
+|----------|--:|--:|--:|---:|------:|-----:|-----:|
+| Conservative | 20 | 6 | 2 | 1 | 18 000 | 12 000 | 0.05 |
+| Baseline | 35 | 7 | 3 | 2 | 28 000 | 18 000 | 0.05 |
+| Extended | 50 | 8 | 5 | 3 | 40 000 | 25 000 | 0.12 |
+
+### 5.1 Verified Cost Table (EUR, rounded)
+
+| Component | Conservative | Baseline | Extended |
+|-----------|-------------:|---------:|---------:|
+| Total interactions | 14 400 | 29 400 | 48 000 |
+| CCAI | 1 382 | 2 822 | 4 608 |
+| Gemini | 29 | 88 | 240 |
+| Apigee | 6 | 24 | 58 |
+| BQ ingestion | ≈0.00 | ≈0.00 | ≈0.00 |
+| BQ storage | ≈0.00 | ≈0.00 | ≈0.00 |
+| BQ query | 0.31 | 0.31 | 0.75 |
+| **BigQuery total** | **0.31** | **0.32** | **0.76** |
+| Cloud Run | 2 | 7 | 15 |
+| **Variable subtotal** | **1 420** | **2 941** | **4 922** |
+| Fixed (C_fix + L_oh) | 30 000 | 46 000 | 65 000 |
+| **Total pilot cost** | **31 420** | **48 941** | **69 922** |
+| Unit cost (€ / interaction) | 2.18 | 1.66 | 1.46 |
+
+Interpretation: at these synthetic rates, **fixed integration/labor dominates** pilot TCO; BigQuery storage/ingest are negligible vs query and vs CCAI minutes. Replacing the rate card with sponsor quotes will change absolute euros without changing formula structure.
+
+---
+
+## 6. Sensitivity Dimensions
+
+| If increased… | TCO direction | Notes |
+|---------------|---------------|-------|
+| `N` | ↑ ~linear | Counted once via `Total_interactions` |
+| `I` (per agent-hour) | ↑ ~linear | Do not also inflate aggregate volume |
+| Gemini tier / `T_s` / `S` | ↑ | Highest variable leverage after CCAI |
+| `Q_tb` | ↑ | Query processing — not storage |
+| `M_ret` | ↑ slight | Storage component only |
+| `C_fix` | ↑ step | Fixed platform |
+
+---
+
+## 7. Forbidden Outputs
+
+| Forbidden | Why |
+|-----------|-----|
+| Measured "% AHT reduction" | GAP-EO-001 open |
+| "Already saving $X" | No production deployment |
+| Double-counted `N × aggregate_interactions` | Invalid volume |
+| Collapsing BQ into one unexplained line | Hides ingest/storage/query drivers |
+
+---
+
+## 8. How to Use
+
+1. Keep `I` as **per agent-hour**.  
+2. Plug sponsor rates into §3; re-run `node scripts/verify-financial-models.mjs` after changing published synthetic constants.  
+3. Close GAP-EO-001 before any benefit-side numeric claim.  
+4. Treat §5 totals as methodology demos, not budgets.
+
+---
+
+## References
+
+- [`business-case.md`](business-case.md)  
+- [`finops-model.md`](finops-model.md)  
+- [`../results/evidence.json`](../results/evidence.json) — EVID-EO-010  
+- [`../research/strategic-blueprint.md`](../research/strategic-blueprint.md) §21, §24
+
 
 
 ---
@@ -483,7 +1326,7 @@ Use this document only to **frame** what must be measured before ROI conversatio
 | 5.0 | Playbook E01–E16 | implementation/playbook/* |
 | 6.0 | Validation package | test-plan, pilot-gates |
 | 7.0 | Evidence & results | evidence.json, matrices |
-| 8.0 | Reference code (Pending) | src/features/enterprise |
+| 8.0 | Reference laboratory (Implemented / Tested) | src/features/enterprise-operations |
 | 9.0 | Portfolio UI section (Pending) | #enterprise workbench |
 
 ---

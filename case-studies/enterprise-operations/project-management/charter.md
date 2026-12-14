@@ -47,7 +47,7 @@ Multi-client operations run on **client-owned** CRM, ITSM, and ERP platforms. Ag
 | Blueprint & hypotheses | research/ | Done |
 | PM dossier | project-management/ | Done |
 | Playbook E01–E16 | implementation/playbook/ | Done |
-| Workbench code | src/features/enterprise | Pending |
+| Workbench laboratory | src/features/enterprise-operations | Implemented / Tested (Phase 9.1); live connectors Pending |
 
 ---
 

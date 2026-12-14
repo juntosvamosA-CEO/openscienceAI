@@ -1,8 +1,8 @@
-# Playbook Chapter 05 — E05 Knowledge & Policy Corpus
+# Playbook Chapter 05 — E05 Ticketing & Incident Lifecycle
 
 ## Purpose
 
-Versioned articles per tenant; effective dates; retrieval fail-closed; local keyword index for public demo.
+Ticketing and incident lifecycle: create/update/resolve work items with auditability and tenant isolation.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Versioned articles per tenant; effective dates; retrieval fail-closed; local key
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

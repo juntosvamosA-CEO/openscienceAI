@@ -456,25 +456,27 @@ Top themes: cross-tenant data leakage, unsupervised generative customer content,
 ---
 
 ## 25. Portfolio modules E01–E16
+**SSOT:** Module IDs/names follow [`../data/module-manifest.json`](../data/module-manifest.json) (Phase 9.2 alignment).
+
 
 | ID | Module | Blueprint role |
 |----|--------|----------------|
-| E01 | Ops Command Center | Service delivery loop control tower |
-| E02 | Tenant & Client Boundary | Aurora/Borealis isolation UX |
-| E03 | Queue & Workforce Model | Routing and capacity inputs |
-| E04 | Real-Time Agent Assist | L1–L2 surfaces |
-| E05 | Knowledge & Policy | Corpus governance |
-| E06 | Work-Item Routing | Case lifecycle |
-| E07 | Exceptions & Escalations | Timeline + handoff |
-| E08 | Quality & Compliance | Sampling and rubrics |
-| E09 | Capacity & Forecast | Staffing scenarios |
-| E10 | Executive Analytics | Looker-style views (synthetic) |
-| E11 | Integration Fabric | Apigee/App Integration stubs |
-| E12 | Governed Tool Gateway | L3–L4 path |
-| E13 | Agent Evaluation Lab | Replay and metrics |
-| E14 | Autonomy & Approvals | Incident/approval lifecycle |
-| E15 | FinOps Telemetry | Usage dimensions |
-| E16 | Governance Console | Policies, audit, Marco gates |
+| E01 | Enterprise Operations Command Center | Service delivery loop control tower |
+| E02 | Client & Contract Management | Aurora/Borealis isolation UX |
+| E03 | Contact Center Operations | Queue and workforce inputs |
+| E04 | Agent Workspace & Copilot | L1–L2 assist surfaces |
+| E05 | Ticketing & Incident Lifecycle | Case/incident lifecycle |
+| E06 | Knowledge Management | Corpus governance |
+| E07 | QA Intelligence | Sampling and rubrics |
+| E08 | SLA Risk & Capacity Planning | Staffing and SLA risk |
+| E09 | Root Cause Analysis | Structured RCA |
+| E10 | Client Portal | Tenant stakeholder views |
+| E11 | AI Agent Registry & Evaluation | Registry + evaluation lab |
+| E12 | Governed Tool Gateway | L1–L4 tool authority |
+| E13 | Integration Center | Simulated SoR connectors |
+| E14 | Data & Business Intelligence | Indicators with honest denominators |
+| E15 | Identity, Security & Governance | AuthZ simulation + audit |
+| E16 | FinOps & Commercial Intelligence | Cost framing (no invented ROI) |
 
 Playbook: [`../implementation/playbook/README.md`](../implementation/playbook/README.md).
 

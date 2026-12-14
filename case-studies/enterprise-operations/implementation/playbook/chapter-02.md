@@ -1,8 +1,8 @@
-# Playbook Chapter 02 — E02 Tenant & Client Boundary
+# Playbook Chapter 02 — E02 Client & Contract Management
 
 ## Purpose
 
-Tenant switcher with hard session reset; Aurora vs Borealis policy packs; lint for shared credentials in manifests.
+Client/contract registry for Aurora/Borealis-style tenants: membership, contract scope, and SoR ownership boundaries.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Tenant switcher with hard session reset; Aurora vs Borealis policy packs; lint f
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

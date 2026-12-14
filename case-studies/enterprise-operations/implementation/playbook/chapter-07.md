@@ -1,8 +1,8 @@
-# Playbook Chapter 07 — E07 Exceptions & Escalations
+# Playbook Chapter 07 — E07 QA Intelligence
 
 ## Purpose
 
-Timeline synthesis from normalized events; coach takeover flag; links E01 alerts.
+QA intelligence: sampling, rubric scoring, and coverage metrics distinct from raw interaction counts.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Timeline synthesis from normalized events; coach takeover flag; links E01 alerts
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

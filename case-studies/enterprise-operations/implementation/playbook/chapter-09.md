@@ -1,8 +1,8 @@
-# Playbook Chapter 09 — E09 Capacity & Forecast
+# Playbook Chapter 09 — E09 Root Cause Analysis
 
 ## Purpose
 
-Demand curves per queue; what-if staffing scenarios—illustrative not contractual SLA proof.
+Root-cause analysis workspace: structured timelines, contributing factors, and linked corrective actions.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Demand curves per queue; what-if staffing scenarios—illustrative not contractu
 
 ## Outputs
 
-- UI panels in enterprise workbench (Pending)  
+- UI panels in enterprise workbench (Implemented / Tested)  
 - `OperationalEvent` records for E15/E10 when actions occur
 
 ## Domain rules

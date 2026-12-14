@@ -1,115 +1,223 @@
-# OpenscienceAI — Engineering, AI & Digital Transformation Portfolio
+# OpenscienceAI
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.0-61dafb.svg)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.0+-646cff.svg)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4.0-38bdf8.svg)](https://tailwindcss.com/)
-[![Open Science](https://img.shields.io/badge/NASA%20Open%20Science-101%20Aligned-orange.svg)](docs/methodology/)
-[![GDPR](https://img.shields.io/badge/GDPR-Article%2025%20Privacy%20by%20Design-purple.svg)](docs/security/)
+**Independent engineering, applied research, project management, and enterprise transformation portfolio.**
 
-> **Professional Positioning:**  
-> **AI & Systems Architecture | Cloud Technology | Automation | Digital Transformation**  
-> *"Turning complex operational fragmentation into structured, secure, measurable, and scalable technology solutions."*
+> Turning operational fragmentation into structured, secure, measurable, and scalable technology solutions — documented as anonymized case studies with reproducible synthetic reference laboratories.
+
+This repository is the **primary deliverable**. Interactive workbenches and executable prototypes are **supporting evidence** only. A recruiter, CTO, project manager, researcher, or client evaluator should be able to understand every flagship project by reading GitHub — without running software or visiting an external website.
+
+**Boundary:** OpenscienceAI is a standalone portfolio. Unrelated proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2). The repository remains **private** until the owner authorizes otherwise. No open-source license is applied without owner authorization.
 
 ---
 
-## 1. Project Identity
+## Professional positioning
 
-OpenscienceAI is an independent engineering and applied-research portfolio. It documents anonymized operational investigations, solution architectures, and reproducible reference prototypes — not marketing pages or unverified production claims.
+| Dimension | Focus |
+|-----------|--------|
+| Domains | Hospitality / F&B operations · Automated fulfillment · Multi-tenant enterprise operations |
+| Disciplines | Operational immersion · Business analysis · Solution architecture · Project management · Deterministic engineering · Governed AI assistance |
+| Scientific posture | NASA Open Science 101–aligned lifecycle; FAIR evidence registers; explicit fact / hypothesis / prototype / Pending separation |
+| Non-claims | No client identities · No forged approvals · No measured production ROI presented as fact · Prototypes ≠ production deployments |
 
-**Boundary:** This repository must remain standalone. Unrelated external or proprietary products are out of scope ([`AGENTS.md`](AGENTS.md) §2.2).
-
----
-
-## 2. Selected Case Studies
-
-| Case Study | Maturity | Demo | Documentation |
-|---|---|---|---|
-| **Hospitality Operations Intelligence** | Early implementation + synthetic prototype | Interactive workbench (`#prototype`) | [`case-studies/hospitality-operations/`](case-studies/hospitality-operations/) |
-| **FoodOps 365** (flagship F&B subprogram) | Local synthetic reference (v0.6.3) | Workbench (`#foodops`) | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) |
-| **AI-Augmented Warehouse Operations** (flagship warehouse) | Independent reference prototype (v0.7.0) | Workbench (`#warehouse`) | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) |
-| **Digital Business Operations Hub** | Solution design & consulting | Docs only | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) |
-| **Reusable project template** | Scaffold | — | [`case-studies/_project-template/`](case-studies/_project-template/) |
-
-Hospitality remains strictly anonymized: no real hotel names, staff, guests, addresses, or vendor endpoints.
+*(Application of open-science documentation practices; not affiliated with, sponsored by, or endorsed by NASA.)*
 
 ---
 
-## 3. Working Demonstrations
+## Research objectives
 
-The flagship browser prototype validates deterministic closing math, breakfast forecasting, late-arrival triage, KPI formulas, and a governed approval workflow on synthetic data (`SEED = 42`).
+1. Reconstruct real operational problems from **direct immersion**, without disclosing employers, facilities, guests, or vendor tenants.
+2. Separate **observed facts**, **reported information**, **hypotheses**, **synthetic experiments**, **proposed targets**, and **verified prototype results**.
+3. Publish professional engineering and PM artifacts (charters, feasibility, blueprints, financial sensitivity, validation reports) that stand alone on GitHub.
+4. Maintain executable synthetic laboratories that **test** domain logic under deterministic seeds — never as substitutes for field measurement.
 
-- Feature module: [`src/features/hospitality/`](src/features/hospitality/)
-- Shared utilities: [`src/lib/`](src/lib/) (`currency.ts`, `seedableRandom.ts`, `sha256.ts`)
-- Tests: [`tests/features/hospitality/`](tests/features/hospitality/) and [`tests/security/`](tests/security/)
-
----
-
-## 4. Engineering Methodology
-
-- NASA Open Science 101–aligned research lifecycle and 9-tier evidence taxonomy ([`docs/methodology/`](docs/methodology/))
-- Governance rules GOV-001 … GOV-011 ([`docs/governance/governance-framework.md`](docs/governance/governance-framework.md))
-- Architecture Decision Records surfaced in-app and indexed in [`docs/decisions/`](docs/decisions/)
-- Canonical evidence per case study as FAIR JSON ([`docs/governance/evidence-register.md`](docs/governance/evidence-register.md))
-
-*(Application of open science practices; not affiliated with, sponsored by, or endorsed by NASA.)*
+Governance: [`docs/governance/governance-framework.md`](docs/governance/governance-framework.md) (GOV-001 … GOV-011).  
+Methodology: [`docs/methodology/`](docs/methodology/).  
+Evidence policy: [`docs/governance/evidence-register.md`](docs/governance/evidence-register.md).
 
 ---
 
-## 5. Reproducibility
+## Selected engineering projects
 
-- Deterministic Mulberry32 PRNG (default seed `42`)
-- Integer-cent financial arithmetic (no float drift in addition/subtraction within safe integer bounds)
-- Evidence IDs preserved historically (`EVID-HOSP-*`, `EVID-HUB-*`, `EVID-GOV-*`)
-- CI: TypeScript, Vitest, production build, dependency audit ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
+| Project | Research focus | Document library | Reference laboratory |
+|---------|----------------|------------------|----------------------|
+| **Hospitality Operations Intelligence** | Night audit, PMS/POS reconciliation, breakfast planning friction | [`case-studies/hospitality-operations/`](case-studies/hospitality-operations/) | `src/features/hospitality/` |
+| **FoodOps 365** (flagship F&B) | F&B perform→record→detect→assign→resolve loop; Microsoft target mapping | [`case-studies/hospitality-operations/foodops/`](case-studies/hospitality-operations/foodops/) · [`documents/`](case-studies/hospitality-operations/foodops/documents/) | `#foodops` workbench |
+| **AI-Augmented Warehouse Operations** | Stow/pick asymmetry, slotting feasibility, synthetic policy simulation | [`case-studies/warehouse-operations/`](case-studies/warehouse-operations/) · [`documents/`](case-studies/warehouse-operations/documents/) | `#warehouse` W01–W12 |
+| **AI-Native Enterprise Operations** | Multi-tenant ops intelligence; L1–L4 autonomy; integration gateway | [`case-studies/enterprise-operations/`](case-studies/enterprise-operations/) · [`documents/`](case-studies/enterprise-operations/documents/) | `#enterprise` E01–E16 |
+| **Digital Business Operations Hub** | Consulting / solution design (docs-oriented) | [`case-studies/digital-business-hub/`](case-studies/digital-business-hub/) | — |
+| **Project template** | Reusable scaffold | [`case-studies/_project-template/`](case-studies/_project-template/) | — |
+
+All hospitality, warehouse, and enterprise materials are **anonymized**. Synthetic tenants and fixtures do not reproduce real properties, warehouses, or BPO clients.
+
+**Documentation completeness audit:** [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md).
 
 ---
 
-## 6. Getting Started
+## Operational immersion
 
-**Prerequisites:** Node.js 20+ (LTS), npm 9+
+Every flagship follows the same discovery spine (where historically applied or reconstructed with epistemic labels):
 
-```bash
-npm ci            # Clean install from package-lock.json (reproducible)
-npm test          # Vitest suite — re-run for current pass/fail counts
-npm run typecheck # TypeScript project references (`tsc -b`)
-npm run dev       # Local portfolio UI
-npm run build     # Production bundle
-npm run lint      # oxlint (errors fail CI; warnings remain visible)
+```
+Operational Immersion → Field Observation → Problem Identification
+→ Root Cause Investigation → Stakeholder Consultation → Requirements
+→ Solution Research → Architecture → Implementation → Validation
+→ Results & Limitations
 ```
 
-Versioning: see [`docs/governance/versioning-policy.md`](docs/governance/versioning-policy.md). Package version tracks `CHANGELOG.md`; no automatic public release tags.
+| Case | Immersion framing | Classification |
+|------|-------------------|----------------|
+| Hospitality / FoodOps | European hotel & serviced-apartment operations (2026 Q3–Q4) | Direct participation; qualitative observations; no formal time-motion study retained |
+| Warehouse | Highly automated European e-commerce fulfillment (August 2026) | Sanitized field reconstruction; systems of record not accessed |
+| Enterprise | Strategic proposal (July 2026) + portfolio laboratory | Conceptual proposal **not** corporate-approved strategy |
+
+Detail: [`docs/methodology/operational-discovery.md`](docs/methodology/operational-discovery.md).
 
 ---
 
-## 7. Documentation Navigation
+## Business analysis
+
+Each flagship publishes (or indexes) independently readable:
+
+- Problem framing and value hypotheses (**not** verified savings)
+- Business case structure and decision gates
+- Technical / economic / operational **feasibility** with go/no-go criteria
+- Illustrative CAPEX / OPEX / TCO / sensitivity bands — **synthetic unless marked otherwise**
+
+Start at each case study’s `documents/` library (deliverables 05, 06, 12).
+
+---
+
+## Project management
+
+Artifacts include project charters, WBS / roadmaps, stakeholder RACI, risk registers, FMEA, control plans, requirements traceability, and unified project management plans.
+
+Approvals and budget authority in real organizations are **Pending** unless an evidence item explicitly records otherwise — this portfolio does not forge signatures.
+
+---
+
+## Solution architecture
+
+| Case | Blueprint entry points |
+|------|------------------------|
+| Hospitality | [`architecture/reference-architecture.md`](case-studies/hospitality-operations/architecture/reference-architecture.md) |
+| FoodOps | [`foodops/architecture/`](case-studies/hospitality-operations/foodops/architecture/) · Microsoft mapping (target) |
+| Warehouse | [`research/field-blueprint.md`](case-studies/warehouse-operations/research/field-blueprint.md) · [`architecture/`](case-studies/warehouse-operations/architecture/) |
+| Enterprise | [`research/strategic-blueprint.md`](case-studies/enterprise-operations/research/strategic-blueprint.md) · [`architecture/`](case-studies/enterprise-operations/architecture/) |
+
+Architecture Decision Records: [`docs/decisions/`](docs/decisions/).  
+Security / STRIDE: [`docs/security/threat-model.md`](docs/security/threat-model.md).
+
+---
+
+## Engineering methodologies
+
+| Practice | Role |
+|----------|------|
+| Open Science lifecycle | Problem → evidence → hypotheses → architecture → prototype → validation → limitations |
+| Deterministic domain logic | Integer-cent money; seedable PRNG (`SEED = 42`); no LLM arithmetic for financial totals |
+| Evidence taxonomy | Claims classified in `results/evidence.json` (edit claim text **only** there) |
+| Governed autonomy | Human-in-the-loop caps (e.g., warehouse ≤ L3; enterprise L4 requires explicit approval) |
+| ADRs | Decision rationale preserved with trade-offs |
+
+Portfolio methodology register: [`docs/governance/methodology-register.md`](docs/governance/methodology-register.md).  
+Per-case registers: each flagship `documents/14-references-methodology-register.md`.
+
+---
+
+## Document library
+
+### How to read without running code
+
+1. Open a case study README (landing page).  
+2. Follow the role path (Executive / Engineer / Researcher / Project Manager).  
+3. Read Markdown deliverables under `documents/` (canonical).  
+4. Optionally open sanitized PDFs under `exports/`.  
+5. Use `results/evidence.json` + evidence registers for claim status — not marketing prose.
+
+### Professional deliverables (per flagship)
+
+1. Executive Summary  
+2. Executive Presentation  
+3. Operational Research Report  
+4. Project Charter  
+5. Business Case  
+6. Technical, Economic & Operational Feasibility Study  
+7. Strategic / Technical Architecture Blueprint  
+8. Implementation Playbook  
+9. Project Management Plan  
+10. Process Engineering Dossier  
+11. Risk, Security & Compliance Assessment  
+12. Financial Analysis & Sensitivity Model  
+13. Validation & Experimental Results Report  
+14. References & Methodology Register  
+
+### Sanitized PDF exports
+
+| Case | Export folder | Regenerate |
+|------|---------------|------------|
+| FoodOps | [`foodops/exports/`](case-studies/hospitality-operations/foodops/exports/) | `npm run export:foodops-pdfs` |
+| Warehouse | [`warehouse-operations/exports/`](case-studies/warehouse-operations/exports/) | `npm run export:warehouse-pdfs` |
+| Enterprise | [`enterprise-operations/exports/`](case-studies/enterprise-operations/exports/) | `npm run export:enterprise-pdfs` |
+
+---
+
+## Research findings and limitations
+
+| Finding class | Where documented | Rule |
+|---------------|------------------|------|
+| Prototype / Tested behavior | Validation reports, Vitest, Playwright | May be stated as verified **in synthetic lab** |
+| Field observations | Research reports (qualitative) | No invented error rates or time studies |
+| Economic scenarios | Financial sensitivity models | **Illustrative / synthetic** — not achieved results |
+| Production connectors, DPIA, signed charters, live ROI | Evidence + backlog | Remain **Pending** |
+
+Honest limitations are a feature of this portfolio, not a gap to paper over.
+
+---
+
+## Portfolio navigation
 
 | Area | Path |
 |------|------|
 | Case studies | [`case-studies/`](case-studies/) |
-| Application source | [`src/`](src/) |
-| Governance & policies | [`docs/governance/`](docs/governance/) |
-| Methodology guides | [`docs/methodology/`](docs/methodology/) |
-| Security / STRIDE / publication | [`docs/security/`](docs/security/) |
+| Phase 9.2 documentation audit | [`docs/audits/phase92-documentation-gap-matrix.md`](docs/audits/phase92-documentation-gap-matrix.md) |
+| Governance | [`docs/governance/`](docs/governance/) |
+| Methodology | [`docs/methodology/`](docs/methodology/) |
+| Security | [`docs/security/`](docs/security/) |
+| ADRs | [`docs/decisions/`](docs/decisions/) |
+| Application source (supporting) | [`src/`](src/) |
+| Tests (supporting) | [`tests/`](tests/), [`e2e/`](e2e/) |
 | Contributor guide | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| Agent / AI contributor rules | [`AGENTS.md`](AGENTS.md) |
+| Agent rules | [`AGENTS.md`](AGENTS.md) |
+| Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 | Security policy | [`SECURITY.md`](SECURITY.md) |
-| Change log | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
 
-## 8. Contribution, License & Confidentiality
+## Supporting reference laboratories (secondary)
 
-- Contributions must satisfy GOV-001 … GOV-011 and the anonymization rules in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Executable prototypes exist so reviewers can **reproduce** deterministic domain behavior. They are not required to evaluate the engineering narrative.
+
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · Vitest · Playwright  
+
+**Prerequisites:** Node.js 20+ (LTS), npm 9+
+
+```bash
+npm ci
+npm test
+npm run typecheck
+npm run build
+npm run lint
+npm run dev          # optional local UI
+npm run test:e2e     # optional browser workflows
+```
+
+Versioning: [`docs/governance/versioning-policy.md`](docs/governance/versioning-policy.md). Package version tracks [`CHANGELOG.md`](CHANGELOG.md).
+
+---
+
+## Confidentiality, contribution & license
+
 - No client-identifying data, credentials, or unrelated proprietary project content.
-- License status: project remains private-publication–oriented until the owner explicitly changes visibility and licensing; see [`SECURITY.md`](SECURITY.md).
-- **Do not** deploy this demonstrator publicly without owner approval.
-
----
-
-## 9. Security & Privacy Snapshot
-
-- GDPR Art. 25 privacy-by-design posture for the hospitality architecture (prototype vs production scopes distinguished).
-- German registration-law considerations documented in case-study governance notes.
-- STRIDE threat model: [`docs/security/threat-model.md`](docs/security/threat-model.md).
-- Anti-leakage tests scan synthetic fixtures for PII-like patterns.
+- Contributions must satisfy GOV-001 … GOV-011 and anonymization rules in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- License / visibility: **private-publication–oriented** until the owner explicitly changes them.
+- Do **not** deploy demonstrators publicly without owner approval.

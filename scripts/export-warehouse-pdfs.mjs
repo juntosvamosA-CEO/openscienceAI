@@ -1,107 +1,52 @@
 /**
  * Sanitized PDF export for Warehouse Operations documentation.
- * Uses Playwright Chromium print-to-PDF. No confidential source materials.
+ * Phase 9.2: cover metadata + expanded library PDFs. Markdown remains canonical.
  */
-import { chromium } from 'playwright';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  buildToc,
+  concatMarkdown,
+  firstParagraph,
+  mdBodyToHtml,
+  printPdf,
+  wrapDocumentHtml,
+} from './lib/pdf-export-common.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const warehouse = path.join(root, 'case-studies/warehouse-operations');
 const outDir = path.join(warehouse, 'exports');
+const docsDir = path.join(warehouse, 'documents');
 
-function escapeHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
+const BANNER =
+  '<strong>OpenscienceAI / AI-Augmented Warehouse Operations</strong> — Sanitized reference documentation. Synthetic data only. Independent field-based concept (August 2026 immersion, anonymized). Not a live WMS/WES/WCS deployment. No employer/client/facility identity.';
 
-function mdToHtml(md, title) {
-  const lines = md.split(/\r?\n/);
-  const html = [];
-  let inCode = false;
-  let inList = false;
-  const closeList = () => {
-    if (inList) {
-      html.push('</ul>');
-      inList = false;
-    }
-  };
-  for (const line of lines) {
-    if (line.startsWith('```')) {
-      closeList();
-      if (!inCode) {
-        html.push('<pre><code>');
-        inCode = true;
-      } else {
-        html.push('</code></pre>');
-        inCode = false;
-      }
-      continue;
-    }
-    if (inCode) {
-      html.push(`${escapeHtml(line)}\n`);
-      continue;
-    }
-    if (/^#\s+/.test(line)) {
-      closeList();
-      html.push(`<h1>${escapeHtml(line.replace(/^#\s+/, ''))}</h1>`);
-    } else if (/^##\s+/.test(line)) {
-      closeList();
-      html.push(`<h2>${escapeHtml(line.replace(/^##\s+/, ''))}</h2>`);
-    } else if (/^###\s+/.test(line)) {
-      closeList();
-      html.push(`<h3>${escapeHtml(line.replace(/^###\s+/, ''))}</h3>`);
-    } else if (/^[-*]\s+/.test(line)) {
-      if (!inList) {
-        html.push('<ul>');
-        inList = true;
-      }
-      html.push(`<li>${escapeHtml(line.replace(/^[-*]\s+/, ''))}</li>`);
-    } else if (line.trim() === '') {
-      closeList();
-    } else if (line.startsWith('|')) {
-      closeList();
-      html.push(`<pre>${escapeHtml(line)}</pre>`);
-    } else {
-      closeList();
-      html.push(`<p>${escapeHtml(line)}</p>`);
-    }
+async function exists(p) {
+  try {
+    await access(p);
+    return true;
+  } catch {
+    return false;
   }
-  closeList();
-  return `<!doctype html><html><head><meta charset="utf-8"/><title>${escapeHtml(title)}</title>
-  <style>
-    body{font-family:Georgia,serif;font-size:11pt;line-height:1.45;color:#111;margin:24px;}
-    h1{font-size:18pt;border-bottom:1px solid #999;padding-bottom:4px;}
-    h2{font-size:14pt;margin-top:1.2em;}
-    h3{font-size:12pt;}
-    pre{background:#f4f4f4;padding:8px;font-size:9pt;white-space:pre-wrap;}
-    .banner{background:#e6fffa;border:1px solid #0f766e;padding:8px;margin-bottom:16px;font-size:10pt;}
-  </style></head><body>
-  <div class="banner"><strong>OpenscienceAI / AI-Augmented Warehouse Operations</strong> — Sanitized reference documentation. Synthetic data only. Independent field-based concept (August 2026 immersion, anonymized). Not a live WMS/WES/WCS deployment. No employer/client/facility identity.</div>
-  ${html.join('\n')}
-  </body></html>`;
 }
 
-async function concatMarkdown(files, heading) {
-  const parts = [`# ${heading}\n`];
-  for (const f of files) {
-    const text = await readFile(f, 'utf8');
-    parts.push(`\n\n---\n\n${text}`);
-  }
-  return parts.join('\n');
-}
-
-async function printPdf(html, pdfPath) {
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.setContent(html, { waitUntil: 'load' });
-  await page.pdf({
-    path: pdfPath,
-    format: 'A4',
-    printBackground: true,
-    margin: { top: '16mm', bottom: '16mm', left: '14mm', right: '14mm' },
+async function exportOne({ title, documentId, files, pdfName, mdName, bannerClass = 'banner warehouse' }) {
+  const md = await concatMarkdown(files, title);
+  const html = wrapDocumentHtml({
+    title,
+    documentId,
+    version: '1.1',
+    revisionDate: '2026-12-14',
+    caseLabel: 'AI-Augmented Warehouse Operations',
+    bannerHtml: BANNER,
+    bannerClass,
+    executiveSummary: firstParagraph(md),
+    bodyHtml: mdBodyToHtml(md),
+    tocHtml: buildToc(md),
   });
-  await browser.close();
+  if (mdName) await writeFile(path.join(outDir, mdName), md);
+  await printPdf(html, path.join(outDir, pdfName));
 }
 
 async function main() {
@@ -112,12 +57,13 @@ async function main() {
     .filter((f) => /^slide-\d+\.md$/.test(f))
     .sort()
     .map((f) => path.join(slideDir, f));
-  const slidesMd = await concatMarkdown(slides, 'Warehouse Operations — Executive Presentation');
-  await writeFile(path.join(outDir, 'Warehouse-Executive-Presentation.md'), slidesMd);
-  await printPdf(
-    mdToHtml(slidesMd, 'Warehouse Operations — Executive Presentation'),
-    path.join(outDir, 'Warehouse-Executive-Presentation.pdf')
-  );
+  await exportOne({
+    title: 'Warehouse Operations — Executive Presentation',
+    documentId: 'WH-PDF-EXEC-PRES',
+    files: slides,
+    pdfName: 'Warehouse-Executive-Presentation.pdf',
+    mdName: 'Warehouse-Executive-Presentation.md',
+  });
 
   const blueprintParts = [
     path.join(warehouse, 'research/field-blueprint.md'),
@@ -132,15 +78,13 @@ async function main() {
     .filter((f) => /^chapter-\d+\.md$/.test(f))
     .sort()
     .map((f) => path.join(playbookDir, f));
-  const techMd = await concatMarkdown(
-    [...blueprintParts, ...chapters],
-    'Warehouse Operations — Technical Blueprint'
-  );
-  await writeFile(path.join(outDir, 'Warehouse-Technical-Blueprint.md'), techMd);
-  await printPdf(
-    mdToHtml(techMd, 'Warehouse Operations — Technical Blueprint'),
-    path.join(outDir, 'Warehouse-Technical-Blueprint.pdf')
-  );
+  await exportOne({
+    title: 'Warehouse Operations — Technical Blueprint',
+    documentId: 'WH-PDF-BLUEPRINT',
+    files: [...blueprintParts, ...chapters],
+    pdfName: 'Warehouse-Technical-Blueprint.pdf',
+    mdName: 'Warehouse-Technical-Blueprint.md',
+  });
 
   const pmDir = path.join(warehouse, 'project-management');
   const pmFiles = (await readdir(pmDir))
@@ -159,29 +103,75 @@ async function main() {
     path.join(warehouse, 'validation/test-plan.md'),
     path.join(warehouse, 'results/acceptance-matrix.md'),
   ];
-  const dossierMd = await concatMarkdown(
-    [...pmFiles, ...extras],
-    'Warehouse Operations — Applied Research & Project Management Dossier'
-  );
-  await writeFile(path.join(outDir, 'Warehouse-Applied-Research-PM-Dossier.md'), dossierMd);
-  await printPdf(
-    mdToHtml(dossierMd, 'Warehouse Operations — Applied Research & Project Management Dossier'),
-    path.join(outDir, 'Warehouse-Applied-Research-PM-Dossier.pdf')
-  );
+  await exportOne({
+    title: 'Warehouse Operations — Applied Research & Project Management Dossier',
+    documentId: 'WH-PDF-PM-DOSSIER',
+    files: [...pmFiles, ...extras],
+    pdfName: 'Warehouse-Applied-Research-PM-Dossier.pdf',
+    mdName: 'Warehouse-Applied-Research-PM-Dossier.md',
+  });
+
+  const librarySpecs = [
+    ['01-executive-summary.md', 'Warehouse-Executive-Summary.pdf', 'WH-PDF-001'],
+    ['03-operational-research-report.md', 'Warehouse-Operational-Research-Report.pdf', 'WH-PDF-003'],
+    ['06-feasibility-study.md', 'Warehouse-Feasibility-Study.pdf', 'WH-PDF-006'],
+    ['09-project-management-plan.md', 'Warehouse-Project-Management-Plan.pdf', 'WH-PDF-009'],
+    ['11-risk-security-compliance-assessment.md', 'Warehouse-Risk-Security-Compliance.pdf', 'WH-PDF-011'],
+    ['13-validation-experimental-results.md', 'Warehouse-Validation-Experimental-Results.pdf', 'WH-PDF-013'],
+  ];
+  for (const [src, pdfName, documentId] of librarySpecs) {
+    const full = path.join(docsDir, src);
+    if (await exists(full)) {
+      await exportOne({
+        title: src.replace(/\.md$/, '').replace(/^\d+-/, '').replace(/-/g, ' '),
+        documentId,
+        files: [full],
+        pdfName,
+      });
+    }
+  }
+
+  const businessCase = path.join(pmDir, 'business-case.md');
+  if (await exists(businessCase)) {
+    await exportOne({
+      title: 'Warehouse Business Case',
+      documentId: 'WH-PDF-BUSINESS-CASE',
+      files: [businessCase],
+      pdfName: 'Warehouse-Business-Case.pdf',
+    });
+  }
+  const financial = path.join(pmDir, 'tco-roi-sensitivity.md');
+  if (await exists(financial)) {
+    await exportOne({
+      title: 'Warehouse Financial Analysis and Sensitivity Model',
+      documentId: 'WH-PDF-FINANCIAL',
+      files: [financial],
+      pdfName: 'Warehouse-Financial-Analysis.pdf',
+    });
+  }
 
   await writeFile(
     path.join(outDir, 'README.md'),
     `# Warehouse Operations sanitized PDF exports
 
-Generated by \`npm run export:warehouse-pdfs\` using Playwright print-to-PDF.
+Generated by \`npm run export:warehouse-pdfs\` (Phase 9.3 — tables, links, Mermaid, TOC, page numbers).
 
 | Artifact | PDF | Editable source |
 |----------|-----|-----------------|
-| Executive Presentation | Warehouse-Executive-Presentation.pdf | presentation/slide-*.md |
+| Executive Presentation (bound) | Warehouse-Executive-Presentation.pdf | presentation/slide-*.md |
+| Executive Presentation (slides) | Warehouse-Executive-Presentation-Slides.pdf | \`npm run export:presentation-slides\` |
 | Technical Blueprint | Warehouse-Technical-Blueprint.pdf | research/field-blueprint.md + architecture + playbook |
 | Applied Research & PM Dossier | Warehouse-Applied-Research-PM-Dossier.pdf | project-management + processes + validation |
+| Executive Summary | Warehouse-Executive-Summary.pdf | documents/01-executive-summary.md |
+| Operational Research | Warehouse-Operational-Research-Report.pdf | documents/03-*.md |
+| Business Case | Warehouse-Business-Case.pdf | project-management/business-case.md |
+| Feasibility Study | Warehouse-Feasibility-Study.pdf | documents/06-*.md |
+| Project Management Plan | Warehouse-Project-Management-Plan.pdf | documents/09-*.md |
+| Risk / Security / Compliance | Warehouse-Risk-Security-Compliance.pdf | documents/11-*.md |
+| Financial Analysis | Warehouse-Financial-Analysis.pdf | project-management/tco-roi-sensitivity.md |
+| Validation Results | Warehouse-Validation-Experimental-Results.pdf | documents/13-*.md |
 
-**Classification:** Sanitized reference documentation. Synthetic data only. Independent field-based concept. Not production deployment evidence. No employer/client/facility identity.
+**Classification:** Sanitized reference documentation. Synthetic data only. Independent field-based concept. Not production deployment evidence. No employer/client/facility identity. Markdown remains canonical.
 `
   );
 
