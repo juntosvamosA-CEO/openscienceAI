@@ -8,17 +8,17 @@
       "category": "Tested",
       "context": "FoodOps reference domain command postGoodsReceipt with failAfterLineIndex.",
       "verificationMethod": "Vitest T01/T03 in tests/features/hospitality/foodops/acceptance.test.ts",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true,
       "notes": "Local simulation of atomicity; not Dataverse ExecuteTransaction proof."
     },
     {
       "id": "EVID-FOPS-002",
-      "claim": "POS sale cancellation reverses theoretical ingredient consumption while preserving the original sale’s applied recipe version id.",
+      "claim": "POS sale cancellation reverses theoretical ingredient consumption while preserving the original sale\u2019s applied recipe version id.",
       "category": "Tested",
       "context": "applyPosSale with cancel linkage and recipe version retention.",
       "verificationMethod": "Vitest T04/T06",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true
     },
     {
@@ -27,7 +27,7 @@
       "category": "Tested",
       "context": "forecastBreakfast + synthetic PMS adapter.",
       "verificationMethod": "Vitest T11",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true
     },
     {
@@ -36,7 +36,7 @@
       "category": "Tested",
       "context": "threeWayMatchInvoice + approveInvoiceSimulated guards.",
       "verificationMethod": "Vitest T01",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true
     },
     {
@@ -45,7 +45,7 @@
       "category": "Tested",
       "context": "FL-style outbox isolation.",
       "verificationMethod": "Vitest T12",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true
     },
     {
@@ -62,8 +62,8 @@
       "claim": "Phase 7.1 enforces transfer idempotency/quantity guards, cumulative goods-receipt outstanding without unauthorized over-receive, count double-post prevention, versioned breakfast standards with inbound outstanding, and null analytics when denominators are unavailable.",
       "category": "Tested",
       "context": "Domain command boundary hardening on feat/phase7-foodops365.",
-      "verificationMethod": "Vitest invariants.test.ts + acceptance T01–T12",
-      "artifactRef": "tests/features/hospitality/foodops/invariants.test.ts",
+      "verificationMethod": "Vitest invariants.test.ts + acceptance T01\u2013T12",
+      "artifactRef": "labs/tests/features/hospitality/foodops/invariants.test.ts",
       "testedInCi": true
     },
     {
@@ -72,18 +72,18 @@
       "category": "Tested",
       "context": "ingestSupplierDocument + acceptance T09 restoration.",
       "verificationMethod": "Vitest T09 in acceptance.test.ts",
-      "artifactRef": "tests/features/hospitality/foodops/acceptance.test.ts",
+      "artifactRef": "labs/tests/features/hospitality/foodops/acceptance.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-FOPS-009",
-      "claim": "Playwright E2E (WF01–WF11) covers form-driven F03–F12 workflows (procurement through analytics) without relying on scenario buttons; F01/F02/F13/F14 are present in the FoodOps workbench with domain/unit coverage but are not claimed as full browser E2E form suites.",
+      "claim": "Playwright E2E (WF01\u2013WF11) covers form-driven F03\u2013F12 workflows (procurement through analytics) without relying on scenario buttons; F01/F02/F13/F14 are present in the FoodOps workbench with domain/unit coverage but are not claimed as full browser E2E form suites.",
       "category": "Tested",
       "context": "Phase 7.2 UI + Playwright suite; Phase 11.1 claim narrowed to actual E2E module coverage.",
-      "verificationMethod": "Playwright e2e/foodops-workflows.spec.ts WF01–WF11; CI job Playwright E2E (FoodOps); module-manifest.json for F01–F14 presence.",
-      "artifactRef": "e2e/foodops-workflows.spec.ts",
+      "verificationMethod": "Playwright e2e/foodops-workflows.spec.ts WF01\u2013WF11; CI job Playwright E2E (FoodOps); module-manifest.json for F01\u2013F14 presence.",
+      "artifactRef": "labs/e2e/foodops-workflows.spec.ts",
       "testedInCi": true,
-      "notes": "Phase 11.1 reclassification/qualification: previously implied F01–F14 full E2E operability. 12 distinct cases × 2 viewports = 24 executions; see validation/e2e-results.md."
+      "notes": "Phase 11.1 reclassification/qualification: previously implied F01\u2013F14 full E2E operability. 12 distinct cases \u00d7 2 viewports = 24 executions; see validation/e2e-results.md."
     },
     {
       "id": "EVID-FOPS-010",
@@ -91,14 +91,14 @@
       "category": "Tested",
       "context": "Phase 7.2 KPI semantic correction in computeFoodOpsAnalytics.",
       "verificationMethod": "Vitest analytics tests + Playwright WF11",
-      "artifactRef": "src/features/hospitality/foodops/application/analytics.ts",
+      "artifactRef": "labs/src/features/hospitality/foodops/application/analytics.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-FOPS-011",
       "claim": "Sanitized PDF exports of the executive presentation, technical playbook and project-management dossier are generated from editable Markdown sources without client identity.",
       "category": "Implemented in Prototype",
-      "context": "scripts/export-foodops-pdfs.mjs → case-studies/.../foodops/exports/",
+      "context": "scripts/export-foodops-pdfs.mjs \u2192 case-studies/.../foodops/exports/",
       "verificationMethod": "npm run export:foodops-pdfs; artifact presence review",
       "artifactRef": "case-studies/hospitality-operations/foodops/exports/README.md",
       "testedInCi": false,

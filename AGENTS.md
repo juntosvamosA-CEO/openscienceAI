@@ -48,7 +48,7 @@ When extending or maintaining this project:
 - **Never expose client-identifying data:** No real hotel names, corporate entities, employee or guest names, real room numbers, physical addresses, or vendor-specific endpoints.
 - **Never commit credentials or tokens:** The public demonstration must run 100% locally on synthetic fixtures with zero paid cloud or database dependencies.
 - **Deterministic logic over LLMs:** Never use an LLM for basic arithmetic, financial reconciliation, or simple status filtering.
-- **Evidence accuracy:** Every claim must be classified accurately in the Evidence Register using the nine-tier schema in `src/types/evidence.ts`: `Publicly Documented`, `Directly Observed`, `User-Reported`, `Inferred`, `Proposed`, `Implemented in Prototype`, `Tested`, `Measured`, `Not Verified`. `testedInCi` is authoritative for CI coverage; do not treat Markdown indexes as canonical over `evidence.json`. Never present a design or proposal as a verified production deployment.
+- **Evidence accuracy:** Every claim must be classified accurately in the Evidence Register using the nine-tier schema in `labs/src/types/evidence.ts`: `Publicly Documented`, `Directly Observed`, `User-Reported`, `Inferred`, `Proposed`, `Implemented in Prototype`, `Tested`, `Measured`, `Not Verified`. `testedInCi` is authoritative for CI coverage; do not treat Markdown indexes as canonical over `evidence.json`. Never present a design or proposal as a verified production deployment.
 - **Mark gaps honestly:** Where evidence is unavailable, mark gaps in prose as pending collection and use `Not Verified` (or an explicit gap record) in canonical JSON rather than fabricating results.
 
 ---
@@ -58,11 +58,11 @@ When extending or maintaining this project:
 - **Framework:** React 19 + TypeScript + Vite.
 - **Styling:** Tailwind CSS v4 with bespoke engineering aesthetic tokens.
 - **Financial & Metric Accuracy:**
-  - Always use integer cents for financial calculations to prevent floating-point rounding errors (`lib/currency.ts`).
+  - Always use integer cents for financial calculations to prevent floating-point rounding errors (`labs/src/lib/currency.ts`).
   - Keep state transitions auditable and deterministic.
-- **Testing:** Vitest for unit tests. Run `npm test` before committing changes.
+- **Testing:** Vitest for unit tests. Run `cd labs && npm test` before committing changes.
 - **Diagrams:** Render architecture diagrams via declarative SVG / Mermaid components.
-- **Build:** Run `npm run build` and verify TypeScript compilation before committing.
+- **Build:** Run `cd labs && npm run build` and verify TypeScript compilation before committing.
 
 ---
 
@@ -125,8 +125,8 @@ Applicable methodologies (Lean Gemba, DMAIC, SIPOC, BPMN, FMEA, Project Charter,
 
 Before generating any commit, an AI agent MUST verify:
 
-- [ ] `npm test` passes (all tests green).
-- [ ] `npm run build` succeeds with no TypeScript errors.
+- [ ] `cd labs && npm test` passes (all tests green).
+- [ ] `cd labs && npm run build` succeeds with no TypeScript errors.
 - [ ] No real client names, addresses, endpoints, or credentials are present.
 - [ ] No unrelated external/proprietary project content has been introduced or cross-referenced.
 - [ ] CHANGELOG.md updated with entry referencing this change.
@@ -150,18 +150,15 @@ OpenscienceAI/
 │   ├── governance/
 │   ├── methodology/
 │   ├── decisions/
-│   └── security/
-├── src/                          ← B. Application source
-│   ├── features/hospitality/     ← Hospitality engines, fixtures, types, workbench
-│   ├── features/warehouse/       ← Warehouse laboratory (W01–W12)
-│   ├── features/enterprise-operations/ ← Enterprise laboratory (E01–E16)
-│   ├── sections/                 ← Portfolio page sections
-│   ├── components/               ← Shared / portfolio UI
-│   ├── content/                  ← Presentation data + evidence catalog loader
-│   ├── lib/                      ← Shared utilities (currency, PRNG, evidence validation)
-│   └── types/                    ← Shared portfolio types
-├── tests/                        ← D. Vitest suites (mirrors features/)
-├── .github/                      ← D. CI & contributor workflows
+│   ├── security/
+│   ├── publication/
+│   └── archive/                  ← Historical audits (not the public entrance)
+├── labs/                         ← B. Reference laboratories (secondary)
+│   ├── src/                      ← Application source and workbenches
+│   ├── tests/                    ← Vitest suites
+│   ├── e2e/                      ← Playwright workflows
+│   └── scripts/                  ← Export and verification tooling
+├── .github/                      ← CI & contributor workflows
 ├── AGENTS.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md

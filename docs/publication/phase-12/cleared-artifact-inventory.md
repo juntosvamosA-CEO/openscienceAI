@@ -15,8 +15,8 @@
 | ART-DOC-METHOD | `docs/methodology/` | CC-BY-4.0 | |
 | ART-DOC-ADR | `docs/decisions/` | CC-BY-4.0 | |
 | ART-DOC-SECURITY | `docs/security/` | CC-BY-4.0 | |
-| ART-DOC-AUDITS | `docs/audits/` | CC-BY-4.0 | |
-| ART-DOC-PHASE11-SANITIZED | `docs/audit/phase-11/` (excl. restricted/) | CC-BY-4.0 | |
+| ART-DOC-AUDITS | `docs/archive/` | CC-BY-4.0 | |
+| ART-DOC-PHASE11-SANITIZED | `docs/archive/phase-11/` (excl. restricted/) | CC-BY-4.0 | |
 | ART-DOC-PHASE12 | `docs/publication/phase-12/` | CC-BY-4.0 | |
 | ART-DOC-ROOT | shell docs + LICENSE-* / NOTICE | CC-BY-4.0 | |
 | ART-DATA-SYNTH-HUB | Hub synthetic CSV | CC0-1.0 | |

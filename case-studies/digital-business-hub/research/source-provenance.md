@@ -43,7 +43,7 @@ This repository does **not** contain client exports, Drive inventories, producti
 | `>24h` → `<2 min` paired latency claim | Baseline unverified; target stays Proposed | `EVID-HUB-002`, OVR-006 |
 | Looker Studio as Layer E BI | Contradicts ADR-HUB-004 | `EVID-HUB-009` |
 
-Phase 10 resolution narrative: [`docs/audits/phase10-ovr-004-006-resolution.md`](../../../docs/audits/phase10-ovr-004-006-resolution.md).
+Phase 10 resolution narrative: [`docs/archive/phase10-ovr-004-006-resolution.md`](../../../docs/archive/phase10-ovr-004-006-resolution.md).
 
 ---
 

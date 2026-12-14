@@ -49,7 +49,7 @@ Unknown eligibility → maintainer treats as **PENDING** / reject-for-rewrite un
 
 | Path class | Inbound license expectation |
 |------------|-----------------------------|
-| Software (`src/`, `tests/`, `e2e/`, `scripts/`) | Apache-2.0 (when outbound applied) |
+| Software (`labs/src/`, `labs/tests/`, `labs/e2e/`, `labs/scripts/`) | Apache-2.0 (when outbound applied) |
 | Documentation | CC-BY-4.0 (when outbound applied) |
 | Synthetic datasets | CC0-1.0 (when outbound applied) |
 | Uncleared paths | Contributions discouraged until rights architecture applied |

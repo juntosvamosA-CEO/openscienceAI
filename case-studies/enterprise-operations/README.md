@@ -46,7 +46,7 @@ Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN
 
 ### Engineer / Developer
 1. [Implementation Playbook](implementation/playbook/) — E01–E16 chapter-by-chapter
-2. [Application code](../../src/features/enterprise-operations/) — domain engines, fixtures, workbench
+2. [Application code](../../labs/src/features/enterprise-operations/) — domain engines, fixtures, workbench
 3. [Validation Results](documents/13-validation-experimental-results.md) — test coverage and defect tracing
 4. [References & Methodology](documents/14-references-methodology-register.md) — technology and methodology sources
 
@@ -96,7 +96,7 @@ Full index: [`documents/README.md`](documents/README.md) · Export index: [`expo
 | Executive presentation | [`presentation/`](presentation/) |
 | Responsible AI | [`governance/responsible-ai.md`](governance/responsible-ai.md) |
 | Consolidated exports (PDF + markdown) | [`exports/`](exports/) |
-| Application source code | [`../../src/features/enterprise-operations/`](../../src/features/enterprise-operations/) |
+| Application source code | [`../../src/features/enterprise-operations/`](../../labs/src/features/enterprise-operations/) |
 
 ---
 

@@ -8,7 +8,7 @@ This folder documents **how** Workspace automation would behave in a Client Heli
 
 | Layer | What it is | Status in this repository |
 |-------|------------|---------------------------|
-| **1 — TypeScript reference logic** | Deterministic import, dedup, KPI, and reconciliation code under [`../../../src/features/digital-business-hub/`](../../../src/features/digital-business-hub/) | **Tested in CI** (Vitest); mirrors Apps Script intent |
+| **1 — TypeScript reference logic** | Deterministic import, dedup, KPI, and reconciliation code under [`../../../src/features/digital-business-hub/`](../../../labs/src/features/digital-business-hub/) | **Tested in CI** (Vitest); mirrors Apps Script intent |
 | **2 — Illustrative Apps Script snippets** | Markdown-wrapped `.gs` examples (`leadIntake.gs.md`, `weeklySnapshot.gs.md`, `importLog.gs.md`) | **Design reference only** — not compiled or pushed to clasp |
 | **3 — Apps Script executed in Google** | Triggers, OAuth, quotas, MailApp, SpreadsheetApp in a real Workspace tenant | **NONE claimed** — pending sandbox / pilot validation |
 | **4 — Client production** | Live hub workbook, AppSheet apps, Sites, form triggers | **NONE claimed** — UAT and owner sign-off **Pending** |

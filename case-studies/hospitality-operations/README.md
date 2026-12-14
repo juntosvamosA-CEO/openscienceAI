@@ -181,7 +181,7 @@ Flagship F&B program with a full professional document library (14 deliverables)
 | 14 | References & Methodology Register | [Markdown](foodops/documents/14-references-methodology-register.md) | No separate PDF |
 
 Additional: [Architecture](foodops/architecture/) · [Playbook (17 ch.)](foodops/implementation/playbook/) · [PM Dossier](foodops/project-management/) · [Presentation (12 slides)](foodops/presentation/) · [Evidence JSON](foodops/results/evidence.json) · [Sanitized PDFs](foodops/exports/)  
-Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](../../docs/audits/phase92-documentation-gap-matrix.md)
+Portfolio gap matrix: [`../../docs/archive/phase92-documentation-gap-matrix.md`](../../docs/archive/phase92-documentation-gap-matrix.md)
 
 ---
 
@@ -190,7 +190,7 @@ Portfolio gap matrix: [`../../docs/audits/phase92-documentation-gap-matrix.md`](
 ### Automated Validation (`Tested`)
 - **Unit & Security Suite:** Automated Vitest assertions across hospitality feature tests and `tests/security/privacy-audit.test.ts` (run `npm test` for current totals).
 - **Build & Type Safety:** Strict TypeScript compilation (`tsc -b` and `tsc --noEmit`) and Vite production bundle build.
-- **Evidence Register:** Detailed claim-by-claim tracking in [`results/evidence-register.md`](results/evidence-register.md) and [`src/content/caseStudiesData.ts`](../../src/content/caseStudiesData.ts).
+- **Evidence Register:** Detailed claim-by-claim tracking in [`results/evidence-register.md`](results/evidence-register.md) and [`src/content/caseStudiesData.ts`](../../labs/src/content/caseStudiesData.ts).
 
 ### Explicit Limitations (`GOV-006`)
 1. **No Production Telemetry:** The prototype runs strictly on synthetic fixtures; real-world financial accuracy and time savings have not yet been measured in production (`Pending`).

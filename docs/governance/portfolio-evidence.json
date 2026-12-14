@@ -8,7 +8,7 @@
       "category": "Tested",
       "context": "CI and local verification gate.",
       "verificationMethod": "Run `npm test` (vitest run).",
-      "artifactRef": "package.json#scripts.test",
+      "artifactRef": "labs/package.json#scripts.test",
       "testedInCi": true,
       "notes": "Do not hardcode test counts in documentation; re-run to confirm current totals."
     },
@@ -26,16 +26,16 @@
       "category": "Tested",
       "context": "Publication anonymization boundary.",
       "verificationMethod": "tests/security/privacy-audit.test.ts; manual review of case-study content.",
-      "artifactRef": "tests/security/privacy-audit.test.ts",
+      "artifactRef": "labs/tests/security/privacy-audit.test.ts",
       "testedInCi": true
     },
     {
       "id": "EVID-GOV-004",
       "claim": "Sanitized publication tree contains zero unrelated external project references, credentials, or client-identifying details in tracked files.",
       "category": "Tested",
-      "context": "Project boundary and confidentiality policy (AGENTS.md §2.2).",
+      "context": "Project boundary and confidentiality policy (AGENTS.md \u00a72.2).",
       "verificationMethod": "Tracked-tree review and privacy-audit tests.",
-      "artifactRef": "tests/security/privacy-audit.test.ts",
+      "artifactRef": "labs/tests/security/privacy-audit.test.ts",
       "testedInCi": true
     },
     {

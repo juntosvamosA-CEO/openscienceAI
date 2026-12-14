@@ -76,7 +76,7 @@ This library collects fourteen professional deliverables that make the AI-Augmen
 | Results | [`../results/`](../results/) | Acceptance matrix, implementation matrix, results & limitations, backlog |
 | Governance | [`../governance/responsible-ai.md`](../governance/responsible-ai.md) | Responsible AI framework |
 | PDF exports | [`../exports/`](../exports/) | Presentation, blueprint, dossier PDFs |
-| Application code | [`../../../src/features/warehouse/`](../../../src/features/warehouse/) | Domain engines, simulation, BI sensitivity |
+| Application code | [`../../../src/features/warehouse/`](../../../labs/src/features/warehouse/) | Domain engines, simulation, BI sensitivity |
 
 ---
 

@@ -41,7 +41,7 @@
 
 | OVR | Phase 10 disposition | Document |
 |-----|---------------------|----------|
-| OVR-004 | Qualitative fragmentation; H-HUB-01 | [`docs/audits/phase10-ovr-004-006-resolution.md`](../../../docs/audits/phase10-ovr-004-006-resolution.md) |
+| OVR-004 | Qualitative fragmentation; H-HUB-01 | [`docs/archive/phase10-ovr-004-006-resolution.md`](../../../docs/archive/phase10-ovr-004-006-resolution.md) |
 | OVR-005 | RAT/LPD removed; H-HUB-02/03 | Same |
 | OVR-006 | `<2 min` stays Proposed | Same |
 

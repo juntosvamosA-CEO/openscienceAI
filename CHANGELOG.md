@@ -8,9 +8,40 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 | Version | Date | What this version is |
 |---------|------|----------------------|
+| 1.0.1 | 2026-12-14 | Repository organization and maintenance. Laboratories moved under `labs/`; historical audits under `docs/archive/`. |
 | 1.0.0 | 2026-12-14 | First public release. Entries below keep their original headings, including pre-release “Unreleased” phase records, so earlier work is not rewritten as if it had shipped under its own version. |
 
 Change identifiers from GOV-CHG-001 onward stay in those entries.
+
+---
+
+## [1.0.1] — 2026-12-14
+
+### Changed
+- Consolidated application toolchain under [`labs/`](labs/) (`src/`, `tests/`, `e2e/`, `scripts/`, package and build configs).
+- Moved historical Phase 5 / 9.2 / 10 / 11 audit records to [`docs/archive/`](docs/archive/).
+- Root README and CI now treat case studies and documentation as primary; laboratories are secondary.
+- Updated publication rights, licensing mappings, evidence `artifactRef` paths, and the inventory generator for the new layout.
+- Hardened root `.gitignore` for caches, TypeScript build info, and temporary files.
+
+### Removed
+- Unused `public/favicon.svg` and the empty `public/` directory.
+- Unused `.env.example` (no application environment variables were consumed).
+- Historical Phase 12.1 register writer `scripts/apply-phase121-registers.mjs` and snapshot `scripts/lib/phase121-registers.mjs` from the executable toolchain (traceability remains in Git history).
+
+### Preserved
+- All four flagship document libraries, evidence IDs, ADRs, PDF exports, and substantive unit / E2E coverage.
+- Public release tag `v1.0.0` and its GitHub Release (unchanged).
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-026 |
+| Objective | Make the public repository documentation-first by consolidating the executable laboratory under `labs/` without changing research substance. |
+| Motivation | Visitors should find case studies and methodology before frontend configuration. |
+| Methodology | Ordinary Git moves; path-scoped license and inventory updates; fail-closed publication validation; clean-environment CI in `labs/`. |
+| Verification | `cd labs && npm ci && npm run typecheck && npm test && npm run lint && npm run build && npm run verify:financial && npm run verify:publication && npm run test:e2e && npm audit --audit-level=high`; PR and post-merge CI. |
+| Limitations | Synthetic laboratory results remain non-production; no Zenodo deposit or DOI in this release. |
 
 ---
 

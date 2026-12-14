@@ -95,13 +95,14 @@ Evidence index: [`results/evidence-register.md`](results/evidence-register.md)
 The FoodOps workbench is a browser-based React/TypeScript application running on 100% synthetic data:
 
 ```bash
+cd labs
 npm ci
 npm test -- tests/features/hospitality/foodops   # domain + invariant tests
-npm run build && npm run test:e2e                  # Playwright browser E2E (24 executions)
+npm run build && npm run test:e2e                  # Playwright browser E2E
 npm run dev                                        # open http://localhost:5173/#foodops
 ```
 
-Source code: [`src/features/hospitality/foodops/`](../../../src/features/hospitality/foodops/)
+Source code: [`src/features/hospitality/foodops/`](../../../labs/src/features/hospitality/foodops/)
 
 Use module forms for primary interaction (scenario runner is secondary).
 

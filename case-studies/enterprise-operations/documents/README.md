@@ -57,7 +57,7 @@ This directory consolidates the professional deliverables for the **AI-Native En
 
 ### Engineer / Developer
 1. **[08 Implementation Playbook](08-implementation-playbook.md)** — E01–E16 chapter-by-chapter
-2. **Application code:** [`../../../src/features/enterprise-operations/`](../../../src/features/enterprise-operations/)
+2. **Application code:** [`../../../src/features/enterprise-operations/`](../../../labs/src/features/enterprise-operations/)
 3. **[13 Validation Results](13-validation-experimental-results.md)** — test coverage and defect-to-test tracing
 4. **[14 References](14-references-methodology-register.md)** — technology and methodology sources
 
@@ -74,7 +74,7 @@ This directory consolidates the professional deliverables for the **AI-Native En
 |----------|----------|
 | Evidence SSOT | [`../results/evidence.json`](../results/evidence.json) |
 | PDF exports | [`../exports/`](../exports/) |
-| Application source | [`../../../src/features/enterprise-operations/`](../../../src/features/enterprise-operations/) |
+| Application source | [`../../../src/features/enterprise-operations/`](../../../labs/src/features/enterprise-operations/) |
 | Test suites | `tests/features/enterprise-operations/` |
 | Case study landing page | [`../README.md`](../README.md) |
 | Portfolio governance | [`../../../docs/governance/governance-framework.md`](../../../docs/governance/governance-framework.md) |
