@@ -80,6 +80,12 @@ Provide **decision structure** for Client Helix leadership: whether to fund a bo
 3. SoR boundary (ADR-HUB-002) stays clear.  
 4. Pilot can prove RQ-1…RQ-4 with measurable logs **without** warehouse capital.
 
+### 2.7 Financial feasibility note (synthetic A–D model)
+
+The project-management option set **A–D** in [`../project-management/tco-roi-sensitivity.md`](../project-management/tco-roi-sensitivity.md) (manual standardized vs Workspace-first automation vs external CRM vs future data platform) is the authoritative **illustrative** comparison for this case study. On **3-year synthetic net benefit**, **Option A (manual standardized) outperforms Option B (Workspace-first automation)** with current benefit hypotheses; incremental payback for B versus A is on the order of **six years** in that model.
+
+**Feasibility interpretation:** Workspace-first automation (design baseline **B** / simplified hub **C** in this document’s letter names) remains **technically and operationally feasible**, but **financial justification requires measured baselines** — not spreadsheet optimism. **Staged implementation:** Phase A discipline first; conditional automation after discovery workshop outputs (**Pending**). **Selected technical design** is not the same as **authorized client investment**.
+
 ---
 
 ## 3. Technical feasibility

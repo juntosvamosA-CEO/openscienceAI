@@ -68,11 +68,15 @@ Benefits realize only if **adoption** succeeds ([`change-adoption.md`](change-ad
 | Option | Essence | Role in this engagement |
 |--------|---------|-------------------------|
 | **A — Manual standardized** | Better templates and SOPs in existing Sheets | Baseline comparator — lowest CAPEX |
-| **B — Workspace-first** | Sheets + Script + AppSheet + Sites | **Approved baseline** (ADR-HUB-001) |
+| **B — Workspace-first** | Sheets + Script + AppSheet + Sites | **Selected design baseline** (ADR-HUB-001) — not client capital approval |
 | **C — External CRM + reporting** | HubSpot/Salesforce + Looker or similar | Higher OPEX, integration tax |
 | **D — Future scalable platform** | BigQuery, event bus, dedicated services | **Not** approved; volume/compliance trigger |
 
 Narrative comparison without fabricated savings: Option B trades ceiling scale for **time-to-value and auditable simplicity** appropriate to current team size.
+
+**Synthetic 3-year TCO model** ([`tco-roi-sensitivity.md`](tco-roi-sensitivity.md)): Option **A** shows higher illustrative net benefit than **B** at the three-year horizon. Incremental automation (B vs A) does not pay back within that window on modeled inputs. **Option B remains the design baseline for capability fit** (auditability, SoR rules, Workspace skills) — **not** because this spreadsheet proves positive ROI.
+
+**Staged path:** implement **Option A** standardized processes and measure baselines first; fund **Option B** automation only when discovery workshop outputs justify scope (**Pending** in portfolio).
 
 ---
 
@@ -102,13 +106,16 @@ Mitigations: [`risk-register.md`](risk-register.md), [`fmea.md`](fmea.md).
 
 ## 8. Recommendation
 
-Proceed with **Option B (Workspace-first)** in phased delivery, contingent on:
+**Design engagement:** Continue documenting and prototyping against **Option B (Workspace-first)** as the **selected technical design baseline** (ADR-HUB-001).
 
-1. Owner approval of scope baseline and security posture.
-2. Completion of proposed **60–90 min discovery workshop** (currently **not** done) to lock KPIs and RACI.
-3. Pilot UAT gates ([`uat-plan.md`](uat-plan.md)) before declaring production.
+**Investment decision (client):** Separate from this portfolio. Any production funding should follow:
 
-**Do not** fund Option C or D unless transactional volume, compliance, or integration failures force a formal change request.
+1. **Phase A** — standardized templates, SOPs, and governance (Option A discipline) with measured reporting time, lead timestamps, and reconciliation exceptions.
+2. Proposed **60–90 min discovery workshop** (currently **not** done) to lock KPIs and RACI from those baselines.
+3. **Conditional Phase B** — Script / AppSheet / Sites build scoped to proven gaps, not assumed spreadsheet benefits.
+4. Pilot UAT gates ([`uat-plan.md`](uat-plan.md)) before declaring production — **Pending**.
+
+**Do not** pursue Option C or D unless transactional volume, compliance, or integration failures force a formal change request.
 
 ---
 
@@ -1147,7 +1154,7 @@ quadrantChart
 
 ## 1. Purpose
 
-Compare **total cost of ownership (TCO)** and **sensitivity** of net benefit across four architectural options. Support Option **B** as **APPROVED BASELINE** (ADR-HUB-001). Option **D** is a future path — **not** the approved baseline.
+Compare **total cost of ownership (TCO)** and **sensitivity** of net benefit across four architectural options. Option **B** is the **selected technical design baseline** (ADR-HUB-001) for capability fit — **not** a claim that Client Helix has authorized capital expenditure. Option **D** is a future path — **not** the design baseline.
 
 ---
 
@@ -1182,7 +1189,7 @@ Benefit inputs are **explicit hypotheses** until Phase 0 time studies complete.
 | Option | Description | Baseline status |
 |--------|-------------|-----------------|
 | **A** | **Manual standardized** — templates, SOPs, shared folders; minimal Script | Comparator |
-| **B** | **Workspace-first** — Sheets + Apps Script + AppSheet + Sites | **APPROVED BASELINE** |
+| **B** | **Workspace-first** — Sheets + Apps Script + AppSheet + Sites | **Selected design baseline** (ADR-HUB-001) |
 | **C** | **External CRM + reporting** — standalone CRM SaaS + BI (e.g. Looker-class) | Not selected |
 | **D** | **Future scalable platform** — BigQuery, orchestration, optional Cloud Run | **NOT approved baseline** |
 
@@ -1286,18 +1293,82 @@ If **measured** annual benefit were €30k (not claimed today), 3Y net benefit b
 
 ---
 
-## 9. Interpretation (non-financial)
+## 9. Incremental economics: Option B versus Option A
 
-| Option | When it wins logically | Why Client Helix chose B |
-|--------|------------------------|--------------------------|
-| A | Cash-constrained, very low volume | Under-serves lead SLA and marketing tie-in |
-| **B** | Workspace skills, &lt;100k order lines, need auditable hub | **Approved** — fits team and ADR-001 |
-| C | Mature sales org needing SaaS CRM features day one | OPEX + integration; no CRM today but team small |
-| D | Volume/compliance breaks Sheets | **Not baseline** — revisit on triggers in charter |
+All figures below are **synthetic deltas** (B − A) on the same modeling assumptions as §5–§8. They isolate the **marginal cost and benefit** of moving from manual standardization (A) to Workspace-first automation (B).
+
+| Delta (B − A) | EUR | Notes |
+|---------------|----:|-------|
+| **ΔCAPEX** | **32,000** | 38,000 − 6,000 |
+| **ΔOPEX (annual)** | **8,700** | 9,900 − 1,200 |
+| **Δbenefit (annual, illustrative)** | **14,000** | 22,000 − 8,000 |
+
+**Incremental net benefit (annual)** = Δbenefit − ΔOPEX = 14,000 − 8,700 = **€5,300/year** (illustrative).
+
+| Horizon | Incremental TCO | Incremental gross benefit | Incremental net benefit |
+|---------|----------------:|----------------------------:|------------------------:|
+| **1 year** | **40,700** (32,000 + 8,700) | **14,000** | **−26,700** |
+| **3 years** | **58,100** (32,000 + 3 × 8,700) | **42,000** (3 × 14,000) | **−16,100** |
+
+**Incremental payback (illustrative):** months until cumulative incremental net benefit ≥ 0, using ΔCAPEX / (incremental net annual ÷ 12):
+
+\[
+\text{Payback months} \approx \frac{32{,}000}{5{,}300 / 12} \approx 72.5 \text{ months (~6.0 years)}
+\]
+
+At the **3-year** evaluation horizon used in §8.2, **Option A remains financially ahead of B** on this synthetic model (A net +€14.4k vs B net −€1.7k). Incremental analysis shows why: automation adds cost faster than modeled benefit realizes within three years.
 
 ---
 
-## 10. Triggers to revisit economics
+## 10. Break-even sensitivity (incremental payback ≤ 36 months)
+
+To achieve **incremental payback ≤ 36 months**, incremental net annual benefit must cover ΔCAPEX within three years:
+
+\[
+\frac{\Delta\text{benefit} - \Delta\text{OPEX}}{12} \geq \frac{\Delta\text{CAPEX}}{36}
+\quad\Rightarrow\quad
+\Delta\text{benefit} - 8{,}700 \geq \frac{32{,}000}{36} \approx 888.89
+\]
+
+Therefore **Δbenefit ≥ 8,700 + 888.89 ≈ €9,589/year** (illustrative) above Option A’s modeled €8,000 annual benefit — i.e. **absolute Option B annual benefit ≥ ~€17,589** in this model. That threshold is **not** claimed as achievable; it defines the sensitivity surface for leadership review after Phase 0 measurement.
+
+---
+
+## 11. Non-financial selection criteria (design baseline)
+
+Financial comparison alone does not capture why the engagement documents **B** as the technical design baseline. Qualitative factors below are **evaluation criteria**, not verified outcomes.
+
+| Criterion | Option A (manual standardized) | Option B (Workspace-first design baseline) |
+|-----------|--------------------------------|--------------------------------------------|
+| **Auditability** | SOPs and templates; manual trace | Import logs, scripted validation, locked summary tabs (design) |
+| **System-of-record control** | Store still SoR; hub manual | ADR-HUB-002 import rules; no overwrite of paid totals (design + local reference tests) |
+| **CRM-lite without new SaaS** | Informal tracking persists | Leads/pipeline in governed Sheets + AppSheet (design) |
+| **GDPR / consent grouping** | Ad hoc lists | Consent ledger tab + marketing opt-in fields (design) |
+| **Agency collaboration** | Email attachments | Shared Drive + governed workbook (design) |
+| **Quota / skill fit** | Low automation risk | Uses existing Workspace skills; bounded by Script quotas |
+
+---
+
+## 12. Staged implementation recommendation
+
+1. **Phase A first — standardized processes:** templates, SOPs, folder governance, and manual reporting discipline **before** heavy Script investment. Establishes measurable baselines (reporting hours, lead timestamps, reconciliation exceptions).
+2. **Phase B — automation conditional:** Apps Script, AppSheet, and Sites rollout **only after** a proposed discovery workshop produces **measured** baselines (currently **Pending** in portfolio). Automation scope should trace to gaps proven in Phase A, not assumed spreadsheet benefits.
+3. **Decision boundary:** **Selected technical design (Option B)** in ADR-HUB-001 is an **architecture and delivery blueprint** for the consulting engagement. **Authorized client investment** (capital approval, production deploy, UAT sign-off) is a **separate decision** — **not claimed** in this repository.
+
+---
+
+## 13. Interpretation (non-financial)
+
+| Option | When it wins logically | Design baseline rationale (not capital approval) |
+|--------|------------------------|-----------------------------------------------------|
+| A | Cash-constrained, very low volume; accept manual coordination | Comparator — wins on 3Y synthetic net benefit (§8.2) |
+| **B** | Workspace skills, &lt;100k order lines, need auditable hub | **Selected design baseline** — capability and ADR-001 fit; 3Y ROI negative in synthetic model until benefits are measured |
+| C | Mature sales org needing SaaS CRM features day one | OPEX + integration; team size may not justify |
+| D | Volume/compliance breaks Sheets | **Not design baseline** — revisit on triggers in charter |
+
+---
+
+## 14. Triggers to revisit economics
 
 | Trigger | Re-evaluate toward |
 |---------|-------------------|
@@ -1308,7 +1379,7 @@ If **measured** annual benefit were €30k (not claimed today), 3Y net benefit b
 
 ---
 
-## 11. References
+## 15. References
 
 - [`business-case.md`](business-case.md) — logic without invented ROI  
 - [`../adr/ADR-HUB-001-workspace-first-baseline.md`](../adr/ADR-HUB-001-workspace-first-baseline.md)

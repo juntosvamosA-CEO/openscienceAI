@@ -62,11 +62,15 @@ Benefits realize only if **adoption** succeeds ([`change-adoption.md`](change-ad
 | Option | Essence | Role in this engagement |
 |--------|---------|-------------------------|
 | **A — Manual standardized** | Better templates and SOPs in existing Sheets | Baseline comparator — lowest CAPEX |
-| **B — Workspace-first** | Sheets + Script + AppSheet + Sites | **Approved baseline** (ADR-HUB-001) |
+| **B — Workspace-first** | Sheets + Script + AppSheet + Sites | **Selected design baseline** (ADR-HUB-001) — not client capital approval |
 | **C — External CRM + reporting** | HubSpot/Salesforce + Looker or similar | Higher OPEX, integration tax |
 | **D — Future scalable platform** | BigQuery, event bus, dedicated services | **Not** approved; volume/compliance trigger |
 
 Narrative comparison without fabricated savings: Option B trades ceiling scale for **time-to-value and auditable simplicity** appropriate to current team size.
+
+**Synthetic 3-year TCO model** ([`tco-roi-sensitivity.md`](tco-roi-sensitivity.md)): Option **A** shows higher illustrative net benefit than **B** at the three-year horizon. Incremental automation (B vs A) does not pay back within that window on modeled inputs. **Option B remains the design baseline for capability fit** (auditability, SoR rules, Workspace skills) — **not** because this spreadsheet proves positive ROI.
+
+**Staged path:** implement **Option A** standardized processes and measure baselines first; fund **Option B** automation only when discovery workshop outputs justify scope (**Pending** in portfolio).
 
 ---
 
@@ -96,13 +100,16 @@ Mitigations: [`risk-register.md`](risk-register.md), [`fmea.md`](fmea.md).
 
 ## 8. Recommendation
 
-Proceed with **Option B (Workspace-first)** in phased delivery, contingent on:
+**Design engagement:** Continue documenting and prototyping against **Option B (Workspace-first)** as the **selected technical design baseline** (ADR-HUB-001).
 
-1. Owner approval of scope baseline and security posture.
-2. Completion of proposed **60–90 min discovery workshop** (currently **not** done) to lock KPIs and RACI.
-3. Pilot UAT gates ([`uat-plan.md`](uat-plan.md)) before declaring production.
+**Investment decision (client):** Separate from this portfolio. Any production funding should follow:
 
-**Do not** fund Option C or D unless transactional volume, compliance, or integration failures force a formal change request.
+1. **Phase A** — standardized templates, SOPs, and governance (Option A discipline) with measured reporting time, lead timestamps, and reconciliation exceptions.
+2. Proposed **60–90 min discovery workshop** (currently **not** done) to lock KPIs and RACI from those baselines.
+3. **Conditional Phase B** — Script / AppSheet / Sites build scoped to proven gaps, not assumed spreadsheet benefits.
+4. Pilot UAT gates ([`uat-plan.md`](uat-plan.md)) before declaring production — **Pending**.
+
+**Do not** pursue Option C or D unless transactional volume, compliance, or integration failures force a formal change request.
 
 ---
 

@@ -298,8 +298,74 @@ async function verifyDigitalBusinessHub() {
     throw new Error('Hub approved_baseline must remain Option B (Workspace-first)');
   }
 
-  console.log('Digital Business Hub financial model: OK (KPI fixtures + Options A–D)');
-  return { kpi: k, options: optionRows, baseline: scenario.options.B };
+  const incPublished = scenario.incremental_b_vs_a;
+  if (!incPublished) {
+    throw new Error('Hub missing incremental_b_vs_a in financial-scenarios.json');
+  }
+  const aOpt = scenario.options.A;
+  const bOpt = scenario.options.B;
+  const deltaCapex = bOpt.capex_eur - aOpt.capex_eur;
+  const deltaOpex = bOpt.opex_annual_eur - aOpt.opex_annual_eur;
+  const deltaBenefit = bOpt.benefit_annual_eur - aOpt.benefit_annual_eur;
+  const incNetAnnual = deltaBenefit - deltaOpex;
+  const incTco1 = deltaCapex + deltaOpex;
+  const incTco3 = deltaCapex + 3 * deltaOpex;
+  const incBenefit1 = deltaBenefit;
+  const incBenefit3 = 3 * deltaBenefit;
+  const incNet1 = incBenefit1 - incTco1;
+  const incNet3 = incBenefit3 - incTco3;
+  const incPayback =
+    incNetAnnual > 0 ? deltaCapex / (incNetAnnual / 12) : Infinity;
+  const breakEvenDeltaBenefit36 = deltaOpex + deltaCapex / 36;
+
+  assertClose('Hub incremental ΔCAPEX', incPublished.delta_capex_eur, deltaCapex);
+  assertClose('Hub incremental ΔOPEX annual', incPublished.delta_opex_annual_eur, deltaOpex);
+  assertClose(
+    'Hub incremental Δbenefit annual',
+    incPublished.delta_benefit_annual_eur,
+    deltaBenefit
+  );
+  assertClose(
+    'Hub incremental net annual',
+    incPublished.incremental_net_annual_eur,
+    incNetAnnual
+  );
+  assertClose('Hub incremental TCO 1Y', incPublished.incremental_tco_1y_eur, incTco1);
+  assertClose('Hub incremental TCO 3Y', incPublished.incremental_tco_3y_eur, incTco3);
+  assertClose(
+    'Hub incremental benefit 1Y',
+    incPublished.incremental_benefit_1y_eur,
+    incBenefit1
+  );
+  assertClose(
+    'Hub incremental benefit 3Y',
+    incPublished.incremental_benefit_3y_eur,
+    incBenefit3
+  );
+  assertClose('Hub incremental net 1Y', incPublished.incremental_net_1y_eur, incNet1);
+  assertClose('Hub incremental net 3Y', incPublished.incremental_net_3y_eur, incNet3);
+  assertClose(
+    'Hub incremental payback months',
+    incPublished.incremental_payback_months,
+    incPayback
+  );
+  assertClose(
+    'Hub break-even Δbenefit for 36mo payback',
+    incPublished.break_even_delta_benefit_annual_for_36mo_payback_eur,
+    breakEvenDeltaBenefit36
+  );
+
+  const incrementalMarkers = ['32,000', '58,100', '9,589', '72.5'];
+  for (const marker of incrementalMarkers) {
+    if (!tcoMd.includes(marker)) {
+      throw new Error(
+        `Hub incremental narrative missing expected figure "${marker}" in tco-roi-sensitivity.md`
+      );
+    }
+  }
+
+  console.log('Digital Business Hub financial model: OK (KPI fixtures + Options A–D + incremental B vs A)');
+  return { kpi: k, options: optionRows, baseline: scenario.options.B, incremental: incPublished };
 }
 
 async function main() {

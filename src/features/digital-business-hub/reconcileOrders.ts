@@ -4,6 +4,9 @@ import type {
   ReconciliationExceptionType,
 } from './types.ts';
 
+const ELIGIBLE_SHIPMENT_STATES = new Set(['shipped', 'delivered', 'partial']);
+const PLACEHOLDER_STATES = new Set(['unfulfilled', 'cancelled']);
+
 export interface ReconcileOrdersInput {
   /** Authoritative e-commerce export (system of record). */
   authoritativeOrders: HubOrder[];
@@ -11,6 +14,11 @@ export interface ReconcileOrdersInput {
   sheetImportedOrders: HubOrder[];
   fulfillments: HubFulfillment[];
   fulfillmentRequiredStatuses?: HubOrder['order_status'][];
+  /**
+   * When sheet import is known incomplete (pagination truncated, CSV partial),
+   * missing sheet rows are classified as incomplete_import rather than missing_order.
+   */
+  sheetImportComplete?: boolean;
 }
 
 export interface ReconcileFinding {
@@ -24,7 +32,11 @@ export interface ReconcileFinding {
 export interface ReconcileOrdersResult {
   findings: ReconcileFinding[];
   duplicate_store_order_ids: string[];
+  duplicate_authoritative_store_order_ids: string[];
+  missing_from_authoritative: string[];
+  missing_from_sheet: string[];
   missing_fulfillment_order_ids: string[];
+  incomplete_import_store_order_ids: string[];
 }
 
 function indexByStoreId(orders: HubOrder[]): Map<string, HubOrder[]> {
@@ -37,43 +49,79 @@ function indexByStoreId(orders: HubOrder[]): Map<string, HubOrder[]> {
   return map;
 }
 
+function pushDuplicateFindings(
+  byStore: Map<string, HubOrder[]>,
+  sourceLabel: string,
+  findings: ReconcileFinding[],
+  duplicateIds: string[]
+): void {
+  for (const [storeId, rows] of byStore) {
+    if (rows.length <= 1) continue;
+    duplicateIds.push(storeId);
+    findings.push({
+      exception_type: 'duplicate_order',
+      severity: 'high',
+      store_order_id: storeId,
+      expected_value: `single ${sourceLabel} row per store_order_id`,
+      actual_value: `${rows.length} rows (${rows.map((r) => r.record_id).join(', ')})`,
+    });
+  }
+}
+
+function hasEligibleShipment(fulfillments: HubFulfillment[], orderId: string): boolean {
+  const rows = fulfillments.filter((f) => f.order_id === orderId);
+  if (!rows.length) return false;
+  return rows.some((f) => ELIGIBLE_SHIPMENT_STATES.has(f.fulfillment_status));
+}
+
+function describeFulfillment(fulfillments: HubFulfillment[], orderId: string): string {
+  const rows = fulfillments.filter((f) => f.order_id === orderId);
+  if (!rows.length) return 'no fulfillment row';
+  const statuses = rows.map((f) => f.fulfillment_status).join(', ');
+  if (rows.every((f) => PLACEHOLDER_STATES.has(f.fulfillment_status))) {
+    return `placeholder only (${statuses})`;
+  }
+  return statuses;
+}
+
 export function reconcileOrders(input: ReconcileOrdersInput): ReconcileOrdersResult {
   const {
     authoritativeOrders,
     sheetImportedOrders,
     fulfillments,
     fulfillmentRequiredStatuses = ['completed'],
+    sheetImportComplete = true,
   } = input;
 
   const findings: ReconcileFinding[] = [];
   const duplicate_store_order_ids: string[] = [];
-  const fulfillmentByOrder = new Set(fulfillments.map((f) => f.order_id));
+  const duplicate_authoritative_store_order_ids: string[] = [];
+  const missing_from_authoritative: string[] = [];
+  const missing_from_sheet: string[] = [];
+  const incomplete_import_store_order_ids: string[] = [];
+  const missing_fulfillment_order_ids: string[] = [];
 
   const sheetByStore = indexByStoreId(sheetImportedOrders);
   const authByStore = indexByStoreId(authoritativeOrders);
 
-  for (const [storeId, rows] of sheetByStore) {
-    if (rows.length > 1) {
-      duplicate_store_order_ids.push(storeId);
-      findings.push({
-        exception_type: 'duplicate_order',
-        severity: 'high',
-        store_order_id: storeId,
-        expected_value: 'single sheet row per store_order_id',
-        actual_value: `${rows.length} rows (${rows.map((r) => r.record_id).join(', ')})`,
-      });
-    }
-  }
+  pushDuplicateFindings(sheetByStore, 'sheet', findings, duplicate_store_order_ids);
+  pushDuplicateFindings(
+    authByStore,
+    'authoritative',
+    findings,
+    duplicate_authoritative_store_order_ids
+  );
 
   for (const [storeId, sheetRows] of sheetByStore) {
     const authRows = authByStore.get(storeId);
     if (!authRows?.length) {
+      missing_from_authoritative.push(storeId);
       findings.push({
         exception_type: 'missing_order',
         severity: 'high',
         store_order_id: storeId,
         expected_value: 'authoritative order present',
-        actual_value: 'missing in SoR export',
+        actual_value: 'present in sheet import only',
       });
       continue;
     }
@@ -100,27 +148,52 @@ export function reconcileOrders(input: ReconcileOrdersInput): ReconcileOrdersRes
     }
   }
 
-  const missing_fulfillment_order_ids: string[] = [];
+  for (const [storeId] of authByStore) {
+    if (sheetByStore.has(storeId)) continue;
+    if (!sheetImportComplete) {
+      incomplete_import_store_order_ids.push(storeId);
+      findings.push({
+        exception_type: 'incomplete_import',
+        severity: 'medium',
+        store_order_id: storeId,
+        expected_value: 'sheet import may still be loading',
+        actual_value: 'authoritative present; sheet row absent (import incomplete)',
+      });
+      continue;
+    }
+    missing_from_sheet.push(storeId);
+    findings.push({
+      exception_type: 'missing_order',
+      severity: 'medium',
+      store_order_id: storeId,
+      expected_value: 'sheet import row present',
+      actual_value: 'present in authoritative export only',
+    });
+  }
+
   for (const order of authoritativeOrders) {
     if (order.is_deleted) continue;
     if (!fulfillmentRequiredStatuses.includes(order.order_status)) continue;
-    const hasFulfillment = fulfillmentByOrder.has(order.record_id);
-    const isUnfulfilledOnly =
-      fulfillments.find((f) => f.order_id === order.record_id)?.fulfillment_status ===
-      'unfulfilled';
-    if (!hasFulfillment || isUnfulfilledOnly) {
-      missing_fulfillment_order_ids.push(order.record_id);
-      findings.push({
-        exception_type: 'fulfillment_gap',
-        severity: 'high',
-        store_order_id: order.store_order_id,
-        expected_value: 'shipped or delivered fulfillment row',
-        actual_value: hasFulfillment ? 'unfulfilled placeholder' : 'no fulfillment row',
-      });
-    }
+    if (hasEligibleShipment(fulfillments, order.record_id)) continue;
+    missing_fulfillment_order_ids.push(order.record_id);
+    findings.push({
+      exception_type: 'fulfillment_gap',
+      severity: 'high',
+      store_order_id: order.store_order_id,
+      expected_value: 'shipped, delivered, or partial fulfillment',
+      actual_value: describeFulfillment(fulfillments, order.record_id),
+    });
   }
 
-  return { findings, duplicate_store_order_ids, missing_fulfillment_order_ids };
+  return {
+    findings,
+    duplicate_store_order_ids,
+    duplicate_authoritative_store_order_ids,
+    missing_from_authoritative,
+    missing_from_sheet,
+    missing_fulfillment_order_ids,
+    incomplete_import_store_order_ids,
+  };
 }
 
 /** Split fixture orders into authoritative SoR rows vs deliberate sheet-import anomalies. */

@@ -6,6 +6,28 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.9.1] — 2026-12-14
+
+### Changed
+- Phase 10.1 **Digital Business Hub** acceptance: incremental B-vs-A synthetic economics (A remains ahead at 3Y); staged A→conditional B; design baseline ≠ authorized investment.
+- Hub evidence: `EVID-HUB-001`, `004`–`006` → **User-Reported**; `EVID-HUB-008` and `011` → **Tested** (`testedInCi: true`).
+- KPI semantics: MER vs attributed ROAS; blended CAC; quarantine duplicate order IDs; missing COGS → unavailable margin; attribution conflicts flagged.
+- Apps Script four-layer classification (local TS / illustrative GS / no Google execution claimed / no client deploy).
+- CI enforces `npm run verify:financial`.
+
+### Fixed
+- Revenue inflation from duplicate `store_order_id`; reconciliation missing-from-either-source and incomplete-import; attribution `Math.max` silent conflict.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-020 |
+| Objective | Phase 10.1 final acceptance gates before merging PR #7. |
+| Methodology | Incremental TCO honesty; reference-logic defect correction; evidence reclassification; PDF regen; private merge. |
+| Verification | Full Vitest, Playwright, typecheck, build, lint, audit, verify:financial, evidence schema, hub PDF export; GitHub Actions on PR. |
+
+---
+
 ## [0.9.0] — 2026-12-14
 
 ### Added

@@ -129,7 +129,7 @@ Layered model and quotas: [`architecture/overview.md`](architecture/overview.md)
 | Pattern | Mechanism | Evidence / status |
 |---------|-----------|-------------------|
 | Inbound lead normalization | `onFormSubmit` Apps Script trigger, schema validation, dedup | `EVID-HUB-002` — **&lt;2 min** coordinator alert is an **unverified design target** (OVR-006) |
-| Scheduled management rollup | Time-driven script → locked `Management_Summary` tab | Proposed; not implemented in this repo |
+| Scheduled management rollup | Time-driven script → locked `Management_Summary` tab | Proposed in Apps Script docs; KPI snapshot logic mirrored in TypeScript (`Tested` in CI) |
 | Field / mobile updates | AppSheet row filters, no direct edit on financial masters | `EVID-HUB-003` |
 | Weekly executive pack | Sheets charts + Sites embeds; PDF/export optional | `EVID-HUB-009` |
 

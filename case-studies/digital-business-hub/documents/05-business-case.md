@@ -23,4 +23,6 @@ The full business case — benefit **types**, cost **drivers**, and sensitivity 
 
 **Not claimed:** dollar or euro savings, payback period, or ROI percentages.
 
+**Staged economics (synthetic):** The illustrative A–D model in [`../project-management/tco-roi-sensitivity.md`](../project-management/tco-roi-sensitivity.md) shows **Option A ahead of B on 3-year net benefit** with current benefit hypotheses. **Option B is the selected design baseline** for Workspace capability fit and ADR alignment — **not** because the model proves automation ROI. Delivery should **standardize processes (A) first**, then add automation **only if** measured baselines from the proposed discovery workshop justify it.
+
 Companion: [12 Financial Analysis](12-financial-analysis.md) → [`../project-management/tco-roi-sensitivity.md`](../project-management/tco-roi-sensitivity.md).

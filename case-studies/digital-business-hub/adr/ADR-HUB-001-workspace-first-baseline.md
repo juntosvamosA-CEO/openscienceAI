@@ -15,7 +15,9 @@ Competing proposals included BigQuery + Looker Studio or a standalone CRM. Those
 
 ## Decision
 
-Adopt a **Workspace-first baseline**:
+**Design baseline (not an authorized investment decision):** Option **B** Workspace-first automation is the selected **technical architecture** for documentation and engineering artifacts. Synthetic TCO still shows Option **A** ahead at three years; therefore implementation guidance is **staged**: standardize processes (A) first, then automate conditionally where measured baselines justify incremental spend (see `tco-roi-sensitivity.md` § incremental B vs A).
+
+Adopt a **Workspace-first design baseline**:
 
 1. **Google Sheets** as the consolidated logical data store for CRM-lite, operational status, marketing imports, and KPI views.  
 2. **Google Apps Script** as the integration and orchestration layer (forms, schedules, UrlFetch).  

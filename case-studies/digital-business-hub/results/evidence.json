@@ -5,11 +5,11 @@
     {
       "id": "EVID-HUB-001",
       "claim": "Client Helix lacked a centralized, governed operational information hub; customer, production, and reporting context lived in fragmented ad-hoc Workspace and channel-specific tools rather than a single auditable spine.",
-      "category": "Directly Observed",
-      "context": "Consulting discovery walkthrough of Client Helix operations and shared Workspace access patterns (no consolidated hub at engagement start).",
-      "verificationMethod": "Qualitative discovery observation during architecture engagement; no contemporaneous inventory artifact retained in this repository.",
+      "category": "User-Reported",
+      "context": "Reported during consulting engagement; briefing-derived operational picture at engagement start.",
+      "verificationMethod": "Engagement briefing and owner narrative; no contemporaneous inventory artifact or independent field observation retained in this repository.",
       "testedInCi": false,
-      "notes": "Phase 10 / OVR-004 — numeric spreadsheet counts and schema-conflict claims removed; fragmentation described qualitatively only."
+      "notes": "Phase 10.1 — User-Reported per scientific-integrity policy for briefing-derived facts; numeric sprawl counts not asserted."
     },
     {
       "id": "EVID-HUB-002",
@@ -31,26 +31,26 @@
     {
       "id": "EVID-HUB-004",
       "claim": "Client Helix did not operate a dedicated CRM system at the start of the engagement; relationship and pipeline tracking relied on informal tools rather than a purpose-built CRM product.",
-      "category": "Directly Observed",
-      "context": "Discovery confirmation that no Salesforce, HubSpot, or equivalent CRM was in production use.",
-      "verificationMethod": "Consulting discovery interview and tooling review; vendor contracts not reproduced in public repo.",
+      "category": "User-Reported",
+      "context": "Reported during consulting engagement; briefing-derived tooling landscape.",
+      "verificationMethod": "Engagement briefing; vendor contracts and tenant screenshots not reproduced in public repo.",
       "testedInCi": false
     },
     {
       "id": "EVID-HUB-005",
       "claim": "Client Helix operated a WordPress-class public website as the primary customer-facing digital channel for product information and order placement.",
-      "category": "Directly Observed",
-      "context": "Observed storefront technology stack during discovery.",
-      "verificationMethod": "Consulting discovery; specific WooCommerce plugin inventory not verified in this repository.",
+      "category": "User-Reported",
+      "context": "Reported during consulting engagement; storefront technology described in briefing.",
+      "verificationMethod": "Engagement briefing; specific WooCommerce plugin inventory not verified in this repository.",
       "testedInCi": false,
       "notes": "WooCommerce is architecturally plausible for integrations but not established as a verified fact here."
     },
     {
       "id": "EVID-HUB-006",
       "claim": "Client Helix uses a made-to-order production model in which fulfillment depends on configurable or bespoke line items rather than pure off-the-shelf stock picking.",
-      "category": "Directly Observed",
-      "context": "Operational model described during discovery for production scheduling and hub status-tracking requirements.",
-      "verificationMethod": "Consulting discovery observation.",
+      "category": "User-Reported",
+      "context": "Reported during consulting engagement; production model described in briefing for hub status-tracking requirements.",
+      "verificationMethod": "Engagement briefing; shop-floor observation not independently confirmed in-repo.",
       "testedInCi": false
     },
     {
@@ -64,10 +64,10 @@
     {
       "id": "EVID-HUB-008",
       "claim": "E-commerce order data remains the system of record for paid orders; the hub consolidates imports and operational status without overwriting store financial totals from marketing platform exports.",
-      "category": "Proposed",
-      "context": "ADR-HUB-002 systems-of-record split and data-model import rules.",
-      "verificationMethod": "Architecture design; reconciliation logic not implemented as runnable prototype in this portfolio.",
-      "testedInCi": false
+      "category": "Tested",
+      "context": "ADR-HUB-002 systems-of-record split; import and reconciliation rules implemented as local TypeScript reference logic.",
+      "verificationMethod": "Vitest suites in tests/features/digital-business-hub/ (reconcileOrders, attribution) against synthetic fixtures (SEED=42); Apps Script deploy not claimed.",
+      "testedInCi": true
     },
     {
       "id": "EVID-HUB-009",
@@ -89,10 +89,10 @@
     {
       "id": "EVID-HUB-011",
       "claim": "Net revenue and order-count KPIs for management reporting are defined to source imported e-commerce order rows using integer-cent arithmetic, not ad-platform conversion value fields.",
-      "category": "Proposed",
-      "context": "architecture/kpi-formulas.md KPI eligibility rules.",
-      "verificationMethod": "Design specification; automated reconciliation tests not present for Client Helix fixtures in this repository.",
-      "testedInCi": false
+      "category": "Tested",
+      "context": "architecture/kpi-formulas.md KPI eligibility rules; src/features/digital-business-hub/ reference implementation.",
+      "verificationMethod": "Vitest suites tests/features/digital-business-hub/kpis.test.ts and related modules against SEED=42 fixtures.",
+      "testedInCi": true
     },
     {
       "id": "EVID-HUB-012",

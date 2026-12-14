@@ -1151,6 +1151,8 @@ Unless noted, period = **inclusive** `[period_start, period_end]` on `Orders.ord
 - `order_status` ∈ { `processing`, `completed` }  
 - Exclude `cancelled` unless partial revenue recognized (finance policy — default **exclude**)  
 - `payment_status` ∈ { `paid`, `partially_refunded`, `refunded` } for revenue; refunded still count in refund KPIs  
+- Monetary fields must be finite **integer cents**  
+- Duplicate `store_order_id` rows are **quarantined** (excluded from NET_REVENUE and ORDER_COUNT until reconciled)  
 
 **Test / staff orders:** Exclude rows where `contact_id` tagged `is_internal_test=TRUE` or email domain `@client-helix-internal.invalid` (synthetic fixture domain).
 
@@ -1212,38 +1214,43 @@ Use billed spend, not budget caps.
 
 ---
 
-## 5. ROAS (`ROAS`)
+## 5. MER vs attributed ROAS
 
-**Official (order-based):**
+### 5.1 Blended MER (`MER`) — official efficiency ratio
 
-```
-ROAS = NET_REVENUE / AD_SPEND   (ratio, display 2 decimals)
-```
-
-**Diagnostic (platform-attributed):**
+Uses **SoR net revenue** over **contained** paid-channel spend. This is **not** attributed ROAS.
 
 ```
-PLATFORM_ROAS_META = SUM(Campaign performance.platform_conversion_value_cents WHERE platform='meta') / META_SPEND
+MER = NET_REVENUE / AD_SPEND   (ratio, display 2 decimals)
 ```
 
-Label charts **“Attributed — not financial.”**
+Ad spend periods must be **fully contained** in the reporting window. Overlapping-but-not-contained invoice windows are excluded (`ad_spend_overlap_excluded_cents`).
 
-**Attribution limitation:** ROAS > 1 using platform numerators does not imply profit; compare to contribution margin for decisions.
+Legacy fixture label `ROAS` aliases MER — charts must say **“MER (order revenue / paid spend) — not attributed.”**
+
+### 5.2 Diagnostic attributed ROAS (platform)
+
+```
+PLATFORM_ROAS_META = SUM(agreed platform_conversion_value_cents WHERE platform='meta') / META_SPEND
+```
+
+- Do **not** sum Meta + Google attributed conversions as unique transactions.
+- Conflicting values for the same `attribution_transaction_id` are **flagged**, not silently maxed.
+- Rows without transaction IDs reduce `attribution_coverage_ratio`.
+- Label charts **“Attributed — not financial.”**
 
 ---
 
-## 6. CAC (`CAC`)
+## 6. CAC (`BLENDED_CAC` vs paid-channel CAC)
 
-**Definition (design):** Marketing-acquired customer cost.
-
-**Eligible new customers:** First eligible order in lifetime where `sessionDefaultChannelGroup` ∈ paid channels OR UTM indicates paid — if UTM not in hub, use **simplified proxy**: first order in period with `Leads.channel` in paid set linked to contact.
+**Blended CAC (implemented):**
 
 ```
 NEW_CUSTOMERS = COUNT_DISTINCT(contact_id) with first_eligible_order_date in period
-CAC = AD_SPEND / NEW_CUSTOMERS   (if NEW_CUSTOMERS = 0, display N/A)
+BLENDED_CAC = AD_SPEND / NEW_CUSTOMERS   (N/A if NEW_CUSTOMERS = 0)
 ```
 
-Document proxy bias in weekly narrative (Pending UTM import).
+This is **not** paid-channel CAC. Paid-channel CAC requires verified acquisition channel / UTM evidence — **Pending** (do not invent attribution).
 
 ---
 
@@ -1251,21 +1258,23 @@ Document proxy bias in weekly narrative (Pending UTM import).
 
 Requires `Product costs` join on SKU and `effective_from`.
 
-**Per line:**
+**Missing COGS must never be treated as zero.** If any eligible line lacks a cost row, `GROSS_MARGIN` and `GROSS_MARGIN_PCT` are **unavailable** (`null`); report `cost_coverage_ratio` instead.
+
+**Per line (when cost present):**
 
 ```
 line_cogs_cents = quantity * unit_cogs_cents(SKU, order_placed_at)
 line_gross_margin_cents = line_total_cents - line_cogs_cents
 ```
 
-**Period:**
+**Period (only if coverage complete):**
 
 ```
 GROSS_MARGIN = SUM(line_gross_margin_cents) - order_level_refunds_apportioned
 GROSS_MARGIN_PCT = GROSS_MARGIN / NET_REVENUE
 ```
 
-Refund apportionment: proportional to line share of gross unless store provides line-level refund (preferred).
+Refunds follow SoR `net_revenue_cents` / `refund_cents` policy (store net is authoritative).
 
 ---
 

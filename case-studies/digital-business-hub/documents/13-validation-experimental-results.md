@@ -6,7 +6,7 @@
 
 ## 1. Scope of validation in this repository
 
-Phase 10 delivers **architecture, ADRs, and documentation** for Client Helix. Unlike warehouse or enterprise case studies, there is **no** in-repo Apps Script project or Vitest module suite for the hub.
+Phase 10 delivers **architecture, ADRs, and documentation** for Client Helix. There is **no** clasp-deployed Apps Script project or Client Helix production tenant in this repo. **Local TypeScript reference logic** for reconciliation, lead dedup, KPIs, and attribution lives under `src/features/digital-business-hub/` and is **exercised in CI** (Vitest). Apps Script snippets remain **illustrative** — **pending Workspace validation**.
 
 Validation here means:
 
@@ -54,15 +54,16 @@ When Client Helix runs a pilot, suggested tests:
 | Check | Applies to DBH? |
 |-------|----------------|
 | `evidence-schema.test.ts` includes hub register | Yes — when evidence updated |
-| Feature unit tests | No hub feature module |
+| Feature unit tests (`tests/features/digital-business-hub/`) | Yes — reference logic Tested |
 | `npm run build` | Portfolio app unrelated to Script deploy |
 
 ---
 
 ## 5. Known limitations
 
-- EVID-HUB-001 numeric estimates lack retained inventory/time-motion.  
-- EVID-HUB-002 design target not benchmarked in CI.  
+- EVID-HUB-001 and briefing-derived claims are User-Reported; no retained inventory/time-motion in-repo.  
+- EVID-HUB-002 design target not benchmarked in CI (local lead dedup logic tested; alert latency not).  
+- EVID-HUB-008 / EVID-HUB-011: reconciliation and KPI reference logic Tested in CI — does not substitute for Client Helix UAT (**Pending**).  
 - EVID-HUB-003 references vendor docs; Client Helix tenant config not shown.  
 - Premium proposal not validated against live GCP billing.  
 - No production sign-off.

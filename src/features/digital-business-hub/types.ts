@@ -8,7 +8,17 @@ export type ReconciliationExceptionType =
   | 'fulfillment_gap'
   | 'refund_mismatch'
   | 'missing_order'
-  | 'duplicate_contact';
+  | 'duplicate_contact'
+  | 'incomplete_import'
+  | 'value_conflict';
+
+export type HubFulfillmentStatus =
+  | 'unfulfilled'
+  | 'partial'
+  | 'shipped'
+  | 'delivered'
+  | 'returned'
+  | 'cancelled';
 
 export interface HubContact {
   record_id: string;

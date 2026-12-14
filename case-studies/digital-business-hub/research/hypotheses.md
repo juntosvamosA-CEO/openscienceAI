@@ -62,7 +62,7 @@ Verified discovery facts remain limited to centralization gap, no CRM, WordPress
 
 **Status:** **Proposed** — measurable only after pilot.  
 **Falsification:** No reduction in coordinator touch time versus pre-hub baseline week.  
-**Prototype path:** Future Client Helix pilot; not implemented in OpenscienceAI `src/features/`.
+**Prototype path:** Local TypeScript reference modules in `src/features/digital-business-hub/` (Tested in CI); Client Helix pilot UAT Pending.
 
 ---
 
