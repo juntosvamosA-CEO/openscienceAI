@@ -49,7 +49,22 @@ Start here for scope, planning, and governance:
 
 ## Document Library
 
-The [`documents/`](documents/) folder contains fourteen professional deliverables. See the **[Document Library Index](documents/README.md)** for the full register and navigation guide.
+Fourteen professional deliverables. Markdown is canonical; PDFs are sanitized publication derivatives ([`exports/`](exports/)).
+
+| Priority deliverable | Markdown | PDF |
+|----------------------|----------|-----|
+| Executive presentation | [`presentation/`](presentation/) | [Slides](exports/Warehouse-Executive-Presentation-Slides.pdf) · [Bound](exports/Warehouse-Executive-Presentation.pdf) |
+| Executive summary | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) | [PDF](exports/Warehouse-Executive-Summary.pdf) |
+| Operational research | [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md) | [PDF](exports/Warehouse-Operational-Research-Report.pdf) |
+| Business case | [`project-management/business-case.md`](project-management/business-case.md) | [PDF](exports/Warehouse-Business-Case.pdf) |
+| Feasibility study | [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md) | [PDF](exports/Warehouse-Feasibility-Study.pdf) |
+| Architecture blueprint | [`documents/07-architecture-blueprint.md`](documents/07-architecture-blueprint.md) | [Technical Blueprint PDF](exports/Warehouse-Technical-Blueprint.pdf) |
+| Implementation playbook | [`implementation/playbook/`](implementation/playbook/) | (included in Technical Blueprint PDF) |
+| Project management plan | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) | [PDF](exports/Warehouse-Project-Management-Plan.pdf) |
+| Financial analysis | [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) | [PDF](exports/Warehouse-Financial-Analysis.pdf) |
+| Validation report | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) | [PDF](exports/Warehouse-Validation-Experimental-Results.pdf) |
+
+Full index: [`documents/README.md`](documents/README.md) · Export index: [`exports/README.md`](exports/README.md)
 
 ---
 

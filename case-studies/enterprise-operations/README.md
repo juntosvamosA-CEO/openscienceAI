@@ -57,6 +57,27 @@ Synthetic tenants **Client Aurora** (`TEN-AURORA`) and **Client Borealis** (`TEN
 
 ---
 
+## Document Library (Markdown + PDF)
+
+Markdown is canonical; PDFs are sanitized publication derivatives ([`exports/`](exports/)).
+
+| Priority deliverable | Markdown | PDF |
+|----------------------|----------|-----|
+| Executive presentation | [`presentation/`](presentation/) | [Slides](exports/Enterprise-Executive-Presentation-Slides.pdf) · [Bound](exports/AI-Native-Enterprise-Operations-Executive-Presentation.pdf) |
+| Executive summary | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) | [PDF](exports/Enterprise-Executive-Summary.pdf) |
+| Operational research | [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md) | [PDF](exports/Enterprise-Operational-Research-Report.pdf) |
+| Business case | [`project-management/business-case.md`](project-management/business-case.md) | [PDF](exports/Enterprise-Business-Case.pdf) |
+| Feasibility study | [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md) | [PDF](exports/Enterprise-Feasibility-Study.pdf) |
+| Architecture blueprint | [`architecture/`](architecture/) · [`research/strategic-blueprint.md`](research/strategic-blueprint.md) | [Blueprint PDF](exports/AI-Native-Enterprise-Operations-Strategic-Technical-Blueprint.pdf) |
+| Implementation playbook | [`implementation/playbook/`](implementation/playbook/) | (included in Blueprint PDF) |
+| Project management plan | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) | [PDF](exports/Enterprise-Project-Management-Plan.pdf) |
+| Financial analysis | [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) | [PDF](exports/Enterprise-Financial-Analysis.pdf) |
+| Validation report | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) | [PDF](exports/Enterprise-Validation-Experimental-Results.pdf) |
+
+Full index: [`documents/README.md`](documents/README.md) · Export index: [`exports/README.md`](exports/README.md)
+
+---
+
 ## Navigate
 
 | Area | Path |

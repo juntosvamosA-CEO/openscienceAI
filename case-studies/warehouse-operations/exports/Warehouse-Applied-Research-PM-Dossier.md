@@ -6,88 +6,121 @@
 
 # Business Case — Logic Without Invented ROI
 
-**Classification:** Prospective reasoning only. **EVID-WH-010:** No verified savings, approvals, or pilot outcomes.
+> **Classification:** Prospective reasoning only. **EVID-WH-010:** No verified savings, approvals, or pilot outcomes.  
+> **Evidence SSOT:** [`../results/evidence.json`](../results/evidence.json)
 
 ---
 
-## 1. Problem economics (qualitative)
+## 1. Problem Economics (Qualitative)
 
-| Factor | Mechanism | Evidence class |
-|--------|-----------|----------------|
-| Stow search time | Extra travel + evaluation per tote | OBSERVED pattern |
-| Failed attempts | Rework loops before confirm scan | TO VALIDATE measure |
-| Unfair KPI comparison | Misattributed variance to individuals | REPORTED + design |
-| Control-room load | Manual synthesis of exceptions | OBSERVED |
+| Factor | Mechanism | Evidence class | Evidence ID |
+|--------|-----------|----------------|-------------|
+| Stow search time | Extra travel + evaluation per tote when system does not direct a specific free bin | OBSERVED pattern | EVID-WH-001 |
+| Failed attempts | Rework loops before confirm scan when candidates fail hard fit | TO VALIDATE measure | GAP-WH-001 |
+| Unfair KPI comparison | Variance misattributed to individuals when occupancy, exception, and shift context ignored | REPORTED + design | EVID-WH-002, EVID-WH-008 |
+| Control-room load | Manual synthesis of backlog, exceptions, and pacing across zones | OBSERVED | EVID-WH-001 |
 
-No euro/dollar figures are asserted as realized.
+**No euro/dollar figures are asserted as realized.** Problem economics describe the qualitative mechanism by which search waste creates cost — not the magnitude of that cost.
 
 ---
 
-## 2. Value hypothesis chain
+## 2. Value Hypothesis Chain
+
+The business case logic follows a gated chain. Each gate must pass before the next is meaningful:
 
 ```mermaid
 flowchart TD
-  A[OBSERVED pick/stow asymmetry] --> B[Hypothesis: search waste]
+  A[OBSERVED pick/stow asymmetry — EVID-WH-001] --> B[Hypothesis: search waste — EVID-WH-003]
   B --> C{Authorized measurement?}
-  C -->|Pending| D[GAP-WH-001]
-  C -->|Yes| E[Baseline SDS / FLA]
-  E --> F[Policy options W03/W04]
-  F --> G[W08 synthetic compare]
-  G --> H[Illustrative sensitivity W10]
-  H --> I[Pilot gates only]
+  C -->|Pending| D[GAP-WH-001 — baseline SDS/FLA]
+  C -->|Yes| E[Baseline measured]
+  E --> F[Policy options: W03 visibility, W04 ranking]
+  F --> G[W08 synthetic comparison — EVID-WH-005]
+  G --> H[Illustrative sensitivity — W10, EVID-WH-010]
+  H --> I[Pilot gates only — not capital approval]
 ```
 
----
-
-## 3. Solution components (cost drivers — illustrative)
-
-| Component | Cost nature | Portfolio status |
-|-----------|-------------|------------------|
-| Engineering / integration | Labor, event fabric | Not estimated |
-| Change management | Training, SOP updates | W11 concept |
-| Governance / legal | DPIA, works council | GAP-WH-003 |
-| Infrastructure | Cloud, observability | Not scoped |
-
-[`tco-roi-sensitivity.md`](tco-roi-sensitivity.md) provides **scenario sliders**, not forecasts.
+**Key principle:** The chain stops at GAP-WH-001 until authorized measurement is obtained. Everything downstream of that gate is structural logic, not a financial forecast.
 
 ---
 
-## 4. Benefits (types, not amounts)
+## 3. Solution Components (Cost Drivers — Illustrative)
 
-| Benefit type | Description | Verification path |
-|--------------|-------------|-------------------|
-| Operational | Lower search waste | Time study + pilot |
-| Quality | Fewer mis-slots | Exception rates |
-| Fairness | Context-adjusted views | HR policy + W06 |
-| Decision speed | Control-room snapshot | W01 usability study |
+| Component | Cost nature | Portfolio status | Production dependency |
+|-----------|------------|-----------------|---------------------|
+| Engineering / event fabric integration | Labor (significant) | Prototype built; no integration | GAP-WH-002 — WMS technical discovery |
+| WMS change requests | Vendor-dependent | Not started | WMS team availability (R-06) |
+| Change management | Training, SOP updates | W11 concept exists | Organizational readiness |
+| Governance / legal | DPIA, works council | Not started | GAP-WH-003 — legal review |
+| Infrastructure | Cloud, observability | Not scoped | Standard; not novel |
+| Ongoing monitoring | Model drift, compliance | Proposed | Post-deployment |
 
----
-
-## 5. Alternatives considered
-
-| Option | Tradeoff |
-|--------|----------|
-| Do nothing | Zero cost; search asymmetry persists |
-| Buy WMS module only | Requires system access; may ignore congestion |
-| Pick optimization first | Risk optimizing non-binding constraint |
-| **Portfolio approach** | Synthetic proof first, pilot second |
+[`tco-roi-sensitivity.md`](tco-roi-sensitivity.md) provides **scenario sliders with transparent formulas** (§1–§2), not forecasts. The CAPEX/OPEX/TCO structure (§3) lists line items without dollar amounts.
 
 ---
 
-## 6. Decision gates (production)
+## 4. Benefits (Types, Not Amounts)
 
-1. Legal/privacy approval for any worker metrics.  
-2. Baseline measurement accepted by ops leadership (**not claimed done**).  
-3. Shadow-mode non-inferiority on safety/exceptions.  
-4. L3 human approval workflow operational.
+| Benefit type | Description | Verification path | Module |
+|--------------|-------------|-------------------|--------|
+| Operational | Lower stow search waste (SDS, FLA reduction) | Time study + pilot → comparison with baseline | W03, W04, W08 |
+| Quality | Fewer mis-slots and rework | Exception rate monitoring pre/post | W07 |
+| Fairness | Context-adjusted productivity views | HR policy review + W06 field usability study | W06 |
+| Decision speed | Control-room situational awareness | W01 usability study | W01 |
+| Knowledge | Faster SOP retrieval for training | W11 user study (time-to-answer) | W11 |
+
+**No benefit amounts are asserted.** Each benefit type requires its own measurement plan in a production context.
 
 ---
 
-## 7. Alignment with open science
+## 5. Alternatives Considered
 
-Claims map to evidence.json; synthetic results never presented as warehouse KPI deltas in marketing copy.
+| Option | Tradeoff | Why not selected (or selected) |
+|--------|----------|-------------------------------|
+| **Do nothing** | Zero cost; search asymmetry persists | Acceptable if stow search waste is immaterial — but that requires measurement (GAP-WH-001) |
+| **Buy WMS module only** | Requires system access; may ignore congestion | Commits budget before understanding the problem; vendor lock-in risk |
+| **Pick optimization first** | Visible KPI impact on pick | Risk optimizing non-binding constraint (TOC analysis); stow churn may inflate pick travel |
+| **Portfolio approach** ✓ | Synthetic proof first, pilot second | Defers capital until baseline measured; governs AI from inception; transparent evidence chain |
+
+The portfolio approach was selected because it aligns with the **evidence-based engineering** principle (GOV-005): defer investment decisions until evidence supports them.
+
+---
+
+## 6. Decision Gates (Production)
+
+| Gate | Criterion | Current status | Owner |
+|------|-----------|----------------|-------|
+| DG-1 | Legal/privacy approval for any worker metrics | **Not met** — GAP-WH-003 | Legal / HR |
+| DG-2 | Baseline measurement accepted by ops leadership | **Not met** — GAP-WH-001 | Ops sponsor |
+| DG-3 | Shadow-mode non-inferiority on safety/exceptions | **Not met** — PG-4 | Engineering / Safety |
+| DG-4 | L3 human approval workflow operational in production | **Not met** — PG-5 | Engineering / Governance |
+| DG-5 | External business case with measured data | **Not met** — PG-6 | Sponsor |
+
+No gate has been passed for production deployment.
+
+---
+
+## 7. Alignment With Open Science
+
+| Principle | Implementation |
+|-----------|---------------|
+| Claims map to evidence.json | Every assertion linked to EVID-WH-* or GAP-WH-* |
+| Synthetic results never presented as warehouse KPI deltas | Banners and disclaimers throughout |
+| Limitations documented alongside findings | Results-and-limitations.md, experimental protocol §Bias |
+| Reproducibility | Deterministic seed, Vitest suites, snapshot export |
 
 **Tag:** (N) business case structure · (H) problem origin.
+
+---
+
+## 8. References
+
+- [`tco-roi-sensitivity.md`](tco-roi-sensitivity.md) — transparent formulas and scenario tables
+- [`charter.md`](charter.md) — project charter
+- [`../results/evidence.json`](../results/evidence.json) — evidence SSOT
+- [`../documents/05-business-case.md`](../documents/05-business-case.md) — pointer document in library
+- [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md) — feasibility study with alternatives analysis
+
 
 
 ---
@@ -397,96 +430,201 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 
 # TCO / ROI Sensitivity (Illustrative Only)
 
-> **WH-DOC-012-SRC** · Version 1.1 · 2026-12-13  
-> **⚠ SYNTHETIC** — does **not** represent measured facility performance, approved budgets, or realized ROI (EVID-WH-010)  
-> **Implementation:** W10 module · `src/features/warehouse/application/businessIntel.ts`
+> **Document ID:** WH-PM-TCO · **Version:** 1.1 · **Date:** 2026-12-14  
+> **⚠ SYNTHETIC — EVID-WH-010:** All numeric scenarios are **synthetic**. They do **not** represent measured facility performance, approved budgets, or realized ROI.  
+> **Verification:** `node scripts/verify-financial-models.mjs` (Phase 9.3)  
+> **Engine alignment:** `src/features/warehouse/application/businessIntel.ts` (labor/fail gains)
 
 ---
 
 ## 1. Purpose
 
-Document the **exact** sensitivity math used in the reference laboratory so reviewers can audit economics without running the UI — and so spreadsheet recreations match the code.
+This model separates:
+
+1. **Monthly gross benefit** (labor + quality levers)  
+2. **Recurring operating costs (OPEX)**  
+3. **One-time CAPEX**  
+4. **Evaluation horizons** (1 / 12 / 36 months)  
+5. **Recovered operational capacity** vs **realizable financial savings**
+
+It identifies which levers matter. It does **not** authorize capital expenditure.
 
 ---
 
-## 2. Code-aligned formulas (integer minor units / cents)
+## 2. Transparent Formulas
 
-From `runEconomicSensitivity`:
+### 2.1 Monthly Gross Benefit (Engine-Aligned)
 
-\[
-laborGain = \frac{searchTimeReductionPct}{100} \times 160 \times laborHourValueMinor
-\]
+Values are **minor currency units (cents)** to match `lib/currency.ts` and `businessIntel.ts`.
 
-\[
-failGain = \frac{failedAttemptReductionPct}{100} \times qualityCostAvoidedMinor
-\]
+```
+laborGain_month     = (searchTimeReductionPct / 100) × 160 × laborHourValueMinor
+failGain_month      = (failedAttemptReductionPct / 100) × qualityCostAvoidedMinor
+Gross_benefit_month = laborGain_month + failGain_month
+```
 
-\[
-estimatedNetBenefitMinor = \mathrm{round}(laborGain + failGain - implementationCostMinor)
-\]
+| Variable | Description | Unit | Source |
+|----------|-------------|------|--------|
+| `searchTimeReductionPct` | Stow search-time reduction | % | **Synthetic** — not measured |
+| `laborHourValueMinor` | Loaded labor hour value | cents/hour | **Synthetic** |
+| `160` | Hours/month proxy affected by search waste | hours/month | **Hardcoded synthetic proxy** |
+| `failedAttemptReductionPct` | Failed-location attempt reduction | % | **Synthetic** |
+| `qualityCostAvoidedMinor` | Quality cost base avoided | cents/month | **Synthetic** |
 
-| Symbol | Meaning | Notes |
-|--------|---------|-------|
-| `searchTimeReductionPct` | Assumed % reduction in search-related labor | **Assumption** — not measured |
-| `160` | Synthetic hours/month proxy | Hard-coded laboratory constant |
-| `laborHourValueMinor` | Loaded labor value in minor currency units | **Assumption** |
-| `failedAttemptReductionPct` | Assumed % reduction in failed stow attempts | **Assumption** |
-| `qualityCostAvoidedMinor` | Assumed quality/rework cost pool avoided | **Assumption** |
-| `implementationCostMinor` | One-time implementation cost | **Assumption** (CAPEX-like) |
+### 2.2 Recurring Operating Cash Flow
 
-**OPEX:** Not separately parameterized in the lab function; treat ongoing monitoring/training as qualitative TCO checklist below. Any production model must add annual OPEX explicitly.
+```
+OPEX_month          = monitoring + corpus_governance + runtime + support   (synthetic line items)
+Net_operating_month = Gross_benefit_month − OPEX_month
+```
 
-**Payback (derived, not in code):** if monthly net \(> 0\),
+CAPEX is **not** deducted from monthly operating cash flow.
 
-\[
-Payback_{months} \approx \frac{implementationCostMinor}{laborGain + failGain}
-\]
+### 2.3 Horizon ROI and Payback
 
-(Only valid when the denominator uses the same period as the 160-hour monthly proxy.)
+```
+Total_benefits(m) = Gross_benefit_month × m
+Total_costs(m)    = CAPEX + (OPEX_month × m)
+ROI(m)            = (Total_benefits(m) − Total_costs(m)) / Total_costs(m) × 100%
 
----
+Payback_months    = CAPEX / Net_operating_month    if Net_operating_month > 0
+Payback_months    = Never                          if Net_operating_month ≤ 0
+```
 
-## 3. Default synthetic scenarios (`defaultSensitivityScenarios`)
+Horizons used in this document: **m ∈ {1, 12, 36}**.
 
-| Scenario | searchTimeReductionPct | failedAttemptReductionPct | laborHourValueMinor | qualityCostAvoidedMinor | implementationCostMinor |
-|----------|-----------------------:|--------------------------:|--------------------:|------------------------:|------------------------:|
-| Conservative | 5 | 10 | 3 500 | 50 000 | 250 000 |
-| Base | 15 | 25 | 3 500 | 80 000 | 250 000 |
-| Optimistic | 25 | 40 | 3 500 | 120 000 | 250 000 |
+### 2.4 Capacity vs Realizable Savings
 
-### Worked net benefits (same formulas)
+| Concept | Definition | Financial treatment |
+|---------|------------|---------------------|
+| **Recovered operational capacity** | Minutes/hours returned to the shift from faster search / fewer failed attempts | May be absorbed by volume, quality work, or idle time — **not automatically cash** |
+| **Realizable financial savings** | Capacity that finance can convert (overtime avoided, headcount deferral, chargeback reduction) | Requires sponsor rules; default model treats gross benefit as **upper-bound illustrative cash**, not booked savings |
 
-| Scenario | laborGain | failGain | net (estimatedNetBenefitMinor) |
-|----------|----------:|---------:|-------------------------------:|
-| Conservative | 28 000 | 5 000 | **−217 000** |
-| Base | 84 000 | 20 000 | **−146 000** |
-| Optimistic | 140 000 | 48 000 | **−62 000** |
-
-Under default synthetic inputs, **all three nets are negative** relative to a 250 000 implementation cost in a single monthly-equivalent window. That is intentional: the lab shows that large CAPEX needs either (a) sustained multi-month benefits, (b) lower implementation cost, or (c) measured levers larger than these placeholders — none of which are claimed as facility truth.
+Always label capacity recovery separately from cash claims in sponsor discussions.
 
 ---
 
-## 4. TCO checklist (production estimating)
+## 3. Scenario Parameters (Synthetic)
 
-| Line item | In prototype? | Notes |
-|-----------|---------------|-------|
-| Software engineering | No € quote | Lab only |
-| WMS change requests | Pending discovery | Often dominant |
-| Handheld UX changes | Pending | Vendor CR |
-| Training hours | Qualitative W11 | |
-| Governance / legal / DPIA | GAP-WH-003 | |
-| Ongoing model monitoring | Proposed | Add to OPEX |
+| Parameter | Conservative | Base | Optimistic | Unit |
+|-----------|-------------|------|-----------|------|
+| `searchTimeReductionPct` | 5 | 15 | 25 | % |
+| `failedAttemptReductionPct` | 10 | 25 | 40 | % |
+| `laborHourValueMinor` | 3 500 | 3 500 | 3 500 | cents/hour |
+| `qualityCostAvoidedMinor` | 50 000 | 80 000 | 120 000 | cents/month |
+| `CAPEX` (`implementationCostMinor`) | 250 000 | 250 000 | 250 000 | cents (one-time) |
+| `OPEX_month` (synthetic recurring) | 8 000 | 12 000 | 15 000 | cents/month |
 
-**CAPEX sketch (illustrative categories only):** implementation engineering + WMS CR + training design.  
-**OPEX sketch:** licenses (if any), monitoring, periodic recalibration, support.
+`OPEX_month` is a Phase 9.3 illustrative addition for cash-flow separation. It is **not** yet a slider in the W10 UI.
 
 ---
 
-## 5. Decision use
+## 4. Computed Monthly Cash Flow
 
-Use sensitivity to **rank levers** (search-time % vs failed-attempt % vs implementation cost), not to approve capital. Replace every assumption with authorized measurements before sponsor ROI language.
+| Scenario | laborGain | failGain | Gross / month | OPEX / month | Net operating / month |
+|----------|----------:|---------:|--------------:|-------------:|----------------------:|
+| Conservative | 28 000 | 5 000 | **33 000** | 8 000 | **25 000** |
+| Base | 84 000 | 20 000 | **104 000** | 12 000 | **92 000** |
+| Optimistic | 140 000 | 48 000 | **188 000** | 15 000 | **173 000** |
 
-**Related:** [`business-case.md`](business-case.md) · [`../documents/06-feasibility-study.md`](../documents/06-feasibility-study.md) · W10 playbook chapter.
+Structural note: subtracting CAPEX from a **single** month (legacy `net = gross − CAPEX`) produces a large negative figure and confuses operating cash with investment. That single-period residual is **not** used for payback or horizon ROI.
+
+---
+
+## 5. Horizon Tables (Verified)
+
+CAPEX = 250 000 cents for all scenarios.
+
+### 5.1 Conservative
+
+| Horizon | Total Benefits | Total Costs | ROI(m) | Payback |
+|--------:|---------------:|------------:|-------:|---------|
+| 1 month | 33 000 | 258 000 | −87% | 10.0 months |
+| 12 months | 396 000 | 346 000 | **+14%** | 10.0 months |
+| 36 months | 1 188 000 | 538 000 | **+121%** | 10.0 months |
+
+### 5.2 Base
+
+| Horizon | Total Benefits | Total Costs | ROI(m) | Payback |
+|--------:|---------------:|------------:|-------:|---------|
+| 1 month | 104 000 | 262 000 | −60% | 2.7 months |
+| 12 months | 1 248 000 | 394 000 | **+217%** | 2.7 months |
+| 36 months | 3 744 000 | 682 000 | **+449%** | 2.7 months |
+
+### 5.3 Optimistic
+
+| Horizon | Total Benefits | Total Costs | ROI(m) | Payback |
+|--------:|---------------:|------------:|-------:|---------|
+| 1 month | 188 000 | 265 000 | −29% | 1.4 months |
+| 12 months | 2 256 000 | 430 000 | **+425%** | 1.4 months |
+| 36 months | 6 768 000 | 790 000 | **+757%** | 1.4 months |
+
+> Laboratory CAPEX (≈ €2 500) is intentionally small to match the W10 engine default. **Do not** present these ROI percentages as facility forecasts. Replace CAPEX/OPEX with sponsor estimates before any investment memo.
+
+---
+
+## 6. CAPEX / OPEX Line-Item Structure (Production — Unpriced)
+
+### 6.1 CAPEX
+
+| Line item | Prototype? | Estimation status |
+|-----------|------------|-------------------|
+| Domain core + integration engineering | Built (no cost tracking) | Not estimated |
+| WMS event bridge | Not started | Pending GAP-WH-002 |
+| Handheld UX | Not started | Pending |
+| Training materials (W11) | Concept | Not estimated |
+| DPIA / governance setup | Not started | Pending GAP-WH-003 |
+
+### 6.2 OPEX
+
+| Line item | Prototype? | Estimation status |
+|-----------|------------|-------------------|
+| Model monitoring & drift | Proposed | Not estimated |
+| Knowledge corpus governance | Proposed | Not estimated |
+| Runtime infrastructure | Not scoped | Not estimated |
+| Support / incident response | Not scoped | Not estimated |
+
+---
+
+## 7. Sensitivity Ranking
+
+| Lever | 1-unit impact on Gross / month | Rank |
+|-------|--------------------------------|------|
+| `searchTimeReductionPct` (+1 pp) | +5 600 cents | Highest |
+| `failedAttemptReductionPct` (+1 pp) | +500…+1 200 | Medium |
+| `laborHourValueMinor` (+100) | scales with reduction % | Medium |
+| `OPEX_month` (+1 000) | −1 000 net operating | Direct |
+| `CAPEX` (+10 000) | payback stretch only | Direct |
+
+---
+
+## 8. Limitations
+
+1. Every scenario parameter is synthetic (GAP-WH-001).  
+2. Gross benefit ≠ booked savings without finance conversion rules.  
+3. No NPV / discount rate.  
+4. `160` hours/month is a proxy, not measured staffing.  
+5. W10 UI still exposes the structural engine without the Phase 9.3 OPEX field.  
+6. Re-run `node scripts/verify-financial-models.mjs` after numeric edits.
+
+---
+
+## 9. Decision Use
+
+| Use case | Appropriate? |
+|----------|-------------|
+| Rank levers / compare horizons structurally | ✅ |
+| Approve capital | ❌ |
+| Present as measured ROI | ❌ — EVID-WH-010 |
+
+---
+
+## References
+
+- [`business-case.md`](business-case.md)  
+- [`../results/evidence.json`](../results/evidence.json) — EVID-WH-010  
+- `src/features/warehouse/application/businessIntel.ts`  
+- [`../documents/12-tco-roi-sensitivity.md`](../documents/12-tco-roi-sensitivity.md)
 
 
 

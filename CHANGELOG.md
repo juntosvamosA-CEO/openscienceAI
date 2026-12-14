@@ -6,6 +6,28 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [0.8.3] — 2026-12-14
+
+### Fixed
+- Phase 9.3 financial model corrections: FoodOps same-horizon ROI, CAPEX-based simple payback, and **Never** when recurring net cash ≤ 0; Warehouse gross benefit vs OPEX vs CAPEX with 1/12/36-month horizons and capacity≠cash distinction; Enterprise per-agent-hour interaction definition (no double-counted `N`), BigQuery ingest/storage/query split, reproducible synthetic scenario totals.
+- Calculation verification script `npm run verify:financial` ensures formulas and published tables agree.
+
+### Changed
+- PDF export pipeline (Phase 9.3): HTML tables, hyperlinks, inline emphasis, Mermaid rendering, TOC, page numbers, overflow-aware CSS; executive slides use visual compositions with real tables (not landscape Markdown dumps).
+- Case-study landings link priority Markdown deliverables to PDF equivalents; standalone Business Case and Financial Analysis PDFs added for all three flagships.
+- PR #5 (Enterprise Operations) integrated to `main`; PR #6 retargeted and completed as documentation quality gate.
+
+### Change Record
+| Field | Value |
+|---|---|
+| Change ID | GOV-CHG-018 |
+| Objective | Documentation quality gate + sequential integration of Enterprise (#5) and GitHub-first docs (#6); financial/PDF/navigation acceptance without frontend refactors. |
+| Methodology | Enterprise acceptance re-verification → merge #5 → retarget #6 → financial audit/fix → PDF pipeline upgrade → regenerate exports → full regression → merge #6. |
+| Verification | `npm run verify:financial`, `npm test`, `npm run build`, `npm run export:all-pdfs`, Playwright E2E via CI; visual PDF spot-check; repository remains PRIVATE. |
+| Limitations | Empirical gaps unchanged (measured ROI, live connectors, DPIA, signed charters). Synthetic financial figures only. No public release. No Phase 10. |
+
+---
+
 ## [0.8.2] — 2026-12-13
 
 ### Added

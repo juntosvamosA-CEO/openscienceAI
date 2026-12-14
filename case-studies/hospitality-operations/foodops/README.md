@@ -22,26 +22,22 @@
 
 ## Document Library
 
-The complete FoodOps document library is organized as 14 professional deliverables:
+Fourteen professional deliverables. Markdown is canonical; PDFs are sanitized publication derivatives ([`exports/`](exports/)).
 
-| # | Deliverable | Path |
-|---|-------------|------|
-| 01 | Executive Summary | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) |
-| 02 | Executive Presentation | [`documents/02-executive-presentation.md`](documents/02-executive-presentation.md) → [`presentation/`](presentation/) |
-| 03 | Operational Research Report | [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md) |
-| 04 | Project Charter | [`documents/04-project-charter.md`](documents/04-project-charter.md) → [`project-management/charter.md`](project-management/charter.md) |
-| 05 | Business Case | [`documents/05-business-case.md`](documents/05-business-case.md) → [`project-management/business-case.md`](project-management/business-case.md) |
-| 06 | Feasibility Study | [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md) |
-| 07 | Architecture Blueprint | [`documents/07-architecture-blueprint.md`](documents/07-architecture-blueprint.md) → [`architecture/`](architecture/) |
-| 08 | Implementation Playbook | [`documents/08-implementation-playbook.md`](documents/08-implementation-playbook.md) → [`implementation/playbook/`](implementation/playbook/) |
-| 09 | Project Management Plan | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) |
-| 10 | Process Engineering Dossier | [`documents/10-process-engineering-dossier.md`](documents/10-process-engineering-dossier.md) |
-| 11 | Risk, Security & Compliance | [`documents/11-risk-security-compliance-assessment.md`](documents/11-risk-security-compliance-assessment.md) |
-| 12 | Financial Analysis | [`documents/12-financial-analysis.md`](documents/12-financial-analysis.md) → [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) |
-| 13 | Validation & Results | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) |
-| 14 | References & Methodology | [`documents/14-references-methodology-register.md`](documents/14-references-methodology-register.md) |
+| Priority deliverable | Markdown | PDF |
+|----------------------|----------|-----|
+| Executive presentation | [`presentation/`](presentation/) | [Slides](exports/FoodOps-Executive-Presentation-Slides.pdf) · [Bound](exports/FoodOps-Executive-Presentation.pdf) |
+| Executive summary | [`documents/01-executive-summary.md`](documents/01-executive-summary.md) | [PDF](exports/FoodOps-Executive-Summary.pdf) |
+| Operational research | [`documents/03-operational-research-report.md`](documents/03-operational-research-report.md) | [PDF](exports/FoodOps-Operational-Research-Report.pdf) |
+| Business case | [`project-management/business-case.md`](project-management/business-case.md) | [PDF](exports/FoodOps-Business-Case.pdf) |
+| Feasibility study | [`documents/06-feasibility-study.md`](documents/06-feasibility-study.md) | [PDF](exports/FoodOps-Feasibility-Study.pdf) |
+| Architecture blueprint | [`architecture/`](architecture/) | (see playbook / dossier exports) |
+| Implementation playbook | [`implementation/playbook/`](implementation/playbook/) | [PDF](exports/FoodOps-Technical-Implementation-Playbook.pdf) |
+| Project management plan | [`documents/09-project-management-plan.md`](documents/09-project-management-plan.md) | [PDF](exports/FoodOps-Project-Management-Plan.pdf) |
+| Financial analysis | [`project-management/tco-roi-sensitivity.md`](project-management/tco-roi-sensitivity.md) | [PDF](exports/FoodOps-Financial-Analysis.pdf) |
+| Validation report | [`documents/13-validation-experimental-results.md`](documents/13-validation-experimental-results.md) | [PDF](exports/FoodOps-Validation-Experimental-Results.pdf) |
 
-Library index: [`documents/README.md`](documents/README.md)
+Full 01–14 index: [`documents/README.md`](documents/README.md) · Export index: [`exports/README.md`](exports/README.md)
 
 ---
 

@@ -779,15 +779,16 @@ quadrantChart
 
 # TCO & ROI Sensitivity Model — FoodOps 365
 
-> **Document ID:** FOPS-PM-003 | **Version:** 1.0 | **Date:** 2026-12-13  
+> **Document ID:** FOPS-PM-003 | **Version:** 1.1 | **Date:** 2026-12-14  
 > **Classification:** Illustrative financial model — **ALL FIGURES ARE SYNTHETIC**. No measured savings, actual vendor pricing, or organizational budget commitments.  
-> **Evidence SSOT:** [`../results/evidence.json`](../results/evidence.json)
+> **Evidence SSOT:** [`../results/evidence.json`](../results/evidence.json)  
+> **Verification:** `node scripts/verify-financial-models.mjs` (Phase 9.3)
 
 ---
 
 ## 1. Purpose
 
-This document provides transparent CAPEX/OPEX/TCO formulas and three-scenario sensitivity tables for evaluating the FoodOps 365 investment. The figures are **clearly labeled as SYNTHETIC illustrative numbers** in euros, designed to demonstrate the evaluation methodology — not to present achieved results.
+This document provides transparent CAPEX/OPEX/TCO formulas and three-scenario sensitivity tables for evaluating the FoodOps 365 investment. Figures are **SYNTHETIC illustrative euros** that demonstrate methodology — not achieved results.
 
 **Decision rule:** Do not approve scale-out without Gate 5–6 measurements. This repository does not contain those measurements.
 
@@ -819,21 +820,32 @@ Where:
 ### 2.3 TCO Formula
 
 ```
-TCO(n years) = CAPEX_total + Σ(year=1 to n) OPEX_annual(year)
-
-Note: OPEX may grow year-over-year due to storage growth or license price changes.
-      The model below assumes flat OPEX for simplicity; adjust for known escalations.
+TCO(n years) = CAPEX_total + (OPEX_annual × n)
 ```
 
-### 2.4 ROI Formula
+OPEX is assumed flat across years unless a known escalation is introduced.
+
+### 2.4 ROI Formula (Same Evaluation Horizon)
+
+Benefits and costs are evaluated over the **same** horizon `n` years:
 
 ```
-ROI = (Measured_annual_benefit - OPEX_annual) / TCO(1 year) × 100%
-
-Payback_months = TCO(1 year) / (Measured_annual_benefit / 12)
+Total_benefits(n) = Annual_gross_benefit × n
+Total_costs(n)    = CAPEX_total + (OPEX_annual × n)
+ROI(n)            = (Total_benefits(n) − Total_costs(n)) / Total_costs(n) × 100%
 ```
 
-> **CRITICAL:** `Measured_annual_benefit` is UNKNOWN. It must be established through Gate 5–6 pilot measurement. Any ROI calculation below uses SYNTHETIC ILLUSTRATIVE benefit assumptions.
+### 2.5 Simple Payback (Initial Investment vs Recurring Net Cash)
+
+```
+Net_annual_cash   = Annual_gross_benefit − OPEX_annual
+Payback_months    = CAPEX_total / (Net_annual_cash / 12)   if Net_annual_cash > 0
+Payback_months    = Never (no finite payback)              if Net_annual_cash ≤ 0
+```
+
+Payback uses **initial CAPEX only** (not Year-1 TCO) and **recurring net** cash after OPEX. When recurring net benefit is zero or negative, report **Never** — do not divide by a non-positive cash flow.
+
+> **CRITICAL:** `Annual_gross_benefit` is UNKNOWN. Gate 5–6 measurement is required. Scenario tables below use SYNTHETIC ILLUSTRATIVE benefits only.
 
 ---
 
@@ -938,42 +950,58 @@ All figures in euros per year (€/yr). **SYNTHETIC — based on published list 
 
 ## 6. ROI Sensitivity (Illustrative)
 
-### 6.1 Break-Even Annual Benefit Required
+### 6.1 Break-Even Conditions
 
-For ROI ≥ 0% (break-even), the measured annual benefit must exceed annual OPEX after CAPEX is recovered:
+**Year-1 ROI ≥ 0%** requires `Annual_gross_benefit ≥ TCO(1)`:
 
-| Scenario | Year 1 TCO | Required Annual Benefit (Year 1 break-even) |
-|----------|:----------:|:-------------------------------------------:|
+| Scenario | Year 1 TCO | Required Annual Gross Benefit |
+|----------|:----------:|:-----------------------------:|
 | Conservative | 85 500 | ≥ €85 500 |
 | Base | 53 740 | ≥ €53 740 |
 | Optimistic | 24 680 | ≥ €24 680 |
 
-For ongoing break-even (year 2+), benefit must exceed annual OPEX only:
+**Finite payback** requires `Annual_gross_benefit > OPEX_annual` (positive recurring net cash):
 
-| Scenario | Annual OPEX | Required Ongoing Benefit |
-|----------|:----------:|:----------------------:|
-| Conservative | 24 000 | ≥ €24 000 |
-| Base | 15 240 | ≥ €15 240 |
-| Optimistic | 7 680 | ≥ €7 680 |
+| Scenario | Annual OPEX | Minimum Gross Benefit for Finite Payback |
+|----------|:----------:|:----------------------------------------:|
+| Conservative | 24 000 | > €24 000 |
+| Base | 15 240 | > €15 240 |
+| Optimistic | 7 680 | > €7 680 |
 
-### 6.2 Illustrative ROI Scenarios
+### 6.2 Base Scenario — Recalculated Year-1 Table
 
-**WARNING: The benefit figures below are SYNTHETIC ILLUSTRATIONS — not measured outcomes.**
+**WARNING: Benefit figures are SYNTHETIC ILLUSTRATIONS — not measured outcomes.**
 
-| Annual Benefit (SYNTHETIC) | Base TCO Y1 | ROI Year 1 | Payback (months) |
-|:--------------------------:|:-----------:|:----------:|:-----------------:|
-| €0 (no benefit measured) | 53 740 | −100% | Never |
-| €15 000 | 53 740 | −72% | 43 |
-| €30 000 | 53 740 | −44% | 21 |
-| €54 000 (≈ break-even Y1) | 53 740 | ≈ 0% | 12 |
-| €80 000 | 53 740 | +49% | 8 |
+Constants: CAPEX = €38 500 · OPEX = €15 240 · TCO(1) = €53 740.
 
-### 6.3 Sensitivity Observations
+| Annual Gross Benefit (SYNTHETIC) | Total Costs Y1 | ROI(1) | Net Annual Cash | Payback (months) |
+|:--------------------------------:|:--------------:|:------:|:---------------:|:----------------:|
+| €0 | 53 740 | **−100%** | −15 240 | **Never** |
+| €15 000 | 53 740 | **−72%** | −240 | **Never** |
+| €30 000 | 53 740 | **−44%** | 14 760 | **31** |
+| €54 000 | 53 740 | **+0%** | 38 760 | **12** |
+| €80 000 | 53 740 | **+49%** | 64 760 | **7** |
 
-1. **If measured benefit = €0**, ROI is negative in all scenarios. The investment is not justified.
-2. **If integration costs double** (vendor complications), base CAPEX rises to ~€71 500 and Year 1 TCO to ~€86 740. Break-even benefit requirement increases proportionally.
-3. **If licensing is reduced** (organizational existing entitlements), optimistic OPEX may apply, lowering the break-even threshold.
-4. **If benefit exceeds €80 000/year** (multiple properties or high-value exceptions), payback accelerates below 8 months in the base scenario.
+Notes:
+
+- ROI(1) = `(Benefit − 53 740) / 53 740`.
+- Payback = `38 500 / (Net_annual / 12)` when Net_annual > 0; otherwise **Never**.
+- Prior revision incorrectly implied a finite payback at €15 000 despite negative net cash — corrected in Phase 9.3.
+
+### 6.3 Multi-Horizon ROI at €80 000 Synthetic Annual Benefit (Base Costs)
+
+| Horizon | Total Benefits | Total Costs | ROI(n) |
+|:-------:|:--------------:|:-----------:|:------:|
+| 1 year | 80 000 | 53 740 | **+49%** |
+| 3 years | 240 000 | 84 220 | **+185%** |
+| 5 years | 400 000 | 114 700 | **+249%** |
+
+### 6.4 Sensitivity Observations
+
+1. **If measured benefit = €0**, ROI is −100% at Year 1 and payback is Never.
+2. **If benefit ≤ OPEX**, payback is Never even if Year-1 ROI appears less negative than −100%.
+3. **If integration costs double**, base CAPEX rises to ~€71 500 and TCO(1) to ~€86 740; break-even benefit rises accordingly.
+4. **Same-horizon discipline** prevents mixing one-year benefits with multi-year costs (or the reverse).
 
 ---
 
@@ -981,26 +1009,26 @@ For ongoing break-even (year 2+), benefit must exceed annual OPEX only:
 
 | Decision Point | Gate | Condition | Action |
 |---------------|------|-----------|--------|
-| Proceed to pilot? | 0 | Management confirms sponsorship + budget range tolerance | Authorize Gate 1 infrastructure |
-| Commit integration spend? | 1 | Licensing assessment completed with actual pricing | Authorize connector development |
-| Continue pilot? | 3 | At least 2 integrations functional + no critical blockers | Continue to measurement phase |
-| Scale decision? | 5–6 | Measured annual benefit > annual OPEX | Authorize multi-property planning |
-| Abort? | Any | Measured benefit << OPEX or critical adoption failure | Document lessons; preserve reference for future evaluation |
+| Proceed to pilot? | 0 | Sponsorship + budget range tolerance | Authorize Gate 1 infrastructure |
+| Commit integration spend? | 1 | Licensing assessment with actual pricing | Authorize connector development |
+| Continue pilot? | 3 | ≥2 integrations functional + no critical blockers | Continue to measurement |
+| Scale decision? | 5–6 | Measured net annual cash > 0 and ROI(n) acceptable to sponsor | Authorize multi-property planning |
+| Abort? | Any | Measured benefit ≪ OPEX or critical adoption failure | Document lessons; preserve reference |
 
 ---
 
 ## 8. Limitations
 
-- **All figures are synthetic illustrations.** No vendor quotes, organizational budgets, or measured outcomes are included.
-- **Benefit assumptions are hypothetical.** Actual benefit depends entirely on production measurement.
-- **OPEX assumed flat.** Real costs may escalate with storage growth, license price changes, or scope expansion.
-- **Single-property model.** Multi-property TCO requires separate analysis (shared infrastructure may reduce per-property cost).
-- **EUR denomination.** Actual organizational currency and accounting conventions may differ.
-- **No discount rate applied.** A formal NPV analysis would require an organizational discount rate.
+- **All figures are synthetic illustrations.** No vendor quotes, organizational budgets, or measured outcomes.
+- **Benefit assumptions are hypothetical.** Production measurement is mandatory.
+- **OPEX assumed flat.** Real costs may escalate.
+- **Single-property model.** Multi-property TCO needs separate analysis.
+- **No discount rate / NPV.** Organizational WACC would be required for discounted cash flow.
+- **Verification:** run `node scripts/verify-financial-models.mjs` after edits.
 
 ---
 
-*Document FOPS-PM-003. Governance: GOV-002, GOV-005, GOV-006. Never present these figures as achieved results.*
+*Document FOPS-PM-003 v1.1. Governance: GOV-002, GOV-005, GOV-006. Never present these figures as achieved results.*
 
 
 
